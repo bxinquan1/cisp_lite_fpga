@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <?scdStore version="2"?><scannerInfo id="org.eclipse.cdt.make.core.discoveredScannerInfo">
-    <instance id="xilinx.gnu.arm.a53.exe.debug.1824866684;xilinx.gnu.arm.a53.exe.debug.1824866684.">
+    <instance id="xilinx.gnu.arm.a53.exe.debug.1536064131;xilinx.gnu.arm.a53.exe.debug.1536064131.">
         <collector id="org.eclipse.cdt.make.core.PerProjectSICollector">
-            <includePath path="#undef __AARCH64_CMODEL_LARGE__" removed="true"/>
-            <includePath path="#undef __ARM_FEATURE_DOTPROD" removed="true"/>
-            <includePath path="#undef __ARM_FEATURE_COMPLEX" removed="true"/>
-            <includePath path="d:\xilinx\vitis\2022.1\gnu\aarch64\nt\aarch64-none\x86_64-oesdk-mingw32\usr\bin\aarch64-xilinx-elf\../../lib/aarch64-xilinx-elf/gcc/aarch64-xilinx-elf/11.2.0/include"/>
-            <includePath path="#undef _ILP32" removed="true"/>
-            <includePath path="#undef __ARM_FEATURE_JCVT" removed="true"/>
-            <includePath path="d:\xilinx\vitis\2022.1\gnu\aarch64\nt\aarch64-none\x86_64-oesdk-mingw32\usr\bin\aarch64-xilinx-elf\../../lib/aarch64-xilinx-elf/gcc/aarch64-xilinx-elf/11.2.0/include-fixed"/>
             <includePath path="#undef __ILP32__" removed="true"/>
-            <includePath path="#undef __AARCH64_CMODEL_TINY__" removed="true"/>
-            <includePath path="D:\Xilinx\Vitis\2022.1\gnu\aarch64\nt\aarch64-none\bin\\..\aarch64-xilinx-elf/usr/include"/>
             <includePath path="#undef __ARM_FEATURE_CRYPTO" removed="true"/>
-            <includePath path="#undef __AARCH64_CMODEL_SMALL__" removed="true"/>
+            <includePath path="#undef __ARM_FEATURE_CRC32" removed="true"/>
+            <includePath path="d:\xilinx\vitis\2022.1\gnu\aarch64\nt\aarch64-none\x86_64-oesdk-mingw32\usr\bin\aarch64-xilinx-elf\../../lib/aarch64-xilinx-elf/gcc/aarch64-xilinx-elf/11.2.0/include"/>
+            <includePath path="#undef __ARM_FEATURE_QRDMX" removed="true"/>
+            <includePath path="#undef __ARM_FEATURE_DOTPROD" removed="true"/>
+            <includePath path="d:\xilinx\vitis\2022.1\gnu\aarch64\nt\aarch64-none\x86_64-oesdk-mingw32\usr\bin\aarch64-xilinx-elf\../../lib/aarch64-xilinx-elf/gcc/aarch64-xilinx-elf/11.2.0/include-fixed"/>
+            <includePath path="#undef __ARM_FEATURE_SVE" removed="true"/>
+            <includePath path="#undef __ARM_FEATURE_COMPLEX" removed="true"/>
+            <includePath path="D:\Xilinx\Vitis\2022.1\gnu\aarch64\nt\aarch64-none\bin\\..\aarch64-xilinx-elf/usr/include"/>
+            <includePath path="#undef __ARM_FEATURE_SVE_BITS" removed="true"/>
+            <includePath path="#undef __ARM_FEATURE_JCVT" removed="true"/>
             <definedSymbol symbol="__STDC__=1"/>
             <definedSymbol symbol="__STDC_VERSION__=201710L"/>
             <definedSymbol symbol="__STDC_UTF_16__=1"/>
@@ -367,7 +367,7 @@
             <definedSymbol symbol="__ELF__=1"/>
         </collector>
     </instance>
-    <instance id="xilinx.gnu.arm.a53.exe.release.735578926;xilinx.gnu.arm.a53.exe.release.735578926.">
+    <instance id="xilinx.gnu.arm.a53.exe.release.1085907842;xilinx.gnu.arm.a53.exe.release.1085907842.">
         <collector id="org.eclipse.cdt.make.core.PerProjectSICollector">
             <includePath path="#undef __ARM_FEATURE_CRC32" removed="true"/>
             <includePath path="d:\xilinx\vitis\2022.1\gnu\aarch64\nt\aarch64-none\x86_64-oesdk-mingw32\usr\bin\aarch64-xilinx-elf\../../lib/aarch64-xilinx-elf/gcc/aarch64-xilinx-elf/11.2.0/include"/>
@@ -729,14 +729,14 @@
             <definedSymbol symbol="__ELF__=1"/>
         </collector>
     </instance>
-    <instance id="xilinx.gnu.arm.a53.exe.debug.1824866684;xilinx.gnu.arm.a53.exe.debug.1824866684.;xilinx.gnu.arm.a53.c.toolchain.compiler.debug.120874589;xilinx.gnu.arm.a53.c.compiler.input.1236785902">
+    <instance id="xilinx.gnu.arm.a53.exe.debug.1536064131;xilinx.gnu.arm.a53.exe.debug.1536064131.;xilinx.gnu.arm.a53.c.toolchain.compiler.debug.1417323667;xilinx.gnu.arm.a53.c.compiler.input.689614406">
         <collector id="org.eclipse.cdt.make.core.PerProjectSICollector">
-            <includePath path="#undef __ARM_BIG_ENDIAN" removed="true"/>
             <includePath path="#undef __ARM_FEATURE_FP16_SCALAR_ARITHMETIC" removed="true"/>
-            <includePath path="d:\xilinx\vitis\2022.1\gnu\aarch64\nt\aarch64-none\x86_64-oesdk-mingw32\usr\bin\aarch64-xilinx-elf\../../lib/aarch64-xilinx-elf/gcc/aarch64-xilinx-elf/11.2.0/include"/>
             <includePath path="#undef __ARM_FEATURE_FP16_VECTOR_ARITHMETIC" removed="true"/>
+            <includePath path="d:\xilinx\vitis\2022.1\gnu\aarch64\nt\aarch64-none\x86_64-oesdk-mingw32\usr\bin\aarch64-xilinx-elf\../../lib/aarch64-xilinx-elf/gcc/aarch64-xilinx-elf/11.2.0/include"/>
             <includePath path="d:\xilinx\vitis\2022.1\gnu\aarch64\nt\aarch64-none\x86_64-oesdk-mingw32\usr\bin\aarch64-xilinx-elf\../../lib/aarch64-xilinx-elf/gcc/aarch64-xilinx-elf/11.2.0/include-fixed"/>
             <includePath path="D:\Xilinx\Vitis\2022.1\gnu\aarch64\nt\aarch64-none\bin\\..\aarch64-xilinx-elf/usr/include"/>
+            <includePath path="#undef __ARM_FEATURE_CRC32" removed="true"/>
             <definedSymbol symbol="__STDC__=1"/>
             <definedSymbol symbol="__STDC_VERSION__=201710L"/>
             <definedSymbol symbol="__STDC_UTF_16__=1"/>

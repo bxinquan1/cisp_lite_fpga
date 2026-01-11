@@ -1,4 +1,4 @@
-!SESSION 2026-01-11 10:34:49.875 -----------------------------------------------
+!SESSION 2026-01-11 10:59:59.846 -----------------------------------------------
 eclipse.buildId=2021.2
 java.version=11.0.11
 java.vendor=Oracle Corporation
@@ -6,154 +6,154 @@ BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=zh_CN
 Command-line arguments:  -os win32 -ws win32 -arch x86_64
 
 This is a continuation of log file D:\CISP_Lite_Root\cisp_lite_fpga\cisp_lite_kv260_vitis\.metadata\.bak_0.log
-Created Time: 2026-01-11 10:46:48.893
+Created Time: 2026-01-11 11:13:29.209
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.894
-!MESSAGE XSCT Command: [::hsi::utils::get_apm_connection_info -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.209
+!MESSAGE XSCT Command: [::hsi::utils::get_apm_connection_info -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.904
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.217
 !MESSAGE XSCT command with result: [::hsi::utils::get_apm_connection_info -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Result: [null, {"psu_apm_5": "SLOT_0_AXI",
 "psu_apm_0": "SLOT_0_AXI SLOT_1_AXI SLOT_2_AXI SLOT_3_AXI SLOT_4_AXI SLOT_5_AXI",
 "psu_apm_2": "SLOT_0_AXI",
 "psu_apm_1": "SLOT_0_AXI",
-}]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+}]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.905
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_S_AXI_BASEADDR], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.218
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_S_AXI_BASEADDR], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.908
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_S_AXI_BASEADDR], Result: [null, 0xFD0B0000]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.221
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_S_AXI_BASEADDR], Result: [null, 0xFD0B0000]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.909
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_ENABLE_PROFILE], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.222
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_ENABLE_PROFILE], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.912
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_ENABLE_PROFILE], Result: [null, 0]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.224
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_ENABLE_PROFILE], Result: [null, 0]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.912
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_ENABLE_ADVANCED], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.225
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_ENABLE_ADVANCED], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.915
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_ENABLE_ADVANCED], Result: [null, 1]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.228
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_ENABLE_ADVANCED], Result: [null, 1]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.916
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_NUM_OF_COUNTERS], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.228
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_NUM_OF_COUNTERS], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.919
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_NUM_OF_COUNTERS], Result: [null, 10]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.231
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_0 C_NUM_OF_COUNTERS], Result: [null, 10]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.920
-!MESSAGE XSCT Command: [::hsi::utils::get_apm_connection_info -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.232
+!MESSAGE XSCT Command: [::hsi::utils::get_apm_connection_info -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.926
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.236
 !MESSAGE XSCT command with result: [::hsi::utils::get_apm_connection_info -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Result: [null, {"psu_apm_5": "SLOT_0_AXI",
 "psu_apm_0": "SLOT_0_AXI SLOT_1_AXI SLOT_2_AXI SLOT_3_AXI SLOT_4_AXI SLOT_5_AXI",
 "psu_apm_2": "SLOT_0_AXI",
 "psu_apm_1": "SLOT_0_AXI",
-}]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+}]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.927
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_S_AXI_BASEADDR], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.237
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_S_AXI_BASEADDR], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.930
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_S_AXI_BASEADDR], Result: [null, 0xFFA00000]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.239
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_S_AXI_BASEADDR], Result: [null, 0xFFA00000]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.931
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_ENABLE_PROFILE], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.240
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_ENABLE_PROFILE], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.957
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_ENABLE_PROFILE], Result: [null, 0]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.242
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_ENABLE_PROFILE], Result: [null, 0]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.958
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_ENABLE_ADVANCED], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.242
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_ENABLE_ADVANCED], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.960
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_ENABLE_ADVANCED], Result: [null, 1]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.245
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_ENABLE_ADVANCED], Result: [null, 1]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.961
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_NUM_OF_COUNTERS], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.245
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_NUM_OF_COUNTERS], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.964
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_NUM_OF_COUNTERS], Result: [null, 3]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.248
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_1 C_NUM_OF_COUNTERS], Result: [null, 3]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.965
-!MESSAGE XSCT Command: [::hsi::utils::get_apm_connection_info -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.249
+!MESSAGE XSCT Command: [::hsi::utils::get_apm_connection_info -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.970
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.253
 !MESSAGE XSCT command with result: [::hsi::utils::get_apm_connection_info -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Result: [null, {"psu_apm_5": "SLOT_0_AXI",
 "psu_apm_0": "SLOT_0_AXI SLOT_1_AXI SLOT_2_AXI SLOT_3_AXI SLOT_4_AXI SLOT_5_AXI",
 "psu_apm_2": "SLOT_0_AXI",
 "psu_apm_1": "SLOT_0_AXI",
-}]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+}]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.971
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_S_AXI_BASEADDR], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.254
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_S_AXI_BASEADDR], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.973
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_S_AXI_BASEADDR], Result: [null, 0xFFA10000]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.256
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_S_AXI_BASEADDR], Result: [null, 0xFFA10000]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.974
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_ENABLE_PROFILE], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.257
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_ENABLE_PROFILE], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.977
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_ENABLE_PROFILE], Result: [null, 0]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.259
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_ENABLE_PROFILE], Result: [null, 0]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.978
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_ENABLE_ADVANCED], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.260
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_ENABLE_ADVANCED], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.980
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_ENABLE_ADVANCED], Result: [null, 1]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.261
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_ENABLE_ADVANCED], Result: [null, 1]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.981
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_NUM_OF_COUNTERS], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.262
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_NUM_OF_COUNTERS], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.984
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_NUM_OF_COUNTERS], Result: [null, 3]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.264
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_2 C_NUM_OF_COUNTERS], Result: [null, 3]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.985
-!MESSAGE XSCT Command: [::hsi::utils::get_apm_connection_info -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.265
+!MESSAGE XSCT Command: [::hsi::utils::get_apm_connection_info -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.989
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.269
 !MESSAGE XSCT command with result: [::hsi::utils::get_apm_connection_info -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Result: [null, {"psu_apm_5": "SLOT_0_AXI",
 "psu_apm_0": "SLOT_0_AXI SLOT_1_AXI SLOT_2_AXI SLOT_3_AXI SLOT_4_AXI SLOT_5_AXI",
 "psu_apm_2": "SLOT_0_AXI",
 "psu_apm_1": "SLOT_0_AXI",
-}]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+}]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.990
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_S_AXI_BASEADDR], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.270
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_S_AXI_BASEADDR], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.992
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_S_AXI_BASEADDR], Result: [null, 0xFD490000]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.272
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_S_AXI_BASEADDR], Result: [null, 0xFD490000]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.993
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_ENABLE_PROFILE], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.272
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_ENABLE_PROFILE], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.995
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_ENABLE_PROFILE], Result: [null, 0]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.274
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_ENABLE_PROFILE], Result: [null, 0]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.996
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_ENABLE_ADVANCED], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.275
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_ENABLE_ADVANCED], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.998
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_ENABLE_ADVANCED], Result: [null, 1]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.277
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_ENABLE_ADVANCED], Result: [null, 1]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:48.999
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_NUM_OF_COUNTERS], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.277
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_NUM_OF_COUNTERS], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:49.002
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_NUM_OF_COUNTERS], Result: [null, 3]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.280
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa psu_apm_5 C_NUM_OF_COUNTERS], Result: [null, 3]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:49.003
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa zynq_ultra_ps_e_0 PSU__CRF_APB__DBG_TSTMP_CTRL__ACT_FREQMHZ], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.281
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa zynq_ultra_ps_e_0 PSU__CRF_APB__DBG_TSTMP_CTRL__ACT_FREQMHZ], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:49.015
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa zynq_ultra_ps_e_0 PSU__CRF_APB__DBG_TSTMP_CTRL__ACT_FREQMHZ], Result: [null, 249.997498]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.284
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa zynq_ultra_ps_e_0 PSU__CRF_APB__DBG_TSTMP_CTRL__ACT_FREQMHZ], Result: [null, 249.997498]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:49.018
-!MESSAGE XSCT Command: [connect -url tcp:127.0.0.1:3121], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:29.286
+!MESSAGE XSCT Command: [connect -url tcp:127.0.0.1:3121], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY org.eclipse.tcf 4 0 2026-01-11 10:46:51.679
+!ENTRY org.eclipse.tcf 4 0 2026-01-11 11:13:31.618
 !MESSAGE Invalid peerAdded event
 !STACK 0
 java.lang.Error
@@ -163,199 +163,169 @@ java.lang.Error
 	at org.eclipse.tcf.EventQueue.run(EventQueue.java:98)
 	at java.base/java.lang.Thread.run(Thread.java:829)
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:51.756
-!MESSAGE XSCT command with result: [connect -url tcp:127.0.0.1:3121], Result: [null, tcfchan#2]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:31.683
+!MESSAGE XSCT command with result: [connect -url tcp:127.0.0.1:3121], Result: [null, tcfchan#2]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:51.758
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:31.684
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:52.260
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A (error board power off)]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.333
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:52.265
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.338
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:52.277
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A (error board power off)]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.347
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:52.278
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A (error board power off)" && level==1}], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.348
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:55.309
-!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A (error board power off)" && level==1}], Result: [null, ]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:46:58.317
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A (error board power off)" && level==1}], Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:01.361
-!MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A (error board power off)" && level==1}], Result: [null, ]. Thread: Worker-15: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.037
-!MESSAGE XSCT Command: [connect -url tcp:127.0.0.1:3121], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.039
-!MESSAGE XSCT command with result: [connect -url tcp:127.0.0.1:3121], Result: [null, tcfchan#2]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.040
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.052
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.053
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.063
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.064
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.097
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.373
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
-     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.142
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.405
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.156
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.412
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.157
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.413
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.192
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.433
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
-     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.434
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.557
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.446
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.565
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.447
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.565
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.488
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.584
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
-     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.490
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.585
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.503
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.594
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.504
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.595
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.543
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.615
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
-     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.546
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.617
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.558
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.627
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.559
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.628
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.600
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.653
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
-     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.602
-!MESSAGE XSCT Command: [version -server], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.655
+!MESSAGE XSCT Command: [version -server], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.605
-!MESSAGE XSCT command with result: [version -server], Result: [null, 2022.1]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.657
+!MESSAGE XSCT command with result: [version -server], Result: [null, 2022.1]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.606
-!MESSAGE XSCT Command: [version], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.658
+!MESSAGE XSCT Command: [version], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.607
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.659
 !MESSAGE XSCT command with result: [version], Result: [null, xsct 2022.1.0
 SW Build 303 on 2022-04-13-17:42:48
-Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.609
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.660
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.621
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.667
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1  Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.622
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.668
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.659
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.694
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
-     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.660
-!MESSAGE XSCT Command: [jtag targets -set -filter {name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level == 0}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.695
+!MESSAGE XSCT Command: [jtag targets -set -filter {name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.694
-!MESSAGE XSCT command with result: [jtag targets -set -filter {name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level == 0}], Result: [null, ]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.718
+!MESSAGE XSCT command with result: [jtag targets -set -filter {name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level == 0}], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.695
-!MESSAGE XSCT Command: [jtag frequency], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.719
+!MESSAGE XSCT Command: [jtag frequency], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.706
-!MESSAGE XSCT command with result: [jtag frequency], Result: [null, 15000000]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.721
+!MESSAGE XSCT command with result: [jtag frequency], Result: [null, 15000000]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.707
-!MESSAGE XSCT Command: [source D:/Xilinx/Vitis/2022.1/scripts/vitis/util/zynqmp_utils.tcl], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.722
+!MESSAGE XSCT Command: [source D:/Xilinx/Vitis/2022.1/scripts/vitis/util/zynqmp_utils.tcl], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.736
-!MESSAGE XSCT command with result: [source D:/Xilinx/Vitis/2022.1/scripts/vitis/util/zynqmp_utils.tcl], Result: [null, ]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.724
+!MESSAGE XSCT command with result: [source D:/Xilinx/Vitis/2022.1/scripts/vitis/util/zynqmp_utils.tcl], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.738
-!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.725
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.758
-!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.928
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:10.759
-!MESSAGE XSCT Command: [rst -system], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:32.929
+!MESSAGE XSCT Command: [rst -system], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:11.375
-!MESSAGE XSCT command with result: [rst -system], Result: [null, ]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:33.332
+!MESSAGE XSCT command with result: [rst -system], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:11.376
-!MESSAGE XSCT Command: [after 3000], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:33.333
+!MESSAGE XSCT Command: [after 3000], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.390
-!MESSAGE XSCT command with result: [after 3000], Result: [null, ]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.362
+!MESSAGE XSCT command with result: [after 3000], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.421
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.386
 !MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.431
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.395
 !MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.432
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.395
 !MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.460
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.413
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
      3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.466
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.415
 !MESSAGE XSCT Command: [connect -url tcp:127.0.0.1:3121], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.468
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.417
 !MESSAGE XSCT command with result: [connect -url tcp:127.0.0.1:3121], Result: [null, tcfchan#2]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.469
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.417
 !MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.478
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.426
 !MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.479
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.426
 !MESSAGE XSCT Command: [proc fetch_device_jtag_ctx { node_id } {
 foreach t [jtag ta -ta] {
 if {[dict get $t node_id] == $node_id} {
@@ -364,7 +334,7 @@ return [dict get $t target_ctx]
 }
 error cannot find a jtag device with node id $node_id}], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.480
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.428
 !MESSAGE XSCT command with result: [proc fetch_device_jtag_ctx { node_id } {
 foreach t [jtag ta -ta] {
 if {[dict get $t node_id] == $node_id} {
@@ -373,96 +343,96 @@ return [dict get $t target_ctx]
 }
 error cannot find a jtag device with node id $node_id}], Result: [null, ]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.481
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.428
 !MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.491
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.434
 !MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.492
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.435
 !MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.527
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.452
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
      3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.529
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.453
 !MESSAGE XSCT Command: [fetch_device_jtag_ctx 2], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.532
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.455
 !MESSAGE XSCT command with result: [fetch_device_jtag_ctx 2], Result: [null, jsn-X-MLCC-01-XFL14IR3AYK4A-04724093-0]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.533
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.456
 !MESSAGE XSCT Command: [fetch_device_jtag_ctx 3], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.537
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.458
 !MESSAGE XSCT command with result: [fetch_device_jtag_ctx 3], Result: [null, jsn-X-MLCC-01-XFL14IR3AYK4A-5ba00477-0]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.543
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.462
 !MESSAGE XSCT Command: [targets -set -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==0 && jtag_device_ctx=="jsn-X-MLCC-01-XFL14IR3AYK4A-04724093-0"}], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.615
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.648
 !MESSAGE XSCT command with result: [targets -set -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==0 && jtag_device_ctx=="jsn-X-MLCC-01-XFL14IR3AYK4A-04724093-0"}], Result: [null, ]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:14.616
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:36.649
 !MESSAGE XSCT Command: [fpga -file D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/bitstream/cisp_lite_kv260_wrapper.bit], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:19.078
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:41.308
 !MESSAGE XSCT command with result: [fpga -file D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/bitstream/cisp_lite_kv260_wrapper.bit], Result: [null, ]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:19.107
-!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:41.329
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:19.126
-!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:41.341
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:19.127
-!MESSAGE XSCT Command: [loadhw -hw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:41.342
+!MESSAGE XSCT Command: [loadhw -hw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:20.224
-!MESSAGE XSCT command with result: [loadhw -hw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs], Result: [null, cisp_lite_kv260_wrapper_1]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:42.165
+!MESSAGE XSCT command with result: [loadhw -hw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs], Result: [null, cisp_lite_kv260_wrapper_1]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:20.225
-!MESSAGE XSCT Command: [configparams force-mem-access 1], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:42.166
+!MESSAGE XSCT Command: [configparams force-mem-access 1], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:20.228
-!MESSAGE XSCT command with result: [configparams force-mem-access 1], Result: [null, ]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:42.168
+!MESSAGE XSCT command with result: [configparams force-mem-access 1], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:20.229
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:42.169
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:20.238
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:42.176
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:20.239
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:42.176
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:20.258
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:42.193
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
-     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:20.259
-!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:42.194
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:20.271
-!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:42.205
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:20.272
-!MESSAGE XSCT Command: [set mode [expr [mrd -value 0xFF5E0200] & 0xf]], Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:42.206
+!MESSAGE XSCT Command: [set mode [expr [mrd -value 0xFF5E0200] & 0xf]], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:20.279
-!MESSAGE XSCT command with result: [set mode [expr [mrd -value 0xFF5E0200] & 0xf]], Result: [null, 2]. Thread: Worker-9: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:42.214
+!MESSAGE XSCT command with result: [set mode [expr [mrd -value 0xFF5E0200] & 0xf]], Result: [null, 2]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:31.999
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:52.244
 !MESSAGE XSCT Command: [::hsi::utils::openhw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Thread: main
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:32.003
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:52.245
 !MESSAGE XSCT command with result: [::hsi::utils::openhw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Result: [null, ]. Thread: main
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:32.004
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:52.246
 !MESSAGE XSCT Command: [::hsi::utils::get_all_periphs -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Thread: main
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:32.076
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:52.271
 !MESSAGE XSCT command with result: [::hsi::utils::get_all_periphs -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Result: [null, {"axi_iic": {"hier_name": "axi_iic",
 "type": "axi_iic",
 "version": "2.1",
@@ -1270,10 +1240,10 @@ error cannot find a jtag device with node id $node_id}], Result: [null, ]. Thr
 },
 }]. Thread: main
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:32.081
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:52.274
 !MESSAGE XSCT Command: [::hsi::utils::get_design_properties -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Thread: main
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:32.086
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:13:52.277
 !MESSAGE XSCT command with result: [::hsi::utils::get_design_properties -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa], Result: [null, {"device": "xck26",
 "family": "zynquplus",
 "timestamp": "Sun Jan 11 07:36:00 2026",
@@ -1281,305 +1251,281 @@ error cannot find a jtag device with node id $node_id}], Result: [null, ]. Thr
 "part": "xck26-sfvc784-2LV-c",
 }]. Thread: main
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:53.457
-!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/system.mss ], Thread: Worker-9: Build Project
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.551
+!MESSAGE XSCT Command: [connect -url tcp:127.0.0.1:3121], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:53.467
-!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/system.mss ], Result: [null, ]. Thread: Worker-9: Build Project
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.553
+!MESSAGE XSCT command with result: [connect -url tcp:127.0.0.1:3121], Result: [null, tcfchan#2]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:53.468
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/system.mss], Thread: Worker-9: Build Project
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.554
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:53.472
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/system.mss], Result: [null, {"procname": "psu_cortexa53_0",
-"osname": "standalone",
-"osver": "7.7",
-}]. Thread: Worker-9: Build Project
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.563
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 1 0 2026-01-11 10:47:53.473
-!MESSAGE Generating MD5 hash for file: D:\CISP_Lite_Root\cisp_lite_fpga\cisp_lite_kv260_vitis\cisp_lite_kv260_wrapper\export\cisp_lite_kv260_wrapper\sw\cisp_lite_kv260_wrapper\standalone_psu_cortexa53_0\system.mss ...
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.564
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:53.483
-!MESSAGE XSCT Command: [::hsi::utils::closesw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/system.mss], Thread: Worker-9: Build Project
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.569
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:53.485
-!MESSAGE XSCT command with result: [::hsi::utils::closesw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/system.mss], Result: [null, ]. Thread: Worker-9: Build Project
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.569
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.348
-!MESSAGE XSCT Command: [connect -url tcp:127.0.0.1:3121], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.349
-!MESSAGE XSCT command with result: [connect -url tcp:127.0.0.1:3121], Result: [null, tcfchan#2]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.350
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.360
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.361
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.369
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.369
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
-
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.389
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.594
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
-     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.393
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.598
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.403
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.606
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.404
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.606
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.424
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.626
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
-     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.425
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.627
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.431
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.634
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.432
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.634
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.452
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.651
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
-     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.453
-!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa zynq_ultra_ps_e_0 PSU__DDRC__ECC], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.652
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa zynq_ultra_ps_e_0 PSU__DDRC__ECC], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.455
-!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa zynq_ultra_ps_e_0 PSU__DDRC__ECC], Result: [null, Disabled]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.654
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_param_value D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa zynq_ultra_ps_e_0 PSU__DDRC__ECC], Result: [null, Disabled]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.456
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.654
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.466
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.662
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.467
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.662
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.494
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.679
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
-     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.495
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.680
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.506
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.686
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.507
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.687
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.539
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.712
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
-     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.540
-!MESSAGE XSCT Command: [version -server], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.712
+!MESSAGE XSCT Command: [version -server], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.543
-!MESSAGE XSCT command with result: [version -server], Result: [null, 2022.1]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.714
+!MESSAGE XSCT command with result: [version -server], Result: [null, 2022.1]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.543
-!MESSAGE XSCT Command: [version], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.714
+!MESSAGE XSCT Command: [version], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.544
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.715
 !MESSAGE XSCT command with result: [version], Result: [null, xsct 2022.1.0
 SW Build 303 on 2022-04-13-17:42:48
-Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.545
-!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.716
+!MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.557
-!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.721
+!MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.557
-!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.722
+!MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.589
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.739
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
-     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+     3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.590
-!MESSAGE XSCT Command: [jtag targets -set -filter {name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level == 0}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.740
+!MESSAGE XSCT Command: [jtag targets -set -filter {name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level == 0}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.618
-!MESSAGE XSCT command with result: [jtag targets -set -filter {name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level == 0}], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.758
+!MESSAGE XSCT command with result: [jtag targets -set -filter {name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level == 0}], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.619
-!MESSAGE XSCT Command: [jtag frequency], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.759
+!MESSAGE XSCT Command: [jtag frequency], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.620
-!MESSAGE XSCT command with result: [jtag frequency], Result: [null, 15000000]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.760
+!MESSAGE XSCT command with result: [jtag frequency], Result: [null, 15000000]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.621
-!MESSAGE XSCT Command: [source D:/Xilinx/Vitis/2022.1/scripts/vitis/util/zynqmp_utils.tcl], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.761
+!MESSAGE XSCT Command: [source D:/Xilinx/Vitis/2022.1/scripts/vitis/util/zynqmp_utils.tcl], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.623
-!MESSAGE XSCT command with result: [source D:/Xilinx/Vitis/2022.1/scripts/vitis/util/zynqmp_utils.tcl], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.762
+!MESSAGE XSCT command with result: [source D:/Xilinx/Vitis/2022.1/scripts/vitis/util/zynqmp_utils.tcl], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.624
-!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.763
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.641
-!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.775
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.642
-!MESSAGE XSCT Command: [rst -system], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:08.775
+!MESSAGE XSCT Command: [rst -system], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.953
-!MESSAGE XSCT command with result: [rst -system], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:09.325
+!MESSAGE XSCT command with result: [rst -system], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:47:57.954
-!MESSAGE XSCT Command: [after 3000], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:09.326
+!MESSAGE XSCT Command: [after 3000], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:00.973
-!MESSAGE XSCT command with result: [after 3000], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:12.339
+!MESSAGE XSCT command with result: [after 3000], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:01.006
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:12.366
 !MESSAGE XSCT Command: [jtag targets -filter {level == 0}], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:01.012
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:12.373
 !MESSAGE XSCT command with result: [jtag targets -filter {level == 0}], Result: [null,   1* Xilinx X-MLCC-01 XFL14IR3AYK4A]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:01.012
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:12.374
 !MESSAGE XSCT Command: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:01.030
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:12.396
 !MESSAGE XSCT command with result: [jtag targets -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==1}], Result: [null,      2  xck26 (idcode 04724093 irlen 12 fpga)
      3  arm_dap (idcode 5ba00477 irlen 4)]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:01.031
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:12.397
 !MESSAGE XSCT Command: [targets -set -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==0 && jtag_device_ctx=="jsn-X-MLCC-01-XFL14IR3AYK4A-04724093-0"}], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:01.069
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:12.439
 !MESSAGE XSCT command with result: [targets -set -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==0 && jtag_device_ctx=="jsn-X-MLCC-01-XFL14IR3AYK4A-04724093-0"}], Result: [null, ]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:01.070
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:12.440
 !MESSAGE XSCT Command: [fpga -file D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/bitstream/cisp_lite_kv260_wrapper.bit], Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:05.547
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:16.947
 !MESSAGE XSCT command with result: [fpga -file D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/bitstream/cisp_lite_kv260_wrapper.bit], Result: [null, ]. Thread: ModalContext
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:05.579
-!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:16.968
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:05.594
-!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:16.981
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:05.595
-!MESSAGE XSCT Command: [loadhw -hw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:16.982
+!MESSAGE XSCT Command: [loadhw -hw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:05.633
-!MESSAGE XSCT command with result: [loadhw -hw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs], Result: [null, cisp_lite_kv260_wrapper_1]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:17.016
+!MESSAGE XSCT command with result: [loadhw -hw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs], Result: [null, cisp_lite_kv260_wrapper_1]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:05.634
-!MESSAGE XSCT Command: [configparams force-mem-access 1], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:17.017
+!MESSAGE XSCT Command: [configparams force-mem-access 1], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:05.636
-!MESSAGE XSCT command with result: [configparams force-mem-access 1], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:17.018
+!MESSAGE XSCT command with result: [configparams force-mem-access 1], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:05.636
-!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:17.019
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~"APU*"}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:05.650
-!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:17.028
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~"APU*"}], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:05.650
-!MESSAGE XSCT Command: [source D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/psinit/psu_init.tcl], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:17.029
+!MESSAGE XSCT Command: [source D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/psinit/psu_init.tcl], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:05.663
-!MESSAGE XSCT command with result: [source D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/psinit/psu_init.tcl], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:17.037
+!MESSAGE XSCT command with result: [source D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/psinit/psu_init.tcl], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:05.664
-!MESSAGE XSCT Command: [psu_init], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:17.038
+!MESSAGE XSCT Command: [psu_init], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:07.475
-!MESSAGE XSCT command with result: [psu_init], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:18.118
+!MESSAGE XSCT command with result: [psu_init], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:07.477
-!MESSAGE XSCT Command: [after 1000], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:18.119
+!MESSAGE XSCT Command: [after 1000], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:08.489
-!MESSAGE XSCT command with result: [after 1000], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:19.133
+!MESSAGE XSCT command with result: [after 1000], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:08.490
-!MESSAGE XSCT Command: [psu_ps_pl_isolation_removal], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:19.134
+!MESSAGE XSCT Command: [psu_ps_pl_isolation_removal], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:08.566
-!MESSAGE XSCT command with result: [psu_ps_pl_isolation_removal], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:19.211
+!MESSAGE XSCT command with result: [psu_ps_pl_isolation_removal], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:08.566
-!MESSAGE XSCT Command: [after 1000], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:19.212
+!MESSAGE XSCT Command: [after 1000], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:09.569
-!MESSAGE XSCT command with result: [after 1000], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:20.214
+!MESSAGE XSCT command with result: [after 1000], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:09.569
-!MESSAGE XSCT Command: [psu_ps_pl_reset_config], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:20.215
+!MESSAGE XSCT Command: [psu_ps_pl_reset_config], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:09.601
-!MESSAGE XSCT command with result: [psu_ps_pl_reset_config], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:20.278
+!MESSAGE XSCT command with result: [psu_ps_pl_reset_config], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:09.602
-!MESSAGE XSCT Command: [catch {psu_protection}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:20.278
+!MESSAGE XSCT Command: [catch {psu_protection}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:09.638
-!MESSAGE XSCT command with result: [catch {psu_protection}], Result: [null, 0]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:20.310
+!MESSAGE XSCT command with result: [catch {psu_protection}], Result: [null, 0]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:09.639
-!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~ "*A53*#0"}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:20.311
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~ "*A53*#0"}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:09.656
-!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~ "*A53*#0"}], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:20.320
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~ "*A53*#0"}], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:09.657
-!MESSAGE XSCT Command: [rst -processor], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:20.321
+!MESSAGE XSCT Command: [rst -processor], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:09.695
-!MESSAGE XSCT command with result: [rst -processor], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:20.352
+!MESSAGE XSCT command with result: [rst -processor], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:09.696
-!MESSAGE XSCT Command: [dow D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/Debug/cisp_lite_kv260.elf], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:20.353
+!MESSAGE XSCT Command: [dow D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/Debug/cisp_lite_kv260.elf], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:12.030
-!MESSAGE XSCT command with result: [dow D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/Debug/cisp_lite_kv260.elf], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:22.973
+!MESSAGE XSCT command with result: [dow D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/Debug/cisp_lite_kv260.elf], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:12.031
-!MESSAGE XSCT Command: [configparams force-mem-access 0], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:22.974
+!MESSAGE XSCT Command: [configparams force-mem-access 0], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:12.033
-!MESSAGE XSCT command with result: [configparams force-mem-access 0], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:22.976
+!MESSAGE XSCT command with result: [configparams force-mem-access 0], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:12.220
-!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~ "*A53*#0"}], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:23.084
+!MESSAGE XSCT Command: [targets -set -nocase -filter {name =~ "*A53*#0"}], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:12.234
-!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~ "*A53*#0"}], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:23.107
+!MESSAGE XSCT command with result: [targets -set -nocase -filter {name =~ "*A53*#0"}], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:12.235
-!MESSAGE XSCT Command: [con], Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:23.107
+!MESSAGE XSCT Command: [con], Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:48:12.298
-!MESSAGE XSCT command with result: [con], Result: [null, ]. Thread: Worker-13: Launching Debugger_cisp_lite_kv260-Default
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:14:23.144
+!MESSAGE XSCT command with result: [con], Result: [null, ]. Thread: Worker-19: Launching Debugger_cisp_lite_kv260-Default
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:50:05.525
-!MESSAGE XSCT Command: [disconnect tcfchan#2], Thread: Thread-550
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:15:12.220
+!MESSAGE XSCT Command: [disconnect tcfchan#2], Thread: Thread-538
 
-!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 10:50:05.548
-!MESSAGE XSCT command with result: [disconnect tcfchan#2], Result: [null, ]. Thread: Thread-550
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:15:12.226
+!MESSAGE XSCT command with result: [disconnect tcfchan#2], Result: [null, ]. Thread: Thread-538

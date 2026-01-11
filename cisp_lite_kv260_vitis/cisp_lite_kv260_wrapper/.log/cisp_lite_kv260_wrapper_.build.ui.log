@@ -1,5 +1,5 @@
-2026-01-11T10:49:58.149716300255-10:49:58 **** Clean-only build of project cisp_lite_kv260_wrapper ****
-000-buildplatform.bat 51492 cisp_lite_kv260_wrapper clean 
+2026-01-11T11:15:05.089889300255-11:15:05 **** Clean-only build of project cisp_lite_kv260_wrapper ****
+000-buildplatform.bat 57458 cisp_lite_kv260_wrapper clean 
 000-XSDB Server Channel: tcfchan#5
 000-Cleaning the zynqmp_fsbl application.
 000-rm -rf  xfsbl_partition_load.o  xfsbl_qspi.o  xfsbl_csu_dma.o  xfsbl_nand.o  xfsbl_usb.o  xfsbl_sd.o  xfsbl_hooks.o  xfsbl_main
@@ -24,5 +24,5 @@
 000-    set lastind..."
 000-    (file "D:/Xilinx/Vitis/2022.1\scripts\vitis\util\buildplatform.tcl" line 11)
 00255-
-10:50:01 Build Finished (took 2s.929ms)
+11:15:07 Build Finished (took 2s.360ms)
 

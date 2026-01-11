@@ -1,5 +1,5 @@
-10:49:58 **** Clean-only build of project cisp_lite_kv260_wrapper ****
-buildplatform.bat 51492 cisp_lite_kv260_wrapper clean 
+11:15:05 **** Clean-only build of project cisp_lite_kv260_wrapper ****
+buildplatform.bat 57458 cisp_lite_kv260_wrapper clean 
 XSDB Server Channel: tcfchan#5
 Cleaning the zynqmp_fsbl application.
 rm -rf  xfsbl_partition_load.o  xfsbl_qspi.o  xfsbl_csu_dma.o  xfsbl_nand.o  xfsbl_usb.o  xfsbl_sd.o  xfsbl_hooks.o  xfsbl_main
