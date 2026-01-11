@@ -1,0 +1,11 @@
+10:19:21 DEBUG : Logs will be stored at 'D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/IDE.log'.
+10:19:21 INFO  : Launching XSCT server: xsct.bat -n  -interactive D:\CISP_Lite_Root\cisp_lite_fpga\cisp_lite_kv260_vitis\temp_xsdb_launch_script.tcl
+10:19:23 INFO  : XSCT server has started successfully.
+10:19:23 INFO  : plnx-install-location is set to ''
+10:19:23 INFO  : Successfully done setting XSCT server connection channel  
+10:19:24 INFO  : Successfully done setting workspace for the tool. 
+10:19:24 INFO  : Successfully done query RDI_DATADIR 
+10:19:24 INFO  : Restoring global repository preferences: 
+		 D:\Xilinx\device-tree-xlnx-xilinx_v2022.1_update3
+10:19:24 INFO  : Platform repository initialization has completed.
+10:19:25 INFO  : Registering command handlers for Vitis TCF services

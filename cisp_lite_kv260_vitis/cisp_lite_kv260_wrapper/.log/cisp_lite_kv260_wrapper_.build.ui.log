@@ -1,0 +1,28 @@
+2026-01-11T10:06:13.520386500255-10:06:13 **** Clean-only build of project cisp_lite_kv260_wrapper ****
+000-buildplatform.bat 59583 cisp_lite_kv260_wrapper clean 
+000-XSDB Server Channel: tcfchan#9
+000-Cleaning the zynqmp_fsbl application.
+000-rm -rf  xfsbl_partition_load.o  xfsbl_qspi.o  xfsbl_csu_dma.o  xfsbl_nand.o  xfsbl_usb.o  xfsbl_sd.o  xfsbl_hooks.o  xfsbl_main
+000-.o  xfsbl_dfu_util.o  xfsbl_tpm.o  xfsbl_initialization.o  xfsbl_ddr_init.o  xfsbl_handoff.o  psu_init.o  xfsbl_board.o  xfsbl_
+000-misc_drivers.o  xfsbl_bs.o  xfsbl_tpm_util.o  xfsbl_rsa_sha.o  xfsbl_plpartition_valid.o  xfsbl_image_header.o  xfsbl_misc.o  x
+000-fsbl_authentication.o  xfsbl_translation_table.o  xfsbl_exit.o zynqmp_fsbl_bsp/psu_cortexa53_0/lib/libxil.a fsbl_a53.elf *.o
+000-
+000-rm: lstat¡®*.o¡¯Ê§°Ü: Invalid argument
+000/cisp_lite_kv260_wrapper0-1-1make: *** [Makefile:42: clean] Error 12-make: *** [Makefile:42: clean] Error 1
+000-Failed to do platform clean.
+000-    invoked from within
+000-"::tcf::eval -progress {apply {{msg} {puts $msg}}} {tcf_send_command tcfchan#0 xsdb eval s es {{platform active cisp_lite_kv260_wrapper; platform clean}}}"
+000-    (procedure "::tcf::send_command" line 4)
+000-    invoked from within
+000-"tcf send_command $::xsdb::curchan xsdb eval s es [list "platform active $PLATFORM_NAME; platform clean"]"
+000-    invoked from within
+000-"if { $iswindows == 1 } {    
+000-
+000-    set XSDB_PORT [lindex $argv 0]
+000-    set PLATFORM_NAME [lindex $argv 1]
+000-    set arglen [llength $argv]
+000-    set lastind..."
+000-    (file "D:/Xilinx/Vitis/2022.1\scripts\vitis\util\buildplatform.tcl" line 11)
+00255-
+10:06:15 Build Finished (took 1s.748ms)
+
