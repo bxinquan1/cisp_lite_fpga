@@ -22,14 +22,12 @@ domain active {standalone_psu_cortexa53_0}
 platform generate -quick
 bsp reload
 bsp setlib -name xilffs -ver 4.7
+bsp config set_fs_rpath "0"
 bsp config use_lfn "1"
 bsp write
 bsp reload
 catch {bsp regenerate}
 platform generate
-domain active {zynqmp_fsbl}
-bsp reload
-platform generate -domains 
 platform clean
 platform clean
 platform clean
