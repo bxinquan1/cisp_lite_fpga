@@ -1,0 +1,7 @@
+2026-01-11T11:15:01.277632200255-11:15:01 **** Clean-only build of configuration Debug for project cisp_lite_kv260 ****
+000-make clean 
+000-rm -rf  ./src/ar1335.o ./src/camif.o ./src/isp_pipe.o ./src/main.o ./src/ov5647.o ./src/sys_intc.o ./src/xdpdma_video_example.o ./src/xdppsu_interrupt.o  ./src/ar1335.d ./src/camif.d ./src/isp_pipe.d ./src/main.d ./src/ov5647.d ./src/sys_intc.d ./src/xdpdma_video_example.d ./src/xdppsu_interrupt.d  cisp_lite_kv260.elf.size  cisp_lite_kv260.elf
+000-' '
+00255-
+11:15:01 Build Finished (took 246ms)
+

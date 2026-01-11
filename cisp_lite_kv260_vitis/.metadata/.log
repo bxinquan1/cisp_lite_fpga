@@ -1529,3 +1529,93 @@ Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.]. Thread: Worker-19: Launc
 
 !ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:15:12.226
 !MESSAGE XSCT command with result: [disconnect tcfchan#2], Result: [null, ]. Thread: Thread-538
+!SESSION 2026-01-11 11:23:11.728 -----------------------------------------------
+eclipse.buildId=2021.2
+java.version=11.0.11
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=zh_CN
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY org.eclipse.ui 4 4 2026-01-11 11:23:18.650
+!MESSAGE Plug-in 'org.eclipse.ui.editors' contributed an invalid Menu Extension (Path: 'navigate' is invalid): org.eclipse.ui.edit.text.gotoLastEditPosition
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:23:23.951
+!MESSAGE XSCT Command: [plnx-install-path  ; ::scw::scw_mode gui], Thread: Thread-9
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:23:23.952
+!MESSAGE XSCT Command: [set sdk::sdk_chan tcfchan#0], Thread: Thread-17
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:23:23.974
+!MESSAGE XSCT command with result: [plnx-install-path  ; ::scw::scw_mode gui], Result: [null, ]. Thread: Thread-9
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:23:23.975
+!MESSAGE XSCT command with result: [set sdk::sdk_chan tcfchan#0], Result: [null, tcfchan#0]. Thread: Thread-17
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:23:23.976
+!MESSAGE XSCT Command: [setws D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis], Thread: Thread-17
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:23:23.979
+!MESSAGE XSCT command with result: [setws D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis], Result: [null, ]. Thread: Thread-17
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:23:25.421
+!MESSAGE XSCT Command: [::hsi::utils::init_repo], Thread: Worker-4: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:23:25.833
+!MESSAGE XSCT command with result: [::hsi::utils::init_repo], Result: [null, ]. Thread: Worker-4: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:23:25.834
+!MESSAGE XSCT Command: [set query_var1 $::env(RDI_DATADIR)], Thread: Worker-4: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:23:25.836
+!MESSAGE XSCT command with result: [set query_var1 $::env(RDI_DATADIR)], Result: [null, D:/Xilinx/Vitis/2022.1/data]. Thread: Worker-4: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:23:25.846
+!MESSAGE XSCT Command: [::hsi::utils::add_repo "D:/Xilinx/device-tree-xlnx-xilinx_v2022.1_update3"], Thread: Worker-4: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:23:25.982
+!MESSAGE XSCT command with result: [::hsi::utils::add_repo "D:/Xilinx/device-tree-xlnx-xilinx_v2022.1_update3"], Result: [null, ]. Thread: Worker-4: Initializing s/w repositories
+!SESSION 2026-01-11 11:42:37.892 -----------------------------------------------
+eclipse.buildId=2021.2
+java.version=11.0.11
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=zh_CN
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY org.eclipse.ui 4 4 2026-01-11 11:42:46.340
+!MESSAGE Plug-in 'org.eclipse.ui.editors' contributed an invalid Menu Extension (Path: 'navigate' is invalid): org.eclipse.ui.edit.text.gotoLastEditPosition
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:42:50.091
+!MESSAGE XSCT Command: [plnx-install-path  ; ::scw::scw_mode gui], Thread: Thread-10
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:42:50.091
+!MESSAGE XSCT Command: [set sdk::sdk_chan tcfchan#0], Thread: Thread-18
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:42:50.106
+!MESSAGE XSCT command with result: [plnx-install-path  ; ::scw::scw_mode gui], Result: [null, ]. Thread: Thread-10
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:42:50.108
+!MESSAGE XSCT command with result: [set sdk::sdk_chan tcfchan#0], Result: [null, tcfchan#0]. Thread: Thread-18
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:42:50.109
+!MESSAGE XSCT Command: [setws D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis], Thread: Thread-18
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:42:50.111
+!MESSAGE XSCT command with result: [setws D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis], Result: [null, ]. Thread: Thread-18
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:42:51.327
+!MESSAGE XSCT Command: [::hsi::utils::init_repo], Thread: Worker-0: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:42:51.532
+!MESSAGE XSCT command with result: [::hsi::utils::init_repo], Result: [null, ]. Thread: Worker-0: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:42:51.532
+!MESSAGE XSCT Command: [set query_var1 $::env(RDI_DATADIR)], Thread: Worker-0: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:42:51.534
+!MESSAGE XSCT command with result: [set query_var1 $::env(RDI_DATADIR)], Result: [null, D:/Xilinx/Vitis/2022.1/data]. Thread: Worker-0: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:42:51.574
+!MESSAGE XSCT Command: [::hsi::utils::add_repo "D:/Xilinx/device-tree-xlnx-xilinx_v2022.1_update3"], Thread: Worker-0: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-01-11 11:42:51.649
+!MESSAGE XSCT command with result: [::hsi::utils::add_repo "D:/Xilinx/device-tree-xlnx-xilinx_v2022.1_update3"], Result: [null, ]. Thread: Worker-0: Initializing s/w repositories
