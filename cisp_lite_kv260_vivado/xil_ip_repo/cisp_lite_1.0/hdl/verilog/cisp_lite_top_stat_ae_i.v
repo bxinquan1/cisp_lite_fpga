@@ -51,7 +51,7 @@ output   ap_done;
 input   ap_continue;
 output   ap_idle;
 output   ap_ready;
-input  [11:0] enable;
+input  [12:0] enable;
 input  [23:0] strm_stat_ae_in_dout;
 input  [1:0] strm_stat_ae_in_num_data_valid;
 input  [1:0] strm_stat_ae_in_fifo_cap;
@@ -90,12 +90,12 @@ wire    grp_top_strm_null_12_1_4096_4096_s_fu_78_ap_start;
 wire    grp_top_strm_null_12_1_4096_4096_s_fu_78_ap_done;
 wire    grp_top_strm_null_12_1_4096_4096_s_fu_78_ap_idle;
 wire    grp_top_strm_null_12_1_4096_4096_s_fu_78_ap_ready;
-wire    grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i9_read;
+wire    grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i10_read;
 wire    grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_start;
 wire    grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_done;
 wire    grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_idle;
 wire    grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_ready;
-wire    grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i9_read;
+wire    grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i10_read;
 wire   [1:0] grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_stat_ae_rect_address0;
 wire    grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_stat_ae_rect_ce0;
 wire   [1:0] grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_stat_ae_out_cnt_address0;
@@ -136,11 +136,11 @@ cisp_lite_top_strm_null_12_1_4096_4096_s grp_top_strm_null_12_1_4096_4096_s_fu_7
     .ap_done(grp_top_strm_null_12_1_4096_4096_s_fu_78_ap_done),
     .ap_idle(grp_top_strm_null_12_1_4096_4096_s_fu_78_ap_idle),
     .ap_ready(grp_top_strm_null_12_1_4096_4096_s_fu_78_ap_ready),
-    .strm_stat_ae_in_i9_dout(strm_stat_ae_in_dout),
-    .strm_stat_ae_in_i9_num_data_valid(2'd0),
-    .strm_stat_ae_in_i9_fifo_cap(2'd0),
-    .strm_stat_ae_in_i9_empty_n(strm_stat_ae_in_empty_n),
-    .strm_stat_ae_in_i9_read(grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i9_read),
+    .strm_stat_ae_in_i10_dout(strm_stat_ae_in_dout),
+    .strm_stat_ae_in_i10_num_data_valid(2'd0),
+    .strm_stat_ae_in_i10_fifo_cap(2'd0),
+    .strm_stat_ae_in_i10_empty_n(strm_stat_ae_in_empty_n),
+    .strm_stat_ae_in_i10_read(grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i10_read),
     .width(width),
     .height(height)
 );
@@ -152,11 +152,11 @@ cisp_lite_cisp_stat_ae_12_1_4096_4096_36_8_s grp_cisp_stat_ae_12_1_4096_4096_36_
     .ap_done(grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_done),
     .ap_idle(grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_idle),
     .ap_ready(grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_ready),
-    .strm_stat_ae_in_i9_dout(strm_stat_ae_in_dout),
-    .strm_stat_ae_in_i9_num_data_valid(2'd0),
-    .strm_stat_ae_in_i9_fifo_cap(2'd0),
-    .strm_stat_ae_in_i9_empty_n(strm_stat_ae_in_empty_n),
-    .strm_stat_ae_in_i9_read(grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i9_read),
+    .strm_stat_ae_in_i10_dout(strm_stat_ae_in_dout),
+    .strm_stat_ae_in_i10_num_data_valid(2'd0),
+    .strm_stat_ae_in_i10_fifo_cap(2'd0),
+    .strm_stat_ae_in_i10_empty_n(strm_stat_ae_in_empty_n),
+    .strm_stat_ae_in_i10_read(grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i10_read),
     .bayer(bayer),
     .cols(width),
     .rows(height),
@@ -223,7 +223,7 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state1)) begin
-        tmp_reg_133 <= enable[32'd11];
+        tmp_reg_133 <= enable[32'd12];
     end
 end
 
@@ -270,9 +270,9 @@ end
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
         if ((tmp_reg_133 == 1'd1)) begin
-            strm_stat_ae_in_read = grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i9_read;
+            strm_stat_ae_in_read = grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i10_read;
         end else if ((tmp_reg_133 == 1'd0)) begin
-            strm_stat_ae_in_read = grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i9_read;
+            strm_stat_ae_in_read = grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i10_read;
         end else begin
             strm_stat_ae_in_read = 1'b0;
         end
@@ -351,6 +351,6 @@ assign stat_ae_rect_address0 = grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_stat
 
 assign stat_ae_rect_ce0 = grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_stat_ae_rect_ce0;
 
-assign tmp_fu_108_p3 = enable[32'd11];
+assign tmp_fu_108_p3 = enable[32'd12];
 
 endmodule //cisp_lite_top_stat_ae_i

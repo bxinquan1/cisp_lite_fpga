@@ -14,16 +14,16 @@ module cisp_lite_top_strm_copy_36_1_4096_4096_s (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_ccm_out_i142_dout,
-        strm_ccm_out_i142_num_data_valid,
-        strm_ccm_out_i142_fifo_cap,
-        strm_ccm_out_i142_empty_n,
-        strm_ccm_out_i142_read,
-        strm_gamma_out_i15_din,
-        strm_gamma_out_i15_num_data_valid,
-        strm_gamma_out_i15_fifo_cap,
-        strm_gamma_out_i15_full_n,
-        strm_gamma_out_i15_write,
+        strm_ccm_out_i152_dout,
+        strm_ccm_out_i152_num_data_valid,
+        strm_ccm_out_i152_fifo_cap,
+        strm_ccm_out_i152_empty_n,
+        strm_ccm_out_i152_read,
+        strm_gamma_out_i16_din,
+        strm_gamma_out_i16_num_data_valid,
+        strm_gamma_out_i16_fifo_cap,
+        strm_gamma_out_i16_full_n,
+        strm_gamma_out_i16_write,
         width,
         height
 );
@@ -38,24 +38,24 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [71:0] strm_ccm_out_i142_dout;
-input  [1:0] strm_ccm_out_i142_num_data_valid;
-input  [1:0] strm_ccm_out_i142_fifo_cap;
-input   strm_ccm_out_i142_empty_n;
-output   strm_ccm_out_i142_read;
-output  [71:0] strm_gamma_out_i15_din;
-input  [1:0] strm_gamma_out_i15_num_data_valid;
-input  [1:0] strm_gamma_out_i15_fifo_cap;
-input   strm_gamma_out_i15_full_n;
-output   strm_gamma_out_i15_write;
+input  [71:0] strm_ccm_out_i152_dout;
+input  [1:0] strm_ccm_out_i152_num_data_valid;
+input  [1:0] strm_ccm_out_i152_fifo_cap;
+input   strm_ccm_out_i152_empty_n;
+output   strm_ccm_out_i152_read;
+output  [71:0] strm_gamma_out_i16_din;
+input  [1:0] strm_gamma_out_i16_num_data_valid;
+input  [1:0] strm_gamma_out_i16_fifo_cap;
+input   strm_gamma_out_i16_full_n;
+output   strm_gamma_out_i16_write;
 input  [13:0] width;
 input  [13:0] height;
 
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg strm_ccm_out_i142_read;
-reg strm_gamma_out_i15_write;
+reg strm_ccm_out_i152_read;
+reg strm_gamma_out_i16_write;
 
 (* fsm_encoding = "none" *) reg   [2:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
@@ -64,9 +64,9 @@ wire    grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_start;
 wire    grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_done;
 wire    grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_idle;
 wire    grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_ready;
-wire    grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i142_read;
-wire   [71:0] grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i15_din;
-wire    grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i15_write;
+wire    grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i152_read;
+wire   [71:0] grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i16_din;
+wire    grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i16_write;
 reg    grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_start_reg;
 wire    ap_CS_fsm_state2;
 wire   [0:0] icmp_ln1073_fu_101_p2;
@@ -94,16 +94,16 @@ cisp_lite_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop grp_top_strm_copy_36_1
     .ap_done(grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_done),
     .ap_idle(grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_idle),
     .ap_ready(grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_ready),
-    .strm_ccm_out_i142_dout(strm_ccm_out_i142_dout),
-    .strm_ccm_out_i142_num_data_valid(2'd0),
-    .strm_ccm_out_i142_fifo_cap(2'd0),
-    .strm_ccm_out_i142_empty_n(strm_ccm_out_i142_empty_n),
-    .strm_ccm_out_i142_read(grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i142_read),
-    .strm_gamma_out_i15_din(grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i15_din),
-    .strm_gamma_out_i15_num_data_valid(2'd0),
-    .strm_gamma_out_i15_fifo_cap(2'd0),
-    .strm_gamma_out_i15_full_n(strm_gamma_out_i15_full_n),
-    .strm_gamma_out_i15_write(grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i15_write),
+    .strm_ccm_out_i152_dout(strm_ccm_out_i152_dout),
+    .strm_ccm_out_i152_num_data_valid(2'd0),
+    .strm_ccm_out_i152_fifo_cap(2'd0),
+    .strm_ccm_out_i152_empty_n(strm_ccm_out_i152_empty_n),
+    .strm_ccm_out_i152_read(grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i152_read),
+    .strm_gamma_out_i16_din(grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i16_din),
+    .strm_gamma_out_i16_num_data_valid(2'd0),
+    .strm_gamma_out_i16_fifo_cap(2'd0),
+    .strm_gamma_out_i16_full_n(strm_gamma_out_i16_full_n),
+    .strm_gamma_out_i16_write(grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i16_write),
     .lshr_ln103_cast(lshr_ln103_cast_reg_129)
 );
 
@@ -185,17 +185,17 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        strm_ccm_out_i142_read = grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i142_read;
+        strm_ccm_out_i152_read = grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i152_read;
     end else begin
-        strm_ccm_out_i142_read = 1'b0;
+        strm_ccm_out_i152_read = 1'b0;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        strm_gamma_out_i15_write = grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i15_write;
+        strm_gamma_out_i16_write = grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i16_write;
     end else begin
-        strm_gamma_out_i15_write = 1'b0;
+        strm_gamma_out_i16_write = 1'b0;
     end
 end
 
@@ -242,7 +242,7 @@ assign i_9_fu_106_p2 = (i_05_fu_48 + 14'd1);
 
 assign icmp_ln1073_fu_101_p2 = ((i_05_fu_48 == height) ? 1'b1 : 1'b0);
 
-assign strm_gamma_out_i15_din = grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i15_din;
+assign strm_gamma_out_i16_din = grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i16_din;
 
 assign zext_ln103_fu_73_p1 = width;
 

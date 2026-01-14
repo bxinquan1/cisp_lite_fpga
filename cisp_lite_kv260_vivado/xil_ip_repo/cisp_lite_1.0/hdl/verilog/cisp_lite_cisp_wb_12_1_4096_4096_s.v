@@ -14,16 +14,16 @@ module cisp_lite_cisp_wb_12_1_4096_4096_s (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_demosaic_out_copy_i11_dout,
-        strm_demosaic_out_copy_i11_num_data_valid,
-        strm_demosaic_out_copy_i11_fifo_cap,
-        strm_demosaic_out_copy_i11_empty_n,
-        strm_demosaic_out_copy_i11_read,
-        strm_wb_out_i13_din,
-        strm_wb_out_i13_num_data_valid,
-        strm_wb_out_i13_fifo_cap,
-        strm_wb_out_i13_full_n,
-        strm_wb_out_i13_write,
+        strm_demosaic_out_copy_i12_dout,
+        strm_demosaic_out_copy_i12_num_data_valid,
+        strm_demosaic_out_copy_i12_fifo_cap,
+        strm_demosaic_out_copy_i12_empty_n,
+        strm_demosaic_out_copy_i12_read,
+        strm_wb_out_i14_din,
+        strm_wb_out_i14_num_data_valid,
+        strm_wb_out_i14_fifo_cap,
+        strm_wb_out_i14_full_n,
+        strm_wb_out_i14_write,
         cols,
         rows,
         wb_gain_address0,
@@ -44,16 +44,16 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [71:0] strm_demosaic_out_copy_i11_dout;
-input  [1:0] strm_demosaic_out_copy_i11_num_data_valid;
-input  [1:0] strm_demosaic_out_copy_i11_fifo_cap;
-input   strm_demosaic_out_copy_i11_empty_n;
-output   strm_demosaic_out_copy_i11_read;
-output  [71:0] strm_wb_out_i13_din;
-input  [1:0] strm_wb_out_i13_num_data_valid;
-input  [1:0] strm_wb_out_i13_fifo_cap;
-input   strm_wb_out_i13_full_n;
-output   strm_wb_out_i13_write;
+input  [71:0] strm_demosaic_out_copy_i12_dout;
+input  [1:0] strm_demosaic_out_copy_i12_num_data_valid;
+input  [1:0] strm_demosaic_out_copy_i12_fifo_cap;
+input   strm_demosaic_out_copy_i12_empty_n;
+output   strm_demosaic_out_copy_i12_read;
+output  [71:0] strm_wb_out_i14_din;
+input  [1:0] strm_wb_out_i14_num_data_valid;
+input  [1:0] strm_wb_out_i14_fifo_cap;
+input   strm_wb_out_i14_full_n;
+output   strm_wb_out_i14_write;
 input  [13:0] cols;
 input  [13:0] rows;
 output  [1:0] wb_gain_address0;
@@ -63,8 +63,8 @@ input  [11:0] wb_gain_q0;
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg strm_demosaic_out_copy_i11_read;
-reg strm_wb_out_i13_write;
+reg strm_demosaic_out_copy_i12_read;
+reg strm_wb_out_i14_write;
 reg[1:0] wb_gain_address0;
 reg wb_gain_ce0;
 
@@ -81,9 +81,9 @@ wire    grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_ap_start;
 wire    grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_ap_done;
 wire    grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_ap_idle;
 wire    grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_ap_ready;
-wire    grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_demosaic_out_copy_i11_read;
-wire   [71:0] grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_wb_out_i13_din;
-wire    grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_wb_out_i13_write;
+wire    grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_demosaic_out_copy_i12_read;
+wire   [71:0] grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_wb_out_i14_din;
+wire    grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_wb_out_i14_write;
 reg    grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_ap_start_reg;
 wire    ap_CS_fsm_state5;
 wire   [0:0] icmp_ln1073_fu_150_p2;
@@ -114,16 +114,16 @@ cisp_lite_cisp_wb_12_1_4096_4096_Pipeline_cols_loop grp_cisp_wb_12_1_4096_4096_P
     .ap_done(grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_ap_done),
     .ap_idle(grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_ap_idle),
     .ap_ready(grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_ap_ready),
-    .strm_demosaic_out_copy_i11_dout(strm_demosaic_out_copy_i11_dout),
-    .strm_demosaic_out_copy_i11_num_data_valid(2'd0),
-    .strm_demosaic_out_copy_i11_fifo_cap(2'd0),
-    .strm_demosaic_out_copy_i11_empty_n(strm_demosaic_out_copy_i11_empty_n),
-    .strm_demosaic_out_copy_i11_read(grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_demosaic_out_copy_i11_read),
-    .strm_wb_out_i13_din(grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_wb_out_i13_din),
-    .strm_wb_out_i13_num_data_valid(2'd0),
-    .strm_wb_out_i13_fifo_cap(2'd0),
-    .strm_wb_out_i13_full_n(strm_wb_out_i13_full_n),
-    .strm_wb_out_i13_write(grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_wb_out_i13_write),
+    .strm_demosaic_out_copy_i12_dout(strm_demosaic_out_copy_i12_dout),
+    .strm_demosaic_out_copy_i12_num_data_valid(2'd0),
+    .strm_demosaic_out_copy_i12_fifo_cap(2'd0),
+    .strm_demosaic_out_copy_i12_empty_n(strm_demosaic_out_copy_i12_empty_n),
+    .strm_demosaic_out_copy_i12_read(grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_demosaic_out_copy_i12_read),
+    .strm_wb_out_i14_din(grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_wb_out_i14_din),
+    .strm_wb_out_i14_num_data_valid(2'd0),
+    .strm_wb_out_i14_fifo_cap(2'd0),
+    .strm_wb_out_i14_full_n(strm_wb_out_i14_full_n),
+    .strm_wb_out_i14_write(grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_wb_out_i14_write),
     .lshr_ln35_cast(lshr_ln35_cast_reg_208),
     .zext_ln1540(gain_g_V_reg_188),
     .zext_ln1540_1(gain_b_V_reg_203),
@@ -227,17 +227,17 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state6)) begin
-        strm_demosaic_out_copy_i11_read = grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_demosaic_out_copy_i11_read;
+        strm_demosaic_out_copy_i12_read = grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_demosaic_out_copy_i12_read;
     end else begin
-        strm_demosaic_out_copy_i11_read = 1'b0;
+        strm_demosaic_out_copy_i12_read = 1'b0;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state6)) begin
-        strm_wb_out_i13_write = grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_wb_out_i13_write;
+        strm_wb_out_i14_write = grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_wb_out_i14_write;
     end else begin
-        strm_wb_out_i13_write = 1'b0;
+        strm_wb_out_i14_write = 1'b0;
     end
 end
 
@@ -319,7 +319,7 @@ assign i_30_fu_155_p2 = (i_09_fu_62 + 14'd1);
 
 assign icmp_ln1073_fu_150_p2 = ((i_09_fu_62 == rows) ? 1'b1 : 1'b0);
 
-assign strm_wb_out_i13_din = grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_wb_out_i13_din;
+assign strm_wb_out_i14_din = grp_cisp_wb_12_1_4096_4096_Pipeline_cols_loop_fu_110_strm_wb_out_i14_din;
 
 assign zext_ln35_fu_127_p1 = cols;
 

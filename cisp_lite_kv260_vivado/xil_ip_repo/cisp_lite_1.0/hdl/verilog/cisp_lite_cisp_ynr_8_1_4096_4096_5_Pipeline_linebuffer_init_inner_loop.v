@@ -14,11 +14,11 @@ module cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_linebuffer_init_inner_loop (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_csc_out_y_i18_dout,
-        strm_csc_out_y_i18_num_data_valid,
-        strm_csc_out_y_i18_fifo_cap,
-        strm_csc_out_y_i18_empty_n,
-        strm_csc_out_y_i18_read,
+        strm_csc_out_y_i19_dout,
+        strm_csc_out_y_i19_num_data_valid,
+        strm_csc_out_y_i19_fifo_cap,
+        strm_csc_out_y_i19_empty_n,
+        strm_csc_out_y_i19_read,
         col_loop_cnt,
         linebuffer_V_5_address0,
         linebuffer_V_5_ce0,
@@ -55,11 +55,11 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [15:0] strm_csc_out_y_i18_dout;
-input  [1:0] strm_csc_out_y_i18_num_data_valid;
-input  [1:0] strm_csc_out_y_i18_fifo_cap;
-input   strm_csc_out_y_i18_empty_n;
-output   strm_csc_out_y_i18_read;
+input  [15:0] strm_csc_out_y_i19_dout;
+input  [1:0] strm_csc_out_y_i19_num_data_valid;
+input  [1:0] strm_csc_out_y_i19_fifo_cap;
+input   strm_csc_out_y_i19_empty_n;
+output   strm_csc_out_y_i19_read;
 input  [13:0] col_loop_cnt;
 output  [10:0] linebuffer_V_5_address0;
 output   linebuffer_V_5_ce0;
@@ -88,7 +88,7 @@ output  [15:0] linebuffer_V_d0;
 input  [1:0] i_12;
 
 reg ap_idle;
-reg strm_csc_out_y_i18_read;
+reg strm_csc_out_y_i19_read;
 reg linebuffer_V_5_ce0;
 reg linebuffer_V_5_we0;
 reg linebuffer_V_4_ce0;
@@ -114,7 +114,7 @@ wire   [0:0] icmp_ln143_fu_181_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-reg    strm_csc_out_y_i18_blk_n;
+reg    strm_csc_out_y_i19_blk_n;
 wire    ap_block_pp0_stage0;
 wire   [1:0] i_12_read_read_fu_74_p2;
 wire   [1:0] i_12_read_reg_215;
@@ -353,17 +353,17 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_csc_out_y_i18_blk_n = strm_csc_out_y_i18_empty_n;
+        strm_csc_out_y_i19_blk_n = strm_csc_out_y_i19_empty_n;
     end else begin
-        strm_csc_out_y_i18_blk_n = 1'b1;
+        strm_csc_out_y_i19_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_csc_out_y_i18_read = 1'b1;
+        strm_csc_out_y_i19_read = 1'b1;
     end else begin
-        strm_csc_out_y_i18_read = 1'b0;
+        strm_csc_out_y_i19_read = 1'b0;
     end
 end
 
@@ -385,17 +385,17 @@ assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((strm_csc_out_y_i18_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_block_pp0_stage0_11001 = ((strm_csc_out_y_i19_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((strm_csc_out_y_i18_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_block_pp0_stage0_subdone = ((strm_csc_out_y_i19_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 assign ap_block_state1_pp0_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1 = (strm_csc_out_y_i18_empty_n == 1'b0);
+    ap_block_state2_pp0_stage0_iter1 = (strm_csc_out_y_i19_empty_n == 1'b0);
 end
 
 assign ap_enable_pp0 = (ap_idle_pp0 ^ 1'b1);
@@ -420,15 +420,15 @@ assign linebuffer_V_2_d0 = 16'd0;
 
 assign linebuffer_V_3_address0 = linebuffer_V_3_addr_reg_222;
 
-assign linebuffer_V_3_d0 = strm_csc_out_y_i18_dout;
+assign linebuffer_V_3_d0 = strm_csc_out_y_i19_dout;
 
 assign linebuffer_V_4_address0 = linebuffer_V_4_addr_reg_227;
 
-assign linebuffer_V_4_d0 = strm_csc_out_y_i18_dout;
+assign linebuffer_V_4_d0 = strm_csc_out_y_i19_dout;
 
 assign linebuffer_V_5_address0 = linebuffer_V_5_addr_reg_232;
 
-assign linebuffer_V_5_d0 = strm_csc_out_y_i18_dout;
+assign linebuffer_V_5_d0 = strm_csc_out_y_i19_dout;
 
 assign linebuffer_V_address0 = zext_ln143_fu_193_p1;
 

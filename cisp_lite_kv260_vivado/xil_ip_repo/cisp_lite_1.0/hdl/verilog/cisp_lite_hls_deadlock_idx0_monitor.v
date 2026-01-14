@@ -4,8 +4,8 @@ module cisp_lite_hls_deadlock_idx0_monitor ( // for module cisp_lite_cisp_lite_i
     input wire clock,
     input wire reset,
     input wire [2:0] axis_block_sigs,
-    input wire [40:0] inst_idle_sigs,
-    input wire [32:0] inst_block_sigs,
+    input wire [41:0] inst_idle_sigs,
+    input wire [33:0] inst_block_sigs,
     output wire block
 );
 

@@ -15,7 +15,7 @@ module cisp_lite_start_for_top_dscale_i_U0_shiftReg (
 
 parameter DATA_WIDTH = 32'd1;
 parameter ADDR_WIDTH = 32'd5;
-parameter DEPTH = 6'd21;
+parameter DEPTH = 6'd22;
 
 input clk;
 input [DATA_WIDTH-1:0] data;
@@ -55,7 +55,7 @@ module cisp_lite_start_for_top_dscale_i_U0 (
 parameter MEM_STYLE   = "shiftreg";
 parameter DATA_WIDTH  = 32'd1;
 parameter ADDR_WIDTH  = 32'd5;
-parameter DEPTH       = 6'd21;
+parameter DEPTH       = 6'd22;
 
 input clk;
 input reset;

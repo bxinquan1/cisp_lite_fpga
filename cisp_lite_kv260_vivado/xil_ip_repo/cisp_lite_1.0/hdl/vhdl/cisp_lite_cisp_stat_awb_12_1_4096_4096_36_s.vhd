@@ -17,11 +17,11 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    strm_stat_awb_in_i12_dout : IN STD_LOGIC_VECTOR (71 downto 0);
-    strm_stat_awb_in_i12_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_stat_awb_in_i12_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_stat_awb_in_i12_empty_n : IN STD_LOGIC;
-    strm_stat_awb_in_i12_read : OUT STD_LOGIC;
+    strm_stat_awb_in_i13_dout : IN STD_LOGIC_VECTOR (71 downto 0);
+    strm_stat_awb_in_i13_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_stat_awb_in_i13_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_stat_awb_in_i13_empty_n : IN STD_LOGIC;
+    strm_stat_awb_in_i13_read : OUT STD_LOGIC;
     cols : IN STD_LOGIC_VECTOR (13 downto 0);
     rows : IN STD_LOGIC_VECTOR (13 downto 0);
     stat_awb_rect_address0 : OUT STD_LOGIC_VECTOR (1 downto 0);
@@ -141,7 +141,7 @@ attribute shreg_extract : string;
     signal grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_done : STD_LOGIC;
     signal grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_idle : STD_LOGIC;
     signal grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_ready : STD_LOGIC;
-    signal grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i12_read : STD_LOGIC;
+    signal grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i13_read : STD_LOGIC;
     signal grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_add_i20_167_out_o : STD_LOGIC_VECTOR (35 downto 0);
     signal grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_add_i20_167_out_o_ap_vld : STD_LOGIC;
     signal grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_add_i_i_164_out_o : STD_LOGIC_VECTOR (35 downto 0);
@@ -258,11 +258,11 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_stat_awb_in_i12_dout : IN STD_LOGIC_VECTOR (71 downto 0);
-        strm_stat_awb_in_i12_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_awb_in_i12_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_awb_in_i12_empty_n : IN STD_LOGIC;
-        strm_stat_awb_in_i12_read : OUT STD_LOGIC;
+        strm_stat_awb_in_i13_dout : IN STD_LOGIC_VECTOR (71 downto 0);
+        strm_stat_awb_in_i13_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_awb_in_i13_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_awb_in_i13_empty_n : IN STD_LOGIC;
+        strm_stat_awb_in_i13_read : OUT STD_LOGIC;
         lshr_ln58_cast : IN STD_LOGIC_VECTOR (13 downto 0);
         rect_x_V_cast25 : IN STD_LOGIC_VECTOR (13 downto 0);
         zext_ln58_1 : IN STD_LOGIC_VECTOR (13 downto 0);
@@ -386,11 +386,11 @@ begin
         ap_done => grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_done,
         ap_idle => grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_idle,
         ap_ready => grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_ready,
-        strm_stat_awb_in_i12_dout => strm_stat_awb_in_i12_dout,
-        strm_stat_awb_in_i12_num_data_valid => ap_const_lv2_0,
-        strm_stat_awb_in_i12_fifo_cap => ap_const_lv2_0,
-        strm_stat_awb_in_i12_empty_n => strm_stat_awb_in_i12_empty_n,
-        strm_stat_awb_in_i12_read => grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i12_read,
+        strm_stat_awb_in_i13_dout => strm_stat_awb_in_i13_dout,
+        strm_stat_awb_in_i13_num_data_valid => ap_const_lv2_0,
+        strm_stat_awb_in_i13_fifo_cap => ap_const_lv2_0,
+        strm_stat_awb_in_i13_empty_n => strm_stat_awb_in_i13_empty_n,
+        strm_stat_awb_in_i13_read => grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i13_read,
         lshr_ln58_cast => lshr_ln58_cast_reg_636,
         rect_x_V_cast25 => rect_x_V_reg_529,
         zext_ln58_1 => rect_x_end_V_reg_616,
@@ -941,12 +941,12 @@ begin
     end process;
 
 
-    strm_stat_awb_in_i12_read_assign_proc : process(grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i12_read, ap_CS_fsm_state7)
+    strm_stat_awb_in_i13_read_assign_proc : process(grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i13_read, ap_CS_fsm_state7)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state7)) then 
-            strm_stat_awb_in_i12_read <= grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i12_read;
+            strm_stat_awb_in_i13_read <= grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i13_read;
         else 
-            strm_stat_awb_in_i12_read <= ap_const_logic_0;
+            strm_stat_awb_in_i13_read <= ap_const_logic_0;
         end if; 
     end process;
 

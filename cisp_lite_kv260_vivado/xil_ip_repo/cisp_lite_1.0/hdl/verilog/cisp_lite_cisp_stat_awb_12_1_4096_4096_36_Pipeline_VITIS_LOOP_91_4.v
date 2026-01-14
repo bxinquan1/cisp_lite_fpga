@@ -109,7 +109,7 @@ cisp_lite_mux_32_36_1_1 #(
     .din2_WIDTH( 36 ),
     .din3_WIDTH( 2 ),
     .dout_WIDTH( 36 ))
-mux_32_36_1_1_U870(
+mux_32_36_1_1_U973(
     .din0(tmp_cnt_V_11),
     .din1(tmp_cnt_V_10),
     .din2(tmp_cnt_V_9),
@@ -125,7 +125,7 @@ cisp_lite_mux_32_36_1_1 #(
     .din2_WIDTH( 36 ),
     .din3_WIDTH( 2 ),
     .dout_WIDTH( 36 ))
-mux_32_36_1_1_U871(
+mux_32_36_1_1_U974(
     .din0(tmp_sum_V_11),
     .din1(tmp_sum_V_10),
     .din2(tmp_sum_V_9),
@@ -141,7 +141,7 @@ cisp_lite_mux_32_36_1_1 #(
     .din2_WIDTH( 36 ),
     .din3_WIDTH( 2 ),
     .dout_WIDTH( 36 ))
-mux_32_36_1_1_U872(
+mux_32_36_1_1_U975(
     .din0(tmp_cnt_V_8),
     .din1(tmp_cnt_V_7),
     .din2(tmp_cnt_V_6),
@@ -157,7 +157,7 @@ cisp_lite_mux_32_36_1_1 #(
     .din2_WIDTH( 36 ),
     .din3_WIDTH( 2 ),
     .dout_WIDTH( 36 ))
-mux_32_36_1_1_U873(
+mux_32_36_1_1_U976(
     .din0(tmp_sum_V_8),
     .din1(tmp_sum_V_7),
     .din2(tmp_sum_V_6),

@@ -17,16 +17,16 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    strm_dscale_out_i27_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-    strm_dscale_out_i27_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_dscale_out_i27_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_dscale_out_i27_empty_n : IN STD_LOGIC;
-    strm_dscale_out_i27_read : OUT STD_LOGIC;
-    strm_vip_out_133_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-    strm_vip_out_133_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_vip_out_133_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_vip_out_133_full_n : IN STD_LOGIC;
-    strm_vip_out_133_write : OUT STD_LOGIC;
+    strm_dscale_out_i28_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+    strm_dscale_out_i28_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_dscale_out_i28_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_dscale_out_i28_empty_n : IN STD_LOGIC;
+    strm_dscale_out_i28_read : OUT STD_LOGIC;
+    strm_vip_out_134_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+    strm_vip_out_134_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_vip_out_134_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_vip_out_134_full_n : IN STD_LOGIC;
+    strm_vip_out_134_write : OUT STD_LOGIC;
     cols : IN STD_LOGIC_VECTOR (13 downto 0);
     rows : IN STD_LOGIC_VECTOR (13 downto 0);
     mode : IN STD_LOGIC_VECTOR (1 downto 0) );
@@ -65,9 +65,9 @@ attribute shreg_extract : string;
     signal grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_ap_done : STD_LOGIC;
     signal grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_ap_idle : STD_LOGIC;
     signal grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_ap_ready : STD_LOGIC;
-    signal grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_dscale_out_i27_read : STD_LOGIC;
-    signal grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_133_din : STD_LOGIC_VECTOR (47 downto 0);
-    signal grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_133_write : STD_LOGIC;
+    signal grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_dscale_out_i28_read : STD_LOGIC;
+    signal grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_134_din : STD_LOGIC_VECTOR (47 downto 0);
+    signal grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_134_write : STD_LOGIC;
     signal grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
@@ -92,16 +92,16 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_dscale_out_i27_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-        strm_dscale_out_i27_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dscale_out_i27_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dscale_out_i27_empty_n : IN STD_LOGIC;
-        strm_dscale_out_i27_read : OUT STD_LOGIC;
-        strm_vip_out_133_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-        strm_vip_out_133_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_vip_out_133_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_vip_out_133_full_n : IN STD_LOGIC;
-        strm_vip_out_133_write : OUT STD_LOGIC;
+        strm_dscale_out_i28_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+        strm_dscale_out_i28_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_dscale_out_i28_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_dscale_out_i28_empty_n : IN STD_LOGIC;
+        strm_dscale_out_i28_read : OUT STD_LOGIC;
+        strm_vip_out_134_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+        strm_vip_out_134_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_vip_out_134_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_vip_out_134_full_n : IN STD_LOGIC;
+        strm_vip_out_134_write : OUT STD_LOGIC;
         lshr_ln34_cast : IN STD_LOGIC_VECTOR (13 downto 0);
         invert_uv : IN STD_LOGIC_VECTOR (0 downto 0);
         invert_yc : IN STD_LOGIC_VECTOR (0 downto 0) );
@@ -118,16 +118,16 @@ begin
         ap_done => grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_ap_done,
         ap_idle => grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_ap_idle,
         ap_ready => grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_ap_ready,
-        strm_dscale_out_i27_dout => strm_dscale_out_i27_dout,
-        strm_dscale_out_i27_num_data_valid => ap_const_lv2_0,
-        strm_dscale_out_i27_fifo_cap => ap_const_lv2_0,
-        strm_dscale_out_i27_empty_n => strm_dscale_out_i27_empty_n,
-        strm_dscale_out_i27_read => grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_dscale_out_i27_read,
-        strm_vip_out_133_din => grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_133_din,
-        strm_vip_out_133_num_data_valid => ap_const_lv2_0,
-        strm_vip_out_133_fifo_cap => ap_const_lv2_0,
-        strm_vip_out_133_full_n => strm_vip_out_133_full_n,
-        strm_vip_out_133_write => grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_133_write,
+        strm_dscale_out_i28_dout => strm_dscale_out_i28_dout,
+        strm_dscale_out_i28_num_data_valid => ap_const_lv2_0,
+        strm_dscale_out_i28_fifo_cap => ap_const_lv2_0,
+        strm_dscale_out_i28_empty_n => strm_dscale_out_i28_empty_n,
+        strm_dscale_out_i28_read => grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_dscale_out_i28_read,
+        strm_vip_out_134_din => grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_134_din,
+        strm_vip_out_134_num_data_valid => ap_const_lv2_0,
+        strm_vip_out_134_fifo_cap => ap_const_lv2_0,
+        strm_vip_out_134_full_n => strm_vip_out_134_full_n,
+        strm_vip_out_134_write => grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_134_write,
         lshr_ln34_cast => lshr_ln34_cast_reg_165,
         invert_uv => invert_uv_reg_155,
         invert_yc => invert_yc_reg_160);
@@ -270,23 +270,23 @@ begin
     icmp_ln1073_fu_127_p2 <= "1" when (i_fu_54 = rows) else "0";
     invert_uv_fu_87_p1 <= mode(1 - 1 downto 0);
 
-    strm_dscale_out_i27_read_assign_proc : process(grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_dscale_out_i27_read, ap_CS_fsm_state3)
+    strm_dscale_out_i28_read_assign_proc : process(grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_dscale_out_i28_read, ap_CS_fsm_state3)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_dscale_out_i27_read <= grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_dscale_out_i27_read;
+            strm_dscale_out_i28_read <= grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_dscale_out_i28_read;
         else 
-            strm_dscale_out_i27_read <= ap_const_logic_0;
+            strm_dscale_out_i28_read <= ap_const_logic_0;
         end if; 
     end process;
 
-    strm_vip_out_133_din <= grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_133_din;
+    strm_vip_out_134_din <= grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_134_din;
 
-    strm_vip_out_133_write_assign_proc : process(grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_133_write, ap_CS_fsm_state3)
+    strm_vip_out_134_write_assign_proc : process(grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_134_write, ap_CS_fsm_state3)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_vip_out_133_write <= grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_133_write;
+            strm_vip_out_134_write <= grp_cvip_yuv444to422_8_1_4096_4096_Pipeline_cols_loop_fu_76_strm_vip_out_134_write;
         else 
-            strm_vip_out_133_write <= ap_const_logic_0;
+            strm_vip_out_134_write <= ap_const_logic_0;
         end if; 
     end process;
 

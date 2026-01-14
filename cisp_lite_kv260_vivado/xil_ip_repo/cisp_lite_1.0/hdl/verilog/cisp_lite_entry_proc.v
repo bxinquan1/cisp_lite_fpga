@@ -19,17 +19,17 @@ module cisp_lite_entry_proc (
         start_out,
         start_write,
         bayer,
-        bayer_c73_din,
-        bayer_c73_num_data_valid,
-        bayer_c73_fifo_cap,
-        bayer_c73_full_n,
-        bayer_c73_write,
+        bayer_c75_din,
+        bayer_c75_num_data_valid,
+        bayer_c75_fifo_cap,
+        bayer_c75_full_n,
+        bayer_c75_write,
         enable,
-        enable_c107_din,
-        enable_c107_num_data_valid,
-        enable_c107_fifo_cap,
-        enable_c107_full_n,
-        enable_c107_write,
+        enable_c109_din,
+        enable_c109_num_data_valid,
+        enable_c109_fifo_cap,
+        enable_c109_full_n,
+        enable_c109_write,
         dpc_threshold,
         dpc_threshold_c_din,
         dpc_threshold_c_num_data_valid,
@@ -48,11 +48,11 @@ module cisp_lite_entry_proc (
         ynr_cnr_level_c_fifo_cap,
         ynr_cnr_level_c_full_n,
         ynr_cnr_level_c_write,
-        ynr_cnr_level_c108_din,
-        ynr_cnr_level_c108_num_data_valid,
-        ynr_cnr_level_c108_fifo_cap,
-        ynr_cnr_level_c108_full_n,
-        ynr_cnr_level_c108_write,
+        ynr_cnr_level_c110_din,
+        ynr_cnr_level_c110_num_data_valid,
+        ynr_cnr_level_c110_fifo_cap,
+        ynr_cnr_level_c110_full_n,
+        ynr_cnr_level_c110_write,
         ee_strength,
         ee_strength_c_din,
         ee_strength_c_num_data_valid,
@@ -60,11 +60,11 @@ module cisp_lite_entry_proc (
         ee_strength_c_full_n,
         ee_strength_c_write,
         vip_enable,
-        vip_enable_c110_din,
-        vip_enable_c110_num_data_valid,
-        vip_enable_c110_fifo_cap,
-        vip_enable_c110_full_n,
-        vip_enable_c110_write,
+        vip_enable_c112_din,
+        vip_enable_c112_num_data_valid,
+        vip_enable_c112_fifo_cap,
+        vip_enable_c112_full_n,
+        vip_enable_c112_write,
         crop_width,
         crop_width_c_din,
         crop_width_c_num_data_valid,
@@ -90,17 +90,17 @@ module cisp_lite_entry_proc (
         dscale_v_c_full_n,
         dscale_v_c_write,
         dscale_width,
-        dscale_width_c111_din,
-        dscale_width_c111_num_data_valid,
-        dscale_width_c111_fifo_cap,
-        dscale_width_c111_full_n,
-        dscale_width_c111_write,
+        dscale_width_c113_din,
+        dscale_width_c113_num_data_valid,
+        dscale_width_c113_fifo_cap,
+        dscale_width_c113_full_n,
+        dscale_width_c113_write,
         dscale_height,
-        dscale_height_c112_din,
-        dscale_height_c112_num_data_valid,
-        dscale_height_c112_fifo_cap,
-        dscale_height_c112_full_n,
-        dscale_height_c112_write,
+        dscale_height_c114_din,
+        dscale_height_c114_num_data_valid,
+        dscale_height_c114_fifo_cap,
+        dscale_height_c114_full_n,
+        dscale_height_c114_write,
         yuv444to422_mode,
         yuv444to422_mode_c_din,
         yuv444to422_mode_c_num_data_valid,
@@ -108,11 +108,11 @@ module cisp_lite_entry_proc (
         yuv444to422_mode_c_full_n,
         yuv444to422_mode_c_write,
         vip_enable_1,
-        vip_enable_1_c114_din,
-        vip_enable_1_c114_num_data_valid,
-        vip_enable_1_c114_fifo_cap,
-        vip_enable_1_c114_full_n,
-        vip_enable_1_c114_write,
+        vip_enable_1_c116_din,
+        vip_enable_1_c116_num_data_valid,
+        vip_enable_1_c116_fifo_cap,
+        vip_enable_1_c116_full_n,
+        vip_enable_1_c116_write,
         crop_width_1,
         crop_width_1_c_din,
         crop_width_1_c_num_data_valid,
@@ -138,17 +138,17 @@ module cisp_lite_entry_proc (
         dscale_v_1_c_full_n,
         dscale_v_1_c_write,
         dscale_width_1,
-        dscale_width_1_c115_din,
-        dscale_width_1_c115_num_data_valid,
-        dscale_width_1_c115_fifo_cap,
-        dscale_width_1_c115_full_n,
-        dscale_width_1_c115_write,
+        dscale_width_1_c117_din,
+        dscale_width_1_c117_num_data_valid,
+        dscale_width_1_c117_fifo_cap,
+        dscale_width_1_c117_full_n,
+        dscale_width_1_c117_write,
         dscale_height_1,
-        dscale_height_1_c116_din,
-        dscale_height_1_c116_num_data_valid,
-        dscale_height_1_c116_fifo_cap,
-        dscale_height_1_c116_full_n,
-        dscale_height_1_c116_write,
+        dscale_height_1_c118_din,
+        dscale_height_1_c118_num_data_valid,
+        dscale_height_1_c118_fifo_cap,
+        dscale_height_1_c118_full_n,
+        dscale_height_1_c118_write,
         yuv444to422_mode_1,
         yuv444to422_mode_1_c_din,
         yuv444to422_mode_1_c_num_data_valid,
@@ -170,17 +170,17 @@ output   ap_ready;
 output   start_out;
 output   start_write;
 input  [1:0] bayer;
-output  [1:0] bayer_c73_din;
-input  [2:0] bayer_c73_num_data_valid;
-input  [2:0] bayer_c73_fifo_cap;
-input   bayer_c73_full_n;
-output   bayer_c73_write;
+output  [1:0] bayer_c75_din;
+input  [2:0] bayer_c75_num_data_valid;
+input  [2:0] bayer_c75_fifo_cap;
+input   bayer_c75_full_n;
+output   bayer_c75_write;
 input  [0:0] enable;
-output  [0:0] enable_c107_din;
-input  [2:0] enable_c107_num_data_valid;
-input  [2:0] enable_c107_fifo_cap;
-input   enable_c107_full_n;
-output   enable_c107_write;
+output  [0:0] enable_c109_din;
+input  [2:0] enable_c109_num_data_valid;
+input  [2:0] enable_c109_fifo_cap;
+input   enable_c109_full_n;
+output   enable_c109_write;
 input  [11:0] dpc_threshold;
 output  [11:0] dpc_threshold_c_din;
 input  [2:0] dpc_threshold_c_num_data_valid;
@@ -195,15 +195,15 @@ input   dgain_gain_c_full_n;
 output   dgain_gain_c_write;
 input  [3:0] ynr_cnr_level;
 output  [3:0] ynr_cnr_level_c_din;
-input  [4:0] ynr_cnr_level_c_num_data_valid;
-input  [4:0] ynr_cnr_level_c_fifo_cap;
+input  [5:0] ynr_cnr_level_c_num_data_valid;
+input  [5:0] ynr_cnr_level_c_fifo_cap;
 input   ynr_cnr_level_c_full_n;
 output   ynr_cnr_level_c_write;
-output  [3:0] ynr_cnr_level_c108_din;
-input  [4:0] ynr_cnr_level_c108_num_data_valid;
-input  [4:0] ynr_cnr_level_c108_fifo_cap;
-input   ynr_cnr_level_c108_full_n;
-output   ynr_cnr_level_c108_write;
+output  [3:0] ynr_cnr_level_c110_din;
+input  [5:0] ynr_cnr_level_c110_num_data_valid;
+input  [5:0] ynr_cnr_level_c110_fifo_cap;
+input   ynr_cnr_level_c110_full_n;
+output   ynr_cnr_level_c110_write;
 input  [7:0] ee_strength;
 output  [7:0] ee_strength_c_din;
 input  [5:0] ee_strength_c_num_data_valid;
@@ -211,11 +211,11 @@ input  [5:0] ee_strength_c_fifo_cap;
 input   ee_strength_c_full_n;
 output   ee_strength_c_write;
 input  [0:0] vip_enable;
-output  [0:0] vip_enable_c110_din;
-input  [5:0] vip_enable_c110_num_data_valid;
-input  [5:0] vip_enable_c110_fifo_cap;
-input   vip_enable_c110_full_n;
-output   vip_enable_c110_write;
+output  [0:0] vip_enable_c112_din;
+input  [5:0] vip_enable_c112_num_data_valid;
+input  [5:0] vip_enable_c112_fifo_cap;
+input   vip_enable_c112_full_n;
+output   vip_enable_c112_write;
 input  [13:0] crop_width;
 output  [13:0] crop_width_c_din;
 input  [5:0] crop_width_c_num_data_valid;
@@ -241,17 +241,17 @@ input  [5:0] dscale_v_c_fifo_cap;
 input   dscale_v_c_full_n;
 output   dscale_v_c_write;
 input  [13:0] dscale_width;
-output  [13:0] dscale_width_c111_din;
-input  [5:0] dscale_width_c111_num_data_valid;
-input  [5:0] dscale_width_c111_fifo_cap;
-input   dscale_width_c111_full_n;
-output   dscale_width_c111_write;
+output  [13:0] dscale_width_c113_din;
+input  [5:0] dscale_width_c113_num_data_valid;
+input  [5:0] dscale_width_c113_fifo_cap;
+input   dscale_width_c113_full_n;
+output   dscale_width_c113_write;
 input  [13:0] dscale_height;
-output  [13:0] dscale_height_c112_din;
-input  [5:0] dscale_height_c112_num_data_valid;
-input  [5:0] dscale_height_c112_fifo_cap;
-input   dscale_height_c112_full_n;
-output   dscale_height_c112_write;
+output  [13:0] dscale_height_c114_din;
+input  [5:0] dscale_height_c114_num_data_valid;
+input  [5:0] dscale_height_c114_fifo_cap;
+input   dscale_height_c114_full_n;
+output   dscale_height_c114_write;
 input  [1:0] yuv444to422_mode;
 output  [1:0] yuv444to422_mode_c_din;
 input  [5:0] yuv444to422_mode_c_num_data_valid;
@@ -259,11 +259,11 @@ input  [5:0] yuv444to422_mode_c_fifo_cap;
 input   yuv444to422_mode_c_full_n;
 output   yuv444to422_mode_c_write;
 input  [0:0] vip_enable_1;
-output  [0:0] vip_enable_1_c114_din;
-input  [5:0] vip_enable_1_c114_num_data_valid;
-input  [5:0] vip_enable_1_c114_fifo_cap;
-input   vip_enable_1_c114_full_n;
-output   vip_enable_1_c114_write;
+output  [0:0] vip_enable_1_c116_din;
+input  [5:0] vip_enable_1_c116_num_data_valid;
+input  [5:0] vip_enable_1_c116_fifo_cap;
+input   vip_enable_1_c116_full_n;
+output   vip_enable_1_c116_write;
 input  [13:0] crop_width_1;
 output  [13:0] crop_width_1_c_din;
 input  [5:0] crop_width_1_c_num_data_valid;
@@ -289,17 +289,17 @@ input  [5:0] dscale_v_1_c_fifo_cap;
 input   dscale_v_1_c_full_n;
 output   dscale_v_1_c_write;
 input  [13:0] dscale_width_1;
-output  [13:0] dscale_width_1_c115_din;
-input  [5:0] dscale_width_1_c115_num_data_valid;
-input  [5:0] dscale_width_1_c115_fifo_cap;
-input   dscale_width_1_c115_full_n;
-output   dscale_width_1_c115_write;
+output  [13:0] dscale_width_1_c117_din;
+input  [5:0] dscale_width_1_c117_num_data_valid;
+input  [5:0] dscale_width_1_c117_fifo_cap;
+input   dscale_width_1_c117_full_n;
+output   dscale_width_1_c117_write;
 input  [13:0] dscale_height_1;
-output  [13:0] dscale_height_1_c116_din;
-input  [5:0] dscale_height_1_c116_num_data_valid;
-input  [5:0] dscale_height_1_c116_fifo_cap;
-input   dscale_height_1_c116_full_n;
-output   dscale_height_1_c116_write;
+output  [13:0] dscale_height_1_c118_din;
+input  [5:0] dscale_height_1_c118_num_data_valid;
+input  [5:0] dscale_height_1_c118_fifo_cap;
+input   dscale_height_1_c118_full_n;
+output   dscale_height_1_c118_write;
 input  [1:0] yuv444to422_mode_1;
 output  [1:0] yuv444to422_mode_1_c_din;
 input  [5:0] yuv444to422_mode_1_c_num_data_valid;
@@ -310,28 +310,28 @@ output   yuv444to422_mode_1_c_write;
 reg ap_done;
 reg ap_idle;
 reg start_write;
-reg bayer_c73_write;
-reg enable_c107_write;
+reg bayer_c75_write;
+reg enable_c109_write;
 reg dpc_threshold_c_write;
 reg dgain_gain_c_write;
 reg ynr_cnr_level_c_write;
-reg ynr_cnr_level_c108_write;
+reg ynr_cnr_level_c110_write;
 reg ee_strength_c_write;
-reg vip_enable_c110_write;
+reg vip_enable_c112_write;
 reg crop_width_c_write;
 reg crop_height_c_write;
 reg dscale_h_c_write;
 reg dscale_v_c_write;
-reg dscale_width_c111_write;
-reg dscale_height_c112_write;
+reg dscale_width_c113_write;
+reg dscale_height_c114_write;
 reg yuv444to422_mode_c_write;
-reg vip_enable_1_c114_write;
+reg vip_enable_1_c116_write;
 reg crop_width_1_c_write;
 reg crop_height_1_c_write;
 reg dscale_h_1_c_write;
 reg dscale_v_1_c_write;
-reg dscale_width_1_c115_write;
-reg dscale_height_1_c116_write;
+reg dscale_width_1_c117_write;
+reg dscale_height_1_c118_write;
 reg yuv444to422_mode_1_c_write;
 
 reg    real_start;
@@ -340,28 +340,28 @@ reg    ap_done_reg;
 (* fsm_encoding = "none" *) reg   [0:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
 reg    internal_ap_ready;
-reg    bayer_c73_blk_n;
-reg    enable_c107_blk_n;
+reg    bayer_c75_blk_n;
+reg    enable_c109_blk_n;
 reg    dpc_threshold_c_blk_n;
 reg    dgain_gain_c_blk_n;
 reg    ynr_cnr_level_c_blk_n;
-reg    ynr_cnr_level_c108_blk_n;
+reg    ynr_cnr_level_c110_blk_n;
 reg    ee_strength_c_blk_n;
-reg    vip_enable_c110_blk_n;
+reg    vip_enable_c112_blk_n;
 reg    crop_width_c_blk_n;
 reg    crop_height_c_blk_n;
 reg    dscale_h_c_blk_n;
 reg    dscale_v_c_blk_n;
-reg    dscale_width_c111_blk_n;
-reg    dscale_height_c112_blk_n;
+reg    dscale_width_c113_blk_n;
+reg    dscale_height_c114_blk_n;
 reg    yuv444to422_mode_c_blk_n;
-reg    vip_enable_1_c114_blk_n;
+reg    vip_enable_1_c116_blk_n;
 reg    crop_width_1_c_blk_n;
 reg    crop_height_1_c_blk_n;
 reg    dscale_h_1_c_blk_n;
 reg    dscale_v_1_c_blk_n;
-reg    dscale_width_1_c115_blk_n;
-reg    dscale_height_1_c116_blk_n;
+reg    dscale_width_1_c117_blk_n;
+reg    dscale_height_1_c118_blk_n;
 reg    yuv444to422_mode_1_c_blk_n;
 reg    ap_block_state1;
 reg   [0:0] ap_NS_fsm;
@@ -389,7 +389,7 @@ always @ (posedge ap_clk) begin
     end else begin
         if ((ap_continue == 1'b1)) begin
             ap_done_reg <= 1'b0;
-        end else if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+        end else if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
             ap_done_reg <= 1'b1;
         end
     end
@@ -408,7 +408,7 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (*) begin
-    if (((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0))) begin
+    if (((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0))) begin
         ap_ST_fsm_state1_blk = 1'b1;
     end else begin
         ap_ST_fsm_state1_blk = 1'b0;
@@ -416,7 +416,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         ap_done = 1'b1;
     end else begin
         ap_done = ap_done_reg;
@@ -433,17 +433,17 @@ end
 
 always @ (*) begin
     if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
-        bayer_c73_blk_n = bayer_c73_full_n;
+        bayer_c75_blk_n = bayer_c75_full_n;
     end else begin
-        bayer_c73_blk_n = 1'b1;
+        bayer_c75_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
-        bayer_c73_write = 1'b1;
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+        bayer_c75_write = 1'b1;
     end else begin
-        bayer_c73_write = 1'b0;
+        bayer_c75_write = 1'b0;
     end
 end
 
@@ -456,7 +456,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         crop_height_1_c_write = 1'b1;
     end else begin
         crop_height_1_c_write = 1'b0;
@@ -472,7 +472,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         crop_height_c_write = 1'b1;
     end else begin
         crop_height_c_write = 1'b0;
@@ -488,7 +488,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         crop_width_1_c_write = 1'b1;
     end else begin
         crop_width_1_c_write = 1'b0;
@@ -504,7 +504,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         crop_width_c_write = 1'b1;
     end else begin
         crop_width_c_write = 1'b0;
@@ -520,7 +520,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         dgain_gain_c_write = 1'b1;
     end else begin
         dgain_gain_c_write = 1'b0;
@@ -536,7 +536,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         dpc_threshold_c_write = 1'b1;
     end else begin
         dpc_threshold_c_write = 1'b0;
@@ -552,7 +552,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         dscale_h_1_c_write = 1'b1;
     end else begin
         dscale_h_1_c_write = 1'b0;
@@ -568,7 +568,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         dscale_h_c_write = 1'b1;
     end else begin
         dscale_h_c_write = 1'b0;
@@ -577,33 +577,33 @@ end
 
 always @ (*) begin
     if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
-        dscale_height_1_c116_blk_n = dscale_height_1_c116_full_n;
+        dscale_height_1_c118_blk_n = dscale_height_1_c118_full_n;
     end else begin
-        dscale_height_1_c116_blk_n = 1'b1;
+        dscale_height_1_c118_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
-        dscale_height_1_c116_write = 1'b1;
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+        dscale_height_1_c118_write = 1'b1;
     end else begin
-        dscale_height_1_c116_write = 1'b0;
+        dscale_height_1_c118_write = 1'b0;
     end
 end
 
 always @ (*) begin
     if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
-        dscale_height_c112_blk_n = dscale_height_c112_full_n;
+        dscale_height_c114_blk_n = dscale_height_c114_full_n;
     end else begin
-        dscale_height_c112_blk_n = 1'b1;
+        dscale_height_c114_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
-        dscale_height_c112_write = 1'b1;
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+        dscale_height_c114_write = 1'b1;
     end else begin
-        dscale_height_c112_write = 1'b0;
+        dscale_height_c114_write = 1'b0;
     end
 end
 
@@ -616,7 +616,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         dscale_v_1_c_write = 1'b1;
     end else begin
         dscale_v_1_c_write = 1'b0;
@@ -632,7 +632,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         dscale_v_c_write = 1'b1;
     end else begin
         dscale_v_c_write = 1'b0;
@@ -641,33 +641,33 @@ end
 
 always @ (*) begin
     if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
-        dscale_width_1_c115_blk_n = dscale_width_1_c115_full_n;
+        dscale_width_1_c117_blk_n = dscale_width_1_c117_full_n;
     end else begin
-        dscale_width_1_c115_blk_n = 1'b1;
+        dscale_width_1_c117_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
-        dscale_width_1_c115_write = 1'b1;
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+        dscale_width_1_c117_write = 1'b1;
     end else begin
-        dscale_width_1_c115_write = 1'b0;
+        dscale_width_1_c117_write = 1'b0;
     end
 end
 
 always @ (*) begin
     if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
-        dscale_width_c111_blk_n = dscale_width_c111_full_n;
+        dscale_width_c113_blk_n = dscale_width_c113_full_n;
     end else begin
-        dscale_width_c111_blk_n = 1'b1;
+        dscale_width_c113_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
-        dscale_width_c111_write = 1'b1;
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+        dscale_width_c113_write = 1'b1;
     end else begin
-        dscale_width_c111_write = 1'b0;
+        dscale_width_c113_write = 1'b0;
     end
 end
 
@@ -680,7 +680,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         ee_strength_c_write = 1'b1;
     end else begin
         ee_strength_c_write = 1'b0;
@@ -689,22 +689,22 @@ end
 
 always @ (*) begin
     if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
-        enable_c107_blk_n = enable_c107_full_n;
+        enable_c109_blk_n = enable_c109_full_n;
     end else begin
-        enable_c107_blk_n = 1'b1;
+        enable_c109_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
-        enable_c107_write = 1'b1;
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+        enable_c109_write = 1'b1;
     end else begin
-        enable_c107_write = 1'b0;
+        enable_c109_write = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         internal_ap_ready = 1'b1;
     end else begin
         internal_ap_ready = 1'b0;
@@ -729,49 +729,49 @@ end
 
 always @ (*) begin
     if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
-        vip_enable_1_c114_blk_n = vip_enable_1_c114_full_n;
+        vip_enable_1_c116_blk_n = vip_enable_1_c116_full_n;
     end else begin
-        vip_enable_1_c114_blk_n = 1'b1;
+        vip_enable_1_c116_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
-        vip_enable_1_c114_write = 1'b1;
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+        vip_enable_1_c116_write = 1'b1;
     end else begin
-        vip_enable_1_c114_write = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
-        vip_enable_c110_blk_n = vip_enable_c110_full_n;
-    end else begin
-        vip_enable_c110_blk_n = 1'b1;
-    end
-end
-
-always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
-        vip_enable_c110_write = 1'b1;
-    end else begin
-        vip_enable_c110_write = 1'b0;
+        vip_enable_1_c116_write = 1'b0;
     end
 end
 
 always @ (*) begin
     if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
-        ynr_cnr_level_c108_blk_n = ynr_cnr_level_c108_full_n;
+        vip_enable_c112_blk_n = vip_enable_c112_full_n;
     end else begin
-        ynr_cnr_level_c108_blk_n = 1'b1;
+        vip_enable_c112_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
-        ynr_cnr_level_c108_write = 1'b1;
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+        vip_enable_c112_write = 1'b1;
     end else begin
-        ynr_cnr_level_c108_write = 1'b0;
+        vip_enable_c112_write = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
+        ynr_cnr_level_c110_blk_n = ynr_cnr_level_c110_full_n;
+    end else begin
+        ynr_cnr_level_c110_blk_n = 1'b1;
+    end
+end
+
+always @ (*) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+        ynr_cnr_level_c110_write = 1'b1;
+    end else begin
+        ynr_cnr_level_c110_write = 1'b0;
     end
 end
 
@@ -784,7 +784,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         ynr_cnr_level_c_write = 1'b1;
     end else begin
         ynr_cnr_level_c_write = 1'b0;
@@ -800,7 +800,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         yuv444to422_mode_1_c_write = 1'b1;
     end else begin
         yuv444to422_mode_1_c_write = 1'b0;
@@ -816,7 +816,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if ((~((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0)) & (1'b1 == ap_CS_fsm_state1))) begin
         yuv444to422_mode_c_write = 1'b1;
     end else begin
         yuv444to422_mode_c_write = 1'b0;
@@ -837,12 +837,12 @@ end
 assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
 
 always @ (*) begin
-    ap_block_state1 = ((crop_width_c_full_n == 1'b0) | (vip_enable_c110_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c108_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c107_full_n == 1'b0) | (bayer_c73_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c116_full_n == 1'b0) | (dscale_width_1_c115_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c114_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c112_full_n == 1'b0) | (dscale_width_c111_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0));
+    ap_block_state1 = ((crop_width_c_full_n == 1'b0) | (vip_enable_c112_full_n == 1'b0) | (ee_strength_c_full_n == 1'b0) | (real_start == 1'b0) | (ynr_cnr_level_c110_full_n == 1'b0) | (ynr_cnr_level_c_full_n == 1'b0) | (dgain_gain_c_full_n == 1'b0) | (dpc_threshold_c_full_n == 1'b0) | (enable_c109_full_n == 1'b0) | (bayer_c75_full_n == 1'b0) | (ap_done_reg == 1'b1) | (yuv444to422_mode_1_c_full_n == 1'b0) | (dscale_height_1_c118_full_n == 1'b0) | (dscale_width_1_c117_full_n == 1'b0) | (dscale_v_1_c_full_n == 1'b0) | (dscale_h_1_c_full_n == 1'b0) | (crop_height_1_c_full_n == 1'b0) | (crop_width_1_c_full_n == 1'b0) | (vip_enable_1_c116_full_n == 1'b0) | (yuv444to422_mode_c_full_n == 1'b0) | (dscale_height_c114_full_n == 1'b0) | (dscale_width_c113_full_n == 1'b0) | (dscale_v_c_full_n == 1'b0) | (dscale_h_c_full_n == 1'b0) | (crop_height_c_full_n == 1'b0));
 end
 
 assign ap_ready = internal_ap_ready;
 
-assign bayer_c73_din = bayer;
+assign bayer_c75_din = bayer;
 
 assign crop_height_1_c_din = crop_height_1;
 
@@ -860,29 +860,29 @@ assign dscale_h_1_c_din = dscale_h_1;
 
 assign dscale_h_c_din = dscale_h;
 
-assign dscale_height_1_c116_din = dscale_height_1;
+assign dscale_height_1_c118_din = dscale_height_1;
 
-assign dscale_height_c112_din = dscale_height;
+assign dscale_height_c114_din = dscale_height;
 
 assign dscale_v_1_c_din = dscale_v_1;
 
 assign dscale_v_c_din = dscale_v;
 
-assign dscale_width_1_c115_din = dscale_width_1;
+assign dscale_width_1_c117_din = dscale_width_1;
 
-assign dscale_width_c111_din = dscale_width;
+assign dscale_width_c113_din = dscale_width;
 
 assign ee_strength_c_din = ee_strength;
 
-assign enable_c107_din = enable;
+assign enable_c109_din = enable;
 
 assign start_out = real_start;
 
-assign vip_enable_1_c114_din = vip_enable_1;
+assign vip_enable_1_c116_din = vip_enable_1;
 
-assign vip_enable_c110_din = vip_enable;
+assign vip_enable_c112_din = vip_enable;
 
-assign ynr_cnr_level_c108_din = ynr_cnr_level;
+assign ynr_cnr_level_c110_din = ynr_cnr_level;
 
 assign ynr_cnr_level_c_din = ynr_cnr_level;
 

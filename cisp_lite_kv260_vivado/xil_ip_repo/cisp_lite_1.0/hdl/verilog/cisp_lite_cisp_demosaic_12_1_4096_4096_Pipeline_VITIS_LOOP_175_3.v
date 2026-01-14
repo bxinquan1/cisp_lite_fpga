@@ -116,7 +116,7 @@ wire   [0:0] empty_fu_282_p1;
 reg   [0:0] empty_reg_475;
 wire   [63:0] zext_ln175_fu_272_p1;
 wire    ap_block_pp0_stage0;
-reg   [1:0] j_22_fu_76;
+reg   [1:0] j_24_fu_76;
 wire   [1:0] add_ln175_fu_266_p2;
 wire    ap_loop_init;
 reg   [1:0] ap_sig_allocacmp_j;
@@ -158,7 +158,7 @@ cisp_lite_mux_632_24_1_1 #(
     .din5_WIDTH( 24 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 24 ))
-mux_632_24_1_1_U610(
+mux_632_24_1_1_U713(
     .din0(linebuffer_V_q0),
     .din1(linebuffer_V_12_q0),
     .din2(linebuffer_V_13_q0),
@@ -219,9 +219,9 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln175_fu_260_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_22_fu_76 <= add_ln175_fu_266_p2;
+            j_24_fu_76 <= add_ln175_fu_266_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            j_22_fu_76 <= 2'd0;
+            j_24_fu_76 <= 2'd0;
         end
     end
 end
@@ -316,7 +316,7 @@ always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
         ap_sig_allocacmp_j = 2'd0;
     end else begin
-        ap_sig_allocacmp_j = j_22_fu_76;
+        ap_sig_allocacmp_j = j_24_fu_76;
     end
 end
 

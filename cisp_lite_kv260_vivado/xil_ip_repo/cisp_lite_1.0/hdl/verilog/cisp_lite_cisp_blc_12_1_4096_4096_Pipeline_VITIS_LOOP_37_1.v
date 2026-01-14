@@ -101,7 +101,7 @@ wire    ap_block_pp0_stage0;
 reg   [2:0] i_fu_68;
 wire   [2:0] add_ln37_fu_200_p2;
 wire    ap_loop_init;
-reg   [2:0] ap_sig_allocacmp_i_55;
+reg   [2:0] ap_sig_allocacmp_i_57;
 reg   [11:0] p_black_val_V_fu_72;
 reg   [11:0] p_black_val_V_1_fu_76;
 reg   [11:0] p_black_val_V_2_fu_80;
@@ -259,9 +259,9 @@ end
 
 always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        ap_sig_allocacmp_i_55 = 3'd0;
+        ap_sig_allocacmp_i_57 = 3'd0;
     end else begin
-        ap_sig_allocacmp_i_55 = i_fu_68;
+        ap_sig_allocacmp_i_57 = i_fu_68;
     end
 end
 
@@ -356,7 +356,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln37_fu_200_p2 = (ap_sig_allocacmp_i_55 + 3'd1);
+assign add_ln37_fu_200_p2 = (ap_sig_allocacmp_i_57 + 3'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
@@ -382,9 +382,9 @@ assign blc_black_val_address0 = i_cast_fu_206_p1;
 
 assign blc_mul_coeff_address0 = i_cast_fu_206_p1;
 
-assign i_cast_fu_206_p1 = ap_sig_allocacmp_i_55;
+assign i_cast_fu_206_p1 = ap_sig_allocacmp_i_57;
 
-assign icmp_ln37_fu_194_p2 = ((ap_sig_allocacmp_i_55 == 3'd4) ? 1'b1 : 1'b0);
+assign icmp_ln37_fu_194_p2 = ((ap_sig_allocacmp_i_57 == 3'd4) ? 1'b1 : 1'b0);
 
 assign p_black_val_V_1_out = p_black_val_V_1_fu_76;
 
@@ -402,6 +402,6 @@ assign p_mul_coeff_V_3_out = p_mul_coeff_V_3_fu_100;
 
 assign p_mul_coeff_V_out = p_mul_coeff_V_fu_88;
 
-assign trunc_ln38_fu_212_p1 = ap_sig_allocacmp_i_55[1:0];
+assign trunc_ln38_fu_212_p1 = ap_sig_allocacmp_i_57[1:0];
 
 endmodule //cisp_lite_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1

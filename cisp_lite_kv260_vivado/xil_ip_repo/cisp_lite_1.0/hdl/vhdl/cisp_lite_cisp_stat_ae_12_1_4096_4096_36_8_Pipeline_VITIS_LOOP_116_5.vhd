@@ -147,7 +147,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mux_43_36_1_1_U528 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U631 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -165,7 +165,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_fu_360_p6);
 
-    mux_43_36_1_1_U529 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U632 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -183,7 +183,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_s_fu_374_p6);
 
-    mux_43_36_1_1_U530 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U633 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -201,7 +201,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_12_fu_388_p6);
 
-    mux_43_36_1_1_U531 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U634 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -219,7 +219,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_13_fu_402_p6);
 
-    mux_43_36_1_1_U532 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U635 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -237,7 +237,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_14_fu_416_p6);
 
-    mux_43_36_1_1_U533 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U636 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -255,7 +255,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_15_fu_430_p6);
 
-    mux_43_36_1_1_U534 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U637 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -273,7 +273,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_16_fu_463_p6);
 
-    mux_43_36_1_1_U535 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U638 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,

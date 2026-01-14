@@ -65,6 +65,17 @@ module cisp_lite_top_pipeline (
         bnr_color_curve_y_q0,
         bnr_color_curve_y_we0,
         dgain_gain,
+        lsc_grid_width,
+        lsc_grid_height,
+        lsc_grid_width_mul,
+        lsc_grid_width_rshift,
+        lsc_grid_height_mul,
+        lsc_grid_height_rshift,
+        lsc_grid_gain_table_address0,
+        lsc_grid_gain_table_ce0,
+        lsc_grid_gain_table_d0,
+        lsc_grid_gain_table_q0,
+        lsc_grid_gain_table_we0,
         stat_ae_rect_address0,
         stat_ae_rect_ce0,
         stat_ae_rect_d0,
@@ -202,6 +213,12 @@ module cisp_lite_top_pipeline (
         s_axis_video_TREADY,
         width_ap_vld,
         height_ap_vld,
+        lsc_grid_width_ap_vld,
+        lsc_grid_height_ap_vld,
+        lsc_grid_width_mul_ap_vld,
+        lsc_grid_width_rshift_ap_vld,
+        lsc_grid_height_mul_ap_vld,
+        lsc_grid_height_rshift_ap_vld,
         ap_done,
         m_axis_video_TVALID,
         m_axis_video_TREADY,
@@ -237,7 +254,7 @@ output  [0:0] m_axis_video_1_TDEST;
 input  [1:0] bayer;
 input  [13:0] width;
 input  [13:0] height;
-input  [12:0] enable;
+input  [13:0] enable;
 input  [11:0] dpc_threshold;
 output  [1:0] blc_black_val_address0;
 output   blc_black_val_ce0;
@@ -270,6 +287,17 @@ output  [4:0] bnr_color_curve_y_d0;
 input  [4:0] bnr_color_curve_y_q0;
 output   bnr_color_curve_y_we0;
 input  [11:0] dgain_gain;
+input  [13:0] lsc_grid_width;
+input  [13:0] lsc_grid_height;
+input  [15:0] lsc_grid_width_mul;
+input  [3:0] lsc_grid_width_rshift;
+input  [15:0] lsc_grid_height_mul;
+input  [3:0] lsc_grid_height_rshift;
+output  [9:0] lsc_grid_gain_table_address0;
+output   lsc_grid_gain_table_ce0;
+output  [11:0] lsc_grid_gain_table_d0;
+input  [11:0] lsc_grid_gain_table_q0;
+output   lsc_grid_gain_table_we0;
 output  [1:0] stat_ae_rect_address0;
 output   stat_ae_rect_ce0;
 output  [13:0] stat_ae_rect_d0;
@@ -407,6 +435,12 @@ input   s_axis_video_TVALID;
 output   s_axis_video_TREADY;
 input   width_ap_vld;
 input   height_ap_vld;
+input   lsc_grid_width_ap_vld;
+input   lsc_grid_height_ap_vld;
+input   lsc_grid_width_mul_ap_vld;
+input   lsc_grid_width_rshift_ap_vld;
+input   lsc_grid_height_mul_ap_vld;
+input   lsc_grid_height_rshift_ap_vld;
 output   ap_done;
 output   m_axis_video_TVALID;
 input   m_axis_video_TREADY;
@@ -424,24 +458,24 @@ wire    entry_proc_U0_ap_idle;
 wire    entry_proc_U0_ap_ready;
 wire    entry_proc_U0_start_out;
 wire    entry_proc_U0_start_write;
-wire   [1:0] entry_proc_U0_bayer_c73_din;
-wire    entry_proc_U0_bayer_c73_write;
+wire   [1:0] entry_proc_U0_bayer_c75_din;
+wire    entry_proc_U0_bayer_c75_write;
 wire   [0:0] entry_proc_U0_enable;
-wire   [0:0] entry_proc_U0_enable_c107_din;
-wire    entry_proc_U0_enable_c107_write;
+wire   [0:0] entry_proc_U0_enable_c109_din;
+wire    entry_proc_U0_enable_c109_write;
 wire   [11:0] entry_proc_U0_dpc_threshold_c_din;
 wire    entry_proc_U0_dpc_threshold_c_write;
 wire   [11:0] entry_proc_U0_dgain_gain_c_din;
 wire    entry_proc_U0_dgain_gain_c_write;
 wire   [3:0] entry_proc_U0_ynr_cnr_level_c_din;
 wire    entry_proc_U0_ynr_cnr_level_c_write;
-wire   [3:0] entry_proc_U0_ynr_cnr_level_c108_din;
-wire    entry_proc_U0_ynr_cnr_level_c108_write;
+wire   [3:0] entry_proc_U0_ynr_cnr_level_c110_din;
+wire    entry_proc_U0_ynr_cnr_level_c110_write;
 wire   [7:0] entry_proc_U0_ee_strength_c_din;
 wire    entry_proc_U0_ee_strength_c_write;
 wire   [0:0] entry_proc_U0_vip_enable;
-wire   [0:0] entry_proc_U0_vip_enable_c110_din;
-wire    entry_proc_U0_vip_enable_c110_write;
+wire   [0:0] entry_proc_U0_vip_enable_c112_din;
+wire    entry_proc_U0_vip_enable_c112_write;
 wire   [13:0] entry_proc_U0_crop_width_c_din;
 wire    entry_proc_U0_crop_width_c_write;
 wire   [13:0] entry_proc_U0_crop_height_c_din;
@@ -450,15 +484,15 @@ wire   [1:0] entry_proc_U0_dscale_h_c_din;
 wire    entry_proc_U0_dscale_h_c_write;
 wire   [1:0] entry_proc_U0_dscale_v_c_din;
 wire    entry_proc_U0_dscale_v_c_write;
-wire   [13:0] entry_proc_U0_dscale_width_c111_din;
-wire    entry_proc_U0_dscale_width_c111_write;
-wire   [13:0] entry_proc_U0_dscale_height_c112_din;
-wire    entry_proc_U0_dscale_height_c112_write;
+wire   [13:0] entry_proc_U0_dscale_width_c113_din;
+wire    entry_proc_U0_dscale_width_c113_write;
+wire   [13:0] entry_proc_U0_dscale_height_c114_din;
+wire    entry_proc_U0_dscale_height_c114_write;
 wire   [1:0] entry_proc_U0_yuv444to422_mode_c_din;
 wire    entry_proc_U0_yuv444to422_mode_c_write;
 wire   [0:0] entry_proc_U0_vip_enable_1;
-wire   [0:0] entry_proc_U0_vip_enable_1_c114_din;
-wire    entry_proc_U0_vip_enable_1_c114_write;
+wire   [0:0] entry_proc_U0_vip_enable_1_c116_din;
+wire    entry_proc_U0_vip_enable_1_c116_write;
 wire   [13:0] entry_proc_U0_crop_width_1_c_din;
 wire    entry_proc_U0_crop_width_1_c_write;
 wire   [13:0] entry_proc_U0_crop_height_1_c_din;
@@ -467,10 +501,10 @@ wire   [1:0] entry_proc_U0_dscale_h_1_c_din;
 wire    entry_proc_U0_dscale_h_1_c_write;
 wire   [1:0] entry_proc_U0_dscale_v_1_c_din;
 wire    entry_proc_U0_dscale_v_1_c_write;
-wire   [13:0] entry_proc_U0_dscale_width_1_c115_din;
-wire    entry_proc_U0_dscale_width_1_c115_write;
-wire   [13:0] entry_proc_U0_dscale_height_1_c116_din;
-wire    entry_proc_U0_dscale_height_1_c116_write;
+wire   [13:0] entry_proc_U0_dscale_width_1_c117_din;
+wire    entry_proc_U0_dscale_width_1_c117_write;
+wire   [13:0] entry_proc_U0_dscale_height_1_c118_din;
+wire    entry_proc_U0_dscale_height_1_c118_write;
 wire   [1:0] entry_proc_U0_yuv444to422_mode_1_c_din;
 wire    entry_proc_U0_yuv444to422_mode_1_c_write;
 wire    top_axis_video_to_stream_12_1_4096_4096_U0_ap_start;
@@ -479,12 +513,12 @@ wire    top_axis_video_to_stream_12_1_4096_4096_U0_ap_continue;
 wire    top_axis_video_to_stream_12_1_4096_4096_U0_ap_idle;
 wire    top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready;
 wire    top_axis_video_to_stream_12_1_4096_4096_U0_s_axis_video_TREADY;
-wire   [23:0] top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in28_din;
-wire    top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in28_write;
-wire   [13:0] top_axis_video_to_stream_12_1_4096_4096_U0_width_c87_din;
-wire    top_axis_video_to_stream_12_1_4096_4096_U0_width_c87_write;
-wire   [13:0] top_axis_video_to_stream_12_1_4096_4096_U0_height_c101_din;
-wire    top_axis_video_to_stream_12_1_4096_4096_U0_height_c101_write;
+wire   [23:0] top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in29_din;
+wire    top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in29_write;
+wire   [13:0] top_axis_video_to_stream_12_1_4096_4096_U0_width_c89_din;
+wire    top_axis_video_to_stream_12_1_4096_4096_U0_width_c89_write;
+wire   [13:0] top_axis_video_to_stream_12_1_4096_4096_U0_height_c103_din;
+wire    top_axis_video_to_stream_12_1_4096_4096_U0_height_c103_write;
 wire    top_dpc_i_U0_ap_start;
 wire    top_dpc_i_U0_ap_done;
 wire    top_dpc_i_U0_ap_continue;
@@ -516,9 +550,7 @@ wire    top_bnr_i_U0_ap_done;
 wire    top_bnr_i_U0_ap_continue;
 wire    top_bnr_i_U0_ap_idle;
 wire    top_bnr_i_U0_ap_ready;
-wire    top_bnr_i_U0_start_out;
-wire    top_bnr_i_U0_start_write;
-wire   [4:0] top_bnr_i_U0_enable;
+wire   [3:0] top_bnr_i_U0_enable;
 wire    top_bnr_i_U0_strm_blc_out_read;
 wire   [23:0] top_bnr_i_U0_strm_bnr_out_din;
 wire    top_bnr_i_U0_strm_bnr_out_write;
@@ -530,21 +562,17 @@ wire   [3:0] top_bnr_i_U0_bnr_color_curve_x_address0;
 wire    top_bnr_i_U0_bnr_color_curve_x_ce0;
 wire   [3:0] top_bnr_i_U0_bnr_color_curve_y_address0;
 wire    top_bnr_i_U0_bnr_color_curve_y_ce0;
-wire   [1:0] top_bnr_i_U0_bayer_c_din;
-wire    top_bnr_i_U0_bayer_c_write;
-wire   [13:0] top_bnr_i_U0_width_c86_din;
-wire    top_bnr_i_U0_width_c86_write;
-wire   [13:0] top_bnr_i_U0_height_c100_din;
-wire    top_bnr_i_U0_height_c100_write;
-wire   [4:0] top_bnr_i_U0_enable_c106_din;
-wire    top_bnr_i_U0_enable_c106_write;
+wire   [13:0] top_bnr_i_U0_width_c88_din;
+wire    top_bnr_i_U0_width_c88_write;
+wire   [13:0] top_bnr_i_U0_height_c102_din;
+wire    top_bnr_i_U0_height_c102_write;
+wire   [3:0] top_bnr_i_U0_enable_c108_din;
+wire    top_bnr_i_U0_enable_c108_write;
 wire    top_dgain_i_U0_ap_start;
 wire    top_dgain_i_U0_ap_done;
 wire    top_dgain_i_U0_ap_continue;
 wire    top_dgain_i_U0_ap_idle;
 wire    top_dgain_i_U0_ap_ready;
-wire    top_dgain_i_U0_start_out;
-wire    top_dgain_i_U0_start_write;
 wire    top_dgain_i_U0_enable_read;
 wire    top_dgain_i_U0_strm_bnr_out_read;
 wire   [23:0] top_dgain_i_U0_strm_dgain_out_din;
@@ -552,34 +580,50 @@ wire    top_dgain_i_U0_strm_dgain_out_write;
 wire    top_dgain_i_U0_width_read;
 wire    top_dgain_i_U0_height_read;
 wire    top_dgain_i_U0_dgain_gain_read;
-wire   [13:0] top_dgain_i_U0_width_c85_din;
-wire    top_dgain_i_U0_width_c85_write;
-wire   [13:0] top_dgain_i_U0_height_c99_din;
-wire    top_dgain_i_U0_height_c99_write;
-wire   [4:0] top_dgain_i_U0_enable_c105_din;
-wire    top_dgain_i_U0_enable_c105_write;
+wire    top_lsc_i_U0_ap_start;
+wire    top_lsc_i_U0_start_full_n;
+wire    top_lsc_i_U0_ap_done;
+wire    top_lsc_i_U0_ap_continue;
+wire    top_lsc_i_U0_ap_idle;
+wire    top_lsc_i_U0_ap_ready;
+wire    top_lsc_i_U0_start_out;
+wire    top_lsc_i_U0_start_write;
+wire   [5:0] top_lsc_i_U0_enable;
+wire    top_lsc_i_U0_strm_dgain_out_read;
+wire   [23:0] top_lsc_i_U0_strm_lsc_out_din;
+wire    top_lsc_i_U0_strm_lsc_out_write;
+wire   [9:0] top_lsc_i_U0_lsc_grid_gain_table_address0;
+wire    top_lsc_i_U0_lsc_grid_gain_table_ce0;
+wire   [1:0] top_lsc_i_U0_bayer_c_din;
+wire    top_lsc_i_U0_bayer_c_write;
+wire   [13:0] top_lsc_i_U0_width_c87_din;
+wire    top_lsc_i_U0_width_c87_write;
+wire   [13:0] top_lsc_i_U0_height_c101_din;
+wire    top_lsc_i_U0_height_c101_write;
+wire   [5:0] top_lsc_i_U0_enable_c107_din;
+wire    top_lsc_i_U0_enable_c107_write;
 wire    top_strm_copy2_12_1_4096_4096_U0_ap_start;
 wire    top_strm_copy2_12_1_4096_4096_U0_ap_done;
 wire    top_strm_copy2_12_1_4096_4096_U0_ap_continue;
 wire    top_strm_copy2_12_1_4096_4096_U0_ap_idle;
 wire    top_strm_copy2_12_1_4096_4096_U0_ap_ready;
-wire    top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_i7_read;
-wire   [23:0] top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_copy_i8_din;
-wire    top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_copy_i8_write;
-wire   [23:0] top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i9_din;
-wire    top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i9_write;
+wire    top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_i8_read;
+wire   [23:0] top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_copy_i9_din;
+wire    top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_copy_i9_write;
+wire   [23:0] top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i10_din;
+wire    top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i10_write;
 wire    top_strm_copy2_12_1_4096_4096_U0_width_read;
 wire    top_strm_copy2_12_1_4096_4096_U0_height_read;
-wire   [13:0] top_strm_copy2_12_1_4096_4096_U0_width_c84_din;
-wire    top_strm_copy2_12_1_4096_4096_U0_width_c84_write;
-wire   [13:0] top_strm_copy2_12_1_4096_4096_U0_height_c98_din;
-wire    top_strm_copy2_12_1_4096_4096_U0_height_c98_write;
+wire   [13:0] top_strm_copy2_12_1_4096_4096_U0_width_c86_din;
+wire    top_strm_copy2_12_1_4096_4096_U0_width_c86_write;
+wire   [13:0] top_strm_copy2_12_1_4096_4096_U0_height_c100_din;
+wire    top_strm_copy2_12_1_4096_4096_U0_height_c100_write;
 wire    top_stat_ae_i_U0_ap_start;
 wire    top_stat_ae_i_U0_ap_done;
 wire    top_stat_ae_i_U0_ap_continue;
 wire    top_stat_ae_i_U0_ap_idle;
 wire    top_stat_ae_i_U0_ap_ready;
-wire   [11:0] top_stat_ae_i_U0_enable;
+wire   [12:0] top_stat_ae_i_U0_enable;
 wire    top_stat_ae_i_U0_strm_stat_ae_in_read;
 wire   [1:0] top_stat_ae_i_U0_stat_ae_rect_address0;
 wire    top_stat_ae_i_U0_stat_ae_rect_ce0;
@@ -604,26 +648,26 @@ wire    top_demosaic_i_U0_ap_ready;
 wire    top_demosaic_i_U0_start_out;
 wire    top_demosaic_i_U0_start_write;
 wire    top_demosaic_i_U0_enable_read;
-wire    top_demosaic_i_U0_strm_dgain_out_copy_read;
+wire    top_demosaic_i_U0_strm_lsc_out_copy_read;
 wire   [71:0] top_demosaic_i_U0_strm_demosaic_out_din;
 wire    top_demosaic_i_U0_strm_demosaic_out_write;
 wire    top_demosaic_i_U0_bayer_read;
 wire    top_demosaic_i_U0_width_read;
 wire    top_demosaic_i_U0_height_read;
-wire   [13:0] top_demosaic_i_U0_width_c83_din;
-wire    top_demosaic_i_U0_width_c83_write;
-wire   [13:0] top_demosaic_i_U0_height_c97_din;
-wire    top_demosaic_i_U0_height_c97_write;
+wire   [13:0] top_demosaic_i_U0_width_c85_din;
+wire    top_demosaic_i_U0_width_c85_write;
+wire   [13:0] top_demosaic_i_U0_height_c99_din;
+wire    top_demosaic_i_U0_height_c99_write;
 wire    top_strm_copy2_36_1_4096_4096_U0_ap_start;
 wire    top_strm_copy2_36_1_4096_4096_U0_ap_done;
 wire    top_strm_copy2_36_1_4096_4096_U0_ap_continue;
 wire    top_strm_copy2_36_1_4096_4096_U0_ap_idle;
 wire    top_strm_copy2_36_1_4096_4096_U0_ap_ready;
-wire    top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_i10_read;
-wire   [71:0] top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i11_din;
-wire    top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i11_write;
-wire   [71:0] top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i12_din;
-wire    top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i12_write;
+wire    top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_i11_read;
+wire   [71:0] top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i12_din;
+wire    top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i12_write;
+wire   [71:0] top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i13_din;
+wire    top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i13_write;
 wire    top_strm_copy2_36_1_4096_4096_U0_width_read;
 wire    top_strm_copy2_36_1_4096_4096_U0_height_read;
 wire    top_stat_awb_i_U0_ap_start;
@@ -651,7 +695,7 @@ wire    top_wb_i_U0_ap_done;
 wire    top_wb_i_U0_ap_continue;
 wire    top_wb_i_U0_ap_idle;
 wire    top_wb_i_U0_ap_ready;
-wire   [5:0] top_wb_i_U0_enable;
+wire   [6:0] top_wb_i_U0_enable;
 wire    top_wb_i_U0_strm_demosaic_out_copy_read;
 wire   [71:0] top_wb_i_U0_strm_wb_out_din;
 wire    top_wb_i_U0_strm_wb_out_write;
@@ -662,7 +706,7 @@ wire    top_ccm_i_U0_ap_done;
 wire    top_ccm_i_U0_ap_continue;
 wire    top_ccm_i_U0_ap_idle;
 wire    top_ccm_i_U0_ap_ready;
-wire   [6:0] top_ccm_i_U0_enable;
+wire   [7:0] top_ccm_i_U0_enable;
 wire    top_ccm_i_U0_strm_wb_out_read;
 wire   [71:0] top_ccm_i_U0_strm_ccm_out_din;
 wire    top_ccm_i_U0_strm_ccm_out_write;
@@ -678,32 +722,32 @@ wire    top_gamma_i_U0_ap_idle;
 wire    top_gamma_i_U0_ap_ready;
 wire    top_gamma_i_U0_start_out;
 wire    top_gamma_i_U0_start_write;
-wire   [9:0] top_gamma_i_U0_enable;
+wire   [10:0] top_gamma_i_U0_enable;
 wire    top_gamma_i_U0_strm_ccm_out_read;
 wire   [71:0] top_gamma_i_U0_strm_gamma_out_din;
 wire    top_gamma_i_U0_strm_gamma_out_write;
 wire   [9:0] top_gamma_i_U0_gamma_lut_table_address0;
 wire    top_gamma_i_U0_gamma_lut_table_ce0;
-wire   [13:0] top_gamma_i_U0_width_c82_din;
-wire    top_gamma_i_U0_width_c82_write;
-wire   [13:0] top_gamma_i_U0_height_c96_din;
-wire    top_gamma_i_U0_height_c96_write;
-wire   [9:0] top_gamma_i_U0_enable_c104_din;
-wire    top_gamma_i_U0_enable_c104_write;
+wire   [13:0] top_gamma_i_U0_width_c84_din;
+wire    top_gamma_i_U0_width_c84_write;
+wire   [13:0] top_gamma_i_U0_height_c98_din;
+wire    top_gamma_i_U0_height_c98_write;
+wire   [10:0] top_gamma_i_U0_enable_c106_din;
+wire    top_gamma_i_U0_enable_c106_write;
 wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_start;
 wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_done;
 wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_continue;
 wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle;
 wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_ready;
-wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i15_read;
-wire   [47:0] top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i16_din;
-wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i16_write;
+wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i16_read;
+wire   [47:0] top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_din;
+wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_write;
 wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_read;
 wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_read;
-wire   [13:0] top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c81_din;
-wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c81_write;
-wire   [13:0] top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c95_din;
-wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c95_write;
+wire   [13:0] top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c83_din;
+wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c83_write;
+wire   [13:0] top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c97_din;
+wire    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c97_write;
 wire    top_csc_i_U0_ap_start;
 wire    top_csc_i_U0_ap_done;
 wire    top_csc_i_U0_ap_continue;
@@ -717,36 +761,36 @@ wire   [47:0] top_csc_i_U0_strm_csc_out_din;
 wire    top_csc_i_U0_strm_csc_out_write;
 wire    top_csc_i_U0_width_read;
 wire    top_csc_i_U0_height_read;
-wire   [13:0] top_csc_i_U0_width_c80_din;
-wire    top_csc_i_U0_width_c80_write;
-wire   [13:0] top_csc_i_U0_height_c94_din;
-wire    top_csc_i_U0_height_c94_write;
-wire   [9:0] top_csc_i_U0_enable_c102_din;
-wire    top_csc_i_U0_enable_c102_write;
-wire   [9:0] top_csc_i_U0_enable_c103_din;
-wire    top_csc_i_U0_enable_c103_write;
+wire   [13:0] top_csc_i_U0_width_c82_din;
+wire    top_csc_i_U0_width_c82_write;
+wire   [13:0] top_csc_i_U0_height_c96_din;
+wire    top_csc_i_U0_height_c96_write;
+wire   [10:0] top_csc_i_U0_enable_c104_din;
+wire    top_csc_i_U0_enable_c104_write;
+wire   [10:0] top_csc_i_U0_enable_c105_din;
+wire    top_csc_i_U0_enable_c105_write;
 wire    top_strm_chn_split3_8_1_4096_4096_U0_ap_start;
 wire    top_strm_chn_split3_8_1_4096_4096_U0_ap_done;
 wire    top_strm_chn_split3_8_1_4096_4096_U0_ap_continue;
 wire    top_strm_chn_split3_8_1_4096_4096_U0_ap_idle;
 wire    top_strm_chn_split3_8_1_4096_4096_U0_ap_ready;
-wire    top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_i17_read;
-wire   [15:0] top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i18_din;
-wire    top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i18_write;
-wire   [15:0] top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i19_din;
-wire    top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i19_write;
-wire   [15:0] top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i20_din;
-wire    top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i20_write;
+wire    top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_i18_read;
+wire   [15:0] top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i19_din;
+wire    top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i19_write;
+wire   [15:0] top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i20_din;
+wire    top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i20_write;
+wire   [15:0] top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i21_din;
+wire    top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i21_write;
 wire    top_strm_chn_split3_8_1_4096_4096_U0_width_read;
 wire    top_strm_chn_split3_8_1_4096_4096_U0_height_read;
-wire   [13:0] top_strm_chn_split3_8_1_4096_4096_U0_width_c78_din;
-wire    top_strm_chn_split3_8_1_4096_4096_U0_width_c78_write;
-wire   [13:0] top_strm_chn_split3_8_1_4096_4096_U0_width_c79_din;
-wire    top_strm_chn_split3_8_1_4096_4096_U0_width_c79_write;
-wire   [13:0] top_strm_chn_split3_8_1_4096_4096_U0_height_c92_din;
-wire    top_strm_chn_split3_8_1_4096_4096_U0_height_c92_write;
-wire   [13:0] top_strm_chn_split3_8_1_4096_4096_U0_height_c93_din;
-wire    top_strm_chn_split3_8_1_4096_4096_U0_height_c93_write;
+wire   [13:0] top_strm_chn_split3_8_1_4096_4096_U0_width_c80_din;
+wire    top_strm_chn_split3_8_1_4096_4096_U0_width_c80_write;
+wire   [13:0] top_strm_chn_split3_8_1_4096_4096_U0_width_c81_din;
+wire    top_strm_chn_split3_8_1_4096_4096_U0_width_c81_write;
+wire   [13:0] top_strm_chn_split3_8_1_4096_4096_U0_height_c94_din;
+wire    top_strm_chn_split3_8_1_4096_4096_U0_height_c94_write;
+wire   [13:0] top_strm_chn_split3_8_1_4096_4096_U0_height_c95_din;
+wire    top_strm_chn_split3_8_1_4096_4096_U0_height_c95_write;
 wire    top_ynr_i_U0_ap_start;
 wire    top_ynr_i_U0_ap_done;
 wire    top_ynr_i_U0_ap_continue;
@@ -754,7 +798,7 @@ wire    top_ynr_i_U0_ap_idle;
 wire    top_ynr_i_U0_ap_ready;
 wire    top_ynr_i_U0_start_out;
 wire    top_ynr_i_U0_start_write;
-wire   [10:0] top_ynr_i_U0_enable;
+wire   [11:0] top_ynr_i_U0_enable;
 wire    top_ynr_i_U0_strm_csc_out_y_read;
 wire   [15:0] top_ynr_i_U0_strm_ynr_out_y_din;
 wire    top_ynr_i_U0_strm_ynr_out_y_write;
@@ -764,11 +808,11 @@ wire   [3:0] top_ynr_i_U0_ynr_color_curve_x_address0;
 wire    top_ynr_i_U0_ynr_color_curve_x_ce0;
 wire   [3:0] top_ynr_i_U0_ynr_color_curve_y_address0;
 wire    top_ynr_i_U0_ynr_color_curve_y_ce0;
-wire   [13:0] top_ynr_i_U0_width_c77_din;
-wire    top_ynr_i_U0_width_c77_write;
-wire   [13:0] top_ynr_i_U0_height_c91_din;
-wire    top_ynr_i_U0_height_c91_write;
-wire   [10:0] top_ynr_i_U0_enable_c_din;
+wire   [13:0] top_ynr_i_U0_width_c79_din;
+wire    top_ynr_i_U0_width_c79_write;
+wire   [13:0] top_ynr_i_U0_height_c93_din;
+wire    top_ynr_i_U0_height_c93_write;
+wire   [11:0] top_ynr_i_U0_enable_c_din;
 wire    top_ynr_i_U0_enable_c_write;
 wire    top_cnr_i_U0_ap_start;
 wire    top_cnr_i_U0_ap_done;
@@ -799,17 +843,17 @@ wire    top_strm_chn_merge3_8_1_4096_4096_U0_ap_done;
 wire    top_strm_chn_merge3_8_1_4096_4096_U0_ap_continue;
 wire    top_strm_chn_merge3_8_1_4096_4096_U0_ap_idle;
 wire    top_strm_chn_merge3_8_1_4096_4096_U0_ap_ready;
-wire    top_strm_chn_merge3_8_1_4096_4096_U0_strm_ynr_out_y_i21_read;
-wire    top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_u_i22_read;
-wire    top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_v_i23_read;
-wire   [47:0] top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i24_din;
-wire    top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i24_write;
+wire    top_strm_chn_merge3_8_1_4096_4096_U0_strm_ynr_out_y_i22_read;
+wire    top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_u_i23_read;
+wire    top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_v_i24_read;
+wire   [47:0] top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i25_din;
+wire    top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i25_write;
 wire    top_strm_chn_merge3_8_1_4096_4096_U0_width_read;
 wire    top_strm_chn_merge3_8_1_4096_4096_U0_height_read;
-wire   [13:0] top_strm_chn_merge3_8_1_4096_4096_U0_width_c76_din;
-wire    top_strm_chn_merge3_8_1_4096_4096_U0_width_c76_write;
-wire   [13:0] top_strm_chn_merge3_8_1_4096_4096_U0_height_c90_din;
-wire    top_strm_chn_merge3_8_1_4096_4096_U0_height_c90_write;
+wire   [13:0] top_strm_chn_merge3_8_1_4096_4096_U0_width_c78_din;
+wire    top_strm_chn_merge3_8_1_4096_4096_U0_width_c78_write;
+wire   [13:0] top_strm_chn_merge3_8_1_4096_4096_U0_height_c92_din;
+wire    top_strm_chn_merge3_8_1_4096_4096_U0_height_c92_write;
 wire    top_ee_i_U0_ap_start;
 wire    top_ee_i_U0_ap_done;
 wire    top_ee_i_U0_ap_continue;
@@ -824,30 +868,30 @@ wire    top_ee_i_U0_strm_isp_out_write;
 wire    top_ee_i_U0_width_read;
 wire    top_ee_i_U0_height_read;
 wire    top_ee_i_U0_ee_strength_read;
-wire   [13:0] top_ee_i_U0_width_c75_din;
-wire    top_ee_i_U0_width_c75_write;
-wire   [13:0] top_ee_i_U0_height_c89_din;
-wire    top_ee_i_U0_height_c89_write;
+wire   [13:0] top_ee_i_U0_width_c77_din;
+wire    top_ee_i_U0_width_c77_write;
+wire   [13:0] top_ee_i_U0_height_c91_din;
+wire    top_ee_i_U0_height_c91_write;
 wire    top_strm_copy2_24_1_4096_4096_U0_ap_start;
 wire    top_strm_copy2_24_1_4096_4096_U0_ap_done;
 wire    top_strm_copy2_24_1_4096_4096_U0_ap_continue;
 wire    top_strm_copy2_24_1_4096_4096_U0_ap_idle;
 wire    top_strm_copy2_24_1_4096_4096_U0_ap_ready;
-wire    top_strm_copy2_24_1_4096_4096_U0_strm_isp_out29_read;
-wire   [47:0] top_strm_copy2_24_1_4096_4096_U0_strm_vip_in30_din;
-wire    top_strm_copy2_24_1_4096_4096_U0_strm_vip_in30_write;
-wire   [47:0] top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_131_din;
-wire    top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_131_write;
+wire    top_strm_copy2_24_1_4096_4096_U0_strm_isp_out30_read;
+wire   [47:0] top_strm_copy2_24_1_4096_4096_U0_strm_vip_in31_din;
+wire    top_strm_copy2_24_1_4096_4096_U0_strm_vip_in31_write;
+wire   [47:0] top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_132_din;
+wire    top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_132_write;
 wire    top_strm_copy2_24_1_4096_4096_U0_width_read;
 wire    top_strm_copy2_24_1_4096_4096_U0_height_read;
 wire   [13:0] top_strm_copy2_24_1_4096_4096_U0_width_c_din;
 wire    top_strm_copy2_24_1_4096_4096_U0_width_c_write;
-wire   [13:0] top_strm_copy2_24_1_4096_4096_U0_width_c74_din;
-wire    top_strm_copy2_24_1_4096_4096_U0_width_c74_write;
+wire   [13:0] top_strm_copy2_24_1_4096_4096_U0_width_c76_din;
+wire    top_strm_copy2_24_1_4096_4096_U0_width_c76_write;
 wire   [13:0] top_strm_copy2_24_1_4096_4096_U0_height_c_din;
 wire    top_strm_copy2_24_1_4096_4096_U0_height_c_write;
-wire   [13:0] top_strm_copy2_24_1_4096_4096_U0_height_c88_din;
-wire    top_strm_copy2_24_1_4096_4096_U0_height_c88_write;
+wire   [13:0] top_strm_copy2_24_1_4096_4096_U0_height_c90_din;
+wire    top_strm_copy2_24_1_4096_4096_U0_height_c90_write;
 wire    top_yuv2rgb_i_U0_ap_start;
 wire    top_yuv2rgb_i_U0_ap_done;
 wire    top_yuv2rgb_i_U0_ap_continue;
@@ -869,8 +913,8 @@ wire   [47:0] top_crop_i_U0_strm_crop_out_din;
 wire    top_crop_i_U0_strm_crop_out_write;
 wire   [1:0] top_crop_i_U0_crop_rect_address0;
 wire    top_crop_i_U0_crop_rect_ce0;
-wire   [3:0] top_crop_i_U0_vip_enable_c109_din;
-wire    top_crop_i_U0_vip_enable_c109_write;
+wire   [3:0] top_crop_i_U0_vip_enable_c111_din;
+wire    top_crop_i_U0_vip_enable_c111_write;
 wire    top_dscale_i_U0_ap_start;
 wire    top_dscale_i_U0_ap_done;
 wire    top_dscale_i_U0_ap_continue;
@@ -925,8 +969,8 @@ wire   [47:0] top_crop_i_3_U0_strm_crop_out_1_din;
 wire    top_crop_i_3_U0_strm_crop_out_1_write;
 wire   [1:0] top_crop_i_3_U0_crop_rect_1_address0;
 wire    top_crop_i_3_U0_crop_rect_1_ce0;
-wire   [3:0] top_crop_i_3_U0_vip_enable_1_c113_din;
-wire    top_crop_i_3_U0_vip_enable_1_c113_write;
+wire   [3:0] top_crop_i_3_U0_vip_enable_1_c115_din;
+wire    top_crop_i_3_U0_vip_enable_1_c115_write;
 wire    top_dscale_i_4_U0_ap_start;
 wire    top_dscale_i_4_U0_ap_done;
 wire    top_dscale_i_4_U0_ap_continue;
@@ -965,7 +1009,7 @@ wire    top_strm_to_axis_video_8_1_4096_4096_U0_ap_done;
 wire    top_strm_to_axis_video_8_1_4096_4096_U0_ap_continue;
 wire    top_strm_to_axis_video_8_1_4096_4096_U0_ap_idle;
 wire    top_strm_to_axis_video_8_1_4096_4096_U0_ap_ready;
-wire    top_strm_to_axis_video_8_1_4096_4096_U0_strm_vip_out32_read;
+wire    top_strm_to_axis_video_8_1_4096_4096_U0_strm_vip_out33_read;
 wire   [47:0] top_strm_to_axis_video_8_1_4096_4096_U0_m_axis_video_TDATA;
 wire    top_strm_to_axis_video_8_1_4096_4096_U0_m_axis_video_TVALID;
 wire   [5:0] top_strm_to_axis_video_8_1_4096_4096_U0_m_axis_video_TKEEP;
@@ -981,7 +1025,7 @@ wire    top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_done;
 wire    top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_continue;
 wire    top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_idle;
 wire    top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_ready;
-wire    top_strm_to_axis_video_8_1_4096_4096_6_U0_strm_vip_out_133_read;
+wire    top_strm_to_axis_video_8_1_4096_4096_6_U0_strm_vip_out_134_read;
 wire   [47:0] top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TDATA;
 wire    top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TVALID;
 wire   [5:0] top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TKEEP;
@@ -992,16 +1036,16 @@ wire   [0:0] top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TID;
 wire   [0:0] top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TDEST;
 wire    top_strm_to_axis_video_8_1_4096_4096_6_U0_width_read;
 wire    top_strm_to_axis_video_8_1_4096_4096_6_U0_height_read;
-wire    bayer_c73_full_n;
-wire   [1:0] bayer_c73_dout;
-wire   [2:0] bayer_c73_num_data_valid;
-wire   [2:0] bayer_c73_fifo_cap;
-wire    bayer_c73_empty_n;
-wire    enable_c107_full_n;
-wire   [0:0] enable_c107_dout;
-wire   [2:0] enable_c107_num_data_valid;
-wire   [2:0] enable_c107_fifo_cap;
-wire    enable_c107_empty_n;
+wire    bayer_c75_full_n;
+wire   [1:0] bayer_c75_dout;
+wire   [2:0] bayer_c75_num_data_valid;
+wire   [2:0] bayer_c75_fifo_cap;
+wire    bayer_c75_empty_n;
+wire    enable_c109_full_n;
+wire   [0:0] enable_c109_dout;
+wire   [2:0] enable_c109_num_data_valid;
+wire   [2:0] enable_c109_fifo_cap;
+wire    enable_c109_empty_n;
 wire    dpc_threshold_c_full_n;
 wire   [11:0] dpc_threshold_c_dout;
 wire   [2:0] dpc_threshold_c_num_data_valid;
@@ -1014,24 +1058,24 @@ wire   [3:0] dgain_gain_c_fifo_cap;
 wire    dgain_gain_c_empty_n;
 wire    ynr_cnr_level_c_full_n;
 wire   [3:0] ynr_cnr_level_c_dout;
-wire   [4:0] ynr_cnr_level_c_num_data_valid;
-wire   [4:0] ynr_cnr_level_c_fifo_cap;
+wire   [5:0] ynr_cnr_level_c_num_data_valid;
+wire   [5:0] ynr_cnr_level_c_fifo_cap;
 wire    ynr_cnr_level_c_empty_n;
-wire    ynr_cnr_level_c108_full_n;
-wire   [3:0] ynr_cnr_level_c108_dout;
-wire   [4:0] ynr_cnr_level_c108_num_data_valid;
-wire   [4:0] ynr_cnr_level_c108_fifo_cap;
-wire    ynr_cnr_level_c108_empty_n;
+wire    ynr_cnr_level_c110_full_n;
+wire   [3:0] ynr_cnr_level_c110_dout;
+wire   [5:0] ynr_cnr_level_c110_num_data_valid;
+wire   [5:0] ynr_cnr_level_c110_fifo_cap;
+wire    ynr_cnr_level_c110_empty_n;
 wire    ee_strength_c_full_n;
 wire   [7:0] ee_strength_c_dout;
 wire   [5:0] ee_strength_c_num_data_valid;
 wire   [5:0] ee_strength_c_fifo_cap;
 wire    ee_strength_c_empty_n;
-wire    vip_enable_c110_full_n;
-wire   [0:0] vip_enable_c110_dout;
-wire   [5:0] vip_enable_c110_num_data_valid;
-wire   [5:0] vip_enable_c110_fifo_cap;
-wire    vip_enable_c110_empty_n;
+wire    vip_enable_c112_full_n;
+wire   [0:0] vip_enable_c112_dout;
+wire   [5:0] vip_enable_c112_num_data_valid;
+wire   [5:0] vip_enable_c112_fifo_cap;
+wire    vip_enable_c112_empty_n;
 wire    crop_width_c_full_n;
 wire   [13:0] crop_width_c_dout;
 wire   [5:0] crop_width_c_num_data_valid;
@@ -1052,26 +1096,26 @@ wire   [1:0] dscale_v_c_dout;
 wire   [5:0] dscale_v_c_num_data_valid;
 wire   [5:0] dscale_v_c_fifo_cap;
 wire    dscale_v_c_empty_n;
-wire    dscale_width_c111_full_n;
-wire   [13:0] dscale_width_c111_dout;
-wire   [5:0] dscale_width_c111_num_data_valid;
-wire   [5:0] dscale_width_c111_fifo_cap;
-wire    dscale_width_c111_empty_n;
-wire    dscale_height_c112_full_n;
-wire   [13:0] dscale_height_c112_dout;
-wire   [5:0] dscale_height_c112_num_data_valid;
-wire   [5:0] dscale_height_c112_fifo_cap;
-wire    dscale_height_c112_empty_n;
+wire    dscale_width_c113_full_n;
+wire   [13:0] dscale_width_c113_dout;
+wire   [5:0] dscale_width_c113_num_data_valid;
+wire   [5:0] dscale_width_c113_fifo_cap;
+wire    dscale_width_c113_empty_n;
+wire    dscale_height_c114_full_n;
+wire   [13:0] dscale_height_c114_dout;
+wire   [5:0] dscale_height_c114_num_data_valid;
+wire   [5:0] dscale_height_c114_fifo_cap;
+wire    dscale_height_c114_empty_n;
 wire    yuv444to422_mode_c_full_n;
 wire   [1:0] yuv444to422_mode_c_dout;
 wire   [5:0] yuv444to422_mode_c_num_data_valid;
 wire   [5:0] yuv444to422_mode_c_fifo_cap;
 wire    yuv444to422_mode_c_empty_n;
-wire    vip_enable_1_c114_full_n;
-wire   [0:0] vip_enable_1_c114_dout;
-wire   [5:0] vip_enable_1_c114_num_data_valid;
-wire   [5:0] vip_enable_1_c114_fifo_cap;
-wire    vip_enable_1_c114_empty_n;
+wire    vip_enable_1_c116_full_n;
+wire   [0:0] vip_enable_1_c116_dout;
+wire   [5:0] vip_enable_1_c116_num_data_valid;
+wire   [5:0] vip_enable_1_c116_fifo_cap;
+wire    vip_enable_1_c116_empty_n;
 wire    crop_width_1_c_full_n;
 wire   [13:0] crop_width_1_c_dout;
 wire   [5:0] crop_width_1_c_num_data_valid;
@@ -1092,16 +1136,16 @@ wire   [1:0] dscale_v_1_c_dout;
 wire   [5:0] dscale_v_1_c_num_data_valid;
 wire   [5:0] dscale_v_1_c_fifo_cap;
 wire    dscale_v_1_c_empty_n;
-wire    dscale_width_1_c115_full_n;
-wire   [13:0] dscale_width_1_c115_dout;
-wire   [5:0] dscale_width_1_c115_num_data_valid;
-wire   [5:0] dscale_width_1_c115_fifo_cap;
-wire    dscale_width_1_c115_empty_n;
-wire    dscale_height_1_c116_full_n;
-wire   [13:0] dscale_height_1_c116_dout;
-wire   [5:0] dscale_height_1_c116_num_data_valid;
-wire   [5:0] dscale_height_1_c116_fifo_cap;
-wire    dscale_height_1_c116_empty_n;
+wire    dscale_width_1_c117_full_n;
+wire   [13:0] dscale_width_1_c117_dout;
+wire   [5:0] dscale_width_1_c117_num_data_valid;
+wire   [5:0] dscale_width_1_c117_fifo_cap;
+wire    dscale_width_1_c117_empty_n;
+wire    dscale_height_1_c118_full_n;
+wire   [13:0] dscale_height_1_c118_dout;
+wire   [5:0] dscale_height_1_c118_num_data_valid;
+wire   [5:0] dscale_height_1_c118_fifo_cap;
+wire    dscale_height_1_c118_empty_n;
 wire    yuv444to422_mode_1_c_full_n;
 wire   [1:0] yuv444to422_mode_1_c_dout;
 wire   [5:0] yuv444to422_mode_1_c_num_data_valid;
@@ -1112,16 +1156,16 @@ wire   [23:0] strm_top_in_dout;
 wire   [1:0] strm_top_in_num_data_valid;
 wire   [1:0] strm_top_in_fifo_cap;
 wire    strm_top_in_empty_n;
-wire    width_c87_full_n;
-wire   [13:0] width_c87_dout;
-wire   [1:0] width_c87_num_data_valid;
-wire   [1:0] width_c87_fifo_cap;
-wire    width_c87_empty_n;
-wire    height_c101_full_n;
-wire   [13:0] height_c101_dout;
-wire   [1:0] height_c101_num_data_valid;
-wire   [1:0] height_c101_fifo_cap;
-wire    height_c101_empty_n;
+wire    width_c89_full_n;
+wire   [13:0] width_c89_dout;
+wire   [1:0] width_c89_num_data_valid;
+wire   [1:0] width_c89_fifo_cap;
+wire    width_c89_empty_n;
+wire    height_c103_full_n;
+wire   [13:0] height_c103_dout;
+wire   [1:0] height_c103_num_data_valid;
+wire   [1:0] height_c103_fifo_cap;
+wire    height_c103_empty_n;
 wire    strm_dpc_out_full_n;
 wire   [23:0] strm_dpc_out_dout;
 wire   [1:0] strm_dpc_out_num_data_valid;
@@ -1137,11 +1181,61 @@ wire   [23:0] strm_bnr_out_dout;
 wire   [1:0] strm_bnr_out_num_data_valid;
 wire   [1:0] strm_bnr_out_fifo_cap;
 wire    strm_bnr_out_empty_n;
+wire    width_c88_full_n;
+wire   [13:0] width_c88_dout;
+wire   [1:0] width_c88_num_data_valid;
+wire   [1:0] width_c88_fifo_cap;
+wire    width_c88_empty_n;
+wire    height_c102_full_n;
+wire   [13:0] height_c102_dout;
+wire   [1:0] height_c102_num_data_valid;
+wire   [1:0] height_c102_fifo_cap;
+wire    height_c102_empty_n;
+wire    enable_c108_full_n;
+wire   [3:0] enable_c108_dout;
+wire   [1:0] enable_c108_num_data_valid;
+wire   [1:0] enable_c108_fifo_cap;
+wire    enable_c108_empty_n;
+wire    strm_dgain_out_full_n;
+wire   [23:0] strm_dgain_out_dout;
+wire   [1:0] strm_dgain_out_num_data_valid;
+wire   [1:0] strm_dgain_out_fifo_cap;
+wire    strm_dgain_out_empty_n;
+wire    strm_lsc_out_full_n;
+wire   [23:0] strm_lsc_out_dout;
+wire   [1:0] strm_lsc_out_num_data_valid;
+wire   [1:0] strm_lsc_out_fifo_cap;
+wire    strm_lsc_out_empty_n;
 wire    bayer_c_full_n;
 wire   [1:0] bayer_c_dout;
 wire   [2:0] bayer_c_num_data_valid;
 wire   [2:0] bayer_c_fifo_cap;
 wire    bayer_c_empty_n;
+wire    width_c87_full_n;
+wire   [13:0] width_c87_dout;
+wire   [1:0] width_c87_num_data_valid;
+wire   [1:0] width_c87_fifo_cap;
+wire    width_c87_empty_n;
+wire    height_c101_full_n;
+wire   [13:0] height_c101_dout;
+wire   [1:0] height_c101_num_data_valid;
+wire   [1:0] height_c101_fifo_cap;
+wire    height_c101_empty_n;
+wire    enable_c107_full_n;
+wire   [5:0] enable_c107_dout;
+wire   [2:0] enable_c107_num_data_valid;
+wire   [2:0] enable_c107_fifo_cap;
+wire    enable_c107_empty_n;
+wire    strm_lsc_out_copy_full_n;
+wire   [23:0] strm_lsc_out_copy_dout;
+wire   [1:0] strm_lsc_out_copy_num_data_valid;
+wire   [1:0] strm_lsc_out_copy_fifo_cap;
+wire    strm_lsc_out_copy_empty_n;
+wire    strm_stat_ae_in_full_n;
+wire   [23:0] strm_stat_ae_in_dout;
+wire   [1:0] strm_stat_ae_in_num_data_valid;
+wire   [1:0] strm_stat_ae_in_fifo_cap;
+wire    strm_stat_ae_in_empty_n;
 wire    width_c86_full_n;
 wire   [13:0] width_c86_dout;
 wire   [1:0] width_c86_num_data_valid;
@@ -1152,16 +1246,11 @@ wire   [13:0] height_c100_dout;
 wire   [1:0] height_c100_num_data_valid;
 wire   [1:0] height_c100_fifo_cap;
 wire    height_c100_empty_n;
-wire    enable_c106_full_n;
-wire   [4:0] enable_c106_dout;
-wire   [1:0] enable_c106_num_data_valid;
-wire   [1:0] enable_c106_fifo_cap;
-wire    enable_c106_empty_n;
-wire    strm_dgain_out_full_n;
-wire   [23:0] strm_dgain_out_dout;
-wire   [1:0] strm_dgain_out_num_data_valid;
-wire   [1:0] strm_dgain_out_fifo_cap;
-wire    strm_dgain_out_empty_n;
+wire    strm_demosaic_out_full_n;
+wire   [71:0] strm_demosaic_out_dout;
+wire   [1:0] strm_demosaic_out_num_data_valid;
+wire   [1:0] strm_demosaic_out_fifo_cap;
+wire    strm_demosaic_out_empty_n;
 wire    width_c85_full_n;
 wire   [13:0] width_c85_dout;
 wire   [1:0] width_c85_num_data_valid;
@@ -1172,46 +1261,6 @@ wire   [13:0] height_c99_dout;
 wire   [1:0] height_c99_num_data_valid;
 wire   [1:0] height_c99_fifo_cap;
 wire    height_c99_empty_n;
-wire    enable_c105_full_n;
-wire   [4:0] enable_c105_dout;
-wire   [2:0] enable_c105_num_data_valid;
-wire   [2:0] enable_c105_fifo_cap;
-wire    enable_c105_empty_n;
-wire    strm_dgain_out_copy_full_n;
-wire   [23:0] strm_dgain_out_copy_dout;
-wire   [1:0] strm_dgain_out_copy_num_data_valid;
-wire   [1:0] strm_dgain_out_copy_fifo_cap;
-wire    strm_dgain_out_copy_empty_n;
-wire    strm_stat_ae_in_full_n;
-wire   [23:0] strm_stat_ae_in_dout;
-wire   [1:0] strm_stat_ae_in_num_data_valid;
-wire   [1:0] strm_stat_ae_in_fifo_cap;
-wire    strm_stat_ae_in_empty_n;
-wire    width_c84_full_n;
-wire   [13:0] width_c84_dout;
-wire   [1:0] width_c84_num_data_valid;
-wire   [1:0] width_c84_fifo_cap;
-wire    width_c84_empty_n;
-wire    height_c98_full_n;
-wire   [13:0] height_c98_dout;
-wire   [1:0] height_c98_num_data_valid;
-wire   [1:0] height_c98_fifo_cap;
-wire    height_c98_empty_n;
-wire    strm_demosaic_out_full_n;
-wire   [71:0] strm_demosaic_out_dout;
-wire   [1:0] strm_demosaic_out_num_data_valid;
-wire   [1:0] strm_demosaic_out_fifo_cap;
-wire    strm_demosaic_out_empty_n;
-wire    width_c83_full_n;
-wire   [13:0] width_c83_dout;
-wire   [1:0] width_c83_num_data_valid;
-wire   [1:0] width_c83_fifo_cap;
-wire    width_c83_empty_n;
-wire    height_c97_full_n;
-wire   [13:0] height_c97_dout;
-wire   [1:0] height_c97_num_data_valid;
-wire   [1:0] height_c97_fifo_cap;
-wire    height_c97_empty_n;
 wire    strm_demosaic_out_copy_full_n;
 wire   [71:0] strm_demosaic_out_copy_dout;
 wire   [1:0] strm_demosaic_out_copy_num_data_valid;
@@ -1237,6 +1286,41 @@ wire   [71:0] strm_gamma_out_dout;
 wire   [1:0] strm_gamma_out_num_data_valid;
 wire   [1:0] strm_gamma_out_fifo_cap;
 wire    strm_gamma_out_empty_n;
+wire    width_c84_full_n;
+wire   [13:0] width_c84_dout;
+wire   [1:0] width_c84_num_data_valid;
+wire   [1:0] width_c84_fifo_cap;
+wire    width_c84_empty_n;
+wire    height_c98_full_n;
+wire   [13:0] height_c98_dout;
+wire   [1:0] height_c98_num_data_valid;
+wire   [1:0] height_c98_fifo_cap;
+wire    height_c98_empty_n;
+wire    enable_c106_full_n;
+wire   [10:0] enable_c106_dout;
+wire   [2:0] enable_c106_num_data_valid;
+wire   [2:0] enable_c106_fifo_cap;
+wire    enable_c106_empty_n;
+wire    strm_ltm_out_full_n;
+wire   [47:0] strm_ltm_out_dout;
+wire   [1:0] strm_ltm_out_num_data_valid;
+wire   [1:0] strm_ltm_out_fifo_cap;
+wire    strm_ltm_out_empty_n;
+wire    width_c83_full_n;
+wire   [13:0] width_c83_dout;
+wire   [1:0] width_c83_num_data_valid;
+wire   [1:0] width_c83_fifo_cap;
+wire    width_c83_empty_n;
+wire    height_c97_full_n;
+wire   [13:0] height_c97_dout;
+wire   [1:0] height_c97_num_data_valid;
+wire   [1:0] height_c97_fifo_cap;
+wire    height_c97_empty_n;
+wire    strm_csc_out_full_n;
+wire   [47:0] strm_csc_out_dout;
+wire   [1:0] strm_csc_out_num_data_valid;
+wire   [1:0] strm_csc_out_fifo_cap;
+wire    strm_csc_out_empty_n;
 wire    width_c82_full_n;
 wire   [13:0] width_c82_dout;
 wire   [1:0] width_c82_num_data_valid;
@@ -1248,50 +1332,15 @@ wire   [1:0] height_c96_num_data_valid;
 wire   [1:0] height_c96_fifo_cap;
 wire    height_c96_empty_n;
 wire    enable_c104_full_n;
-wire   [9:0] enable_c104_dout;
+wire   [10:0] enable_c104_dout;
 wire   [2:0] enable_c104_num_data_valid;
 wire   [2:0] enable_c104_fifo_cap;
 wire    enable_c104_empty_n;
-wire    strm_ltm_out_full_n;
-wire   [47:0] strm_ltm_out_dout;
-wire   [1:0] strm_ltm_out_num_data_valid;
-wire   [1:0] strm_ltm_out_fifo_cap;
-wire    strm_ltm_out_empty_n;
-wire    width_c81_full_n;
-wire   [13:0] width_c81_dout;
-wire   [1:0] width_c81_num_data_valid;
-wire   [1:0] width_c81_fifo_cap;
-wire    width_c81_empty_n;
-wire    height_c95_full_n;
-wire   [13:0] height_c95_dout;
-wire   [1:0] height_c95_num_data_valid;
-wire   [1:0] height_c95_fifo_cap;
-wire    height_c95_empty_n;
-wire    strm_csc_out_full_n;
-wire   [47:0] strm_csc_out_dout;
-wire   [1:0] strm_csc_out_num_data_valid;
-wire   [1:0] strm_csc_out_fifo_cap;
-wire    strm_csc_out_empty_n;
-wire    width_c80_full_n;
-wire   [13:0] width_c80_dout;
-wire   [1:0] width_c80_num_data_valid;
-wire   [1:0] width_c80_fifo_cap;
-wire    width_c80_empty_n;
-wire    height_c94_full_n;
-wire   [13:0] height_c94_dout;
-wire   [1:0] height_c94_num_data_valid;
-wire   [1:0] height_c94_fifo_cap;
-wire    height_c94_empty_n;
-wire    enable_c102_full_n;
-wire   [9:0] enable_c102_dout;
-wire   [2:0] enable_c102_num_data_valid;
-wire   [2:0] enable_c102_fifo_cap;
-wire    enable_c102_empty_n;
-wire    enable_c103_full_n;
-wire   [9:0] enable_c103_dout;
-wire   [2:0] enable_c103_num_data_valid;
-wire   [2:0] enable_c103_fifo_cap;
-wire    enable_c103_empty_n;
+wire    enable_c105_full_n;
+wire   [10:0] enable_c105_dout;
+wire   [2:0] enable_c105_num_data_valid;
+wire   [2:0] enable_c105_fifo_cap;
+wire    enable_c105_empty_n;
 wire    strm_csc_out_y_full_n;
 wire   [15:0] strm_csc_out_y_dout;
 wire   [1:0] strm_csc_out_y_num_data_valid;
@@ -1307,43 +1356,43 @@ wire   [15:0] strm_csc_out_v_dout;
 wire   [1:0] strm_csc_out_v_num_data_valid;
 wire   [1:0] strm_csc_out_v_fifo_cap;
 wire    strm_csc_out_v_empty_n;
-wire    width_c78_full_n;
-wire   [13:0] width_c78_dout;
-wire   [1:0] width_c78_num_data_valid;
-wire   [1:0] width_c78_fifo_cap;
-wire    width_c78_empty_n;
-wire    width_c79_full_n;
-wire   [13:0] width_c79_dout;
-wire   [1:0] width_c79_num_data_valid;
-wire   [1:0] width_c79_fifo_cap;
-wire    width_c79_empty_n;
-wire    height_c92_full_n;
-wire   [13:0] height_c92_dout;
-wire   [1:0] height_c92_num_data_valid;
-wire   [1:0] height_c92_fifo_cap;
-wire    height_c92_empty_n;
-wire    height_c93_full_n;
-wire   [13:0] height_c93_dout;
-wire   [1:0] height_c93_num_data_valid;
-wire   [1:0] height_c93_fifo_cap;
-wire    height_c93_empty_n;
+wire    width_c80_full_n;
+wire   [13:0] width_c80_dout;
+wire   [1:0] width_c80_num_data_valid;
+wire   [1:0] width_c80_fifo_cap;
+wire    width_c80_empty_n;
+wire    width_c81_full_n;
+wire   [13:0] width_c81_dout;
+wire   [1:0] width_c81_num_data_valid;
+wire   [1:0] width_c81_fifo_cap;
+wire    width_c81_empty_n;
+wire    height_c94_full_n;
+wire   [13:0] height_c94_dout;
+wire   [1:0] height_c94_num_data_valid;
+wire   [1:0] height_c94_fifo_cap;
+wire    height_c94_empty_n;
+wire    height_c95_full_n;
+wire   [13:0] height_c95_dout;
+wire   [1:0] height_c95_num_data_valid;
+wire   [1:0] height_c95_fifo_cap;
+wire    height_c95_empty_n;
 wire    strm_ynr_out_y_full_n;
 wire   [15:0] strm_ynr_out_y_dout;
 wire   [1:0] strm_ynr_out_y_num_data_valid;
 wire   [1:0] strm_ynr_out_y_fifo_cap;
 wire    strm_ynr_out_y_empty_n;
-wire    width_c77_full_n;
-wire   [13:0] width_c77_dout;
-wire   [1:0] width_c77_num_data_valid;
-wire   [1:0] width_c77_fifo_cap;
-wire    width_c77_empty_n;
-wire    height_c91_full_n;
-wire   [13:0] height_c91_dout;
-wire   [1:0] height_c91_num_data_valid;
-wire   [1:0] height_c91_fifo_cap;
-wire    height_c91_empty_n;
+wire    width_c79_full_n;
+wire   [13:0] width_c79_dout;
+wire   [1:0] width_c79_num_data_valid;
+wire   [1:0] width_c79_fifo_cap;
+wire    width_c79_empty_n;
+wire    height_c93_full_n;
+wire   [13:0] height_c93_dout;
+wire   [1:0] height_c93_num_data_valid;
+wire   [1:0] height_c93_fifo_cap;
+wire    height_c93_empty_n;
 wire    enable_c_full_n;
-wire   [10:0] enable_c_dout;
+wire   [11:0] enable_c_dout;
 wire   [2:0] enable_c_num_data_valid;
 wire   [2:0] enable_c_fifo_cap;
 wire    enable_c_empty_n;
@@ -1362,31 +1411,31 @@ wire   [47:0] strm_yuv_merge_out_dout;
 wire   [1:0] strm_yuv_merge_out_num_data_valid;
 wire   [1:0] strm_yuv_merge_out_fifo_cap;
 wire    strm_yuv_merge_out_empty_n;
-wire    width_c76_full_n;
-wire   [13:0] width_c76_dout;
-wire   [1:0] width_c76_num_data_valid;
-wire   [1:0] width_c76_fifo_cap;
-wire    width_c76_empty_n;
-wire    height_c90_full_n;
-wire   [13:0] height_c90_dout;
-wire   [1:0] height_c90_num_data_valid;
-wire   [1:0] height_c90_fifo_cap;
-wire    height_c90_empty_n;
+wire    width_c78_full_n;
+wire   [13:0] width_c78_dout;
+wire   [1:0] width_c78_num_data_valid;
+wire   [1:0] width_c78_fifo_cap;
+wire    width_c78_empty_n;
+wire    height_c92_full_n;
+wire   [13:0] height_c92_dout;
+wire   [1:0] height_c92_num_data_valid;
+wire   [1:0] height_c92_fifo_cap;
+wire    height_c92_empty_n;
 wire    strm_isp_out_full_n;
 wire   [47:0] strm_isp_out_dout;
 wire   [1:0] strm_isp_out_num_data_valid;
 wire   [1:0] strm_isp_out_fifo_cap;
 wire    strm_isp_out_empty_n;
-wire    width_c75_full_n;
-wire   [13:0] width_c75_dout;
-wire   [1:0] width_c75_num_data_valid;
-wire   [1:0] width_c75_fifo_cap;
-wire    width_c75_empty_n;
-wire    height_c89_full_n;
-wire   [13:0] height_c89_dout;
-wire   [1:0] height_c89_num_data_valid;
-wire   [1:0] height_c89_fifo_cap;
-wire    height_c89_empty_n;
+wire    width_c77_full_n;
+wire   [13:0] width_c77_dout;
+wire   [1:0] width_c77_num_data_valid;
+wire   [1:0] width_c77_fifo_cap;
+wire    width_c77_empty_n;
+wire    height_c91_full_n;
+wire   [13:0] height_c91_dout;
+wire   [1:0] height_c91_num_data_valid;
+wire   [1:0] height_c91_fifo_cap;
+wire    height_c91_empty_n;
 wire    strm_vip_in_full_n;
 wire   [47:0] strm_vip_in_dout;
 wire   [1:0] strm_vip_in_num_data_valid;
@@ -1402,21 +1451,21 @@ wire   [13:0] width_c_dout;
 wire   [1:0] width_c_num_data_valid;
 wire   [1:0] width_c_fifo_cap;
 wire    width_c_empty_n;
-wire    width_c74_full_n;
-wire   [13:0] width_c74_dout;
-wire   [1:0] width_c74_num_data_valid;
-wire   [1:0] width_c74_fifo_cap;
-wire    width_c74_empty_n;
+wire    width_c76_full_n;
+wire   [13:0] width_c76_dout;
+wire   [1:0] width_c76_num_data_valid;
+wire   [1:0] width_c76_fifo_cap;
+wire    width_c76_empty_n;
 wire    height_c_full_n;
 wire   [13:0] height_c_dout;
 wire   [1:0] height_c_num_data_valid;
 wire   [1:0] height_c_fifo_cap;
 wire    height_c_empty_n;
-wire    height_c88_full_n;
-wire   [13:0] height_c88_dout;
-wire   [1:0] height_c88_num_data_valid;
-wire   [1:0] height_c88_fifo_cap;
-wire    height_c88_empty_n;
+wire    height_c90_full_n;
+wire   [13:0] height_c90_dout;
+wire   [1:0] height_c90_num_data_valid;
+wire   [1:0] height_c90_fifo_cap;
+wire    height_c90_empty_n;
 wire    strm_yuv2rgb_out_full_n;
 wire   [47:0] strm_yuv2rgb_out_dout;
 wire   [1:0] strm_yuv2rgb_out_num_data_valid;
@@ -1427,11 +1476,11 @@ wire   [47:0] strm_crop_out_dout;
 wire   [1:0] strm_crop_out_num_data_valid;
 wire   [1:0] strm_crop_out_fifo_cap;
 wire    strm_crop_out_empty_n;
-wire    vip_enable_c109_full_n;
-wire   [3:0] vip_enable_c109_dout;
-wire   [1:0] vip_enable_c109_num_data_valid;
-wire   [1:0] vip_enable_c109_fifo_cap;
-wire    vip_enable_c109_empty_n;
+wire    vip_enable_c111_full_n;
+wire   [3:0] vip_enable_c111_dout;
+wire   [1:0] vip_enable_c111_num_data_valid;
+wire   [1:0] vip_enable_c111_fifo_cap;
+wire    vip_enable_c111_empty_n;
 wire    strm_dscale_out_full_n;
 wire   [47:0] strm_dscale_out_dout;
 wire   [1:0] strm_dscale_out_num_data_valid;
@@ -1467,11 +1516,11 @@ wire   [47:0] strm_crop_out_1_dout;
 wire   [1:0] strm_crop_out_1_num_data_valid;
 wire   [1:0] strm_crop_out_1_fifo_cap;
 wire    strm_crop_out_1_empty_n;
-wire    vip_enable_1_c113_full_n;
-wire   [3:0] vip_enable_1_c113_dout;
-wire   [1:0] vip_enable_1_c113_num_data_valid;
-wire   [1:0] vip_enable_1_c113_fifo_cap;
-wire    vip_enable_1_c113_empty_n;
+wire    vip_enable_1_c115_full_n;
+wire   [3:0] vip_enable_1_c115_dout;
+wire   [1:0] vip_enable_1_c115_num_data_valid;
+wire   [1:0] vip_enable_1_c115_fifo_cap;
+wire    vip_enable_1_c115_empty_n;
 wire    strm_dscale_out_1_full_n;
 wire   [47:0] strm_dscale_out_1_dout;
 wire   [1:0] strm_dscale_out_1_num_data_valid;
@@ -1507,6 +1556,8 @@ reg    ap_sync_reg_top_blc_i_U0_ap_ready;
 wire    ap_sync_top_blc_i_U0_ap_ready;
 reg    ap_sync_reg_top_bnr_i_U0_ap_ready;
 wire    ap_sync_top_bnr_i_U0_ap_ready;
+reg    ap_sync_reg_top_lsc_i_U0_ap_ready;
+wire    ap_sync_top_lsc_i_U0_ap_ready;
 reg    ap_sync_reg_top_stat_ae_i_U0_ap_ready;
 wire    ap_sync_top_stat_ae_i_U0_ap_ready;
 reg    ap_sync_reg_top_stat_awb_i_U0_ap_ready;
@@ -1567,14 +1618,14 @@ wire   [0:0] start_for_top_yuv444to422_i_5_U0_din;
 wire    start_for_top_yuv444to422_i_5_U0_full_n;
 wire   [0:0] start_for_top_yuv444to422_i_5_U0_dout;
 wire    start_for_top_yuv444to422_i_5_U0_empty_n;
-wire   [0:0] start_for_top_demosaic_i_U0_din;
-wire    start_for_top_demosaic_i_U0_full_n;
-wire   [0:0] start_for_top_demosaic_i_U0_dout;
-wire    start_for_top_demosaic_i_U0_empty_n;
 wire   [0:0] start_for_top_strm_copy2_12_1_4096_4096_U0_din;
 wire    start_for_top_strm_copy2_12_1_4096_4096_U0_full_n;
 wire   [0:0] start_for_top_strm_copy2_12_1_4096_4096_U0_dout;
 wire    start_for_top_strm_copy2_12_1_4096_4096_U0_empty_n;
+wire   [0:0] start_for_top_demosaic_i_U0_din;
+wire    start_for_top_demosaic_i_U0_full_n;
+wire   [0:0] start_for_top_demosaic_i_U0_dout;
+wire    start_for_top_demosaic_i_U0_empty_n;
 wire   [0:0] start_for_top_strm_copy2_36_1_4096_4096_U0_din;
 wire    start_for_top_strm_copy2_36_1_4096_4096_U0_full_n;
 wire   [0:0] start_for_top_strm_copy2_36_1_4096_4096_U0_dout;
@@ -1615,6 +1666,7 @@ initial begin
 #0 ap_sync_reg_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready = 1'b0;
 #0 ap_sync_reg_top_blc_i_U0_ap_ready = 1'b0;
 #0 ap_sync_reg_top_bnr_i_U0_ap_ready = 1'b0;
+#0 ap_sync_reg_top_lsc_i_U0_ap_ready = 1'b0;
 #0 ap_sync_reg_top_stat_ae_i_U0_ap_ready = 1'b0;
 #0 ap_sync_reg_top_stat_awb_i_U0_ap_ready = 1'b0;
 #0 ap_sync_reg_top_wb_i_U0_ap_ready = 1'b0;
@@ -1637,17 +1689,17 @@ cisp_lite_entry_proc entry_proc_U0(
     .start_out(entry_proc_U0_start_out),
     .start_write(entry_proc_U0_start_write),
     .bayer(bayer),
-    .bayer_c73_din(entry_proc_U0_bayer_c73_din),
-    .bayer_c73_num_data_valid(bayer_c73_num_data_valid),
-    .bayer_c73_fifo_cap(bayer_c73_fifo_cap),
-    .bayer_c73_full_n(bayer_c73_full_n),
-    .bayer_c73_write(entry_proc_U0_bayer_c73_write),
+    .bayer_c75_din(entry_proc_U0_bayer_c75_din),
+    .bayer_c75_num_data_valid(bayer_c75_num_data_valid),
+    .bayer_c75_fifo_cap(bayer_c75_fifo_cap),
+    .bayer_c75_full_n(bayer_c75_full_n),
+    .bayer_c75_write(entry_proc_U0_bayer_c75_write),
     .enable(entry_proc_U0_enable),
-    .enable_c107_din(entry_proc_U0_enable_c107_din),
-    .enable_c107_num_data_valid(enable_c107_num_data_valid),
-    .enable_c107_fifo_cap(enable_c107_fifo_cap),
-    .enable_c107_full_n(enable_c107_full_n),
-    .enable_c107_write(entry_proc_U0_enable_c107_write),
+    .enable_c109_din(entry_proc_U0_enable_c109_din),
+    .enable_c109_num_data_valid(enable_c109_num_data_valid),
+    .enable_c109_fifo_cap(enable_c109_fifo_cap),
+    .enable_c109_full_n(enable_c109_full_n),
+    .enable_c109_write(entry_proc_U0_enable_c109_write),
     .dpc_threshold(dpc_threshold),
     .dpc_threshold_c_din(entry_proc_U0_dpc_threshold_c_din),
     .dpc_threshold_c_num_data_valid(dpc_threshold_c_num_data_valid),
@@ -1666,11 +1718,11 @@ cisp_lite_entry_proc entry_proc_U0(
     .ynr_cnr_level_c_fifo_cap(ynr_cnr_level_c_fifo_cap),
     .ynr_cnr_level_c_full_n(ynr_cnr_level_c_full_n),
     .ynr_cnr_level_c_write(entry_proc_U0_ynr_cnr_level_c_write),
-    .ynr_cnr_level_c108_din(entry_proc_U0_ynr_cnr_level_c108_din),
-    .ynr_cnr_level_c108_num_data_valid(ynr_cnr_level_c108_num_data_valid),
-    .ynr_cnr_level_c108_fifo_cap(ynr_cnr_level_c108_fifo_cap),
-    .ynr_cnr_level_c108_full_n(ynr_cnr_level_c108_full_n),
-    .ynr_cnr_level_c108_write(entry_proc_U0_ynr_cnr_level_c108_write),
+    .ynr_cnr_level_c110_din(entry_proc_U0_ynr_cnr_level_c110_din),
+    .ynr_cnr_level_c110_num_data_valid(ynr_cnr_level_c110_num_data_valid),
+    .ynr_cnr_level_c110_fifo_cap(ynr_cnr_level_c110_fifo_cap),
+    .ynr_cnr_level_c110_full_n(ynr_cnr_level_c110_full_n),
+    .ynr_cnr_level_c110_write(entry_proc_U0_ynr_cnr_level_c110_write),
     .ee_strength(ee_strength),
     .ee_strength_c_din(entry_proc_U0_ee_strength_c_din),
     .ee_strength_c_num_data_valid(ee_strength_c_num_data_valid),
@@ -1678,11 +1730,11 @@ cisp_lite_entry_proc entry_proc_U0(
     .ee_strength_c_full_n(ee_strength_c_full_n),
     .ee_strength_c_write(entry_proc_U0_ee_strength_c_write),
     .vip_enable(entry_proc_U0_vip_enable),
-    .vip_enable_c110_din(entry_proc_U0_vip_enable_c110_din),
-    .vip_enable_c110_num_data_valid(vip_enable_c110_num_data_valid),
-    .vip_enable_c110_fifo_cap(vip_enable_c110_fifo_cap),
-    .vip_enable_c110_full_n(vip_enable_c110_full_n),
-    .vip_enable_c110_write(entry_proc_U0_vip_enable_c110_write),
+    .vip_enable_c112_din(entry_proc_U0_vip_enable_c112_din),
+    .vip_enable_c112_num_data_valid(vip_enable_c112_num_data_valid),
+    .vip_enable_c112_fifo_cap(vip_enable_c112_fifo_cap),
+    .vip_enable_c112_full_n(vip_enable_c112_full_n),
+    .vip_enable_c112_write(entry_proc_U0_vip_enable_c112_write),
     .crop_width(crop_width),
     .crop_width_c_din(entry_proc_U0_crop_width_c_din),
     .crop_width_c_num_data_valid(crop_width_c_num_data_valid),
@@ -1708,17 +1760,17 @@ cisp_lite_entry_proc entry_proc_U0(
     .dscale_v_c_full_n(dscale_v_c_full_n),
     .dscale_v_c_write(entry_proc_U0_dscale_v_c_write),
     .dscale_width(dscale_width),
-    .dscale_width_c111_din(entry_proc_U0_dscale_width_c111_din),
-    .dscale_width_c111_num_data_valid(dscale_width_c111_num_data_valid),
-    .dscale_width_c111_fifo_cap(dscale_width_c111_fifo_cap),
-    .dscale_width_c111_full_n(dscale_width_c111_full_n),
-    .dscale_width_c111_write(entry_proc_U0_dscale_width_c111_write),
+    .dscale_width_c113_din(entry_proc_U0_dscale_width_c113_din),
+    .dscale_width_c113_num_data_valid(dscale_width_c113_num_data_valid),
+    .dscale_width_c113_fifo_cap(dscale_width_c113_fifo_cap),
+    .dscale_width_c113_full_n(dscale_width_c113_full_n),
+    .dscale_width_c113_write(entry_proc_U0_dscale_width_c113_write),
     .dscale_height(dscale_height),
-    .dscale_height_c112_din(entry_proc_U0_dscale_height_c112_din),
-    .dscale_height_c112_num_data_valid(dscale_height_c112_num_data_valid),
-    .dscale_height_c112_fifo_cap(dscale_height_c112_fifo_cap),
-    .dscale_height_c112_full_n(dscale_height_c112_full_n),
-    .dscale_height_c112_write(entry_proc_U0_dscale_height_c112_write),
+    .dscale_height_c114_din(entry_proc_U0_dscale_height_c114_din),
+    .dscale_height_c114_num_data_valid(dscale_height_c114_num_data_valid),
+    .dscale_height_c114_fifo_cap(dscale_height_c114_fifo_cap),
+    .dscale_height_c114_full_n(dscale_height_c114_full_n),
+    .dscale_height_c114_write(entry_proc_U0_dscale_height_c114_write),
     .yuv444to422_mode(yuv444to422_mode),
     .yuv444to422_mode_c_din(entry_proc_U0_yuv444to422_mode_c_din),
     .yuv444to422_mode_c_num_data_valid(yuv444to422_mode_c_num_data_valid),
@@ -1726,11 +1778,11 @@ cisp_lite_entry_proc entry_proc_U0(
     .yuv444to422_mode_c_full_n(yuv444to422_mode_c_full_n),
     .yuv444to422_mode_c_write(entry_proc_U0_yuv444to422_mode_c_write),
     .vip_enable_1(entry_proc_U0_vip_enable_1),
-    .vip_enable_1_c114_din(entry_proc_U0_vip_enable_1_c114_din),
-    .vip_enable_1_c114_num_data_valid(vip_enable_1_c114_num_data_valid),
-    .vip_enable_1_c114_fifo_cap(vip_enable_1_c114_fifo_cap),
-    .vip_enable_1_c114_full_n(vip_enable_1_c114_full_n),
-    .vip_enable_1_c114_write(entry_proc_U0_vip_enable_1_c114_write),
+    .vip_enable_1_c116_din(entry_proc_U0_vip_enable_1_c116_din),
+    .vip_enable_1_c116_num_data_valid(vip_enable_1_c116_num_data_valid),
+    .vip_enable_1_c116_fifo_cap(vip_enable_1_c116_fifo_cap),
+    .vip_enable_1_c116_full_n(vip_enable_1_c116_full_n),
+    .vip_enable_1_c116_write(entry_proc_U0_vip_enable_1_c116_write),
     .crop_width_1(crop_width_1),
     .crop_width_1_c_din(entry_proc_U0_crop_width_1_c_din),
     .crop_width_1_c_num_data_valid(crop_width_1_c_num_data_valid),
@@ -1756,17 +1808,17 @@ cisp_lite_entry_proc entry_proc_U0(
     .dscale_v_1_c_full_n(dscale_v_1_c_full_n),
     .dscale_v_1_c_write(entry_proc_U0_dscale_v_1_c_write),
     .dscale_width_1(dscale_width_1),
-    .dscale_width_1_c115_din(entry_proc_U0_dscale_width_1_c115_din),
-    .dscale_width_1_c115_num_data_valid(dscale_width_1_c115_num_data_valid),
-    .dscale_width_1_c115_fifo_cap(dscale_width_1_c115_fifo_cap),
-    .dscale_width_1_c115_full_n(dscale_width_1_c115_full_n),
-    .dscale_width_1_c115_write(entry_proc_U0_dscale_width_1_c115_write),
+    .dscale_width_1_c117_din(entry_proc_U0_dscale_width_1_c117_din),
+    .dscale_width_1_c117_num_data_valid(dscale_width_1_c117_num_data_valid),
+    .dscale_width_1_c117_fifo_cap(dscale_width_1_c117_fifo_cap),
+    .dscale_width_1_c117_full_n(dscale_width_1_c117_full_n),
+    .dscale_width_1_c117_write(entry_proc_U0_dscale_width_1_c117_write),
     .dscale_height_1(dscale_height_1),
-    .dscale_height_1_c116_din(entry_proc_U0_dscale_height_1_c116_din),
-    .dscale_height_1_c116_num_data_valid(dscale_height_1_c116_num_data_valid),
-    .dscale_height_1_c116_fifo_cap(dscale_height_1_c116_fifo_cap),
-    .dscale_height_1_c116_full_n(dscale_height_1_c116_full_n),
-    .dscale_height_1_c116_write(entry_proc_U0_dscale_height_1_c116_write),
+    .dscale_height_1_c118_din(entry_proc_U0_dscale_height_1_c118_din),
+    .dscale_height_1_c118_num_data_valid(dscale_height_1_c118_num_data_valid),
+    .dscale_height_1_c118_fifo_cap(dscale_height_1_c118_fifo_cap),
+    .dscale_height_1_c118_full_n(dscale_height_1_c118_full_n),
+    .dscale_height_1_c118_write(entry_proc_U0_dscale_height_1_c118_write),
     .yuv444to422_mode_1(yuv444to422_mode_1),
     .yuv444to422_mode_1_c_din(entry_proc_U0_yuv444to422_mode_1_c_din),
     .yuv444to422_mode_1_c_num_data_valid(yuv444to422_mode_1_c_num_data_valid),
@@ -1792,23 +1844,23 @@ cisp_lite_top_axis_video_to_stream_12_1_4096_4096_s top_axis_video_to_stream_12_
     .s_axis_video_TLAST(s_axis_video_TLAST),
     .s_axis_video_TID(s_axis_video_TID),
     .s_axis_video_TDEST(s_axis_video_TDEST),
-    .strm_top_in28_din(top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in28_din),
-    .strm_top_in28_num_data_valid(strm_top_in_num_data_valid),
-    .strm_top_in28_fifo_cap(strm_top_in_fifo_cap),
-    .strm_top_in28_full_n(strm_top_in_full_n),
-    .strm_top_in28_write(top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in28_write),
+    .strm_top_in29_din(top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in29_din),
+    .strm_top_in29_num_data_valid(strm_top_in_num_data_valid),
+    .strm_top_in29_fifo_cap(strm_top_in_fifo_cap),
+    .strm_top_in29_full_n(strm_top_in_full_n),
+    .strm_top_in29_write(top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in29_write),
     .width(width),
     .height(height),
-    .width_c87_din(top_axis_video_to_stream_12_1_4096_4096_U0_width_c87_din),
-    .width_c87_num_data_valid(width_c87_num_data_valid),
-    .width_c87_fifo_cap(width_c87_fifo_cap),
-    .width_c87_full_n(width_c87_full_n),
-    .width_c87_write(top_axis_video_to_stream_12_1_4096_4096_U0_width_c87_write),
-    .height_c101_din(top_axis_video_to_stream_12_1_4096_4096_U0_height_c101_din),
-    .height_c101_num_data_valid(height_c101_num_data_valid),
-    .height_c101_fifo_cap(height_c101_fifo_cap),
-    .height_c101_full_n(height_c101_full_n),
-    .height_c101_write(top_axis_video_to_stream_12_1_4096_4096_U0_height_c101_write)
+    .width_c89_din(top_axis_video_to_stream_12_1_4096_4096_U0_width_c89_din),
+    .width_c89_num_data_valid(width_c89_num_data_valid),
+    .width_c89_fifo_cap(width_c89_fifo_cap),
+    .width_c89_full_n(width_c89_full_n),
+    .width_c89_write(top_axis_video_to_stream_12_1_4096_4096_U0_width_c89_write),
+    .height_c103_din(top_axis_video_to_stream_12_1_4096_4096_U0_height_c103_din),
+    .height_c103_num_data_valid(height_c103_num_data_valid),
+    .height_c103_fifo_cap(height_c103_fifo_cap),
+    .height_c103_full_n(height_c103_full_n),
+    .height_c103_write(top_axis_video_to_stream_12_1_4096_4096_U0_height_c103_write)
 );
 
 cisp_lite_top_dpc_i top_dpc_i_U0(
@@ -1819,10 +1871,10 @@ cisp_lite_top_dpc_i top_dpc_i_U0(
     .ap_continue(top_dpc_i_U0_ap_continue),
     .ap_idle(top_dpc_i_U0_ap_idle),
     .ap_ready(top_dpc_i_U0_ap_ready),
-    .enable_dout(enable_c107_dout),
-    .enable_num_data_valid(enable_c107_num_data_valid),
-    .enable_fifo_cap(enable_c107_fifo_cap),
-    .enable_empty_n(enable_c107_empty_n),
+    .enable_dout(enable_c109_dout),
+    .enable_num_data_valid(enable_c109_num_data_valid),
+    .enable_fifo_cap(enable_c109_fifo_cap),
+    .enable_empty_n(enable_c109_empty_n),
     .enable_read(top_dpc_i_U0_enable_read),
     .strm_top_in_dout(strm_top_in_dout),
     .strm_top_in_num_data_valid(strm_top_in_num_data_valid),
@@ -1834,20 +1886,20 @@ cisp_lite_top_dpc_i top_dpc_i_U0(
     .strm_dpc_out_fifo_cap(strm_dpc_out_fifo_cap),
     .strm_dpc_out_full_n(strm_dpc_out_full_n),
     .strm_dpc_out_write(top_dpc_i_U0_strm_dpc_out_write),
-    .bayer_dout(bayer_c73_dout),
-    .bayer_num_data_valid(bayer_c73_num_data_valid),
-    .bayer_fifo_cap(bayer_c73_fifo_cap),
-    .bayer_empty_n(bayer_c73_empty_n),
+    .bayer_dout(bayer_c75_dout),
+    .bayer_num_data_valid(bayer_c75_num_data_valid),
+    .bayer_fifo_cap(bayer_c75_fifo_cap),
+    .bayer_empty_n(bayer_c75_empty_n),
     .bayer_read(top_dpc_i_U0_bayer_read),
-    .width_dout(width_c87_dout),
-    .width_num_data_valid(width_c87_num_data_valid),
-    .width_fifo_cap(width_c87_fifo_cap),
-    .width_empty_n(width_c87_empty_n),
+    .width_dout(width_c89_dout),
+    .width_num_data_valid(width_c89_num_data_valid),
+    .width_fifo_cap(width_c89_fifo_cap),
+    .width_empty_n(width_c89_empty_n),
     .width_read(top_dpc_i_U0_width_read),
-    .height_dout(height_c101_dout),
-    .height_num_data_valid(height_c101_num_data_valid),
-    .height_fifo_cap(height_c101_fifo_cap),
-    .height_empty_n(height_c101_empty_n),
+    .height_dout(height_c103_dout),
+    .height_num_data_valid(height_c103_num_data_valid),
+    .height_fifo_cap(height_c103_fifo_cap),
+    .height_empty_n(height_c103_empty_n),
     .height_read(top_dpc_i_U0_height_read),
     .dpc_threshold_dout(dpc_threshold_c_dout),
     .dpc_threshold_num_data_valid(dpc_threshold_c_num_data_valid),
@@ -1890,13 +1942,10 @@ cisp_lite_top_bnr_i top_bnr_i_U0(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
     .ap_start(top_bnr_i_U0_ap_start),
-    .start_full_n(start_for_top_demosaic_i_U0_full_n),
     .ap_done(top_bnr_i_U0_ap_done),
     .ap_continue(top_bnr_i_U0_ap_continue),
     .ap_idle(top_bnr_i_U0_ap_idle),
     .ap_ready(top_bnr_i_U0_ap_ready),
-    .start_out(top_bnr_i_U0_start_out),
-    .start_write(top_bnr_i_U0_start_write),
     .enable(top_bnr_i_U0_enable),
     .strm_blc_out_dout(strm_blc_out_dout),
     .strm_blc_out_num_data_valid(strm_blc_out_num_data_valid),
@@ -1923,43 +1972,35 @@ cisp_lite_top_bnr_i top_bnr_i_U0(
     .bnr_color_curve_y_address0(top_bnr_i_U0_bnr_color_curve_y_address0),
     .bnr_color_curve_y_ce0(top_bnr_i_U0_bnr_color_curve_y_ce0),
     .bnr_color_curve_y_q0(bnr_color_curve_y_q0),
-    .bayer_c_din(top_bnr_i_U0_bayer_c_din),
-    .bayer_c_num_data_valid(bayer_c_num_data_valid),
-    .bayer_c_fifo_cap(bayer_c_fifo_cap),
-    .bayer_c_full_n(bayer_c_full_n),
-    .bayer_c_write(top_bnr_i_U0_bayer_c_write),
-    .width_c86_din(top_bnr_i_U0_width_c86_din),
-    .width_c86_num_data_valid(width_c86_num_data_valid),
-    .width_c86_fifo_cap(width_c86_fifo_cap),
-    .width_c86_full_n(width_c86_full_n),
-    .width_c86_write(top_bnr_i_U0_width_c86_write),
-    .height_c100_din(top_bnr_i_U0_height_c100_din),
-    .height_c100_num_data_valid(height_c100_num_data_valid),
-    .height_c100_fifo_cap(height_c100_fifo_cap),
-    .height_c100_full_n(height_c100_full_n),
-    .height_c100_write(top_bnr_i_U0_height_c100_write),
-    .enable_c106_din(top_bnr_i_U0_enable_c106_din),
-    .enable_c106_num_data_valid(enable_c106_num_data_valid),
-    .enable_c106_fifo_cap(enable_c106_fifo_cap),
-    .enable_c106_full_n(enable_c106_full_n),
-    .enable_c106_write(top_bnr_i_U0_enable_c106_write)
+    .width_c88_din(top_bnr_i_U0_width_c88_din),
+    .width_c88_num_data_valid(width_c88_num_data_valid),
+    .width_c88_fifo_cap(width_c88_fifo_cap),
+    .width_c88_full_n(width_c88_full_n),
+    .width_c88_write(top_bnr_i_U0_width_c88_write),
+    .height_c102_din(top_bnr_i_U0_height_c102_din),
+    .height_c102_num_data_valid(height_c102_num_data_valid),
+    .height_c102_fifo_cap(height_c102_fifo_cap),
+    .height_c102_full_n(height_c102_full_n),
+    .height_c102_write(top_bnr_i_U0_height_c102_write),
+    .enable_c108_din(top_bnr_i_U0_enable_c108_din),
+    .enable_c108_num_data_valid(enable_c108_num_data_valid),
+    .enable_c108_fifo_cap(enable_c108_fifo_cap),
+    .enable_c108_full_n(enable_c108_full_n),
+    .enable_c108_write(top_bnr_i_U0_enable_c108_write)
 );
 
 cisp_lite_top_dgain_i top_dgain_i_U0(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
     .ap_start(top_dgain_i_U0_ap_start),
-    .start_full_n(start_for_top_strm_copy2_12_1_4096_4096_U0_full_n),
     .ap_done(top_dgain_i_U0_ap_done),
     .ap_continue(top_dgain_i_U0_ap_continue),
     .ap_idle(top_dgain_i_U0_ap_idle),
     .ap_ready(top_dgain_i_U0_ap_ready),
-    .start_out(top_dgain_i_U0_start_out),
-    .start_write(top_dgain_i_U0_start_write),
-    .enable_dout(enable_c106_dout),
-    .enable_num_data_valid(enable_c106_num_data_valid),
-    .enable_fifo_cap(enable_c106_fifo_cap),
-    .enable_empty_n(enable_c106_empty_n),
+    .enable_dout(enable_c108_dout),
+    .enable_num_data_valid(enable_c108_num_data_valid),
+    .enable_fifo_cap(enable_c108_fifo_cap),
+    .enable_empty_n(enable_c108_empty_n),
     .enable_read(top_dgain_i_U0_enable_read),
     .strm_bnr_out_dout(strm_bnr_out_dout),
     .strm_bnr_out_num_data_valid(strm_bnr_out_num_data_valid),
@@ -1971,36 +2012,77 @@ cisp_lite_top_dgain_i top_dgain_i_U0(
     .strm_dgain_out_fifo_cap(strm_dgain_out_fifo_cap),
     .strm_dgain_out_full_n(strm_dgain_out_full_n),
     .strm_dgain_out_write(top_dgain_i_U0_strm_dgain_out_write),
-    .width_dout(width_c86_dout),
-    .width_num_data_valid(width_c86_num_data_valid),
-    .width_fifo_cap(width_c86_fifo_cap),
-    .width_empty_n(width_c86_empty_n),
+    .width_dout(width_c88_dout),
+    .width_num_data_valid(width_c88_num_data_valid),
+    .width_fifo_cap(width_c88_fifo_cap),
+    .width_empty_n(width_c88_empty_n),
     .width_read(top_dgain_i_U0_width_read),
-    .height_dout(height_c100_dout),
-    .height_num_data_valid(height_c100_num_data_valid),
-    .height_fifo_cap(height_c100_fifo_cap),
-    .height_empty_n(height_c100_empty_n),
+    .height_dout(height_c102_dout),
+    .height_num_data_valid(height_c102_num_data_valid),
+    .height_fifo_cap(height_c102_fifo_cap),
+    .height_empty_n(height_c102_empty_n),
     .height_read(top_dgain_i_U0_height_read),
     .dgain_gain_dout(dgain_gain_c_dout),
     .dgain_gain_num_data_valid(dgain_gain_c_num_data_valid),
     .dgain_gain_fifo_cap(dgain_gain_c_fifo_cap),
     .dgain_gain_empty_n(dgain_gain_c_empty_n),
-    .dgain_gain_read(top_dgain_i_U0_dgain_gain_read),
-    .width_c85_din(top_dgain_i_U0_width_c85_din),
-    .width_c85_num_data_valid(width_c85_num_data_valid),
-    .width_c85_fifo_cap(width_c85_fifo_cap),
-    .width_c85_full_n(width_c85_full_n),
-    .width_c85_write(top_dgain_i_U0_width_c85_write),
-    .height_c99_din(top_dgain_i_U0_height_c99_din),
-    .height_c99_num_data_valid(height_c99_num_data_valid),
-    .height_c99_fifo_cap(height_c99_fifo_cap),
-    .height_c99_full_n(height_c99_full_n),
-    .height_c99_write(top_dgain_i_U0_height_c99_write),
-    .enable_c105_din(top_dgain_i_U0_enable_c105_din),
-    .enable_c105_num_data_valid(enable_c105_num_data_valid),
-    .enable_c105_fifo_cap(enable_c105_fifo_cap),
-    .enable_c105_full_n(enable_c105_full_n),
-    .enable_c105_write(top_dgain_i_U0_enable_c105_write)
+    .dgain_gain_read(top_dgain_i_U0_dgain_gain_read)
+);
+
+cisp_lite_top_lsc_i top_lsc_i_U0(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst),
+    .ap_start(top_lsc_i_U0_ap_start),
+    .start_full_n(top_lsc_i_U0_start_full_n),
+    .ap_done(top_lsc_i_U0_ap_done),
+    .ap_continue(top_lsc_i_U0_ap_continue),
+    .ap_idle(top_lsc_i_U0_ap_idle),
+    .ap_ready(top_lsc_i_U0_ap_ready),
+    .start_out(top_lsc_i_U0_start_out),
+    .start_write(top_lsc_i_U0_start_write),
+    .enable(top_lsc_i_U0_enable),
+    .strm_dgain_out_dout(strm_dgain_out_dout),
+    .strm_dgain_out_num_data_valid(strm_dgain_out_num_data_valid),
+    .strm_dgain_out_fifo_cap(strm_dgain_out_fifo_cap),
+    .strm_dgain_out_empty_n(strm_dgain_out_empty_n),
+    .strm_dgain_out_read(top_lsc_i_U0_strm_dgain_out_read),
+    .strm_lsc_out_din(top_lsc_i_U0_strm_lsc_out_din),
+    .strm_lsc_out_num_data_valid(strm_lsc_out_num_data_valid),
+    .strm_lsc_out_fifo_cap(strm_lsc_out_fifo_cap),
+    .strm_lsc_out_full_n(strm_lsc_out_full_n),
+    .strm_lsc_out_write(top_lsc_i_U0_strm_lsc_out_write),
+    .bayer(bayer),
+    .width(width),
+    .height(height),
+    .lsc_grid_width(lsc_grid_width),
+    .lsc_grid_height(lsc_grid_height),
+    .lsc_grid_width_mul(lsc_grid_width_mul),
+    .lsc_grid_width_rshift(lsc_grid_width_rshift),
+    .lsc_grid_height_mul(lsc_grid_height_mul),
+    .lsc_grid_height_rshift(lsc_grid_height_rshift),
+    .lsc_grid_gain_table_address0(top_lsc_i_U0_lsc_grid_gain_table_address0),
+    .lsc_grid_gain_table_ce0(top_lsc_i_U0_lsc_grid_gain_table_ce0),
+    .lsc_grid_gain_table_q0(lsc_grid_gain_table_q0),
+    .bayer_c_din(top_lsc_i_U0_bayer_c_din),
+    .bayer_c_num_data_valid(bayer_c_num_data_valid),
+    .bayer_c_fifo_cap(bayer_c_fifo_cap),
+    .bayer_c_full_n(bayer_c_full_n),
+    .bayer_c_write(top_lsc_i_U0_bayer_c_write),
+    .width_c87_din(top_lsc_i_U0_width_c87_din),
+    .width_c87_num_data_valid(width_c87_num_data_valid),
+    .width_c87_fifo_cap(width_c87_fifo_cap),
+    .width_c87_full_n(width_c87_full_n),
+    .width_c87_write(top_lsc_i_U0_width_c87_write),
+    .height_c101_din(top_lsc_i_U0_height_c101_din),
+    .height_c101_num_data_valid(height_c101_num_data_valid),
+    .height_c101_fifo_cap(height_c101_fifo_cap),
+    .height_c101_full_n(height_c101_full_n),
+    .height_c101_write(top_lsc_i_U0_height_c101_write),
+    .enable_c107_din(top_lsc_i_U0_enable_c107_din),
+    .enable_c107_num_data_valid(enable_c107_num_data_valid),
+    .enable_c107_fifo_cap(enable_c107_fifo_cap),
+    .enable_c107_full_n(enable_c107_full_n),
+    .enable_c107_write(top_lsc_i_U0_enable_c107_write)
 );
 
 cisp_lite_top_strm_copy2_12_1_4096_4096_s top_strm_copy2_12_1_4096_4096_U0(
@@ -2011,41 +2093,41 @@ cisp_lite_top_strm_copy2_12_1_4096_4096_s top_strm_copy2_12_1_4096_4096_U0(
     .ap_continue(top_strm_copy2_12_1_4096_4096_U0_ap_continue),
     .ap_idle(top_strm_copy2_12_1_4096_4096_U0_ap_idle),
     .ap_ready(top_strm_copy2_12_1_4096_4096_U0_ap_ready),
-    .strm_dgain_out_i7_dout(strm_dgain_out_dout),
-    .strm_dgain_out_i7_num_data_valid(strm_dgain_out_num_data_valid),
-    .strm_dgain_out_i7_fifo_cap(strm_dgain_out_fifo_cap),
-    .strm_dgain_out_i7_empty_n(strm_dgain_out_empty_n),
-    .strm_dgain_out_i7_read(top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_i7_read),
-    .strm_dgain_out_copy_i8_din(top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_copy_i8_din),
-    .strm_dgain_out_copy_i8_num_data_valid(strm_dgain_out_copy_num_data_valid),
-    .strm_dgain_out_copy_i8_fifo_cap(strm_dgain_out_copy_fifo_cap),
-    .strm_dgain_out_copy_i8_full_n(strm_dgain_out_copy_full_n),
-    .strm_dgain_out_copy_i8_write(top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_copy_i8_write),
-    .strm_stat_ae_in_i9_din(top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i9_din),
-    .strm_stat_ae_in_i9_num_data_valid(strm_stat_ae_in_num_data_valid),
-    .strm_stat_ae_in_i9_fifo_cap(strm_stat_ae_in_fifo_cap),
-    .strm_stat_ae_in_i9_full_n(strm_stat_ae_in_full_n),
-    .strm_stat_ae_in_i9_write(top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i9_write),
-    .width_dout(width_c85_dout),
-    .width_num_data_valid(width_c85_num_data_valid),
-    .width_fifo_cap(width_c85_fifo_cap),
-    .width_empty_n(width_c85_empty_n),
+    .strm_lsc_out_i8_dout(strm_lsc_out_dout),
+    .strm_lsc_out_i8_num_data_valid(strm_lsc_out_num_data_valid),
+    .strm_lsc_out_i8_fifo_cap(strm_lsc_out_fifo_cap),
+    .strm_lsc_out_i8_empty_n(strm_lsc_out_empty_n),
+    .strm_lsc_out_i8_read(top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_i8_read),
+    .strm_lsc_out_copy_i9_din(top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_copy_i9_din),
+    .strm_lsc_out_copy_i9_num_data_valid(strm_lsc_out_copy_num_data_valid),
+    .strm_lsc_out_copy_i9_fifo_cap(strm_lsc_out_copy_fifo_cap),
+    .strm_lsc_out_copy_i9_full_n(strm_lsc_out_copy_full_n),
+    .strm_lsc_out_copy_i9_write(top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_copy_i9_write),
+    .strm_stat_ae_in_i10_din(top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i10_din),
+    .strm_stat_ae_in_i10_num_data_valid(strm_stat_ae_in_num_data_valid),
+    .strm_stat_ae_in_i10_fifo_cap(strm_stat_ae_in_fifo_cap),
+    .strm_stat_ae_in_i10_full_n(strm_stat_ae_in_full_n),
+    .strm_stat_ae_in_i10_write(top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i10_write),
+    .width_dout(width_c87_dout),
+    .width_num_data_valid(width_c87_num_data_valid),
+    .width_fifo_cap(width_c87_fifo_cap),
+    .width_empty_n(width_c87_empty_n),
     .width_read(top_strm_copy2_12_1_4096_4096_U0_width_read),
-    .height_dout(height_c99_dout),
-    .height_num_data_valid(height_c99_num_data_valid),
-    .height_fifo_cap(height_c99_fifo_cap),
-    .height_empty_n(height_c99_empty_n),
+    .height_dout(height_c101_dout),
+    .height_num_data_valid(height_c101_num_data_valid),
+    .height_fifo_cap(height_c101_fifo_cap),
+    .height_empty_n(height_c101_empty_n),
     .height_read(top_strm_copy2_12_1_4096_4096_U0_height_read),
-    .width_c84_din(top_strm_copy2_12_1_4096_4096_U0_width_c84_din),
-    .width_c84_num_data_valid(width_c84_num_data_valid),
-    .width_c84_fifo_cap(width_c84_fifo_cap),
-    .width_c84_full_n(width_c84_full_n),
-    .width_c84_write(top_strm_copy2_12_1_4096_4096_U0_width_c84_write),
-    .height_c98_din(top_strm_copy2_12_1_4096_4096_U0_height_c98_din),
-    .height_c98_num_data_valid(height_c98_num_data_valid),
-    .height_c98_fifo_cap(height_c98_fifo_cap),
-    .height_c98_full_n(height_c98_full_n),
-    .height_c98_write(top_strm_copy2_12_1_4096_4096_U0_height_c98_write)
+    .width_c86_din(top_strm_copy2_12_1_4096_4096_U0_width_c86_din),
+    .width_c86_num_data_valid(width_c86_num_data_valid),
+    .width_c86_fifo_cap(width_c86_fifo_cap),
+    .width_c86_full_n(width_c86_full_n),
+    .width_c86_write(top_strm_copy2_12_1_4096_4096_U0_width_c86_write),
+    .height_c100_din(top_strm_copy2_12_1_4096_4096_U0_height_c100_din),
+    .height_c100_num_data_valid(height_c100_num_data_valid),
+    .height_c100_fifo_cap(height_c100_fifo_cap),
+    .height_c100_full_n(height_c100_full_n),
+    .height_c100_write(top_strm_copy2_12_1_4096_4096_U0_height_c100_write)
 );
 
 cisp_lite_top_stat_ae_i top_stat_ae_i_U0(
@@ -2093,16 +2175,16 @@ cisp_lite_top_demosaic_i top_demosaic_i_U0(
     .ap_ready(top_demosaic_i_U0_ap_ready),
     .start_out(top_demosaic_i_U0_start_out),
     .start_write(top_demosaic_i_U0_start_write),
-    .enable_dout(enable_c105_dout),
-    .enable_num_data_valid(enable_c105_num_data_valid),
-    .enable_fifo_cap(enable_c105_fifo_cap),
-    .enable_empty_n(enable_c105_empty_n),
+    .enable_dout(enable_c107_dout),
+    .enable_num_data_valid(enable_c107_num_data_valid),
+    .enable_fifo_cap(enable_c107_fifo_cap),
+    .enable_empty_n(enable_c107_empty_n),
     .enable_read(top_demosaic_i_U0_enable_read),
-    .strm_dgain_out_copy_dout(strm_dgain_out_copy_dout),
-    .strm_dgain_out_copy_num_data_valid(strm_dgain_out_copy_num_data_valid),
-    .strm_dgain_out_copy_fifo_cap(strm_dgain_out_copy_fifo_cap),
-    .strm_dgain_out_copy_empty_n(strm_dgain_out_copy_empty_n),
-    .strm_dgain_out_copy_read(top_demosaic_i_U0_strm_dgain_out_copy_read),
+    .strm_lsc_out_copy_dout(strm_lsc_out_copy_dout),
+    .strm_lsc_out_copy_num_data_valid(strm_lsc_out_copy_num_data_valid),
+    .strm_lsc_out_copy_fifo_cap(strm_lsc_out_copy_fifo_cap),
+    .strm_lsc_out_copy_empty_n(strm_lsc_out_copy_empty_n),
+    .strm_lsc_out_copy_read(top_demosaic_i_U0_strm_lsc_out_copy_read),
     .strm_demosaic_out_din(top_demosaic_i_U0_strm_demosaic_out_din),
     .strm_demosaic_out_num_data_valid(strm_demosaic_out_num_data_valid),
     .strm_demosaic_out_fifo_cap(strm_demosaic_out_fifo_cap),
@@ -2113,26 +2195,26 @@ cisp_lite_top_demosaic_i top_demosaic_i_U0(
     .bayer_fifo_cap(bayer_c_fifo_cap),
     .bayer_empty_n(bayer_c_empty_n),
     .bayer_read(top_demosaic_i_U0_bayer_read),
-    .width_dout(width_c84_dout),
-    .width_num_data_valid(width_c84_num_data_valid),
-    .width_fifo_cap(width_c84_fifo_cap),
-    .width_empty_n(width_c84_empty_n),
+    .width_dout(width_c86_dout),
+    .width_num_data_valid(width_c86_num_data_valid),
+    .width_fifo_cap(width_c86_fifo_cap),
+    .width_empty_n(width_c86_empty_n),
     .width_read(top_demosaic_i_U0_width_read),
-    .height_dout(height_c98_dout),
-    .height_num_data_valid(height_c98_num_data_valid),
-    .height_fifo_cap(height_c98_fifo_cap),
-    .height_empty_n(height_c98_empty_n),
+    .height_dout(height_c100_dout),
+    .height_num_data_valid(height_c100_num_data_valid),
+    .height_fifo_cap(height_c100_fifo_cap),
+    .height_empty_n(height_c100_empty_n),
     .height_read(top_demosaic_i_U0_height_read),
-    .width_c83_din(top_demosaic_i_U0_width_c83_din),
-    .width_c83_num_data_valid(width_c83_num_data_valid),
-    .width_c83_fifo_cap(width_c83_fifo_cap),
-    .width_c83_full_n(width_c83_full_n),
-    .width_c83_write(top_demosaic_i_U0_width_c83_write),
-    .height_c97_din(top_demosaic_i_U0_height_c97_din),
-    .height_c97_num_data_valid(height_c97_num_data_valid),
-    .height_c97_fifo_cap(height_c97_fifo_cap),
-    .height_c97_full_n(height_c97_full_n),
-    .height_c97_write(top_demosaic_i_U0_height_c97_write)
+    .width_c85_din(top_demosaic_i_U0_width_c85_din),
+    .width_c85_num_data_valid(width_c85_num_data_valid),
+    .width_c85_fifo_cap(width_c85_fifo_cap),
+    .width_c85_full_n(width_c85_full_n),
+    .width_c85_write(top_demosaic_i_U0_width_c85_write),
+    .height_c99_din(top_demosaic_i_U0_height_c99_din),
+    .height_c99_num_data_valid(height_c99_num_data_valid),
+    .height_c99_fifo_cap(height_c99_fifo_cap),
+    .height_c99_full_n(height_c99_full_n),
+    .height_c99_write(top_demosaic_i_U0_height_c99_write)
 );
 
 cisp_lite_top_strm_copy2_36_1_4096_4096_s top_strm_copy2_36_1_4096_4096_U0(
@@ -2143,30 +2225,30 @@ cisp_lite_top_strm_copy2_36_1_4096_4096_s top_strm_copy2_36_1_4096_4096_U0(
     .ap_continue(top_strm_copy2_36_1_4096_4096_U0_ap_continue),
     .ap_idle(top_strm_copy2_36_1_4096_4096_U0_ap_idle),
     .ap_ready(top_strm_copy2_36_1_4096_4096_U0_ap_ready),
-    .strm_demosaic_out_i10_dout(strm_demosaic_out_dout),
-    .strm_demosaic_out_i10_num_data_valid(strm_demosaic_out_num_data_valid),
-    .strm_demosaic_out_i10_fifo_cap(strm_demosaic_out_fifo_cap),
-    .strm_demosaic_out_i10_empty_n(strm_demosaic_out_empty_n),
-    .strm_demosaic_out_i10_read(top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_i10_read),
-    .strm_demosaic_out_copy_i11_din(top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i11_din),
-    .strm_demosaic_out_copy_i11_num_data_valid(strm_demosaic_out_copy_num_data_valid),
-    .strm_demosaic_out_copy_i11_fifo_cap(strm_demosaic_out_copy_fifo_cap),
-    .strm_demosaic_out_copy_i11_full_n(strm_demosaic_out_copy_full_n),
-    .strm_demosaic_out_copy_i11_write(top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i11_write),
-    .strm_stat_awb_in_i12_din(top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i12_din),
-    .strm_stat_awb_in_i12_num_data_valid(strm_stat_awb_in_num_data_valid),
-    .strm_stat_awb_in_i12_fifo_cap(strm_stat_awb_in_fifo_cap),
-    .strm_stat_awb_in_i12_full_n(strm_stat_awb_in_full_n),
-    .strm_stat_awb_in_i12_write(top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i12_write),
-    .width_dout(width_c83_dout),
-    .width_num_data_valid(width_c83_num_data_valid),
-    .width_fifo_cap(width_c83_fifo_cap),
-    .width_empty_n(width_c83_empty_n),
+    .strm_demosaic_out_i11_dout(strm_demosaic_out_dout),
+    .strm_demosaic_out_i11_num_data_valid(strm_demosaic_out_num_data_valid),
+    .strm_demosaic_out_i11_fifo_cap(strm_demosaic_out_fifo_cap),
+    .strm_demosaic_out_i11_empty_n(strm_demosaic_out_empty_n),
+    .strm_demosaic_out_i11_read(top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_i11_read),
+    .strm_demosaic_out_copy_i12_din(top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i12_din),
+    .strm_demosaic_out_copy_i12_num_data_valid(strm_demosaic_out_copy_num_data_valid),
+    .strm_demosaic_out_copy_i12_fifo_cap(strm_demosaic_out_copy_fifo_cap),
+    .strm_demosaic_out_copy_i12_full_n(strm_demosaic_out_copy_full_n),
+    .strm_demosaic_out_copy_i12_write(top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i12_write),
+    .strm_stat_awb_in_i13_din(top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i13_din),
+    .strm_stat_awb_in_i13_num_data_valid(strm_stat_awb_in_num_data_valid),
+    .strm_stat_awb_in_i13_fifo_cap(strm_stat_awb_in_fifo_cap),
+    .strm_stat_awb_in_i13_full_n(strm_stat_awb_in_full_n),
+    .strm_stat_awb_in_i13_write(top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i13_write),
+    .width_dout(width_c85_dout),
+    .width_num_data_valid(width_c85_num_data_valid),
+    .width_fifo_cap(width_c85_fifo_cap),
+    .width_empty_n(width_c85_empty_n),
     .width_read(top_strm_copy2_36_1_4096_4096_U0_width_read),
-    .height_dout(height_c97_dout),
-    .height_num_data_valid(height_c97_num_data_valid),
-    .height_fifo_cap(height_c97_fifo_cap),
-    .height_empty_n(height_c97_empty_n),
+    .height_dout(height_c99_dout),
+    .height_num_data_valid(height_c99_num_data_valid),
+    .height_fifo_cap(height_c99_fifo_cap),
+    .height_empty_n(height_c99_empty_n),
     .height_read(top_strm_copy2_36_1_4096_4096_U0_height_read)
 );
 
@@ -2287,21 +2369,21 @@ cisp_lite_top_gamma_i top_gamma_i_U0(
     .gamma_lut_table_address0(top_gamma_i_U0_gamma_lut_table_address0),
     .gamma_lut_table_ce0(top_gamma_i_U0_gamma_lut_table_ce0),
     .gamma_lut_table_q0(gamma_lut_table_q0),
-    .width_c82_din(top_gamma_i_U0_width_c82_din),
-    .width_c82_num_data_valid(width_c82_num_data_valid),
-    .width_c82_fifo_cap(width_c82_fifo_cap),
-    .width_c82_full_n(width_c82_full_n),
-    .width_c82_write(top_gamma_i_U0_width_c82_write),
-    .height_c96_din(top_gamma_i_U0_height_c96_din),
-    .height_c96_num_data_valid(height_c96_num_data_valid),
-    .height_c96_fifo_cap(height_c96_fifo_cap),
-    .height_c96_full_n(height_c96_full_n),
-    .height_c96_write(top_gamma_i_U0_height_c96_write),
-    .enable_c104_din(top_gamma_i_U0_enable_c104_din),
-    .enable_c104_num_data_valid(enable_c104_num_data_valid),
-    .enable_c104_fifo_cap(enable_c104_fifo_cap),
-    .enable_c104_full_n(enable_c104_full_n),
-    .enable_c104_write(top_gamma_i_U0_enable_c104_write)
+    .width_c84_din(top_gamma_i_U0_width_c84_din),
+    .width_c84_num_data_valid(width_c84_num_data_valid),
+    .width_c84_fifo_cap(width_c84_fifo_cap),
+    .width_c84_full_n(width_c84_full_n),
+    .width_c84_write(top_gamma_i_U0_width_c84_write),
+    .height_c98_din(top_gamma_i_U0_height_c98_din),
+    .height_c98_num_data_valid(height_c98_num_data_valid),
+    .height_c98_fifo_cap(height_c98_fifo_cap),
+    .height_c98_full_n(height_c98_full_n),
+    .height_c98_write(top_gamma_i_U0_height_c98_write),
+    .enable_c106_din(top_gamma_i_U0_enable_c106_din),
+    .enable_c106_num_data_valid(enable_c106_num_data_valid),
+    .enable_c106_fifo_cap(enable_c106_fifo_cap),
+    .enable_c106_full_n(enable_c106_full_n),
+    .enable_c106_write(top_gamma_i_U0_enable_c106_write)
 );
 
 cisp_lite_top_strm_chn_bits_cut_12_8_1_4096_4096_s top_strm_chn_bits_cut_12_8_1_4096_4096_U0(
@@ -2312,36 +2394,36 @@ cisp_lite_top_strm_chn_bits_cut_12_8_1_4096_4096_s top_strm_chn_bits_cut_12_8_1_
     .ap_continue(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_continue),
     .ap_idle(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle),
     .ap_ready(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_ready),
-    .strm_gamma_out_i15_dout(strm_gamma_out_dout),
-    .strm_gamma_out_i15_num_data_valid(strm_gamma_out_num_data_valid),
-    .strm_gamma_out_i15_fifo_cap(strm_gamma_out_fifo_cap),
-    .strm_gamma_out_i15_empty_n(strm_gamma_out_empty_n),
-    .strm_gamma_out_i15_read(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i15_read),
-    .strm_ltm_out_i16_din(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i16_din),
-    .strm_ltm_out_i16_num_data_valid(strm_ltm_out_num_data_valid),
-    .strm_ltm_out_i16_fifo_cap(strm_ltm_out_fifo_cap),
-    .strm_ltm_out_i16_full_n(strm_ltm_out_full_n),
-    .strm_ltm_out_i16_write(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i16_write),
-    .width_dout(width_c82_dout),
-    .width_num_data_valid(width_c82_num_data_valid),
-    .width_fifo_cap(width_c82_fifo_cap),
-    .width_empty_n(width_c82_empty_n),
+    .strm_gamma_out_i16_dout(strm_gamma_out_dout),
+    .strm_gamma_out_i16_num_data_valid(strm_gamma_out_num_data_valid),
+    .strm_gamma_out_i16_fifo_cap(strm_gamma_out_fifo_cap),
+    .strm_gamma_out_i16_empty_n(strm_gamma_out_empty_n),
+    .strm_gamma_out_i16_read(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i16_read),
+    .strm_ltm_out_i17_din(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_din),
+    .strm_ltm_out_i17_num_data_valid(strm_ltm_out_num_data_valid),
+    .strm_ltm_out_i17_fifo_cap(strm_ltm_out_fifo_cap),
+    .strm_ltm_out_i17_full_n(strm_ltm_out_full_n),
+    .strm_ltm_out_i17_write(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_write),
+    .width_dout(width_c84_dout),
+    .width_num_data_valid(width_c84_num_data_valid),
+    .width_fifo_cap(width_c84_fifo_cap),
+    .width_empty_n(width_c84_empty_n),
     .width_read(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_read),
-    .height_dout(height_c96_dout),
-    .height_num_data_valid(height_c96_num_data_valid),
-    .height_fifo_cap(height_c96_fifo_cap),
-    .height_empty_n(height_c96_empty_n),
+    .height_dout(height_c98_dout),
+    .height_num_data_valid(height_c98_num_data_valid),
+    .height_fifo_cap(height_c98_fifo_cap),
+    .height_empty_n(height_c98_empty_n),
     .height_read(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_read),
-    .width_c81_din(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c81_din),
-    .width_c81_num_data_valid(width_c81_num_data_valid),
-    .width_c81_fifo_cap(width_c81_fifo_cap),
-    .width_c81_full_n(width_c81_full_n),
-    .width_c81_write(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c81_write),
-    .height_c95_din(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c95_din),
-    .height_c95_num_data_valid(height_c95_num_data_valid),
-    .height_c95_fifo_cap(height_c95_fifo_cap),
-    .height_c95_full_n(height_c95_full_n),
-    .height_c95_write(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c95_write)
+    .width_c83_din(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c83_din),
+    .width_c83_num_data_valid(width_c83_num_data_valid),
+    .width_c83_fifo_cap(width_c83_fifo_cap),
+    .width_c83_full_n(width_c83_full_n),
+    .width_c83_write(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c83_write),
+    .height_c97_din(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c97_din),
+    .height_c97_num_data_valid(height_c97_num_data_valid),
+    .height_c97_fifo_cap(height_c97_fifo_cap),
+    .height_c97_full_n(height_c97_full_n),
+    .height_c97_write(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c97_write)
 );
 
 cisp_lite_top_csc_i top_csc_i_U0(
@@ -2355,10 +2437,10 @@ cisp_lite_top_csc_i top_csc_i_U0(
     .ap_ready(top_csc_i_U0_ap_ready),
     .start_out(top_csc_i_U0_start_out),
     .start_write(top_csc_i_U0_start_write),
-    .enable_dout(enable_c104_dout),
-    .enable_num_data_valid(enable_c104_num_data_valid),
-    .enable_fifo_cap(enable_c104_fifo_cap),
-    .enable_empty_n(enable_c104_empty_n),
+    .enable_dout(enable_c106_dout),
+    .enable_num_data_valid(enable_c106_num_data_valid),
+    .enable_fifo_cap(enable_c106_fifo_cap),
+    .enable_empty_n(enable_c106_empty_n),
     .enable_read(top_csc_i_U0_enable_read),
     .strm_ltm_out_dout(strm_ltm_out_dout),
     .strm_ltm_out_num_data_valid(strm_ltm_out_num_data_valid),
@@ -2370,36 +2452,36 @@ cisp_lite_top_csc_i top_csc_i_U0(
     .strm_csc_out_fifo_cap(strm_csc_out_fifo_cap),
     .strm_csc_out_full_n(strm_csc_out_full_n),
     .strm_csc_out_write(top_csc_i_U0_strm_csc_out_write),
-    .width_dout(width_c81_dout),
-    .width_num_data_valid(width_c81_num_data_valid),
-    .width_fifo_cap(width_c81_fifo_cap),
-    .width_empty_n(width_c81_empty_n),
+    .width_dout(width_c83_dout),
+    .width_num_data_valid(width_c83_num_data_valid),
+    .width_fifo_cap(width_c83_fifo_cap),
+    .width_empty_n(width_c83_empty_n),
     .width_read(top_csc_i_U0_width_read),
-    .height_dout(height_c95_dout),
-    .height_num_data_valid(height_c95_num_data_valid),
-    .height_fifo_cap(height_c95_fifo_cap),
-    .height_empty_n(height_c95_empty_n),
+    .height_dout(height_c97_dout),
+    .height_num_data_valid(height_c97_num_data_valid),
+    .height_fifo_cap(height_c97_fifo_cap),
+    .height_empty_n(height_c97_empty_n),
     .height_read(top_csc_i_U0_height_read),
-    .width_c80_din(top_csc_i_U0_width_c80_din),
-    .width_c80_num_data_valid(width_c80_num_data_valid),
-    .width_c80_fifo_cap(width_c80_fifo_cap),
-    .width_c80_full_n(width_c80_full_n),
-    .width_c80_write(top_csc_i_U0_width_c80_write),
-    .height_c94_din(top_csc_i_U0_height_c94_din),
-    .height_c94_num_data_valid(height_c94_num_data_valid),
-    .height_c94_fifo_cap(height_c94_fifo_cap),
-    .height_c94_full_n(height_c94_full_n),
-    .height_c94_write(top_csc_i_U0_height_c94_write),
-    .enable_c102_din(top_csc_i_U0_enable_c102_din),
-    .enable_c102_num_data_valid(enable_c102_num_data_valid),
-    .enable_c102_fifo_cap(enable_c102_fifo_cap),
-    .enable_c102_full_n(enable_c102_full_n),
-    .enable_c102_write(top_csc_i_U0_enable_c102_write),
-    .enable_c103_din(top_csc_i_U0_enable_c103_din),
-    .enable_c103_num_data_valid(enable_c103_num_data_valid),
-    .enable_c103_fifo_cap(enable_c103_fifo_cap),
-    .enable_c103_full_n(enable_c103_full_n),
-    .enable_c103_write(top_csc_i_U0_enable_c103_write)
+    .width_c82_din(top_csc_i_U0_width_c82_din),
+    .width_c82_num_data_valid(width_c82_num_data_valid),
+    .width_c82_fifo_cap(width_c82_fifo_cap),
+    .width_c82_full_n(width_c82_full_n),
+    .width_c82_write(top_csc_i_U0_width_c82_write),
+    .height_c96_din(top_csc_i_U0_height_c96_din),
+    .height_c96_num_data_valid(height_c96_num_data_valid),
+    .height_c96_fifo_cap(height_c96_fifo_cap),
+    .height_c96_full_n(height_c96_full_n),
+    .height_c96_write(top_csc_i_U0_height_c96_write),
+    .enable_c104_din(top_csc_i_U0_enable_c104_din),
+    .enable_c104_num_data_valid(enable_c104_num_data_valid),
+    .enable_c104_fifo_cap(enable_c104_fifo_cap),
+    .enable_c104_full_n(enable_c104_full_n),
+    .enable_c104_write(top_csc_i_U0_enable_c104_write),
+    .enable_c105_din(top_csc_i_U0_enable_c105_din),
+    .enable_c105_num_data_valid(enable_c105_num_data_valid),
+    .enable_c105_fifo_cap(enable_c105_fifo_cap),
+    .enable_c105_full_n(enable_c105_full_n),
+    .enable_c105_write(top_csc_i_U0_enable_c105_write)
 );
 
 cisp_lite_top_strm_chn_split3_8_1_4096_4096_s top_strm_chn_split3_8_1_4096_4096_U0(
@@ -2410,56 +2492,56 @@ cisp_lite_top_strm_chn_split3_8_1_4096_4096_s top_strm_chn_split3_8_1_4096_4096_
     .ap_continue(top_strm_chn_split3_8_1_4096_4096_U0_ap_continue),
     .ap_idle(top_strm_chn_split3_8_1_4096_4096_U0_ap_idle),
     .ap_ready(top_strm_chn_split3_8_1_4096_4096_U0_ap_ready),
-    .strm_csc_out_i17_dout(strm_csc_out_dout),
-    .strm_csc_out_i17_num_data_valid(strm_csc_out_num_data_valid),
-    .strm_csc_out_i17_fifo_cap(strm_csc_out_fifo_cap),
-    .strm_csc_out_i17_empty_n(strm_csc_out_empty_n),
-    .strm_csc_out_i17_read(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_i17_read),
-    .strm_csc_out_y_i18_din(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i18_din),
-    .strm_csc_out_y_i18_num_data_valid(strm_csc_out_y_num_data_valid),
-    .strm_csc_out_y_i18_fifo_cap(strm_csc_out_y_fifo_cap),
-    .strm_csc_out_y_i18_full_n(strm_csc_out_y_full_n),
-    .strm_csc_out_y_i18_write(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i18_write),
-    .strm_csc_out_u_i19_din(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i19_din),
-    .strm_csc_out_u_i19_num_data_valid(strm_csc_out_u_num_data_valid),
-    .strm_csc_out_u_i19_fifo_cap(strm_csc_out_u_fifo_cap),
-    .strm_csc_out_u_i19_full_n(strm_csc_out_u_full_n),
-    .strm_csc_out_u_i19_write(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i19_write),
-    .strm_csc_out_v_i20_din(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i20_din),
-    .strm_csc_out_v_i20_num_data_valid(strm_csc_out_v_num_data_valid),
-    .strm_csc_out_v_i20_fifo_cap(strm_csc_out_v_fifo_cap),
-    .strm_csc_out_v_i20_full_n(strm_csc_out_v_full_n),
-    .strm_csc_out_v_i20_write(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i20_write),
-    .width_dout(width_c80_dout),
-    .width_num_data_valid(width_c80_num_data_valid),
-    .width_fifo_cap(width_c80_fifo_cap),
-    .width_empty_n(width_c80_empty_n),
+    .strm_csc_out_i18_dout(strm_csc_out_dout),
+    .strm_csc_out_i18_num_data_valid(strm_csc_out_num_data_valid),
+    .strm_csc_out_i18_fifo_cap(strm_csc_out_fifo_cap),
+    .strm_csc_out_i18_empty_n(strm_csc_out_empty_n),
+    .strm_csc_out_i18_read(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_i18_read),
+    .strm_csc_out_y_i19_din(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i19_din),
+    .strm_csc_out_y_i19_num_data_valid(strm_csc_out_y_num_data_valid),
+    .strm_csc_out_y_i19_fifo_cap(strm_csc_out_y_fifo_cap),
+    .strm_csc_out_y_i19_full_n(strm_csc_out_y_full_n),
+    .strm_csc_out_y_i19_write(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i19_write),
+    .strm_csc_out_u_i20_din(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i20_din),
+    .strm_csc_out_u_i20_num_data_valid(strm_csc_out_u_num_data_valid),
+    .strm_csc_out_u_i20_fifo_cap(strm_csc_out_u_fifo_cap),
+    .strm_csc_out_u_i20_full_n(strm_csc_out_u_full_n),
+    .strm_csc_out_u_i20_write(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i20_write),
+    .strm_csc_out_v_i21_din(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i21_din),
+    .strm_csc_out_v_i21_num_data_valid(strm_csc_out_v_num_data_valid),
+    .strm_csc_out_v_i21_fifo_cap(strm_csc_out_v_fifo_cap),
+    .strm_csc_out_v_i21_full_n(strm_csc_out_v_full_n),
+    .strm_csc_out_v_i21_write(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i21_write),
+    .width_dout(width_c82_dout),
+    .width_num_data_valid(width_c82_num_data_valid),
+    .width_fifo_cap(width_c82_fifo_cap),
+    .width_empty_n(width_c82_empty_n),
     .width_read(top_strm_chn_split3_8_1_4096_4096_U0_width_read),
-    .height_dout(height_c94_dout),
-    .height_num_data_valid(height_c94_num_data_valid),
-    .height_fifo_cap(height_c94_fifo_cap),
-    .height_empty_n(height_c94_empty_n),
+    .height_dout(height_c96_dout),
+    .height_num_data_valid(height_c96_num_data_valid),
+    .height_fifo_cap(height_c96_fifo_cap),
+    .height_empty_n(height_c96_empty_n),
     .height_read(top_strm_chn_split3_8_1_4096_4096_U0_height_read),
-    .width_c78_din(top_strm_chn_split3_8_1_4096_4096_U0_width_c78_din),
-    .width_c78_num_data_valid(width_c78_num_data_valid),
-    .width_c78_fifo_cap(width_c78_fifo_cap),
-    .width_c78_full_n(width_c78_full_n),
-    .width_c78_write(top_strm_chn_split3_8_1_4096_4096_U0_width_c78_write),
-    .width_c79_din(top_strm_chn_split3_8_1_4096_4096_U0_width_c79_din),
-    .width_c79_num_data_valid(width_c79_num_data_valid),
-    .width_c79_fifo_cap(width_c79_fifo_cap),
-    .width_c79_full_n(width_c79_full_n),
-    .width_c79_write(top_strm_chn_split3_8_1_4096_4096_U0_width_c79_write),
-    .height_c92_din(top_strm_chn_split3_8_1_4096_4096_U0_height_c92_din),
-    .height_c92_num_data_valid(height_c92_num_data_valid),
-    .height_c92_fifo_cap(height_c92_fifo_cap),
-    .height_c92_full_n(height_c92_full_n),
-    .height_c92_write(top_strm_chn_split3_8_1_4096_4096_U0_height_c92_write),
-    .height_c93_din(top_strm_chn_split3_8_1_4096_4096_U0_height_c93_din),
-    .height_c93_num_data_valid(height_c93_num_data_valid),
-    .height_c93_fifo_cap(height_c93_fifo_cap),
-    .height_c93_full_n(height_c93_full_n),
-    .height_c93_write(top_strm_chn_split3_8_1_4096_4096_U0_height_c93_write)
+    .width_c80_din(top_strm_chn_split3_8_1_4096_4096_U0_width_c80_din),
+    .width_c80_num_data_valid(width_c80_num_data_valid),
+    .width_c80_fifo_cap(width_c80_fifo_cap),
+    .width_c80_full_n(width_c80_full_n),
+    .width_c80_write(top_strm_chn_split3_8_1_4096_4096_U0_width_c80_write),
+    .width_c81_din(top_strm_chn_split3_8_1_4096_4096_U0_width_c81_din),
+    .width_c81_num_data_valid(width_c81_num_data_valid),
+    .width_c81_fifo_cap(width_c81_fifo_cap),
+    .width_c81_full_n(width_c81_full_n),
+    .width_c81_write(top_strm_chn_split3_8_1_4096_4096_U0_width_c81_write),
+    .height_c94_din(top_strm_chn_split3_8_1_4096_4096_U0_height_c94_din),
+    .height_c94_num_data_valid(height_c94_num_data_valid),
+    .height_c94_fifo_cap(height_c94_fifo_cap),
+    .height_c94_full_n(height_c94_full_n),
+    .height_c94_write(top_strm_chn_split3_8_1_4096_4096_U0_height_c94_write),
+    .height_c95_din(top_strm_chn_split3_8_1_4096_4096_U0_height_c95_din),
+    .height_c95_num_data_valid(height_c95_num_data_valid),
+    .height_c95_fifo_cap(height_c95_fifo_cap),
+    .height_c95_full_n(height_c95_full_n),
+    .height_c95_write(top_strm_chn_split3_8_1_4096_4096_U0_height_c95_write)
 );
 
 cisp_lite_top_ynr_i top_ynr_i_U0(
@@ -2495,16 +2577,16 @@ cisp_lite_top_ynr_i top_ynr_i_U0(
     .ynr_color_curve_y_address0(top_ynr_i_U0_ynr_color_curve_y_address0),
     .ynr_color_curve_y_ce0(top_ynr_i_U0_ynr_color_curve_y_ce0),
     .ynr_color_curve_y_q0(ynr_color_curve_y_q0),
-    .width_c77_din(top_ynr_i_U0_width_c77_din),
-    .width_c77_num_data_valid(width_c77_num_data_valid),
-    .width_c77_fifo_cap(width_c77_fifo_cap),
-    .width_c77_full_n(width_c77_full_n),
-    .width_c77_write(top_ynr_i_U0_width_c77_write),
-    .height_c91_din(top_ynr_i_U0_height_c91_din),
-    .height_c91_num_data_valid(height_c91_num_data_valid),
-    .height_c91_fifo_cap(height_c91_fifo_cap),
-    .height_c91_full_n(height_c91_full_n),
-    .height_c91_write(top_ynr_i_U0_height_c91_write),
+    .width_c79_din(top_ynr_i_U0_width_c79_din),
+    .width_c79_num_data_valid(width_c79_num_data_valid),
+    .width_c79_fifo_cap(width_c79_fifo_cap),
+    .width_c79_full_n(width_c79_full_n),
+    .width_c79_write(top_ynr_i_U0_width_c79_write),
+    .height_c93_din(top_ynr_i_U0_height_c93_din),
+    .height_c93_num_data_valid(height_c93_num_data_valid),
+    .height_c93_fifo_cap(height_c93_fifo_cap),
+    .height_c93_full_n(height_c93_full_n),
+    .height_c93_write(top_ynr_i_U0_height_c93_write),
     .enable_c_din(top_ynr_i_U0_enable_c_din),
     .enable_c_num_data_valid(enable_c_num_data_valid),
     .enable_c_fifo_cap(enable_c_fifo_cap),
@@ -2520,10 +2602,10 @@ cisp_lite_top_cnr_i top_cnr_i_U0(
     .ap_continue(top_cnr_i_U0_ap_continue),
     .ap_idle(top_cnr_i_U0_ap_idle),
     .ap_ready(top_cnr_i_U0_ap_ready),
-    .enable_dout(enable_c103_dout),
-    .enable_num_data_valid(enable_c103_num_data_valid),
-    .enable_fifo_cap(enable_c103_fifo_cap),
-    .enable_empty_n(enable_c103_empty_n),
+    .enable_dout(enable_c105_dout),
+    .enable_num_data_valid(enable_c105_num_data_valid),
+    .enable_fifo_cap(enable_c105_fifo_cap),
+    .enable_empty_n(enable_c105_empty_n),
     .enable_read(top_cnr_i_U0_enable_read),
     .strm_csc_out_u_dout(strm_csc_out_u_dout),
     .strm_csc_out_u_num_data_valid(strm_csc_out_u_num_data_valid),
@@ -2535,20 +2617,20 @@ cisp_lite_top_cnr_i top_cnr_i_U0(
     .strm_cnr_out_u_fifo_cap(strm_cnr_out_u_fifo_cap),
     .strm_cnr_out_u_full_n(strm_cnr_out_u_full_n),
     .strm_cnr_out_u_write(top_cnr_i_U0_strm_cnr_out_u_write),
-    .width_dout(width_c79_dout),
-    .width_num_data_valid(width_c79_num_data_valid),
-    .width_fifo_cap(width_c79_fifo_cap),
-    .width_empty_n(width_c79_empty_n),
+    .width_dout(width_c81_dout),
+    .width_num_data_valid(width_c81_num_data_valid),
+    .width_fifo_cap(width_c81_fifo_cap),
+    .width_empty_n(width_c81_empty_n),
     .width_read(top_cnr_i_U0_width_read),
-    .height_dout(height_c93_dout),
-    .height_num_data_valid(height_c93_num_data_valid),
-    .height_fifo_cap(height_c93_fifo_cap),
-    .height_empty_n(height_c93_empty_n),
+    .height_dout(height_c95_dout),
+    .height_num_data_valid(height_c95_num_data_valid),
+    .height_fifo_cap(height_c95_fifo_cap),
+    .height_empty_n(height_c95_empty_n),
     .height_read(top_cnr_i_U0_height_read),
-    .ynr_cnr_level_dout(ynr_cnr_level_c108_dout),
-    .ynr_cnr_level_num_data_valid(ynr_cnr_level_c108_num_data_valid),
-    .ynr_cnr_level_fifo_cap(ynr_cnr_level_c108_fifo_cap),
-    .ynr_cnr_level_empty_n(ynr_cnr_level_c108_empty_n),
+    .ynr_cnr_level_dout(ynr_cnr_level_c110_dout),
+    .ynr_cnr_level_num_data_valid(ynr_cnr_level_c110_num_data_valid),
+    .ynr_cnr_level_fifo_cap(ynr_cnr_level_c110_fifo_cap),
+    .ynr_cnr_level_empty_n(ynr_cnr_level_c110_empty_n),
     .ynr_cnr_level_read(top_cnr_i_U0_ynr_cnr_level_read)
 );
 
@@ -2560,10 +2642,10 @@ cisp_lite_top_cnr_i_1 top_cnr_i_1_U0(
     .ap_continue(top_cnr_i_1_U0_ap_continue),
     .ap_idle(top_cnr_i_1_U0_ap_idle),
     .ap_ready(top_cnr_i_1_U0_ap_ready),
-    .enable_dout(enable_c102_dout),
-    .enable_num_data_valid(enable_c102_num_data_valid),
-    .enable_fifo_cap(enable_c102_fifo_cap),
-    .enable_empty_n(enable_c102_empty_n),
+    .enable_dout(enable_c104_dout),
+    .enable_num_data_valid(enable_c104_num_data_valid),
+    .enable_fifo_cap(enable_c104_fifo_cap),
+    .enable_empty_n(enable_c104_empty_n),
     .enable_read(top_cnr_i_1_U0_enable_read),
     .strm_csc_out_v_dout(strm_csc_out_v_dout),
     .strm_csc_out_v_num_data_valid(strm_csc_out_v_num_data_valid),
@@ -2575,15 +2657,15 @@ cisp_lite_top_cnr_i_1 top_cnr_i_1_U0(
     .strm_cnr_out_v_fifo_cap(strm_cnr_out_v_fifo_cap),
     .strm_cnr_out_v_full_n(strm_cnr_out_v_full_n),
     .strm_cnr_out_v_write(top_cnr_i_1_U0_strm_cnr_out_v_write),
-    .width_dout(width_c78_dout),
-    .width_num_data_valid(width_c78_num_data_valid),
-    .width_fifo_cap(width_c78_fifo_cap),
-    .width_empty_n(width_c78_empty_n),
+    .width_dout(width_c80_dout),
+    .width_num_data_valid(width_c80_num_data_valid),
+    .width_fifo_cap(width_c80_fifo_cap),
+    .width_empty_n(width_c80_empty_n),
     .width_read(top_cnr_i_1_U0_width_read),
-    .height_dout(height_c92_dout),
-    .height_num_data_valid(height_c92_num_data_valid),
-    .height_fifo_cap(height_c92_fifo_cap),
-    .height_empty_n(height_c92_empty_n),
+    .height_dout(height_c94_dout),
+    .height_num_data_valid(height_c94_num_data_valid),
+    .height_fifo_cap(height_c94_fifo_cap),
+    .height_empty_n(height_c94_empty_n),
     .height_read(top_cnr_i_1_U0_height_read),
     .ynr_cnr_level_dout(ynr_cnr_level_c_dout),
     .ynr_cnr_level_num_data_valid(ynr_cnr_level_c_num_data_valid),
@@ -2600,46 +2682,46 @@ cisp_lite_top_strm_chn_merge3_8_1_4096_4096_s top_strm_chn_merge3_8_1_4096_4096_
     .ap_continue(top_strm_chn_merge3_8_1_4096_4096_U0_ap_continue),
     .ap_idle(top_strm_chn_merge3_8_1_4096_4096_U0_ap_idle),
     .ap_ready(top_strm_chn_merge3_8_1_4096_4096_U0_ap_ready),
-    .strm_ynr_out_y_i21_dout(strm_ynr_out_y_dout),
-    .strm_ynr_out_y_i21_num_data_valid(strm_ynr_out_y_num_data_valid),
-    .strm_ynr_out_y_i21_fifo_cap(strm_ynr_out_y_fifo_cap),
-    .strm_ynr_out_y_i21_empty_n(strm_ynr_out_y_empty_n),
-    .strm_ynr_out_y_i21_read(top_strm_chn_merge3_8_1_4096_4096_U0_strm_ynr_out_y_i21_read),
-    .strm_cnr_out_u_i22_dout(strm_cnr_out_u_dout),
-    .strm_cnr_out_u_i22_num_data_valid(strm_cnr_out_u_num_data_valid),
-    .strm_cnr_out_u_i22_fifo_cap(strm_cnr_out_u_fifo_cap),
-    .strm_cnr_out_u_i22_empty_n(strm_cnr_out_u_empty_n),
-    .strm_cnr_out_u_i22_read(top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_u_i22_read),
-    .strm_cnr_out_v_i23_dout(strm_cnr_out_v_dout),
-    .strm_cnr_out_v_i23_num_data_valid(strm_cnr_out_v_num_data_valid),
-    .strm_cnr_out_v_i23_fifo_cap(strm_cnr_out_v_fifo_cap),
-    .strm_cnr_out_v_i23_empty_n(strm_cnr_out_v_empty_n),
-    .strm_cnr_out_v_i23_read(top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_v_i23_read),
-    .strm_yuv_merge_out_i24_din(top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i24_din),
-    .strm_yuv_merge_out_i24_num_data_valid(strm_yuv_merge_out_num_data_valid),
-    .strm_yuv_merge_out_i24_fifo_cap(strm_yuv_merge_out_fifo_cap),
-    .strm_yuv_merge_out_i24_full_n(strm_yuv_merge_out_full_n),
-    .strm_yuv_merge_out_i24_write(top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i24_write),
-    .width_dout(width_c77_dout),
-    .width_num_data_valid(width_c77_num_data_valid),
-    .width_fifo_cap(width_c77_fifo_cap),
-    .width_empty_n(width_c77_empty_n),
+    .strm_ynr_out_y_i22_dout(strm_ynr_out_y_dout),
+    .strm_ynr_out_y_i22_num_data_valid(strm_ynr_out_y_num_data_valid),
+    .strm_ynr_out_y_i22_fifo_cap(strm_ynr_out_y_fifo_cap),
+    .strm_ynr_out_y_i22_empty_n(strm_ynr_out_y_empty_n),
+    .strm_ynr_out_y_i22_read(top_strm_chn_merge3_8_1_4096_4096_U0_strm_ynr_out_y_i22_read),
+    .strm_cnr_out_u_i23_dout(strm_cnr_out_u_dout),
+    .strm_cnr_out_u_i23_num_data_valid(strm_cnr_out_u_num_data_valid),
+    .strm_cnr_out_u_i23_fifo_cap(strm_cnr_out_u_fifo_cap),
+    .strm_cnr_out_u_i23_empty_n(strm_cnr_out_u_empty_n),
+    .strm_cnr_out_u_i23_read(top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_u_i23_read),
+    .strm_cnr_out_v_i24_dout(strm_cnr_out_v_dout),
+    .strm_cnr_out_v_i24_num_data_valid(strm_cnr_out_v_num_data_valid),
+    .strm_cnr_out_v_i24_fifo_cap(strm_cnr_out_v_fifo_cap),
+    .strm_cnr_out_v_i24_empty_n(strm_cnr_out_v_empty_n),
+    .strm_cnr_out_v_i24_read(top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_v_i24_read),
+    .strm_yuv_merge_out_i25_din(top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i25_din),
+    .strm_yuv_merge_out_i25_num_data_valid(strm_yuv_merge_out_num_data_valid),
+    .strm_yuv_merge_out_i25_fifo_cap(strm_yuv_merge_out_fifo_cap),
+    .strm_yuv_merge_out_i25_full_n(strm_yuv_merge_out_full_n),
+    .strm_yuv_merge_out_i25_write(top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i25_write),
+    .width_dout(width_c79_dout),
+    .width_num_data_valid(width_c79_num_data_valid),
+    .width_fifo_cap(width_c79_fifo_cap),
+    .width_empty_n(width_c79_empty_n),
     .width_read(top_strm_chn_merge3_8_1_4096_4096_U0_width_read),
-    .height_dout(height_c91_dout),
-    .height_num_data_valid(height_c91_num_data_valid),
-    .height_fifo_cap(height_c91_fifo_cap),
-    .height_empty_n(height_c91_empty_n),
+    .height_dout(height_c93_dout),
+    .height_num_data_valid(height_c93_num_data_valid),
+    .height_fifo_cap(height_c93_fifo_cap),
+    .height_empty_n(height_c93_empty_n),
     .height_read(top_strm_chn_merge3_8_1_4096_4096_U0_height_read),
-    .width_c76_din(top_strm_chn_merge3_8_1_4096_4096_U0_width_c76_din),
-    .width_c76_num_data_valid(width_c76_num_data_valid),
-    .width_c76_fifo_cap(width_c76_fifo_cap),
-    .width_c76_full_n(width_c76_full_n),
-    .width_c76_write(top_strm_chn_merge3_8_1_4096_4096_U0_width_c76_write),
-    .height_c90_din(top_strm_chn_merge3_8_1_4096_4096_U0_height_c90_din),
-    .height_c90_num_data_valid(height_c90_num_data_valid),
-    .height_c90_fifo_cap(height_c90_fifo_cap),
-    .height_c90_full_n(height_c90_full_n),
-    .height_c90_write(top_strm_chn_merge3_8_1_4096_4096_U0_height_c90_write)
+    .width_c78_din(top_strm_chn_merge3_8_1_4096_4096_U0_width_c78_din),
+    .width_c78_num_data_valid(width_c78_num_data_valid),
+    .width_c78_fifo_cap(width_c78_fifo_cap),
+    .width_c78_full_n(width_c78_full_n),
+    .width_c78_write(top_strm_chn_merge3_8_1_4096_4096_U0_width_c78_write),
+    .height_c92_din(top_strm_chn_merge3_8_1_4096_4096_U0_height_c92_din),
+    .height_c92_num_data_valid(height_c92_num_data_valid),
+    .height_c92_fifo_cap(height_c92_fifo_cap),
+    .height_c92_full_n(height_c92_full_n),
+    .height_c92_write(top_strm_chn_merge3_8_1_4096_4096_U0_height_c92_write)
 );
 
 cisp_lite_top_ee_i top_ee_i_U0(
@@ -2668,31 +2750,31 @@ cisp_lite_top_ee_i top_ee_i_U0(
     .strm_isp_out_fifo_cap(strm_isp_out_fifo_cap),
     .strm_isp_out_full_n(strm_isp_out_full_n),
     .strm_isp_out_write(top_ee_i_U0_strm_isp_out_write),
-    .width_dout(width_c76_dout),
-    .width_num_data_valid(width_c76_num_data_valid),
-    .width_fifo_cap(width_c76_fifo_cap),
-    .width_empty_n(width_c76_empty_n),
+    .width_dout(width_c78_dout),
+    .width_num_data_valid(width_c78_num_data_valid),
+    .width_fifo_cap(width_c78_fifo_cap),
+    .width_empty_n(width_c78_empty_n),
     .width_read(top_ee_i_U0_width_read),
-    .height_dout(height_c90_dout),
-    .height_num_data_valid(height_c90_num_data_valid),
-    .height_fifo_cap(height_c90_fifo_cap),
-    .height_empty_n(height_c90_empty_n),
+    .height_dout(height_c92_dout),
+    .height_num_data_valid(height_c92_num_data_valid),
+    .height_fifo_cap(height_c92_fifo_cap),
+    .height_empty_n(height_c92_empty_n),
     .height_read(top_ee_i_U0_height_read),
     .ee_strength_dout(ee_strength_c_dout),
     .ee_strength_num_data_valid(ee_strength_c_num_data_valid),
     .ee_strength_fifo_cap(ee_strength_c_fifo_cap),
     .ee_strength_empty_n(ee_strength_c_empty_n),
     .ee_strength_read(top_ee_i_U0_ee_strength_read),
-    .width_c75_din(top_ee_i_U0_width_c75_din),
-    .width_c75_num_data_valid(width_c75_num_data_valid),
-    .width_c75_fifo_cap(width_c75_fifo_cap),
-    .width_c75_full_n(width_c75_full_n),
-    .width_c75_write(top_ee_i_U0_width_c75_write),
-    .height_c89_din(top_ee_i_U0_height_c89_din),
-    .height_c89_num_data_valid(height_c89_num_data_valid),
-    .height_c89_fifo_cap(height_c89_fifo_cap),
-    .height_c89_full_n(height_c89_full_n),
-    .height_c89_write(top_ee_i_U0_height_c89_write)
+    .width_c77_din(top_ee_i_U0_width_c77_din),
+    .width_c77_num_data_valid(width_c77_num_data_valid),
+    .width_c77_fifo_cap(width_c77_fifo_cap),
+    .width_c77_full_n(width_c77_full_n),
+    .width_c77_write(top_ee_i_U0_width_c77_write),
+    .height_c91_din(top_ee_i_U0_height_c91_din),
+    .height_c91_num_data_valid(height_c91_num_data_valid),
+    .height_c91_fifo_cap(height_c91_fifo_cap),
+    .height_c91_full_n(height_c91_full_n),
+    .height_c91_write(top_ee_i_U0_height_c91_write)
 );
 
 cisp_lite_top_strm_copy2_24_1_4096_4096_s top_strm_copy2_24_1_4096_4096_U0(
@@ -2703,51 +2785,51 @@ cisp_lite_top_strm_copy2_24_1_4096_4096_s top_strm_copy2_24_1_4096_4096_U0(
     .ap_continue(top_strm_copy2_24_1_4096_4096_U0_ap_continue),
     .ap_idle(top_strm_copy2_24_1_4096_4096_U0_ap_idle),
     .ap_ready(top_strm_copy2_24_1_4096_4096_U0_ap_ready),
-    .strm_isp_out29_dout(strm_isp_out_dout),
-    .strm_isp_out29_num_data_valid(strm_isp_out_num_data_valid),
-    .strm_isp_out29_fifo_cap(strm_isp_out_fifo_cap),
-    .strm_isp_out29_empty_n(strm_isp_out_empty_n),
-    .strm_isp_out29_read(top_strm_copy2_24_1_4096_4096_U0_strm_isp_out29_read),
-    .strm_vip_in30_din(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in30_din),
-    .strm_vip_in30_num_data_valid(strm_vip_in_num_data_valid),
-    .strm_vip_in30_fifo_cap(strm_vip_in_fifo_cap),
-    .strm_vip_in30_full_n(strm_vip_in_full_n),
-    .strm_vip_in30_write(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in30_write),
-    .strm_vip_in_131_din(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_131_din),
-    .strm_vip_in_131_num_data_valid(strm_vip_in_1_num_data_valid),
-    .strm_vip_in_131_fifo_cap(strm_vip_in_1_fifo_cap),
-    .strm_vip_in_131_full_n(strm_vip_in_1_full_n),
-    .strm_vip_in_131_write(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_131_write),
-    .width_dout(width_c75_dout),
-    .width_num_data_valid(width_c75_num_data_valid),
-    .width_fifo_cap(width_c75_fifo_cap),
-    .width_empty_n(width_c75_empty_n),
+    .strm_isp_out30_dout(strm_isp_out_dout),
+    .strm_isp_out30_num_data_valid(strm_isp_out_num_data_valid),
+    .strm_isp_out30_fifo_cap(strm_isp_out_fifo_cap),
+    .strm_isp_out30_empty_n(strm_isp_out_empty_n),
+    .strm_isp_out30_read(top_strm_copy2_24_1_4096_4096_U0_strm_isp_out30_read),
+    .strm_vip_in31_din(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in31_din),
+    .strm_vip_in31_num_data_valid(strm_vip_in_num_data_valid),
+    .strm_vip_in31_fifo_cap(strm_vip_in_fifo_cap),
+    .strm_vip_in31_full_n(strm_vip_in_full_n),
+    .strm_vip_in31_write(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in31_write),
+    .strm_vip_in_132_din(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_132_din),
+    .strm_vip_in_132_num_data_valid(strm_vip_in_1_num_data_valid),
+    .strm_vip_in_132_fifo_cap(strm_vip_in_1_fifo_cap),
+    .strm_vip_in_132_full_n(strm_vip_in_1_full_n),
+    .strm_vip_in_132_write(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_132_write),
+    .width_dout(width_c77_dout),
+    .width_num_data_valid(width_c77_num_data_valid),
+    .width_fifo_cap(width_c77_fifo_cap),
+    .width_empty_n(width_c77_empty_n),
     .width_read(top_strm_copy2_24_1_4096_4096_U0_width_read),
-    .height_dout(height_c89_dout),
-    .height_num_data_valid(height_c89_num_data_valid),
-    .height_fifo_cap(height_c89_fifo_cap),
-    .height_empty_n(height_c89_empty_n),
+    .height_dout(height_c91_dout),
+    .height_num_data_valid(height_c91_num_data_valid),
+    .height_fifo_cap(height_c91_fifo_cap),
+    .height_empty_n(height_c91_empty_n),
     .height_read(top_strm_copy2_24_1_4096_4096_U0_height_read),
     .width_c_din(top_strm_copy2_24_1_4096_4096_U0_width_c_din),
     .width_c_num_data_valid(width_c_num_data_valid),
     .width_c_fifo_cap(width_c_fifo_cap),
     .width_c_full_n(width_c_full_n),
     .width_c_write(top_strm_copy2_24_1_4096_4096_U0_width_c_write),
-    .width_c74_din(top_strm_copy2_24_1_4096_4096_U0_width_c74_din),
-    .width_c74_num_data_valid(width_c74_num_data_valid),
-    .width_c74_fifo_cap(width_c74_fifo_cap),
-    .width_c74_full_n(width_c74_full_n),
-    .width_c74_write(top_strm_copy2_24_1_4096_4096_U0_width_c74_write),
+    .width_c76_din(top_strm_copy2_24_1_4096_4096_U0_width_c76_din),
+    .width_c76_num_data_valid(width_c76_num_data_valid),
+    .width_c76_fifo_cap(width_c76_fifo_cap),
+    .width_c76_full_n(width_c76_full_n),
+    .width_c76_write(top_strm_copy2_24_1_4096_4096_U0_width_c76_write),
     .height_c_din(top_strm_copy2_24_1_4096_4096_U0_height_c_din),
     .height_c_num_data_valid(height_c_num_data_valid),
     .height_c_fifo_cap(height_c_fifo_cap),
     .height_c_full_n(height_c_full_n),
     .height_c_write(top_strm_copy2_24_1_4096_4096_U0_height_c_write),
-    .height_c88_din(top_strm_copy2_24_1_4096_4096_U0_height_c88_din),
-    .height_c88_num_data_valid(height_c88_num_data_valid),
-    .height_c88_fifo_cap(height_c88_fifo_cap),
-    .height_c88_full_n(height_c88_full_n),
-    .height_c88_write(top_strm_copy2_24_1_4096_4096_U0_height_c88_write)
+    .height_c90_din(top_strm_copy2_24_1_4096_4096_U0_height_c90_din),
+    .height_c90_num_data_valid(height_c90_num_data_valid),
+    .height_c90_fifo_cap(height_c90_fifo_cap),
+    .height_c90_full_n(height_c90_full_n),
+    .height_c90_write(top_strm_copy2_24_1_4096_4096_U0_height_c90_write)
 );
 
 cisp_lite_top_yuv2rgb_i top_yuv2rgb_i_U0(
@@ -2758,10 +2840,10 @@ cisp_lite_top_yuv2rgb_i top_yuv2rgb_i_U0(
     .ap_continue(top_yuv2rgb_i_U0_ap_continue),
     .ap_idle(top_yuv2rgb_i_U0_ap_idle),
     .ap_ready(top_yuv2rgb_i_U0_ap_ready),
-    .vip_enable_dout(vip_enable_c110_dout),
-    .vip_enable_num_data_valid(vip_enable_c110_num_data_valid),
-    .vip_enable_fifo_cap(vip_enable_c110_fifo_cap),
-    .vip_enable_empty_n(vip_enable_c110_empty_n),
+    .vip_enable_dout(vip_enable_c112_dout),
+    .vip_enable_num_data_valid(vip_enable_c112_num_data_valid),
+    .vip_enable_fifo_cap(vip_enable_c112_fifo_cap),
+    .vip_enable_empty_n(vip_enable_c112_empty_n),
     .vip_enable_read(top_yuv2rgb_i_U0_vip_enable_read),
     .strm_vip_in_dout(strm_vip_in_dout),
     .strm_vip_in_num_data_valid(strm_vip_in_num_data_valid),
@@ -2773,15 +2855,15 @@ cisp_lite_top_yuv2rgb_i top_yuv2rgb_i_U0(
     .strm_yuv2rgb_out_fifo_cap(strm_yuv2rgb_out_fifo_cap),
     .strm_yuv2rgb_out_full_n(strm_yuv2rgb_out_full_n),
     .strm_yuv2rgb_out_write(top_yuv2rgb_i_U0_strm_yuv2rgb_out_write),
-    .width_dout(width_c74_dout),
-    .width_num_data_valid(width_c74_num_data_valid),
-    .width_fifo_cap(width_c74_fifo_cap),
-    .width_empty_n(width_c74_empty_n),
+    .width_dout(width_c76_dout),
+    .width_num_data_valid(width_c76_num_data_valid),
+    .width_fifo_cap(width_c76_fifo_cap),
+    .width_empty_n(width_c76_empty_n),
     .width_read(top_yuv2rgb_i_U0_width_read),
-    .height_dout(height_c88_dout),
-    .height_num_data_valid(height_c88_num_data_valid),
-    .height_fifo_cap(height_c88_fifo_cap),
-    .height_empty_n(height_c88_empty_n),
+    .height_dout(height_c90_dout),
+    .height_num_data_valid(height_c90_num_data_valid),
+    .height_fifo_cap(height_c90_fifo_cap),
+    .height_empty_n(height_c90_empty_n),
     .height_read(top_yuv2rgb_i_U0_height_read)
 );
 
@@ -2809,11 +2891,11 @@ cisp_lite_top_crop_i top_crop_i_U0(
     .crop_rect_address0(top_crop_i_U0_crop_rect_address0),
     .crop_rect_ce0(top_crop_i_U0_crop_rect_ce0),
     .crop_rect_q0(crop_rect_q0),
-    .vip_enable_c109_din(top_crop_i_U0_vip_enable_c109_din),
-    .vip_enable_c109_num_data_valid(vip_enable_c109_num_data_valid),
-    .vip_enable_c109_fifo_cap(vip_enable_c109_fifo_cap),
-    .vip_enable_c109_full_n(vip_enable_c109_full_n),
-    .vip_enable_c109_write(top_crop_i_U0_vip_enable_c109_write)
+    .vip_enable_c111_din(top_crop_i_U0_vip_enable_c111_din),
+    .vip_enable_c111_num_data_valid(vip_enable_c111_num_data_valid),
+    .vip_enable_c111_fifo_cap(vip_enable_c111_fifo_cap),
+    .vip_enable_c111_full_n(vip_enable_c111_full_n),
+    .vip_enable_c111_write(top_crop_i_U0_vip_enable_c111_write)
 );
 
 cisp_lite_top_dscale_i top_dscale_i_U0(
@@ -2824,10 +2906,10 @@ cisp_lite_top_dscale_i top_dscale_i_U0(
     .ap_continue(top_dscale_i_U0_ap_continue),
     .ap_idle(top_dscale_i_U0_ap_idle),
     .ap_ready(top_dscale_i_U0_ap_ready),
-    .vip_enable_dout(vip_enable_c109_dout),
-    .vip_enable_num_data_valid(vip_enable_c109_num_data_valid),
-    .vip_enable_fifo_cap(vip_enable_c109_fifo_cap),
-    .vip_enable_empty_n(vip_enable_c109_empty_n),
+    .vip_enable_dout(vip_enable_c111_dout),
+    .vip_enable_num_data_valid(vip_enable_c111_num_data_valid),
+    .vip_enable_fifo_cap(vip_enable_c111_fifo_cap),
+    .vip_enable_empty_n(vip_enable_c111_empty_n),
     .vip_enable_read(top_dscale_i_U0_vip_enable_read),
     .strm_crop_out_dout(strm_crop_out_dout),
     .strm_crop_out_num_data_valid(strm_crop_out_num_data_valid),
@@ -2892,15 +2974,15 @@ cisp_lite_top_yuv444to422_i top_yuv444to422_i_U0(
     .strm_vip_out_fifo_cap(strm_vip_out_fifo_cap),
     .strm_vip_out_full_n(strm_vip_out_full_n),
     .strm_vip_out_write(top_yuv444to422_i_U0_strm_vip_out_write),
-    .dscale_width_dout(dscale_width_c111_dout),
-    .dscale_width_num_data_valid(dscale_width_c111_num_data_valid),
-    .dscale_width_fifo_cap(dscale_width_c111_fifo_cap),
-    .dscale_width_empty_n(dscale_width_c111_empty_n),
+    .dscale_width_dout(dscale_width_c113_dout),
+    .dscale_width_num_data_valid(dscale_width_c113_num_data_valid),
+    .dscale_width_fifo_cap(dscale_width_c113_fifo_cap),
+    .dscale_width_empty_n(dscale_width_c113_empty_n),
     .dscale_width_read(top_yuv444to422_i_U0_dscale_width_read),
-    .dscale_height_dout(dscale_height_c112_dout),
-    .dscale_height_num_data_valid(dscale_height_c112_num_data_valid),
-    .dscale_height_fifo_cap(dscale_height_c112_fifo_cap),
-    .dscale_height_empty_n(dscale_height_c112_empty_n),
+    .dscale_height_dout(dscale_height_c114_dout),
+    .dscale_height_num_data_valid(dscale_height_c114_num_data_valid),
+    .dscale_height_fifo_cap(dscale_height_c114_fifo_cap),
+    .dscale_height_empty_n(dscale_height_c114_empty_n),
     .dscale_height_read(top_yuv444to422_i_U0_dscale_height_read),
     .yuv444to422_mode_dout(yuv444to422_mode_c_dout),
     .yuv444to422_mode_num_data_valid(yuv444to422_mode_c_num_data_valid),
@@ -2927,10 +3009,10 @@ cisp_lite_top_yuv2rgb_i_2 top_yuv2rgb_i_2_U0(
     .ap_continue(top_yuv2rgb_i_2_U0_ap_continue),
     .ap_idle(top_yuv2rgb_i_2_U0_ap_idle),
     .ap_ready(top_yuv2rgb_i_2_U0_ap_ready),
-    .vip_enable_1_dout(vip_enable_1_c114_dout),
-    .vip_enable_1_num_data_valid(vip_enable_1_c114_num_data_valid),
-    .vip_enable_1_fifo_cap(vip_enable_1_c114_fifo_cap),
-    .vip_enable_1_empty_n(vip_enable_1_c114_empty_n),
+    .vip_enable_1_dout(vip_enable_1_c116_dout),
+    .vip_enable_1_num_data_valid(vip_enable_1_c116_num_data_valid),
+    .vip_enable_1_fifo_cap(vip_enable_1_c116_fifo_cap),
+    .vip_enable_1_empty_n(vip_enable_1_c116_empty_n),
     .vip_enable_1_read(top_yuv2rgb_i_2_U0_vip_enable_1_read),
     .strm_vip_in_1_dout(strm_vip_in_1_dout),
     .strm_vip_in_1_num_data_valid(strm_vip_in_1_num_data_valid),
@@ -2978,11 +3060,11 @@ cisp_lite_top_crop_i_3 top_crop_i_3_U0(
     .crop_rect_1_address0(top_crop_i_3_U0_crop_rect_1_address0),
     .crop_rect_1_ce0(top_crop_i_3_U0_crop_rect_1_ce0),
     .crop_rect_1_q0(crop_rect_1_q0),
-    .vip_enable_1_c113_din(top_crop_i_3_U0_vip_enable_1_c113_din),
-    .vip_enable_1_c113_num_data_valid(vip_enable_1_c113_num_data_valid),
-    .vip_enable_1_c113_fifo_cap(vip_enable_1_c113_fifo_cap),
-    .vip_enable_1_c113_full_n(vip_enable_1_c113_full_n),
-    .vip_enable_1_c113_write(top_crop_i_3_U0_vip_enable_1_c113_write)
+    .vip_enable_1_c115_din(top_crop_i_3_U0_vip_enable_1_c115_din),
+    .vip_enable_1_c115_num_data_valid(vip_enable_1_c115_num_data_valid),
+    .vip_enable_1_c115_fifo_cap(vip_enable_1_c115_fifo_cap),
+    .vip_enable_1_c115_full_n(vip_enable_1_c115_full_n),
+    .vip_enable_1_c115_write(top_crop_i_3_U0_vip_enable_1_c115_write)
 );
 
 cisp_lite_top_dscale_i_4 top_dscale_i_4_U0(
@@ -2993,10 +3075,10 @@ cisp_lite_top_dscale_i_4 top_dscale_i_4_U0(
     .ap_continue(top_dscale_i_4_U0_ap_continue),
     .ap_idle(top_dscale_i_4_U0_ap_idle),
     .ap_ready(top_dscale_i_4_U0_ap_ready),
-    .vip_enable_1_dout(vip_enable_1_c113_dout),
-    .vip_enable_1_num_data_valid(vip_enable_1_c113_num_data_valid),
-    .vip_enable_1_fifo_cap(vip_enable_1_c113_fifo_cap),
-    .vip_enable_1_empty_n(vip_enable_1_c113_empty_n),
+    .vip_enable_1_dout(vip_enable_1_c115_dout),
+    .vip_enable_1_num_data_valid(vip_enable_1_c115_num_data_valid),
+    .vip_enable_1_fifo_cap(vip_enable_1_c115_fifo_cap),
+    .vip_enable_1_empty_n(vip_enable_1_c115_empty_n),
     .vip_enable_1_read(top_dscale_i_4_U0_vip_enable_1_read),
     .strm_crop_out_1_dout(strm_crop_out_1_dout),
     .strm_crop_out_1_num_data_valid(strm_crop_out_1_num_data_valid),
@@ -3061,15 +3143,15 @@ cisp_lite_top_yuv444to422_i_5 top_yuv444to422_i_5_U0(
     .strm_vip_out_1_fifo_cap(strm_vip_out_1_fifo_cap),
     .strm_vip_out_1_full_n(strm_vip_out_1_full_n),
     .strm_vip_out_1_write(top_yuv444to422_i_5_U0_strm_vip_out_1_write),
-    .dscale_width_1_dout(dscale_width_1_c115_dout),
-    .dscale_width_1_num_data_valid(dscale_width_1_c115_num_data_valid),
-    .dscale_width_1_fifo_cap(dscale_width_1_c115_fifo_cap),
-    .dscale_width_1_empty_n(dscale_width_1_c115_empty_n),
+    .dscale_width_1_dout(dscale_width_1_c117_dout),
+    .dscale_width_1_num_data_valid(dscale_width_1_c117_num_data_valid),
+    .dscale_width_1_fifo_cap(dscale_width_1_c117_fifo_cap),
+    .dscale_width_1_empty_n(dscale_width_1_c117_empty_n),
     .dscale_width_1_read(top_yuv444to422_i_5_U0_dscale_width_1_read),
-    .dscale_height_1_dout(dscale_height_1_c116_dout),
-    .dscale_height_1_num_data_valid(dscale_height_1_c116_num_data_valid),
-    .dscale_height_1_fifo_cap(dscale_height_1_c116_fifo_cap),
-    .dscale_height_1_empty_n(dscale_height_1_c116_empty_n),
+    .dscale_height_1_dout(dscale_height_1_c118_dout),
+    .dscale_height_1_num_data_valid(dscale_height_1_c118_num_data_valid),
+    .dscale_height_1_fifo_cap(dscale_height_1_c118_fifo_cap),
+    .dscale_height_1_empty_n(dscale_height_1_c118_empty_n),
     .dscale_height_1_read(top_yuv444to422_i_5_U0_dscale_height_1_read),
     .yuv444to422_mode_1_dout(yuv444to422_mode_1_c_dout),
     .yuv444to422_mode_1_num_data_valid(yuv444to422_mode_1_c_num_data_valid),
@@ -3096,11 +3178,11 @@ cisp_lite_top_strm_to_axis_video_8_1_4096_4096_s top_strm_to_axis_video_8_1_4096
     .ap_continue(top_strm_to_axis_video_8_1_4096_4096_U0_ap_continue),
     .ap_idle(top_strm_to_axis_video_8_1_4096_4096_U0_ap_idle),
     .ap_ready(top_strm_to_axis_video_8_1_4096_4096_U0_ap_ready),
-    .strm_vip_out32_dout(strm_vip_out_dout),
-    .strm_vip_out32_num_data_valid(strm_vip_out_num_data_valid),
-    .strm_vip_out32_fifo_cap(strm_vip_out_fifo_cap),
-    .strm_vip_out32_empty_n(strm_vip_out_empty_n),
-    .strm_vip_out32_read(top_strm_to_axis_video_8_1_4096_4096_U0_strm_vip_out32_read),
+    .strm_vip_out33_dout(strm_vip_out_dout),
+    .strm_vip_out33_num_data_valid(strm_vip_out_num_data_valid),
+    .strm_vip_out33_fifo_cap(strm_vip_out_fifo_cap),
+    .strm_vip_out33_empty_n(strm_vip_out_empty_n),
+    .strm_vip_out33_read(top_strm_to_axis_video_8_1_4096_4096_U0_strm_vip_out33_read),
     .m_axis_video_TDATA(top_strm_to_axis_video_8_1_4096_4096_U0_m_axis_video_TDATA),
     .m_axis_video_TVALID(top_strm_to_axis_video_8_1_4096_4096_U0_m_axis_video_TVALID),
     .m_axis_video_TREADY(m_axis_video_TREADY),
@@ -3130,11 +3212,11 @@ cisp_lite_top_strm_to_axis_video_8_1_4096_4096_6 top_strm_to_axis_video_8_1_4096
     .ap_continue(top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_continue),
     .ap_idle(top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_idle),
     .ap_ready(top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_ready),
-    .strm_vip_out_133_dout(strm_vip_out_1_dout),
-    .strm_vip_out_133_num_data_valid(strm_vip_out_1_num_data_valid),
-    .strm_vip_out_133_fifo_cap(strm_vip_out_1_fifo_cap),
-    .strm_vip_out_133_empty_n(strm_vip_out_1_empty_n),
-    .strm_vip_out_133_read(top_strm_to_axis_video_8_1_4096_4096_6_U0_strm_vip_out_133_read),
+    .strm_vip_out_134_dout(strm_vip_out_1_dout),
+    .strm_vip_out_134_num_data_valid(strm_vip_out_1_num_data_valid),
+    .strm_vip_out_134_fifo_cap(strm_vip_out_1_fifo_cap),
+    .strm_vip_out_134_empty_n(strm_vip_out_1_empty_n),
+    .strm_vip_out_134_read(top_strm_to_axis_video_8_1_4096_4096_6_U0_strm_vip_out_134_read),
     .m_axis_video_1_TDATA(top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TDATA),
     .m_axis_video_1_TVALID(top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TVALID),
     .m_axis_video_1_TREADY(m_axis_video_1_TREADY),
@@ -3156,33 +3238,33 @@ cisp_lite_top_strm_to_axis_video_8_1_4096_4096_6 top_strm_to_axis_video_8_1_4096
     .height_read(top_strm_to_axis_video_8_1_4096_4096_6_U0_height_read)
 );
 
-cisp_lite_fifo_w2_d3_S bayer_c73_U(
+cisp_lite_fifo_w2_d3_S bayer_c75_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(entry_proc_U0_bayer_c73_din),
-    .if_full_n(bayer_c73_full_n),
-    .if_write(entry_proc_U0_bayer_c73_write),
-    .if_dout(bayer_c73_dout),
-    .if_num_data_valid(bayer_c73_num_data_valid),
-    .if_fifo_cap(bayer_c73_fifo_cap),
-    .if_empty_n(bayer_c73_empty_n),
+    .if_din(entry_proc_U0_bayer_c75_din),
+    .if_full_n(bayer_c75_full_n),
+    .if_write(entry_proc_U0_bayer_c75_write),
+    .if_dout(bayer_c75_dout),
+    .if_num_data_valid(bayer_c75_num_data_valid),
+    .if_fifo_cap(bayer_c75_fifo_cap),
+    .if_empty_n(bayer_c75_empty_n),
     .if_read(top_dpc_i_U0_bayer_read)
 );
 
-cisp_lite_fifo_w1_d3_S enable_c107_U(
+cisp_lite_fifo_w1_d3_S enable_c109_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(entry_proc_U0_enable_c107_din),
-    .if_full_n(enable_c107_full_n),
-    .if_write(entry_proc_U0_enable_c107_write),
-    .if_dout(enable_c107_dout),
-    .if_num_data_valid(enable_c107_num_data_valid),
-    .if_fifo_cap(enable_c107_fifo_cap),
-    .if_empty_n(enable_c107_empty_n),
+    .if_din(entry_proc_U0_enable_c109_din),
+    .if_full_n(enable_c109_full_n),
+    .if_write(entry_proc_U0_enable_c109_write),
+    .if_dout(enable_c109_dout),
+    .if_num_data_valid(enable_c109_num_data_valid),
+    .if_fifo_cap(enable_c109_fifo_cap),
+    .if_empty_n(enable_c109_empty_n),
     .if_read(top_dpc_i_U0_enable_read)
 );
 
@@ -3216,7 +3298,7 @@ cisp_lite_fifo_w12_d6_S dgain_gain_c_U(
     .if_read(top_dgain_i_U0_dgain_gain_read)
 );
 
-cisp_lite_fifo_w4_d16_S ynr_cnr_level_c_U(
+cisp_lite_fifo_w4_d17_S ynr_cnr_level_c_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
@@ -3231,22 +3313,22 @@ cisp_lite_fifo_w4_d16_S ynr_cnr_level_c_U(
     .if_read(top_cnr_i_1_U0_ynr_cnr_level_read)
 );
 
-cisp_lite_fifo_w4_d16_S ynr_cnr_level_c108_U(
+cisp_lite_fifo_w4_d17_S ynr_cnr_level_c110_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(entry_proc_U0_ynr_cnr_level_c108_din),
-    .if_full_n(ynr_cnr_level_c108_full_n),
-    .if_write(entry_proc_U0_ynr_cnr_level_c108_write),
-    .if_dout(ynr_cnr_level_c108_dout),
-    .if_num_data_valid(ynr_cnr_level_c108_num_data_valid),
-    .if_fifo_cap(ynr_cnr_level_c108_fifo_cap),
-    .if_empty_n(ynr_cnr_level_c108_empty_n),
+    .if_din(entry_proc_U0_ynr_cnr_level_c110_din),
+    .if_full_n(ynr_cnr_level_c110_full_n),
+    .if_write(entry_proc_U0_ynr_cnr_level_c110_write),
+    .if_dout(ynr_cnr_level_c110_dout),
+    .if_num_data_valid(ynr_cnr_level_c110_num_data_valid),
+    .if_fifo_cap(ynr_cnr_level_c110_fifo_cap),
+    .if_empty_n(ynr_cnr_level_c110_empty_n),
     .if_read(top_cnr_i_U0_ynr_cnr_level_read)
 );
 
-cisp_lite_fifo_w8_d18_S ee_strength_c_U(
+cisp_lite_fifo_w8_d19_S ee_strength_c_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
@@ -3261,22 +3343,22 @@ cisp_lite_fifo_w8_d18_S ee_strength_c_U(
     .if_read(top_ee_i_U0_ee_strength_read)
 );
 
-cisp_lite_fifo_w1_d20_S vip_enable_c110_U(
+cisp_lite_fifo_w1_d21_S vip_enable_c112_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(entry_proc_U0_vip_enable_c110_din),
-    .if_full_n(vip_enable_c110_full_n),
-    .if_write(entry_proc_U0_vip_enable_c110_write),
-    .if_dout(vip_enable_c110_dout),
-    .if_num_data_valid(vip_enable_c110_num_data_valid),
-    .if_fifo_cap(vip_enable_c110_fifo_cap),
-    .if_empty_n(vip_enable_c110_empty_n),
+    .if_din(entry_proc_U0_vip_enable_c112_din),
+    .if_full_n(vip_enable_c112_full_n),
+    .if_write(entry_proc_U0_vip_enable_c112_write),
+    .if_dout(vip_enable_c112_dout),
+    .if_num_data_valid(vip_enable_c112_num_data_valid),
+    .if_fifo_cap(vip_enable_c112_fifo_cap),
+    .if_empty_n(vip_enable_c112_empty_n),
     .if_read(top_yuv2rgb_i_U0_vip_enable_read)
 );
 
-cisp_lite_fifo_w14_d22_S crop_width_c_U(
+cisp_lite_fifo_w14_d23_S crop_width_c_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
@@ -3291,7 +3373,7 @@ cisp_lite_fifo_w14_d22_S crop_width_c_U(
     .if_read(top_dscale_i_U0_crop_width_read)
 );
 
-cisp_lite_fifo_w14_d22_S crop_height_c_U(
+cisp_lite_fifo_w14_d23_S crop_height_c_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
@@ -3306,7 +3388,7 @@ cisp_lite_fifo_w14_d22_S crop_height_c_U(
     .if_read(top_dscale_i_U0_crop_height_read)
 );
 
-cisp_lite_fifo_w2_d22_S dscale_h_c_U(
+cisp_lite_fifo_w2_d23_S dscale_h_c_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
@@ -3321,7 +3403,7 @@ cisp_lite_fifo_w2_d22_S dscale_h_c_U(
     .if_read(top_dscale_i_U0_dscale_h_read)
 );
 
-cisp_lite_fifo_w2_d22_S dscale_v_c_U(
+cisp_lite_fifo_w2_d23_S dscale_v_c_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
@@ -3336,37 +3418,37 @@ cisp_lite_fifo_w2_d22_S dscale_v_c_U(
     .if_read(top_dscale_i_U0_dscale_v_read)
 );
 
-cisp_lite_fifo_w14_d23_S dscale_width_c111_U(
+cisp_lite_fifo_w14_d24_S dscale_width_c113_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(entry_proc_U0_dscale_width_c111_din),
-    .if_full_n(dscale_width_c111_full_n),
-    .if_write(entry_proc_U0_dscale_width_c111_write),
-    .if_dout(dscale_width_c111_dout),
-    .if_num_data_valid(dscale_width_c111_num_data_valid),
-    .if_fifo_cap(dscale_width_c111_fifo_cap),
-    .if_empty_n(dscale_width_c111_empty_n),
+    .if_din(entry_proc_U0_dscale_width_c113_din),
+    .if_full_n(dscale_width_c113_full_n),
+    .if_write(entry_proc_U0_dscale_width_c113_write),
+    .if_dout(dscale_width_c113_dout),
+    .if_num_data_valid(dscale_width_c113_num_data_valid),
+    .if_fifo_cap(dscale_width_c113_fifo_cap),
+    .if_empty_n(dscale_width_c113_empty_n),
     .if_read(top_yuv444to422_i_U0_dscale_width_read)
 );
 
-cisp_lite_fifo_w14_d23_S dscale_height_c112_U(
+cisp_lite_fifo_w14_d24_S dscale_height_c114_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(entry_proc_U0_dscale_height_c112_din),
-    .if_full_n(dscale_height_c112_full_n),
-    .if_write(entry_proc_U0_dscale_height_c112_write),
-    .if_dout(dscale_height_c112_dout),
-    .if_num_data_valid(dscale_height_c112_num_data_valid),
-    .if_fifo_cap(dscale_height_c112_fifo_cap),
-    .if_empty_n(dscale_height_c112_empty_n),
+    .if_din(entry_proc_U0_dscale_height_c114_din),
+    .if_full_n(dscale_height_c114_full_n),
+    .if_write(entry_proc_U0_dscale_height_c114_write),
+    .if_dout(dscale_height_c114_dout),
+    .if_num_data_valid(dscale_height_c114_num_data_valid),
+    .if_fifo_cap(dscale_height_c114_fifo_cap),
+    .if_empty_n(dscale_height_c114_empty_n),
     .if_read(top_yuv444to422_i_U0_dscale_height_read)
 );
 
-cisp_lite_fifo_w2_d23_S yuv444to422_mode_c_U(
+cisp_lite_fifo_w2_d24_S yuv444to422_mode_c_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
@@ -3381,22 +3463,22 @@ cisp_lite_fifo_w2_d23_S yuv444to422_mode_c_U(
     .if_read(top_yuv444to422_i_U0_yuv444to422_mode_read)
 );
 
-cisp_lite_fifo_w1_d20_S vip_enable_1_c114_U(
+cisp_lite_fifo_w1_d21_S vip_enable_1_c116_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(entry_proc_U0_vip_enable_1_c114_din),
-    .if_full_n(vip_enable_1_c114_full_n),
-    .if_write(entry_proc_U0_vip_enable_1_c114_write),
-    .if_dout(vip_enable_1_c114_dout),
-    .if_num_data_valid(vip_enable_1_c114_num_data_valid),
-    .if_fifo_cap(vip_enable_1_c114_fifo_cap),
-    .if_empty_n(vip_enable_1_c114_empty_n),
+    .if_din(entry_proc_U0_vip_enable_1_c116_din),
+    .if_full_n(vip_enable_1_c116_full_n),
+    .if_write(entry_proc_U0_vip_enable_1_c116_write),
+    .if_dout(vip_enable_1_c116_dout),
+    .if_num_data_valid(vip_enable_1_c116_num_data_valid),
+    .if_fifo_cap(vip_enable_1_c116_fifo_cap),
+    .if_empty_n(vip_enable_1_c116_empty_n),
     .if_read(top_yuv2rgb_i_2_U0_vip_enable_1_read)
 );
 
-cisp_lite_fifo_w14_d22_S crop_width_1_c_U(
+cisp_lite_fifo_w14_d23_S crop_width_1_c_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
@@ -3411,7 +3493,7 @@ cisp_lite_fifo_w14_d22_S crop_width_1_c_U(
     .if_read(top_dscale_i_4_U0_crop_width_1_read)
 );
 
-cisp_lite_fifo_w14_d22_S crop_height_1_c_U(
+cisp_lite_fifo_w14_d23_S crop_height_1_c_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
@@ -3426,7 +3508,7 @@ cisp_lite_fifo_w14_d22_S crop_height_1_c_U(
     .if_read(top_dscale_i_4_U0_crop_height_1_read)
 );
 
-cisp_lite_fifo_w2_d22_S dscale_h_1_c_U(
+cisp_lite_fifo_w2_d23_S dscale_h_1_c_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
@@ -3441,7 +3523,7 @@ cisp_lite_fifo_w2_d22_S dscale_h_1_c_U(
     .if_read(top_dscale_i_4_U0_dscale_h_1_read)
 );
 
-cisp_lite_fifo_w2_d22_S dscale_v_1_c_U(
+cisp_lite_fifo_w2_d23_S dscale_v_1_c_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
@@ -3456,37 +3538,37 @@ cisp_lite_fifo_w2_d22_S dscale_v_1_c_U(
     .if_read(top_dscale_i_4_U0_dscale_v_1_read)
 );
 
-cisp_lite_fifo_w14_d23_S dscale_width_1_c115_U(
+cisp_lite_fifo_w14_d24_S dscale_width_1_c117_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(entry_proc_U0_dscale_width_1_c115_din),
-    .if_full_n(dscale_width_1_c115_full_n),
-    .if_write(entry_proc_U0_dscale_width_1_c115_write),
-    .if_dout(dscale_width_1_c115_dout),
-    .if_num_data_valid(dscale_width_1_c115_num_data_valid),
-    .if_fifo_cap(dscale_width_1_c115_fifo_cap),
-    .if_empty_n(dscale_width_1_c115_empty_n),
+    .if_din(entry_proc_U0_dscale_width_1_c117_din),
+    .if_full_n(dscale_width_1_c117_full_n),
+    .if_write(entry_proc_U0_dscale_width_1_c117_write),
+    .if_dout(dscale_width_1_c117_dout),
+    .if_num_data_valid(dscale_width_1_c117_num_data_valid),
+    .if_fifo_cap(dscale_width_1_c117_fifo_cap),
+    .if_empty_n(dscale_width_1_c117_empty_n),
     .if_read(top_yuv444to422_i_5_U0_dscale_width_1_read)
 );
 
-cisp_lite_fifo_w14_d23_S dscale_height_1_c116_U(
+cisp_lite_fifo_w14_d24_S dscale_height_1_c118_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(entry_proc_U0_dscale_height_1_c116_din),
-    .if_full_n(dscale_height_1_c116_full_n),
-    .if_write(entry_proc_U0_dscale_height_1_c116_write),
-    .if_dout(dscale_height_1_c116_dout),
-    .if_num_data_valid(dscale_height_1_c116_num_data_valid),
-    .if_fifo_cap(dscale_height_1_c116_fifo_cap),
-    .if_empty_n(dscale_height_1_c116_empty_n),
+    .if_din(entry_proc_U0_dscale_height_1_c118_din),
+    .if_full_n(dscale_height_1_c118_full_n),
+    .if_write(entry_proc_U0_dscale_height_1_c118_write),
+    .if_dout(dscale_height_1_c118_dout),
+    .if_num_data_valid(dscale_height_1_c118_num_data_valid),
+    .if_fifo_cap(dscale_height_1_c118_fifo_cap),
+    .if_empty_n(dscale_height_1_c118_empty_n),
     .if_read(top_yuv444to422_i_5_U0_dscale_height_1_read)
 );
 
-cisp_lite_fifo_w2_d23_S yuv444to422_mode_1_c_U(
+cisp_lite_fifo_w2_d24_S yuv444to422_mode_1_c_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
@@ -3506,9 +3588,9 @@ cisp_lite_fifo_w24_d2_S strm_top_in_U(
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in28_din),
+    .if_din(top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in29_din),
     .if_full_n(strm_top_in_full_n),
-    .if_write(top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in28_write),
+    .if_write(top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in29_write),
     .if_dout(strm_top_in_dout),
     .if_num_data_valid(strm_top_in_num_data_valid),
     .if_fifo_cap(strm_top_in_fifo_cap),
@@ -3516,33 +3598,33 @@ cisp_lite_fifo_w24_d2_S strm_top_in_U(
     .if_read(top_dpc_i_U0_strm_top_in_read)
 );
 
-cisp_lite_fifo_w14_d2_S width_c87_U(
+cisp_lite_fifo_w14_d2_S width_c89_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_axis_video_to_stream_12_1_4096_4096_U0_width_c87_din),
-    .if_full_n(width_c87_full_n),
-    .if_write(top_axis_video_to_stream_12_1_4096_4096_U0_width_c87_write),
-    .if_dout(width_c87_dout),
-    .if_num_data_valid(width_c87_num_data_valid),
-    .if_fifo_cap(width_c87_fifo_cap),
-    .if_empty_n(width_c87_empty_n),
+    .if_din(top_axis_video_to_stream_12_1_4096_4096_U0_width_c89_din),
+    .if_full_n(width_c89_full_n),
+    .if_write(top_axis_video_to_stream_12_1_4096_4096_U0_width_c89_write),
+    .if_dout(width_c89_dout),
+    .if_num_data_valid(width_c89_num_data_valid),
+    .if_fifo_cap(width_c89_fifo_cap),
+    .if_empty_n(width_c89_empty_n),
     .if_read(top_dpc_i_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c101_U(
+cisp_lite_fifo_w14_d2_S height_c103_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_axis_video_to_stream_12_1_4096_4096_U0_height_c101_din),
-    .if_full_n(height_c101_full_n),
-    .if_write(top_axis_video_to_stream_12_1_4096_4096_U0_height_c101_write),
-    .if_dout(height_c101_dout),
-    .if_num_data_valid(height_c101_num_data_valid),
-    .if_fifo_cap(height_c101_fifo_cap),
-    .if_empty_n(height_c101_empty_n),
+    .if_din(top_axis_video_to_stream_12_1_4096_4096_U0_height_c103_din),
+    .if_full_n(height_c103_full_n),
+    .if_write(top_axis_video_to_stream_12_1_4096_4096_U0_height_c103_write),
+    .if_dout(height_c103_dout),
+    .if_num_data_valid(height_c103_num_data_valid),
+    .if_fifo_cap(height_c103_fifo_cap),
+    .if_empty_n(height_c103_empty_n),
     .if_read(top_dpc_i_U0_height_read)
 );
 
@@ -3591,63 +3673,48 @@ cisp_lite_fifo_w24_d2_S strm_bnr_out_U(
     .if_read(top_dgain_i_U0_strm_bnr_out_read)
 );
 
-cisp_lite_fifo_w2_d4_S bayer_c_U(
+cisp_lite_fifo_w14_d2_S width_c88_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_bnr_i_U0_bayer_c_din),
-    .if_full_n(bayer_c_full_n),
-    .if_write(top_bnr_i_U0_bayer_c_write),
-    .if_dout(bayer_c_dout),
-    .if_num_data_valid(bayer_c_num_data_valid),
-    .if_fifo_cap(bayer_c_fifo_cap),
-    .if_empty_n(bayer_c_empty_n),
-    .if_read(top_demosaic_i_U0_bayer_read)
-);
-
-cisp_lite_fifo_w14_d2_S width_c86_U(
-    .clk(ap_clk),
-    .reset(ap_rst),
-    .if_read_ce(1'b1),
-    .if_write_ce(1'b1),
-    .if_din(top_bnr_i_U0_width_c86_din),
-    .if_full_n(width_c86_full_n),
-    .if_write(top_bnr_i_U0_width_c86_write),
-    .if_dout(width_c86_dout),
-    .if_num_data_valid(width_c86_num_data_valid),
-    .if_fifo_cap(width_c86_fifo_cap),
-    .if_empty_n(width_c86_empty_n),
+    .if_din(top_bnr_i_U0_width_c88_din),
+    .if_full_n(width_c88_full_n),
+    .if_write(top_bnr_i_U0_width_c88_write),
+    .if_dout(width_c88_dout),
+    .if_num_data_valid(width_c88_num_data_valid),
+    .if_fifo_cap(width_c88_fifo_cap),
+    .if_empty_n(width_c88_empty_n),
     .if_read(top_dgain_i_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c100_U(
+cisp_lite_fifo_w14_d2_S height_c102_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_bnr_i_U0_height_c100_din),
-    .if_full_n(height_c100_full_n),
-    .if_write(top_bnr_i_U0_height_c100_write),
-    .if_dout(height_c100_dout),
-    .if_num_data_valid(height_c100_num_data_valid),
-    .if_fifo_cap(height_c100_fifo_cap),
-    .if_empty_n(height_c100_empty_n),
+    .if_din(top_bnr_i_U0_height_c102_din),
+    .if_full_n(height_c102_full_n),
+    .if_write(top_bnr_i_U0_height_c102_write),
+    .if_dout(height_c102_dout),
+    .if_num_data_valid(height_c102_num_data_valid),
+    .if_fifo_cap(height_c102_fifo_cap),
+    .if_empty_n(height_c102_empty_n),
     .if_read(top_dgain_i_U0_height_read)
 );
 
-cisp_lite_fifo_w5_d2_S enable_c106_U(
+cisp_lite_fifo_w4_d2_S enable_c108_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_bnr_i_U0_enable_c106_din),
-    .if_full_n(enable_c106_full_n),
-    .if_write(top_bnr_i_U0_enable_c106_write),
-    .if_dout(enable_c106_dout),
-    .if_num_data_valid(enable_c106_num_data_valid),
-    .if_fifo_cap(enable_c106_fifo_cap),
-    .if_empty_n(enable_c106_empty_n),
+    .if_din(top_bnr_i_U0_enable_c108_din),
+    .if_full_n(enable_c108_full_n),
+    .if_write(top_bnr_i_U0_enable_c108_write),
+    .if_dout(enable_c108_dout),
+    .if_num_data_valid(enable_c108_num_data_valid),
+    .if_fifo_cap(enable_c108_fifo_cap),
+    .if_empty_n(enable_c108_empty_n),
     .if_read(top_dgain_i_U0_enable_read)
 );
 
@@ -3663,67 +3730,97 @@ cisp_lite_fifo_w24_d2_S strm_dgain_out_U(
     .if_num_data_valid(strm_dgain_out_num_data_valid),
     .if_fifo_cap(strm_dgain_out_fifo_cap),
     .if_empty_n(strm_dgain_out_empty_n),
-    .if_read(top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_i7_read)
+    .if_read(top_lsc_i_U0_strm_dgain_out_read)
 );
 
-cisp_lite_fifo_w14_d2_S width_c85_U(
+cisp_lite_fifo_w24_d2_S strm_lsc_out_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_dgain_i_U0_width_c85_din),
-    .if_full_n(width_c85_full_n),
-    .if_write(top_dgain_i_U0_width_c85_write),
-    .if_dout(width_c85_dout),
-    .if_num_data_valid(width_c85_num_data_valid),
-    .if_fifo_cap(width_c85_fifo_cap),
-    .if_empty_n(width_c85_empty_n),
+    .if_din(top_lsc_i_U0_strm_lsc_out_din),
+    .if_full_n(strm_lsc_out_full_n),
+    .if_write(top_lsc_i_U0_strm_lsc_out_write),
+    .if_dout(strm_lsc_out_dout),
+    .if_num_data_valid(strm_lsc_out_num_data_valid),
+    .if_fifo_cap(strm_lsc_out_fifo_cap),
+    .if_empty_n(strm_lsc_out_empty_n),
+    .if_read(top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_i8_read)
+);
+
+cisp_lite_fifo_w2_d3_S bayer_c_U(
+    .clk(ap_clk),
+    .reset(ap_rst),
+    .if_read_ce(1'b1),
+    .if_write_ce(1'b1),
+    .if_din(top_lsc_i_U0_bayer_c_din),
+    .if_full_n(bayer_c_full_n),
+    .if_write(top_lsc_i_U0_bayer_c_write),
+    .if_dout(bayer_c_dout),
+    .if_num_data_valid(bayer_c_num_data_valid),
+    .if_fifo_cap(bayer_c_fifo_cap),
+    .if_empty_n(bayer_c_empty_n),
+    .if_read(top_demosaic_i_U0_bayer_read)
+);
+
+cisp_lite_fifo_w14_d2_S width_c87_U(
+    .clk(ap_clk),
+    .reset(ap_rst),
+    .if_read_ce(1'b1),
+    .if_write_ce(1'b1),
+    .if_din(top_lsc_i_U0_width_c87_din),
+    .if_full_n(width_c87_full_n),
+    .if_write(top_lsc_i_U0_width_c87_write),
+    .if_dout(width_c87_dout),
+    .if_num_data_valid(width_c87_num_data_valid),
+    .if_fifo_cap(width_c87_fifo_cap),
+    .if_empty_n(width_c87_empty_n),
     .if_read(top_strm_copy2_12_1_4096_4096_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c99_U(
+cisp_lite_fifo_w14_d2_S height_c101_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_dgain_i_U0_height_c99_din),
-    .if_full_n(height_c99_full_n),
-    .if_write(top_dgain_i_U0_height_c99_write),
-    .if_dout(height_c99_dout),
-    .if_num_data_valid(height_c99_num_data_valid),
-    .if_fifo_cap(height_c99_fifo_cap),
-    .if_empty_n(height_c99_empty_n),
+    .if_din(top_lsc_i_U0_height_c101_din),
+    .if_full_n(height_c101_full_n),
+    .if_write(top_lsc_i_U0_height_c101_write),
+    .if_dout(height_c101_dout),
+    .if_num_data_valid(height_c101_num_data_valid),
+    .if_fifo_cap(height_c101_fifo_cap),
+    .if_empty_n(height_c101_empty_n),
     .if_read(top_strm_copy2_12_1_4096_4096_U0_height_read)
 );
 
-cisp_lite_fifo_w5_d3_S enable_c105_U(
+cisp_lite_fifo_w6_d3_S enable_c107_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_dgain_i_U0_enable_c105_din),
-    .if_full_n(enable_c105_full_n),
-    .if_write(top_dgain_i_U0_enable_c105_write),
-    .if_dout(enable_c105_dout),
-    .if_num_data_valid(enable_c105_num_data_valid),
-    .if_fifo_cap(enable_c105_fifo_cap),
-    .if_empty_n(enable_c105_empty_n),
+    .if_din(top_lsc_i_U0_enable_c107_din),
+    .if_full_n(enable_c107_full_n),
+    .if_write(top_lsc_i_U0_enable_c107_write),
+    .if_dout(enable_c107_dout),
+    .if_num_data_valid(enable_c107_num_data_valid),
+    .if_fifo_cap(enable_c107_fifo_cap),
+    .if_empty_n(enable_c107_empty_n),
     .if_read(top_demosaic_i_U0_enable_read)
 );
 
-cisp_lite_fifo_w24_d2_S strm_dgain_out_copy_U(
+cisp_lite_fifo_w24_d2_S strm_lsc_out_copy_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_copy_i8_din),
-    .if_full_n(strm_dgain_out_copy_full_n),
-    .if_write(top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_copy_i8_write),
-    .if_dout(strm_dgain_out_copy_dout),
-    .if_num_data_valid(strm_dgain_out_copy_num_data_valid),
-    .if_fifo_cap(strm_dgain_out_copy_fifo_cap),
-    .if_empty_n(strm_dgain_out_copy_empty_n),
-    .if_read(top_demosaic_i_U0_strm_dgain_out_copy_read)
+    .if_din(top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_copy_i9_din),
+    .if_full_n(strm_lsc_out_copy_full_n),
+    .if_write(top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_copy_i9_write),
+    .if_dout(strm_lsc_out_copy_dout),
+    .if_num_data_valid(strm_lsc_out_copy_num_data_valid),
+    .if_fifo_cap(strm_lsc_out_copy_fifo_cap),
+    .if_empty_n(strm_lsc_out_copy_empty_n),
+    .if_read(top_demosaic_i_U0_strm_lsc_out_copy_read)
 );
 
 cisp_lite_fifo_w24_d2_S strm_stat_ae_in_U(
@@ -3731,9 +3828,9 @@ cisp_lite_fifo_w24_d2_S strm_stat_ae_in_U(
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i9_din),
+    .if_din(top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i10_din),
     .if_full_n(strm_stat_ae_in_full_n),
-    .if_write(top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i9_write),
+    .if_write(top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i10_write),
     .if_dout(strm_stat_ae_in_dout),
     .if_num_data_valid(strm_stat_ae_in_num_data_valid),
     .if_fifo_cap(strm_stat_ae_in_fifo_cap),
@@ -3741,33 +3838,33 @@ cisp_lite_fifo_w24_d2_S strm_stat_ae_in_U(
     .if_read(top_stat_ae_i_U0_strm_stat_ae_in_read)
 );
 
-cisp_lite_fifo_w14_d2_S width_c84_U(
+cisp_lite_fifo_w14_d2_S width_c86_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_copy2_12_1_4096_4096_U0_width_c84_din),
-    .if_full_n(width_c84_full_n),
-    .if_write(top_strm_copy2_12_1_4096_4096_U0_width_c84_write),
-    .if_dout(width_c84_dout),
-    .if_num_data_valid(width_c84_num_data_valid),
-    .if_fifo_cap(width_c84_fifo_cap),
-    .if_empty_n(width_c84_empty_n),
+    .if_din(top_strm_copy2_12_1_4096_4096_U0_width_c86_din),
+    .if_full_n(width_c86_full_n),
+    .if_write(top_strm_copy2_12_1_4096_4096_U0_width_c86_write),
+    .if_dout(width_c86_dout),
+    .if_num_data_valid(width_c86_num_data_valid),
+    .if_fifo_cap(width_c86_fifo_cap),
+    .if_empty_n(width_c86_empty_n),
     .if_read(top_demosaic_i_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c98_U(
+cisp_lite_fifo_w14_d2_S height_c100_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_copy2_12_1_4096_4096_U0_height_c98_din),
-    .if_full_n(height_c98_full_n),
-    .if_write(top_strm_copy2_12_1_4096_4096_U0_height_c98_write),
-    .if_dout(height_c98_dout),
-    .if_num_data_valid(height_c98_num_data_valid),
-    .if_fifo_cap(height_c98_fifo_cap),
-    .if_empty_n(height_c98_empty_n),
+    .if_din(top_strm_copy2_12_1_4096_4096_U0_height_c100_din),
+    .if_full_n(height_c100_full_n),
+    .if_write(top_strm_copy2_12_1_4096_4096_U0_height_c100_write),
+    .if_dout(height_c100_dout),
+    .if_num_data_valid(height_c100_num_data_valid),
+    .if_fifo_cap(height_c100_fifo_cap),
+    .if_empty_n(height_c100_empty_n),
     .if_read(top_demosaic_i_U0_height_read)
 );
 
@@ -3783,36 +3880,36 @@ cisp_lite_fifo_w72_d2_S strm_demosaic_out_U(
     .if_num_data_valid(strm_demosaic_out_num_data_valid),
     .if_fifo_cap(strm_demosaic_out_fifo_cap),
     .if_empty_n(strm_demosaic_out_empty_n),
-    .if_read(top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_i10_read)
+    .if_read(top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_i11_read)
 );
 
-cisp_lite_fifo_w14_d2_S width_c83_U(
+cisp_lite_fifo_w14_d2_S width_c85_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_demosaic_i_U0_width_c83_din),
-    .if_full_n(width_c83_full_n),
-    .if_write(top_demosaic_i_U0_width_c83_write),
-    .if_dout(width_c83_dout),
-    .if_num_data_valid(width_c83_num_data_valid),
-    .if_fifo_cap(width_c83_fifo_cap),
-    .if_empty_n(width_c83_empty_n),
+    .if_din(top_demosaic_i_U0_width_c85_din),
+    .if_full_n(width_c85_full_n),
+    .if_write(top_demosaic_i_U0_width_c85_write),
+    .if_dout(width_c85_dout),
+    .if_num_data_valid(width_c85_num_data_valid),
+    .if_fifo_cap(width_c85_fifo_cap),
+    .if_empty_n(width_c85_empty_n),
     .if_read(top_strm_copy2_36_1_4096_4096_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c97_U(
+cisp_lite_fifo_w14_d2_S height_c99_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_demosaic_i_U0_height_c97_din),
-    .if_full_n(height_c97_full_n),
-    .if_write(top_demosaic_i_U0_height_c97_write),
-    .if_dout(height_c97_dout),
-    .if_num_data_valid(height_c97_num_data_valid),
-    .if_fifo_cap(height_c97_fifo_cap),
-    .if_empty_n(height_c97_empty_n),
+    .if_din(top_demosaic_i_U0_height_c99_din),
+    .if_full_n(height_c99_full_n),
+    .if_write(top_demosaic_i_U0_height_c99_write),
+    .if_dout(height_c99_dout),
+    .if_num_data_valid(height_c99_num_data_valid),
+    .if_fifo_cap(height_c99_fifo_cap),
+    .if_empty_n(height_c99_empty_n),
     .if_read(top_strm_copy2_36_1_4096_4096_U0_height_read)
 );
 
@@ -3821,9 +3918,9 @@ cisp_lite_fifo_w72_d2_S strm_demosaic_out_copy_U(
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i11_din),
+    .if_din(top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i12_din),
     .if_full_n(strm_demosaic_out_copy_full_n),
-    .if_write(top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i11_write),
+    .if_write(top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i12_write),
     .if_dout(strm_demosaic_out_copy_dout),
     .if_num_data_valid(strm_demosaic_out_copy_num_data_valid),
     .if_fifo_cap(strm_demosaic_out_copy_fifo_cap),
@@ -3836,9 +3933,9 @@ cisp_lite_fifo_w72_d2_S strm_stat_awb_in_U(
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i12_din),
+    .if_din(top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i13_din),
     .if_full_n(strm_stat_awb_in_full_n),
-    .if_write(top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i12_write),
+    .if_write(top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i13_write),
     .if_dout(strm_stat_awb_in_dout),
     .if_num_data_valid(strm_stat_awb_in_num_data_valid),
     .if_fifo_cap(strm_stat_awb_in_fifo_cap),
@@ -3888,51 +3985,51 @@ cisp_lite_fifo_w72_d2_S strm_gamma_out_U(
     .if_num_data_valid(strm_gamma_out_num_data_valid),
     .if_fifo_cap(strm_gamma_out_fifo_cap),
     .if_empty_n(strm_gamma_out_empty_n),
-    .if_read(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i15_read)
+    .if_read(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i16_read)
 );
 
-cisp_lite_fifo_w14_d2_S width_c82_U(
+cisp_lite_fifo_w14_d2_S width_c84_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_gamma_i_U0_width_c82_din),
-    .if_full_n(width_c82_full_n),
-    .if_write(top_gamma_i_U0_width_c82_write),
-    .if_dout(width_c82_dout),
-    .if_num_data_valid(width_c82_num_data_valid),
-    .if_fifo_cap(width_c82_fifo_cap),
-    .if_empty_n(width_c82_empty_n),
+    .if_din(top_gamma_i_U0_width_c84_din),
+    .if_full_n(width_c84_full_n),
+    .if_write(top_gamma_i_U0_width_c84_write),
+    .if_dout(width_c84_dout),
+    .if_num_data_valid(width_c84_num_data_valid),
+    .if_fifo_cap(width_c84_fifo_cap),
+    .if_empty_n(width_c84_empty_n),
     .if_read(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c96_U(
+cisp_lite_fifo_w14_d2_S height_c98_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_gamma_i_U0_height_c96_din),
-    .if_full_n(height_c96_full_n),
-    .if_write(top_gamma_i_U0_height_c96_write),
-    .if_dout(height_c96_dout),
-    .if_num_data_valid(height_c96_num_data_valid),
-    .if_fifo_cap(height_c96_fifo_cap),
-    .if_empty_n(height_c96_empty_n),
+    .if_din(top_gamma_i_U0_height_c98_din),
+    .if_full_n(height_c98_full_n),
+    .if_write(top_gamma_i_U0_height_c98_write),
+    .if_dout(height_c98_dout),
+    .if_num_data_valid(height_c98_num_data_valid),
+    .if_fifo_cap(height_c98_fifo_cap),
+    .if_empty_n(height_c98_empty_n),
     .if_read(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_read)
 );
 
-cisp_lite_fifo_w10_d3_S enable_c104_U(
+cisp_lite_fifo_w11_d3_S enable_c106_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_gamma_i_U0_enable_c104_din),
-    .if_full_n(enable_c104_full_n),
-    .if_write(top_gamma_i_U0_enable_c104_write),
-    .if_dout(enable_c104_dout),
-    .if_num_data_valid(enable_c104_num_data_valid),
-    .if_fifo_cap(enable_c104_fifo_cap),
-    .if_empty_n(enable_c104_empty_n),
+    .if_din(top_gamma_i_U0_enable_c106_din),
+    .if_full_n(enable_c106_full_n),
+    .if_write(top_gamma_i_U0_enable_c106_write),
+    .if_dout(enable_c106_dout),
+    .if_num_data_valid(enable_c106_num_data_valid),
+    .if_fifo_cap(enable_c106_fifo_cap),
+    .if_empty_n(enable_c106_empty_n),
     .if_read(top_csc_i_U0_enable_read)
 );
 
@@ -3941,9 +4038,9 @@ cisp_lite_fifo_w48_d2_S strm_ltm_out_U(
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i16_din),
+    .if_din(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_din),
     .if_full_n(strm_ltm_out_full_n),
-    .if_write(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i16_write),
+    .if_write(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_write),
     .if_dout(strm_ltm_out_dout),
     .if_num_data_valid(strm_ltm_out_num_data_valid),
     .if_fifo_cap(strm_ltm_out_fifo_cap),
@@ -3951,33 +4048,33 @@ cisp_lite_fifo_w48_d2_S strm_ltm_out_U(
     .if_read(top_csc_i_U0_strm_ltm_out_read)
 );
 
-cisp_lite_fifo_w14_d2_S width_c81_U(
+cisp_lite_fifo_w14_d2_S width_c83_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c81_din),
-    .if_full_n(width_c81_full_n),
-    .if_write(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c81_write),
-    .if_dout(width_c81_dout),
-    .if_num_data_valid(width_c81_num_data_valid),
-    .if_fifo_cap(width_c81_fifo_cap),
-    .if_empty_n(width_c81_empty_n),
+    .if_din(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c83_din),
+    .if_full_n(width_c83_full_n),
+    .if_write(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c83_write),
+    .if_dout(width_c83_dout),
+    .if_num_data_valid(width_c83_num_data_valid),
+    .if_fifo_cap(width_c83_fifo_cap),
+    .if_empty_n(width_c83_empty_n),
     .if_read(top_csc_i_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c95_U(
+cisp_lite_fifo_w14_d2_S height_c97_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c95_din),
-    .if_full_n(height_c95_full_n),
-    .if_write(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c95_write),
-    .if_dout(height_c95_dout),
-    .if_num_data_valid(height_c95_num_data_valid),
-    .if_fifo_cap(height_c95_fifo_cap),
-    .if_empty_n(height_c95_empty_n),
+    .if_din(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c97_din),
+    .if_full_n(height_c97_full_n),
+    .if_write(top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c97_write),
+    .if_dout(height_c97_dout),
+    .if_num_data_valid(height_c97_num_data_valid),
+    .if_fifo_cap(height_c97_fifo_cap),
+    .if_empty_n(height_c97_empty_n),
     .if_read(top_csc_i_U0_height_read)
 );
 
@@ -3993,66 +4090,66 @@ cisp_lite_fifo_w48_d2_S strm_csc_out_U(
     .if_num_data_valid(strm_csc_out_num_data_valid),
     .if_fifo_cap(strm_csc_out_fifo_cap),
     .if_empty_n(strm_csc_out_empty_n),
-    .if_read(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_i17_read)
+    .if_read(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_i18_read)
 );
 
-cisp_lite_fifo_w14_d2_S width_c80_U(
+cisp_lite_fifo_w14_d2_S width_c82_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_csc_i_U0_width_c80_din),
-    .if_full_n(width_c80_full_n),
-    .if_write(top_csc_i_U0_width_c80_write),
-    .if_dout(width_c80_dout),
-    .if_num_data_valid(width_c80_num_data_valid),
-    .if_fifo_cap(width_c80_fifo_cap),
-    .if_empty_n(width_c80_empty_n),
+    .if_din(top_csc_i_U0_width_c82_din),
+    .if_full_n(width_c82_full_n),
+    .if_write(top_csc_i_U0_width_c82_write),
+    .if_dout(width_c82_dout),
+    .if_num_data_valid(width_c82_num_data_valid),
+    .if_fifo_cap(width_c82_fifo_cap),
+    .if_empty_n(width_c82_empty_n),
     .if_read(top_strm_chn_split3_8_1_4096_4096_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c94_U(
+cisp_lite_fifo_w14_d2_S height_c96_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_csc_i_U0_height_c94_din),
-    .if_full_n(height_c94_full_n),
-    .if_write(top_csc_i_U0_height_c94_write),
-    .if_dout(height_c94_dout),
-    .if_num_data_valid(height_c94_num_data_valid),
-    .if_fifo_cap(height_c94_fifo_cap),
-    .if_empty_n(height_c94_empty_n),
+    .if_din(top_csc_i_U0_height_c96_din),
+    .if_full_n(height_c96_full_n),
+    .if_write(top_csc_i_U0_height_c96_write),
+    .if_dout(height_c96_dout),
+    .if_num_data_valid(height_c96_num_data_valid),
+    .if_fifo_cap(height_c96_fifo_cap),
+    .if_empty_n(height_c96_empty_n),
     .if_read(top_strm_chn_split3_8_1_4096_4096_U0_height_read)
 );
 
-cisp_lite_fifo_w10_d3_S enable_c102_U(
+cisp_lite_fifo_w11_d3_S enable_c104_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_csc_i_U0_enable_c102_din),
-    .if_full_n(enable_c102_full_n),
-    .if_write(top_csc_i_U0_enable_c102_write),
-    .if_dout(enable_c102_dout),
-    .if_num_data_valid(enable_c102_num_data_valid),
-    .if_fifo_cap(enable_c102_fifo_cap),
-    .if_empty_n(enable_c102_empty_n),
+    .if_din(top_csc_i_U0_enable_c104_din),
+    .if_full_n(enable_c104_full_n),
+    .if_write(top_csc_i_U0_enable_c104_write),
+    .if_dout(enable_c104_dout),
+    .if_num_data_valid(enable_c104_num_data_valid),
+    .if_fifo_cap(enable_c104_fifo_cap),
+    .if_empty_n(enable_c104_empty_n),
     .if_read(top_cnr_i_1_U0_enable_read)
 );
 
-cisp_lite_fifo_w10_d3_S enable_c103_U(
+cisp_lite_fifo_w11_d3_S enable_c105_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_csc_i_U0_enable_c103_din),
-    .if_full_n(enable_c103_full_n),
-    .if_write(top_csc_i_U0_enable_c103_write),
-    .if_dout(enable_c103_dout),
-    .if_num_data_valid(enable_c103_num_data_valid),
-    .if_fifo_cap(enable_c103_fifo_cap),
-    .if_empty_n(enable_c103_empty_n),
+    .if_din(top_csc_i_U0_enable_c105_din),
+    .if_full_n(enable_c105_full_n),
+    .if_write(top_csc_i_U0_enable_c105_write),
+    .if_dout(enable_c105_dout),
+    .if_num_data_valid(enable_c105_num_data_valid),
+    .if_fifo_cap(enable_c105_fifo_cap),
+    .if_empty_n(enable_c105_empty_n),
     .if_read(top_cnr_i_U0_enable_read)
 );
 
@@ -4061,9 +4158,9 @@ cisp_lite_fifo_w16_d2_S strm_csc_out_y_U(
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i18_din),
+    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i19_din),
     .if_full_n(strm_csc_out_y_full_n),
-    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i18_write),
+    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i19_write),
     .if_dout(strm_csc_out_y_dout),
     .if_num_data_valid(strm_csc_out_y_num_data_valid),
     .if_fifo_cap(strm_csc_out_y_fifo_cap),
@@ -4076,9 +4173,9 @@ cisp_lite_fifo_w16_d2_S strm_csc_out_u_U(
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i19_din),
+    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i20_din),
     .if_full_n(strm_csc_out_u_full_n),
-    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i19_write),
+    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i20_write),
     .if_dout(strm_csc_out_u_dout),
     .if_num_data_valid(strm_csc_out_u_num_data_valid),
     .if_fifo_cap(strm_csc_out_u_fifo_cap),
@@ -4091,9 +4188,9 @@ cisp_lite_fifo_w16_d2_S strm_csc_out_v_U(
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i20_din),
+    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i21_din),
     .if_full_n(strm_csc_out_v_full_n),
-    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i20_write),
+    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i21_write),
     .if_dout(strm_csc_out_v_dout),
     .if_num_data_valid(strm_csc_out_v_num_data_valid),
     .if_fifo_cap(strm_csc_out_v_fifo_cap),
@@ -4101,63 +4198,63 @@ cisp_lite_fifo_w16_d2_S strm_csc_out_v_U(
     .if_read(top_cnr_i_1_U0_strm_csc_out_v_read)
 );
 
-cisp_lite_fifo_w14_d2_S width_c78_U(
+cisp_lite_fifo_w14_d2_S width_c80_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_width_c78_din),
-    .if_full_n(width_c78_full_n),
-    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_width_c78_write),
-    .if_dout(width_c78_dout),
-    .if_num_data_valid(width_c78_num_data_valid),
-    .if_fifo_cap(width_c78_fifo_cap),
-    .if_empty_n(width_c78_empty_n),
+    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_width_c80_din),
+    .if_full_n(width_c80_full_n),
+    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_width_c80_write),
+    .if_dout(width_c80_dout),
+    .if_num_data_valid(width_c80_num_data_valid),
+    .if_fifo_cap(width_c80_fifo_cap),
+    .if_empty_n(width_c80_empty_n),
     .if_read(top_cnr_i_1_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S width_c79_U(
+cisp_lite_fifo_w14_d2_S width_c81_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_width_c79_din),
-    .if_full_n(width_c79_full_n),
-    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_width_c79_write),
-    .if_dout(width_c79_dout),
-    .if_num_data_valid(width_c79_num_data_valid),
-    .if_fifo_cap(width_c79_fifo_cap),
-    .if_empty_n(width_c79_empty_n),
+    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_width_c81_din),
+    .if_full_n(width_c81_full_n),
+    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_width_c81_write),
+    .if_dout(width_c81_dout),
+    .if_num_data_valid(width_c81_num_data_valid),
+    .if_fifo_cap(width_c81_fifo_cap),
+    .if_empty_n(width_c81_empty_n),
     .if_read(top_cnr_i_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c92_U(
+cisp_lite_fifo_w14_d2_S height_c94_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_height_c92_din),
-    .if_full_n(height_c92_full_n),
-    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_height_c92_write),
-    .if_dout(height_c92_dout),
-    .if_num_data_valid(height_c92_num_data_valid),
-    .if_fifo_cap(height_c92_fifo_cap),
-    .if_empty_n(height_c92_empty_n),
+    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_height_c94_din),
+    .if_full_n(height_c94_full_n),
+    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_height_c94_write),
+    .if_dout(height_c94_dout),
+    .if_num_data_valid(height_c94_num_data_valid),
+    .if_fifo_cap(height_c94_fifo_cap),
+    .if_empty_n(height_c94_empty_n),
     .if_read(top_cnr_i_1_U0_height_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c93_U(
+cisp_lite_fifo_w14_d2_S height_c95_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_height_c93_din),
-    .if_full_n(height_c93_full_n),
-    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_height_c93_write),
-    .if_dout(height_c93_dout),
-    .if_num_data_valid(height_c93_num_data_valid),
-    .if_fifo_cap(height_c93_fifo_cap),
-    .if_empty_n(height_c93_empty_n),
+    .if_din(top_strm_chn_split3_8_1_4096_4096_U0_height_c95_din),
+    .if_full_n(height_c95_full_n),
+    .if_write(top_strm_chn_split3_8_1_4096_4096_U0_height_c95_write),
+    .if_dout(height_c95_dout),
+    .if_num_data_valid(height_c95_num_data_valid),
+    .if_fifo_cap(height_c95_fifo_cap),
+    .if_empty_n(height_c95_empty_n),
     .if_read(top_cnr_i_U0_height_read)
 );
 
@@ -4173,40 +4270,40 @@ cisp_lite_fifo_w16_d2_S strm_ynr_out_y_U(
     .if_num_data_valid(strm_ynr_out_y_num_data_valid),
     .if_fifo_cap(strm_ynr_out_y_fifo_cap),
     .if_empty_n(strm_ynr_out_y_empty_n),
-    .if_read(top_strm_chn_merge3_8_1_4096_4096_U0_strm_ynr_out_y_i21_read)
+    .if_read(top_strm_chn_merge3_8_1_4096_4096_U0_strm_ynr_out_y_i22_read)
 );
 
-cisp_lite_fifo_w14_d2_S width_c77_U(
+cisp_lite_fifo_w14_d2_S width_c79_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_ynr_i_U0_width_c77_din),
-    .if_full_n(width_c77_full_n),
-    .if_write(top_ynr_i_U0_width_c77_write),
-    .if_dout(width_c77_dout),
-    .if_num_data_valid(width_c77_num_data_valid),
-    .if_fifo_cap(width_c77_fifo_cap),
-    .if_empty_n(width_c77_empty_n),
+    .if_din(top_ynr_i_U0_width_c79_din),
+    .if_full_n(width_c79_full_n),
+    .if_write(top_ynr_i_U0_width_c79_write),
+    .if_dout(width_c79_dout),
+    .if_num_data_valid(width_c79_num_data_valid),
+    .if_fifo_cap(width_c79_fifo_cap),
+    .if_empty_n(width_c79_empty_n),
     .if_read(top_strm_chn_merge3_8_1_4096_4096_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c91_U(
+cisp_lite_fifo_w14_d2_S height_c93_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_ynr_i_U0_height_c91_din),
-    .if_full_n(height_c91_full_n),
-    .if_write(top_ynr_i_U0_height_c91_write),
-    .if_dout(height_c91_dout),
-    .if_num_data_valid(height_c91_num_data_valid),
-    .if_fifo_cap(height_c91_fifo_cap),
-    .if_empty_n(height_c91_empty_n),
+    .if_din(top_ynr_i_U0_height_c93_din),
+    .if_full_n(height_c93_full_n),
+    .if_write(top_ynr_i_U0_height_c93_write),
+    .if_dout(height_c93_dout),
+    .if_num_data_valid(height_c93_num_data_valid),
+    .if_fifo_cap(height_c93_fifo_cap),
+    .if_empty_n(height_c93_empty_n),
     .if_read(top_strm_chn_merge3_8_1_4096_4096_U0_height_read)
 );
 
-cisp_lite_fifo_w11_d3_S enable_c_U(
+cisp_lite_fifo_w12_d3_S enable_c_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
@@ -4233,7 +4330,7 @@ cisp_lite_fifo_w16_d3072_A strm_cnr_out_u_U(
     .if_num_data_valid(strm_cnr_out_u_num_data_valid),
     .if_fifo_cap(strm_cnr_out_u_fifo_cap),
     .if_empty_n(strm_cnr_out_u_empty_n),
-    .if_read(top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_u_i22_read)
+    .if_read(top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_u_i23_read)
 );
 
 cisp_lite_fifo_w16_d3072_A strm_cnr_out_v_U(
@@ -4248,7 +4345,7 @@ cisp_lite_fifo_w16_d3072_A strm_cnr_out_v_U(
     .if_num_data_valid(strm_cnr_out_v_num_data_valid),
     .if_fifo_cap(strm_cnr_out_v_fifo_cap),
     .if_empty_n(strm_cnr_out_v_empty_n),
-    .if_read(top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_v_i23_read)
+    .if_read(top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_v_i24_read)
 );
 
 cisp_lite_fifo_w48_d2_S strm_yuv_merge_out_U(
@@ -4256,9 +4353,9 @@ cisp_lite_fifo_w48_d2_S strm_yuv_merge_out_U(
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i24_din),
+    .if_din(top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i25_din),
     .if_full_n(strm_yuv_merge_out_full_n),
-    .if_write(top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i24_write),
+    .if_write(top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i25_write),
     .if_dout(strm_yuv_merge_out_dout),
     .if_num_data_valid(strm_yuv_merge_out_num_data_valid),
     .if_fifo_cap(strm_yuv_merge_out_fifo_cap),
@@ -4266,33 +4363,33 @@ cisp_lite_fifo_w48_d2_S strm_yuv_merge_out_U(
     .if_read(top_ee_i_U0_strm_yuv_merge_out_read)
 );
 
-cisp_lite_fifo_w14_d2_S width_c76_U(
+cisp_lite_fifo_w14_d2_S width_c78_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_chn_merge3_8_1_4096_4096_U0_width_c76_din),
-    .if_full_n(width_c76_full_n),
-    .if_write(top_strm_chn_merge3_8_1_4096_4096_U0_width_c76_write),
-    .if_dout(width_c76_dout),
-    .if_num_data_valid(width_c76_num_data_valid),
-    .if_fifo_cap(width_c76_fifo_cap),
-    .if_empty_n(width_c76_empty_n),
+    .if_din(top_strm_chn_merge3_8_1_4096_4096_U0_width_c78_din),
+    .if_full_n(width_c78_full_n),
+    .if_write(top_strm_chn_merge3_8_1_4096_4096_U0_width_c78_write),
+    .if_dout(width_c78_dout),
+    .if_num_data_valid(width_c78_num_data_valid),
+    .if_fifo_cap(width_c78_fifo_cap),
+    .if_empty_n(width_c78_empty_n),
     .if_read(top_ee_i_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c90_U(
+cisp_lite_fifo_w14_d2_S height_c92_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_chn_merge3_8_1_4096_4096_U0_height_c90_din),
-    .if_full_n(height_c90_full_n),
-    .if_write(top_strm_chn_merge3_8_1_4096_4096_U0_height_c90_write),
-    .if_dout(height_c90_dout),
-    .if_num_data_valid(height_c90_num_data_valid),
-    .if_fifo_cap(height_c90_fifo_cap),
-    .if_empty_n(height_c90_empty_n),
+    .if_din(top_strm_chn_merge3_8_1_4096_4096_U0_height_c92_din),
+    .if_full_n(height_c92_full_n),
+    .if_write(top_strm_chn_merge3_8_1_4096_4096_U0_height_c92_write),
+    .if_dout(height_c92_dout),
+    .if_num_data_valid(height_c92_num_data_valid),
+    .if_fifo_cap(height_c92_fifo_cap),
+    .if_empty_n(height_c92_empty_n),
     .if_read(top_ee_i_U0_height_read)
 );
 
@@ -4308,36 +4405,36 @@ cisp_lite_fifo_w48_d2_S strm_isp_out_U(
     .if_num_data_valid(strm_isp_out_num_data_valid),
     .if_fifo_cap(strm_isp_out_fifo_cap),
     .if_empty_n(strm_isp_out_empty_n),
-    .if_read(top_strm_copy2_24_1_4096_4096_U0_strm_isp_out29_read)
+    .if_read(top_strm_copy2_24_1_4096_4096_U0_strm_isp_out30_read)
 );
 
-cisp_lite_fifo_w14_d2_S width_c75_U(
+cisp_lite_fifo_w14_d2_S width_c77_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_ee_i_U0_width_c75_din),
-    .if_full_n(width_c75_full_n),
-    .if_write(top_ee_i_U0_width_c75_write),
-    .if_dout(width_c75_dout),
-    .if_num_data_valid(width_c75_num_data_valid),
-    .if_fifo_cap(width_c75_fifo_cap),
-    .if_empty_n(width_c75_empty_n),
+    .if_din(top_ee_i_U0_width_c77_din),
+    .if_full_n(width_c77_full_n),
+    .if_write(top_ee_i_U0_width_c77_write),
+    .if_dout(width_c77_dout),
+    .if_num_data_valid(width_c77_num_data_valid),
+    .if_fifo_cap(width_c77_fifo_cap),
+    .if_empty_n(width_c77_empty_n),
     .if_read(top_strm_copy2_24_1_4096_4096_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c89_U(
+cisp_lite_fifo_w14_d2_S height_c91_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_ee_i_U0_height_c89_din),
-    .if_full_n(height_c89_full_n),
-    .if_write(top_ee_i_U0_height_c89_write),
-    .if_dout(height_c89_dout),
-    .if_num_data_valid(height_c89_num_data_valid),
-    .if_fifo_cap(height_c89_fifo_cap),
-    .if_empty_n(height_c89_empty_n),
+    .if_din(top_ee_i_U0_height_c91_din),
+    .if_full_n(height_c91_full_n),
+    .if_write(top_ee_i_U0_height_c91_write),
+    .if_dout(height_c91_dout),
+    .if_num_data_valid(height_c91_num_data_valid),
+    .if_fifo_cap(height_c91_fifo_cap),
+    .if_empty_n(height_c91_empty_n),
     .if_read(top_strm_copy2_24_1_4096_4096_U0_height_read)
 );
 
@@ -4346,9 +4443,9 @@ cisp_lite_fifo_w48_d2_S strm_vip_in_U(
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in30_din),
+    .if_din(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in31_din),
     .if_full_n(strm_vip_in_full_n),
-    .if_write(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in30_write),
+    .if_write(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in31_write),
     .if_dout(strm_vip_in_dout),
     .if_num_data_valid(strm_vip_in_num_data_valid),
     .if_fifo_cap(strm_vip_in_fifo_cap),
@@ -4361,9 +4458,9 @@ cisp_lite_fifo_w48_d2_S strm_vip_in_1_U(
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_131_din),
+    .if_din(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_132_din),
     .if_full_n(strm_vip_in_1_full_n),
-    .if_write(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_131_write),
+    .if_write(top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_132_write),
     .if_dout(strm_vip_in_1_dout),
     .if_num_data_valid(strm_vip_in_1_num_data_valid),
     .if_fifo_cap(strm_vip_in_1_fifo_cap),
@@ -4386,18 +4483,18 @@ cisp_lite_fifo_w14_d2_S width_c_U(
     .if_read(top_yuv2rgb_i_2_U0_width_read)
 );
 
-cisp_lite_fifo_w14_d2_S width_c74_U(
+cisp_lite_fifo_w14_d2_S width_c76_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_copy2_24_1_4096_4096_U0_width_c74_din),
-    .if_full_n(width_c74_full_n),
-    .if_write(top_strm_copy2_24_1_4096_4096_U0_width_c74_write),
-    .if_dout(width_c74_dout),
-    .if_num_data_valid(width_c74_num_data_valid),
-    .if_fifo_cap(width_c74_fifo_cap),
-    .if_empty_n(width_c74_empty_n),
+    .if_din(top_strm_copy2_24_1_4096_4096_U0_width_c76_din),
+    .if_full_n(width_c76_full_n),
+    .if_write(top_strm_copy2_24_1_4096_4096_U0_width_c76_write),
+    .if_dout(width_c76_dout),
+    .if_num_data_valid(width_c76_num_data_valid),
+    .if_fifo_cap(width_c76_fifo_cap),
+    .if_empty_n(width_c76_empty_n),
     .if_read(top_yuv2rgb_i_U0_width_read)
 );
 
@@ -4416,18 +4513,18 @@ cisp_lite_fifo_w14_d2_S height_c_U(
     .if_read(top_yuv2rgb_i_2_U0_height_read)
 );
 
-cisp_lite_fifo_w14_d2_S height_c88_U(
+cisp_lite_fifo_w14_d2_S height_c90_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_strm_copy2_24_1_4096_4096_U0_height_c88_din),
-    .if_full_n(height_c88_full_n),
-    .if_write(top_strm_copy2_24_1_4096_4096_U0_height_c88_write),
-    .if_dout(height_c88_dout),
-    .if_num_data_valid(height_c88_num_data_valid),
-    .if_fifo_cap(height_c88_fifo_cap),
-    .if_empty_n(height_c88_empty_n),
+    .if_din(top_strm_copy2_24_1_4096_4096_U0_height_c90_din),
+    .if_full_n(height_c90_full_n),
+    .if_write(top_strm_copy2_24_1_4096_4096_U0_height_c90_write),
+    .if_dout(height_c90_dout),
+    .if_num_data_valid(height_c90_num_data_valid),
+    .if_fifo_cap(height_c90_fifo_cap),
+    .if_empty_n(height_c90_empty_n),
     .if_read(top_yuv2rgb_i_U0_height_read)
 );
 
@@ -4461,18 +4558,18 @@ cisp_lite_fifo_w48_d2_S strm_crop_out_U(
     .if_read(top_dscale_i_U0_strm_crop_out_read)
 );
 
-cisp_lite_fifo_w4_d2_S vip_enable_c109_U(
+cisp_lite_fifo_w4_d2_S vip_enable_c111_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_crop_i_U0_vip_enable_c109_din),
-    .if_full_n(vip_enable_c109_full_n),
-    .if_write(top_crop_i_U0_vip_enable_c109_write),
-    .if_dout(vip_enable_c109_dout),
-    .if_num_data_valid(vip_enable_c109_num_data_valid),
-    .if_fifo_cap(vip_enable_c109_fifo_cap),
-    .if_empty_n(vip_enable_c109_empty_n),
+    .if_din(top_crop_i_U0_vip_enable_c111_din),
+    .if_full_n(vip_enable_c111_full_n),
+    .if_write(top_crop_i_U0_vip_enable_c111_write),
+    .if_dout(vip_enable_c111_dout),
+    .if_num_data_valid(vip_enable_c111_num_data_valid),
+    .if_fifo_cap(vip_enable_c111_fifo_cap),
+    .if_empty_n(vip_enable_c111_empty_n),
     .if_read(top_dscale_i_U0_vip_enable_read)
 );
 
@@ -4518,7 +4615,7 @@ cisp_lite_fifo_w48_d2_S strm_vip_out_U(
     .if_num_data_valid(strm_vip_out_num_data_valid),
     .if_fifo_cap(strm_vip_out_fifo_cap),
     .if_empty_n(strm_vip_out_empty_n),
-    .if_read(top_strm_to_axis_video_8_1_4096_4096_U0_strm_vip_out32_read)
+    .if_read(top_strm_to_axis_video_8_1_4096_4096_U0_strm_vip_out33_read)
 );
 
 cisp_lite_fifo_w14_d2_S dscale_width_c_U(
@@ -4581,18 +4678,18 @@ cisp_lite_fifo_w48_d2_S strm_crop_out_1_U(
     .if_read(top_dscale_i_4_U0_strm_crop_out_1_read)
 );
 
-cisp_lite_fifo_w4_d2_S vip_enable_1_c113_U(
+cisp_lite_fifo_w4_d2_S vip_enable_1_c115_U(
     .clk(ap_clk),
     .reset(ap_rst),
     .if_read_ce(1'b1),
     .if_write_ce(1'b1),
-    .if_din(top_crop_i_3_U0_vip_enable_1_c113_din),
-    .if_full_n(vip_enable_1_c113_full_n),
-    .if_write(top_crop_i_3_U0_vip_enable_1_c113_write),
-    .if_dout(vip_enable_1_c113_dout),
-    .if_num_data_valid(vip_enable_1_c113_num_data_valid),
-    .if_fifo_cap(vip_enable_1_c113_fifo_cap),
-    .if_empty_n(vip_enable_1_c113_empty_n),
+    .if_din(top_crop_i_3_U0_vip_enable_1_c115_din),
+    .if_full_n(vip_enable_1_c115_full_n),
+    .if_write(top_crop_i_3_U0_vip_enable_1_c115_write),
+    .if_dout(vip_enable_1_c115_dout),
+    .if_num_data_valid(vip_enable_1_c115_num_data_valid),
+    .if_fifo_cap(vip_enable_1_c115_fifo_cap),
+    .if_empty_n(vip_enable_1_c115_empty_n),
     .if_read(top_dscale_i_4_U0_vip_enable_1_read)
 );
 
@@ -4638,7 +4735,7 @@ cisp_lite_fifo_w48_d2_S strm_vip_out_1_U(
     .if_num_data_valid(strm_vip_out_1_num_data_valid),
     .if_fifo_cap(strm_vip_out_1_fifo_cap),
     .if_empty_n(strm_vip_out_1_empty_n),
-    .if_read(top_strm_to_axis_video_8_1_4096_4096_6_U0_strm_vip_out_133_read)
+    .if_read(top_strm_to_axis_video_8_1_4096_4096_6_U0_strm_vip_out_134_read)
 );
 
 cisp_lite_fifo_w14_d2_S dscale_width_1_c_U(
@@ -4814,19 +4911,6 @@ cisp_lite_start_for_top_yuv444to422_i_5_U0 start_for_top_yuv444to422_i_5_U0_U(
     .if_read(top_yuv444to422_i_5_U0_ap_ready)
 );
 
-cisp_lite_start_for_top_demosaic_i_U0 start_for_top_demosaic_i_U0_U(
-    .clk(ap_clk),
-    .reset(ap_rst),
-    .if_read_ce(1'b1),
-    .if_write_ce(1'b1),
-    .if_din(start_for_top_demosaic_i_U0_din),
-    .if_full_n(start_for_top_demosaic_i_U0_full_n),
-    .if_write(top_bnr_i_U0_start_write),
-    .if_dout(start_for_top_demosaic_i_U0_dout),
-    .if_empty_n(start_for_top_demosaic_i_U0_empty_n),
-    .if_read(top_demosaic_i_U0_ap_ready)
-);
-
 cisp_lite_start_for_top_strm_copy2_12_1_4096_4096_U0 start_for_top_strm_copy2_12_1_4096_4096_U0_U(
     .clk(ap_clk),
     .reset(ap_rst),
@@ -4834,10 +4918,23 @@ cisp_lite_start_for_top_strm_copy2_12_1_4096_4096_U0 start_for_top_strm_copy2_12
     .if_write_ce(1'b1),
     .if_din(start_for_top_strm_copy2_12_1_4096_4096_U0_din),
     .if_full_n(start_for_top_strm_copy2_12_1_4096_4096_U0_full_n),
-    .if_write(top_dgain_i_U0_start_write),
+    .if_write(top_lsc_i_U0_start_write),
     .if_dout(start_for_top_strm_copy2_12_1_4096_4096_U0_dout),
     .if_empty_n(start_for_top_strm_copy2_12_1_4096_4096_U0_empty_n),
     .if_read(top_strm_copy2_12_1_4096_4096_U0_ap_ready)
+);
+
+cisp_lite_start_for_top_demosaic_i_U0 start_for_top_demosaic_i_U0_U(
+    .clk(ap_clk),
+    .reset(ap_rst),
+    .if_read_ce(1'b1),
+    .if_write_ce(1'b1),
+    .if_din(start_for_top_demosaic_i_U0_din),
+    .if_full_n(start_for_top_demosaic_i_U0_full_n),
+    .if_write(top_lsc_i_U0_start_write),
+    .if_dout(start_for_top_demosaic_i_U0_dout),
+    .if_empty_n(start_for_top_demosaic_i_U0_empty_n),
+    .if_read(top_demosaic_i_U0_ap_ready)
 );
 
 cisp_lite_start_for_top_strm_copy2_36_1_4096_4096_U0 start_for_top_strm_copy2_36_1_4096_4096_U0_U(
@@ -5042,6 +5139,18 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
+        ap_sync_reg_top_lsc_i_U0_ap_ready <= 1'b0;
+    end else begin
+        if (((ap_sync_ready & ap_start) == 1'b1)) begin
+            ap_sync_reg_top_lsc_i_U0_ap_ready <= 1'b0;
+        end else begin
+            ap_sync_reg_top_lsc_i_U0_ap_ready <= ap_sync_top_lsc_i_U0_ap_ready;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (ap_rst == 1'b1) begin
         ap_sync_reg_top_stat_ae_i_U0_ap_ready <= 1'b0;
     end else begin
         if (((ap_sync_ready & ap_start) == 1'b1)) begin
@@ -5090,7 +5199,7 @@ end
 
 assign ap_done = ap_sync_done;
 
-assign ap_idle = (top_yuv444to422_i_U0_ap_idle & top_yuv444to422_i_5_U0_ap_idle & top_yuv2rgb_i_U0_ap_idle & top_yuv2rgb_i_2_U0_ap_idle & top_ynr_i_U0_ap_idle & top_wb_i_U0_ap_idle & top_strm_to_axis_video_8_1_4096_4096_U0_ap_idle & top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_idle & top_strm_copy2_36_1_4096_4096_U0_ap_idle & top_strm_copy2_24_1_4096_4096_U0_ap_idle & top_strm_copy2_12_1_4096_4096_U0_ap_idle & top_strm_chn_split3_8_1_4096_4096_U0_ap_idle & top_strm_chn_merge3_8_1_4096_4096_U0_ap_idle & top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle & top_stat_awb_i_U0_ap_idle & top_stat_ae_i_U0_ap_idle & top_gamma_i_U0_ap_idle & top_ee_i_U0_ap_idle & top_dscale_i_U0_ap_idle & top_dscale_i_4_U0_ap_idle & top_dpc_i_U0_ap_idle & top_dgain_i_U0_ap_idle & top_demosaic_i_U0_ap_idle & top_csc_i_U0_ap_idle & top_crop_i_U0_ap_idle & top_crop_i_3_U0_ap_idle & top_cnr_i_U0_ap_idle & top_cnr_i_1_U0_ap_idle & top_ccm_i_U0_ap_idle & top_bnr_i_U0_ap_idle & top_blc_i_U0_ap_idle & top_axis_video_to_stream_12_1_4096_4096_U0_ap_idle & entry_proc_U0_ap_idle);
+assign ap_idle = (top_yuv444to422_i_U0_ap_idle & top_yuv444to422_i_5_U0_ap_idle & top_yuv2rgb_i_U0_ap_idle & top_yuv2rgb_i_2_U0_ap_idle & top_ynr_i_U0_ap_idle & top_wb_i_U0_ap_idle & top_strm_to_axis_video_8_1_4096_4096_U0_ap_idle & top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_idle & top_strm_copy2_36_1_4096_4096_U0_ap_idle & top_strm_copy2_24_1_4096_4096_U0_ap_idle & top_strm_copy2_12_1_4096_4096_U0_ap_idle & top_strm_chn_split3_8_1_4096_4096_U0_ap_idle & top_strm_chn_merge3_8_1_4096_4096_U0_ap_idle & top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle & top_stat_awb_i_U0_ap_idle & top_stat_ae_i_U0_ap_idle & top_lsc_i_U0_ap_idle & top_gamma_i_U0_ap_idle & top_ee_i_U0_ap_idle & top_dscale_i_U0_ap_idle & top_dscale_i_4_U0_ap_idle & top_dpc_i_U0_ap_idle & top_dgain_i_U0_ap_idle & top_demosaic_i_U0_ap_idle & top_csc_i_U0_ap_idle & top_crop_i_U0_ap_idle & top_crop_i_3_U0_ap_idle & top_cnr_i_U0_ap_idle & top_cnr_i_1_U0_ap_idle & top_ccm_i_U0_ap_idle & top_bnr_i_U0_ap_idle & top_blc_i_U0_ap_idle & top_axis_video_to_stream_12_1_4096_4096_U0_ap_idle & entry_proc_U0_ap_idle);
 
 assign ap_ready = ap_sync_ready;
 
@@ -5100,7 +5209,7 @@ assign ap_sync_done = (top_strm_to_axis_video_8_1_4096_4096_U0_ap_done & top_str
 
 assign ap_sync_entry_proc_U0_ap_ready = (entry_proc_U0_ap_ready | ap_sync_reg_entry_proc_U0_ap_ready);
 
-assign ap_sync_ready = (ap_sync_top_ynr_i_U0_ap_ready & ap_sync_top_wb_i_U0_ap_ready & ap_sync_top_stat_awb_i_U0_ap_ready & ap_sync_top_stat_ae_i_U0_ap_ready & ap_sync_top_gamma_i_U0_ap_ready & ap_sync_top_crop_i_U0_ap_ready & ap_sync_top_crop_i_3_U0_ap_ready & ap_sync_top_ccm_i_U0_ap_ready & ap_sync_top_bnr_i_U0_ap_ready & ap_sync_top_blc_i_U0_ap_ready & ap_sync_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready & ap_sync_entry_proc_U0_ap_ready);
+assign ap_sync_ready = (ap_sync_top_ynr_i_U0_ap_ready & ap_sync_top_wb_i_U0_ap_ready & ap_sync_top_stat_awb_i_U0_ap_ready & ap_sync_top_stat_ae_i_U0_ap_ready & ap_sync_top_lsc_i_U0_ap_ready & ap_sync_top_gamma_i_U0_ap_ready & ap_sync_top_crop_i_U0_ap_ready & ap_sync_top_crop_i_3_U0_ap_ready & ap_sync_top_ccm_i_U0_ap_ready & ap_sync_top_bnr_i_U0_ap_ready & ap_sync_top_blc_i_U0_ap_ready & ap_sync_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready & ap_sync_entry_proc_U0_ap_ready);
 
 assign ap_sync_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready = (top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready | ap_sync_reg_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready);
 
@@ -5115,6 +5224,8 @@ assign ap_sync_top_crop_i_3_U0_ap_ready = (top_crop_i_3_U0_ap_ready | ap_sync_re
 assign ap_sync_top_crop_i_U0_ap_ready = (top_crop_i_U0_ap_ready | ap_sync_reg_top_crop_i_U0_ap_ready);
 
 assign ap_sync_top_gamma_i_U0_ap_ready = (top_gamma_i_U0_ap_ready | ap_sync_reg_top_gamma_i_U0_ap_ready);
+
+assign ap_sync_top_lsc_i_U0_ap_ready = (top_lsc_i_U0_ap_ready | ap_sync_reg_top_lsc_i_U0_ap_ready);
 
 assign ap_sync_top_stat_ae_i_U0_ap_ready = (top_stat_ae_i_U0_ap_ready | ap_sync_reg_top_stat_ae_i_U0_ap_ready);
 
@@ -5208,7 +5319,7 @@ assign entry_proc_U0_ap_continue = 1'b1;
 
 assign entry_proc_U0_ap_start = ((ap_sync_reg_entry_proc_U0_ap_ready ^ 1'b1) & ap_start);
 
-assign entry_proc_U0_enable = {{enable[(1 - 13'd1):0]}};
+assign entry_proc_U0_enable = {{enable[(1 - 14'd1):0]}};
 
 assign entry_proc_U0_start_full_n = (start_for_top_yuv444to422_i_U0_full_n & start_for_top_yuv444to422_i_5_U0_full_n & start_for_top_yuv2rgb_i_U0_full_n & start_for_top_yuv2rgb_i_2_U0_full_n & start_for_top_ee_i_U0_full_n & start_for_top_dscale_i_U0_full_n & start_for_top_dscale_i_4_U0_full_n & start_for_top_dpc_i_U0_full_n & start_for_top_dgain_i_U0_full_n & start_for_top_cnr_i_U0_full_n & start_for_top_cnr_i_1_U0_full_n);
 
@@ -5223,6 +5334,14 @@ assign gamma_lut_table_ce0 = top_gamma_i_U0_gamma_lut_table_ce0;
 assign gamma_lut_table_d0 = 8'd0;
 
 assign gamma_lut_table_we0 = 1'b0;
+
+assign lsc_grid_gain_table_address0 = top_lsc_i_U0_lsc_grid_gain_table_address0;
+
+assign lsc_grid_gain_table_ce0 = top_lsc_i_U0_lsc_grid_gain_table_ce0;
+
+assign lsc_grid_gain_table_d0 = 12'd0;
+
+assign lsc_grid_gain_table_we0 = 1'b0;
 
 assign m_axis_video_1_TDATA = top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TDATA;
 
@@ -5380,19 +5499,19 @@ assign top_blc_i_U0_ap_continue = 1'b1;
 
 assign top_blc_i_U0_ap_start = ((ap_sync_reg_top_blc_i_U0_ap_ready ^ 1'b1) & ap_start);
 
-assign top_blc_i_U0_enable = {{enable[(2 - 13'd1):0]}};
+assign top_blc_i_U0_enable = {{enable[(2 - 14'd1):0]}};
 
 assign top_bnr_i_U0_ap_continue = 1'b1;
 
 assign top_bnr_i_U0_ap_start = ((ap_sync_reg_top_bnr_i_U0_ap_ready ^ 1'b1) & ap_start);
 
-assign top_bnr_i_U0_enable = {{enable[(5 - 13'd1):0]}};
+assign top_bnr_i_U0_enable = {{enable[(4 - 14'd1):0]}};
 
 assign top_ccm_i_U0_ap_continue = 1'b1;
 
 assign top_ccm_i_U0_ap_start = ((ap_sync_reg_top_ccm_i_U0_ap_ready ^ 1'b1) & ap_start);
 
-assign top_ccm_i_U0_enable = {{enable[(7 - 13'd1):0]}};
+assign top_ccm_i_U0_enable = {{enable[(8 - 14'd1):0]}};
 
 assign top_cnr_i_1_U0_ap_continue = 1'b1;
 
@@ -5442,15 +5561,23 @@ assign top_gamma_i_U0_ap_continue = 1'b1;
 
 assign top_gamma_i_U0_ap_start = ((ap_sync_reg_top_gamma_i_U0_ap_ready ^ 1'b1) & ap_start);
 
-assign top_gamma_i_U0_enable = {{enable[(10 - 13'd1):0]}};
+assign top_gamma_i_U0_enable = {{enable[(11 - 14'd1):0]}};
 
 assign top_gamma_i_U0_start_full_n = (start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_full_n & start_for_top_csc_i_U0_full_n);
+
+assign top_lsc_i_U0_ap_continue = 1'b1;
+
+assign top_lsc_i_U0_ap_start = ((ap_sync_reg_top_lsc_i_U0_ap_ready ^ 1'b1) & ap_start);
+
+assign top_lsc_i_U0_enable = {{enable[(6 - 14'd1):0]}};
+
+assign top_lsc_i_U0_start_full_n = (start_for_top_strm_copy2_12_1_4096_4096_U0_full_n & start_for_top_demosaic_i_U0_full_n);
 
 assign top_stat_ae_i_U0_ap_continue = ap_sync_continue;
 
 assign top_stat_ae_i_U0_ap_start = ((ap_sync_reg_top_stat_ae_i_U0_ap_ready ^ 1'b1) & ap_start);
 
-assign top_stat_ae_i_U0_enable = {{enable[(12 - 13'd1):0]}};
+assign top_stat_ae_i_U0_enable = {{enable[(13 - 14'd1):0]}};
 
 assign top_stat_awb_i_U0_ap_continue = ap_sync_continue;
 
@@ -5492,13 +5619,13 @@ assign top_wb_i_U0_ap_continue = 1'b1;
 
 assign top_wb_i_U0_ap_start = ((ap_sync_reg_top_wb_i_U0_ap_ready ^ 1'b1) & ap_start);
 
-assign top_wb_i_U0_enable = {{enable[(6 - 13'd1):0]}};
+assign top_wb_i_U0_enable = {{enable[(7 - 14'd1):0]}};
 
 assign top_ynr_i_U0_ap_continue = 1'b1;
 
 assign top_ynr_i_U0_ap_start = ((ap_sync_reg_top_ynr_i_U0_ap_ready ^ 1'b1) & ap_start);
 
-assign top_ynr_i_U0_enable = {{enable[(11 - 13'd1):0]}};
+assign top_ynr_i_U0_enable = {{enable[(12 - 14'd1):0]}};
 
 assign top_yuv2rgb_i_2_U0_ap_continue = 1'b1;
 

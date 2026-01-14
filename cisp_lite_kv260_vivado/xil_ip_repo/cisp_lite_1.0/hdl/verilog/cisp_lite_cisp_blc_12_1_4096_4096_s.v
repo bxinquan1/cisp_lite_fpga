@@ -122,14 +122,14 @@ reg    grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_ap_start_reg;
 wire    ap_CS_fsm_state2;
 reg    grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_start_reg;
 wire    ap_CS_fsm_state5;
-reg   [13:0] i_41_fu_76;
-wire   [13:0] i_56_fu_216_p2;
+reg   [13:0] i_43_fu_76;
+wire   [13:0] i_58_fu_216_p2;
 wire   [14:0] zext_ln45_fu_188_p1;
 wire   [14:0] add_ln45_fu_192_p2;
 wire   [0:0] empty_fu_222_p1;
 wire   [1:0] tmp_s_fu_226_p3;
 wire   [1:0] bformat_V_fu_234_p2;
-wire   [1:0] empty_305_fu_261_p2;
+wire   [1:0] empty_319_fu_261_p2;
 wire   [1:0] bformat_V_4_fu_267_p2;
 reg   [4:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
@@ -198,7 +198,7 @@ cisp_lite_cisp_blc_12_1_4096_4096_Pipeline_cols_loop grp_cisp_blc_12_1_4096_4096
     .tmp_black_V(tmp_black_V_reg_397),
     .rhs_V(tmp_mul_V_reg_402),
     .tmp_black_V_1(tmp_black_V_1_reg_407),
-    .rhs_V_55(tmp_mul_V_1_reg_412)
+    .rhs_V_60(tmp_mul_V_1_reg_412)
 );
 
 cisp_lite_mux_42_12_1_1 #(
@@ -307,9 +307,9 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        i_41_fu_76 <= 14'd0;
+        i_43_fu_76 <= 14'd0;
     end else if (((icmp_ln1073_fu_211_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state4))) begin
-        i_41_fu_76 <= i_56_fu_216_p2;
+        i_43_fu_76 <= i_58_fu_216_p2;
     end
 end
 
@@ -447,7 +447,7 @@ assign ap_CS_fsm_state4 = ap_CS_fsm[32'd3];
 
 assign ap_CS_fsm_state5 = ap_CS_fsm[32'd4];
 
-assign bformat_V_4_fu_267_p2 = (empty_305_fu_261_p2 ^ bayer);
+assign bformat_V_4_fu_267_p2 = (empty_319_fu_261_p2 ^ bayer);
 
 assign bformat_V_fu_234_p2 = (tmp_s_fu_226_p3 ^ bayer);
 
@@ -459,17 +459,17 @@ assign blc_mul_coeff_address0 = grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_
 
 assign blc_mul_coeff_ce0 = grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_blc_mul_coeff_ce0;
 
-assign empty_305_fu_261_p2 = (tmp_s_fu_226_p3 | 2'd1);
+assign empty_319_fu_261_p2 = (tmp_s_fu_226_p3 | 2'd1);
 
-assign empty_fu_222_p1 = i_41_fu_76[0:0];
+assign empty_fu_222_p1 = i_43_fu_76[0:0];
 
 assign grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_ap_start = grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_ap_start_reg;
 
 assign grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_start = grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_start_reg;
 
-assign i_56_fu_216_p2 = (i_41_fu_76 + 14'd1);
+assign i_58_fu_216_p2 = (i_43_fu_76 + 14'd1);
 
-assign icmp_ln1073_fu_211_p2 = ((i_41_fu_76 == rows) ? 1'b1 : 1'b0);
+assign icmp_ln1073_fu_211_p2 = ((i_43_fu_76 == rows) ? 1'b1 : 1'b0);
 
 assign strm_blc_out_i5_din = grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i5_din;
 

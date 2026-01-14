@@ -54,9 +54,21 @@ module cisp_lite_CTRL_s_axi
     input  wire                          bnr_color_curve_y_ce0,
     output wire [4:0]                    bnr_color_curve_y_q0,
     output wire [11:0]                   dgain_gain,
+    output wire [13:0]                   lsc_grid_width,
+    output wire [13:0]                   lsc_grid_height,
+    output wire [15:0]                   lsc_grid_width_mul,
+    output wire [3:0]                    lsc_grid_width_rshift,
+    output wire [15:0]                   lsc_grid_height_mul,
+    output wire [3:0]                    lsc_grid_height_rshift,
     input  wire [1:0]                    stat_ae_rect_address0,
     input  wire                          stat_ae_rect_ce0,
     output wire [13:0]                   stat_ae_rect_q0,
+    input  wire [1:0]                    stat_awb_rect_address0,
+    input  wire                          stat_awb_rect_ce0,
+    output wire [13:0]                   stat_awb_rect_q0,
+    input  wire [1:0]                    stat_awb_min_val_address0,
+    input  wire                          stat_awb_min_val_ce0,
+    output wire [11:0]                   stat_awb_min_val_q0,
     input  wire [1:0]                    stat_ae_out_cnt_address0,
     input  wire                          stat_ae_out_cnt_ce0,
     input  wire                          stat_ae_out_cnt_we0,
@@ -65,18 +77,16 @@ module cisp_lite_CTRL_s_axi
     input  wire                          stat_ae_out_sum_ce0,
     input  wire                          stat_ae_out_sum_we0,
     input  wire [35:0]                   stat_ae_out_sum_d0,
-    input  wire [1:0]                    stat_awb_rect_address0,
-    input  wire                          stat_awb_rect_ce0,
-    output wire [13:0]                   stat_awb_rect_q0,
-    input  wire [1:0]                    stat_awb_min_val_address0,
-    input  wire                          stat_awb_min_val_ce0,
-    output wire [11:0]                   stat_awb_min_val_q0,
     input  wire [1:0]                    stat_awb_max_val_address0,
     input  wire                          stat_awb_max_val_ce0,
     output wire [11:0]                   stat_awb_max_val_q0,
     input  wire [1:0]                    wb_gain_address0,
     input  wire                          wb_gain_ce0,
     output wire [11:0]                   wb_gain_q0,
+    input  wire [1:0]                    ccm_offset_address0,
+    input  wire                          ccm_offset_ce0,
+    output wire [11:0]                   ccm_offset_q0,
+    output wire [3:0]                    ynr_cnr_level,
     input  wire [1:0]                    stat_awb_out_cnt_address0,
     input  wire                          stat_awb_out_cnt_ce0,
     input  wire                          stat_awb_out_cnt_we0,
@@ -88,19 +98,15 @@ module cisp_lite_CTRL_s_axi
     input  wire [3:0]                    ccm_matrix_address0,
     input  wire                          ccm_matrix_ce0,
     output wire [11:0]                   ccm_matrix_q0,
-    input  wire [1:0]                    ccm_offset_address0,
-    input  wire                          ccm_offset_ce0,
-    output wire [11:0]                   ccm_offset_q0,
-    output wire [3:0]                    ynr_cnr_level,
     input  wire [3:0]                    ynr_color_curve_x_address0,
     input  wire                          ynr_color_curve_x_ce0,
     output wire [7:0]                    ynr_color_curve_x_q0,
-    input  wire [5:0]                    ynr_space_kernel_address0,
-    input  wire                          ynr_space_kernel_ce0,
-    output wire [4:0]                    ynr_space_kernel_q0,
     input  wire [3:0]                    ynr_color_curve_y_address0,
     input  wire                          ynr_color_curve_y_ce0,
     output wire [4:0]                    ynr_color_curve_y_q0,
+    input  wire [5:0]                    ynr_space_kernel_address0,
+    input  wire                          ynr_space_kernel_ce0,
+    output wire [4:0]                    ynr_space_kernel_q0,
     output wire [7:0]                    ee_strength,
     output wire [31:0]                   vip_enable,
     input  wire [1:0]                    crop_rect_address0,
@@ -119,6 +125,9 @@ module cisp_lite_CTRL_s_axi
     input  wire [9:0]                    gamma_lut_table_address0,
     input  wire                          gamma_lut_table_ce0,
     output wire [7:0]                    gamma_lut_table_q0,
+    input  wire [9:0]                    lsc_grid_gain_table_address0,
+    input  wire                          lsc_grid_gain_table_ce0,
+    output wire [11:0]                   lsc_grid_gain_table_q0,
     input  wire [9:0]                    stat_ae_out_hist_address0,
     input  wire                          stat_ae_out_hist_ce0,
     input  wire                          stat_ae_out_hist_we0,
@@ -171,44 +180,68 @@ module cisp_lite_CTRL_s_axi
 //          bit 11~0 - dgain_gain[11:0] (Read/Write)
 //          others   - reserved
 // 0x0094 : reserved
-// 0x0168 : Data signal of ynr_cnr_level
+// 0x0098 : Data signal of lsc_grid_width
+//          bit 13~0 - lsc_grid_width[13:0] (Read/Write)
+//          others   - reserved
+// 0x009c : reserved
+// 0x00a0 : Data signal of lsc_grid_height
+//          bit 13~0 - lsc_grid_height[13:0] (Read/Write)
+//          others   - reserved
+// 0x00a4 : reserved
+// 0x00a8 : Data signal of lsc_grid_width_mul
+//          bit 15~0 - lsc_grid_width_mul[15:0] (Read/Write)
+//          others   - reserved
+// 0x00ac : reserved
+// 0x00b0 : Data signal of lsc_grid_width_rshift
+//          bit 3~0 - lsc_grid_width_rshift[3:0] (Read/Write)
+//          others  - reserved
+// 0x00b4 : reserved
+// 0x00b8 : Data signal of lsc_grid_height_mul
+//          bit 15~0 - lsc_grid_height_mul[15:0] (Read/Write)
+//          others   - reserved
+// 0x00bc : reserved
+// 0x00c0 : Data signal of lsc_grid_height_rshift
+//          bit 3~0 - lsc_grid_height_rshift[3:0] (Read/Write)
+//          others  - reserved
+// 0x00c4 : reserved
+// 0x0138 : Data signal of ynr_cnr_level
 //          bit 3~0 - ynr_cnr_level[3:0] (Read/Write)
 //          others  - reserved
-// 0x016c : reserved
-// 0x01d0 : Data signal of ee_strength
+// 0x013c : reserved
+// 0x0200 : Data signal of ee_strength
 //          bit 7~0 - ee_strength[7:0] (Read/Write)
 //          others  - reserved
-// 0x01d4 : reserved
-// 0x01d8 : Data signal of vip_enable
+// 0x0204 : reserved
+// 0x0208 : Data signal of vip_enable
 //          bit 31~0 - vip_enable[31:0] (Read/Write)
-// 0x01dc : reserved
-// 0x01e8 : Data signal of dscale_h
+// 0x020c : reserved
+// 0x0218 : Data signal of dscale_h
 //          bit 1~0 - dscale_h[1:0] (Read/Write)
 //          others  - reserved
-// 0x01ec : reserved
-// 0x01f0 : Data signal of dscale_v
+// 0x021c : reserved
+// 0x0220 : Data signal of dscale_v
 //          bit 1~0 - dscale_v[1:0] (Read/Write)
 //          others  - reserved
-// 0x01f4 : reserved
-// 0x01f8 : Data signal of yuv444to422_mode
+// 0x0224 : reserved
+// 0x0228 : Data signal of yuv444to422_mode
 //          bit 1~0 - yuv444to422_mode[1:0] (Read/Write)
 //          others  - reserved
-// 0x01fc : reserved
-// 0x0200 : Data signal of vip_enable_1
+// 0x022c : reserved
+// 0x0230 : Data signal of vip_enable_1
 //          bit 31~0 - vip_enable_1[31:0] (Read/Write)
-// 0x0204 : reserved
-// 0x0210 : Data signal of dscale_h_1
+// 0x0234 : reserved
+// 0x0240 : Data signal of dscale_h_1
 //          bit 1~0 - dscale_h_1[1:0] (Read/Write)
 //          others  - reserved
-// 0x0214 : reserved
-// 0x0218 : Data signal of dscale_v_1
+// 0x0244 : reserved
+// 0x0248 : Data signal of dscale_v_1
 //          bit 1~0 - dscale_v_1[1:0] (Read/Write)
 //          others  - reserved
-// 0x021c : reserved
-// 0x0220 : Data signal of yuv444to422_mode_1
+// 0x024c : reserved
+// 0x0250 : Data signal of yuv444to422_mode_1
 //          bit 1~0 - yuv444to422_mode_1[1:0] (Read/Write)
 //          others  - reserved
-// 0x0224 : reserved
+// 0x0254 : reserved
 // 0x0038 ~
 // 0x003f : Memory 'blc_black_val' (4 * 12b)
 //          Word n : bit [11: 0] - blc_black_val[2n]
@@ -245,88 +278,88 @@ module cisp_lite_CTRL_s_axi
 //                   bit [20:16] - bnr_color_curve_y[4n+2]
 //                   bit [28:24] - bnr_color_curve_y[4n+3]
 //                   others      - reserved
-// 0x0098 ~
-// 0x009f : Memory 'stat_ae_rect' (4 * 14b)
+// 0x00c8 ~
+// 0x00cf : Memory 'stat_ae_rect' (4 * 14b)
 //          Word n : bit [13: 0] - stat_ae_rect[2n]
 //                   bit [29:16] - stat_ae_rect[2n+1]
 //                   others      - reserved
-// 0x00a0 ~
-// 0x00bf : Memory 'stat_ae_out_cnt' (4 * 36b)
-//          Word 2n   : bit [31:0] - stat_ae_out_cnt[n][31: 0]
-//          Word 2n+1 : bit [ 3:0] - stat_ae_out_cnt[n][35:32]
-//                      others     - reserved
-// 0x00c0 ~
-// 0x00df : Memory 'stat_ae_out_sum' (4 * 36b)
-//          Word 2n   : bit [31:0] - stat_ae_out_sum[n][31: 0]
-//          Word 2n+1 : bit [ 3:0] - stat_ae_out_sum[n][35:32]
-//                      others     - reserved
-// 0x00e0 ~
-// 0x00e7 : Memory 'stat_awb_rect' (4 * 14b)
+// 0x00d0 ~
+// 0x00d7 : Memory 'stat_awb_rect' (4 * 14b)
 //          Word n : bit [13: 0] - stat_awb_rect[2n]
 //                   bit [29:16] - stat_awb_rect[2n+1]
 //                   others      - reserved
-// 0x00e8 ~
-// 0x00ef : Memory 'stat_awb_min_val' (3 * 12b)
+// 0x00d8 ~
+// 0x00df : Memory 'stat_awb_min_val' (3 * 12b)
 //          Word n : bit [11: 0] - stat_awb_min_val[2n]
 //                   bit [27:16] - stat_awb_min_val[2n+1]
 //                   others      - reserved
-// 0x00f0 ~
-// 0x00f7 : Memory 'stat_awb_max_val' (3 * 12b)
+// 0x00e0 ~
+// 0x00ff : Memory 'stat_ae_out_cnt' (4 * 36b)
+//          Word 2n   : bit [31:0] - stat_ae_out_cnt[n][31: 0]
+//          Word 2n+1 : bit [ 3:0] - stat_ae_out_cnt[n][35:32]
+//                      others     - reserved
+// 0x0100 ~
+// 0x011f : Memory 'stat_ae_out_sum' (4 * 36b)
+//          Word 2n   : bit [31:0] - stat_ae_out_sum[n][31: 0]
+//          Word 2n+1 : bit [ 3:0] - stat_ae_out_sum[n][35:32]
+//                      others     - reserved
+// 0x0120 ~
+// 0x0127 : Memory 'stat_awb_max_val' (3 * 12b)
 //          Word n : bit [11: 0] - stat_awb_max_val[2n]
 //                   bit [27:16] - stat_awb_max_val[2n+1]
 //                   others      - reserved
-// 0x00f8 ~
-// 0x00ff : Memory 'wb_gain' (3 * 12b)
+// 0x0128 ~
+// 0x012f : Memory 'wb_gain' (3 * 12b)
 //          Word n : bit [11: 0] - wb_gain[2n]
 //                   bit [27:16] - wb_gain[2n+1]
 //                   others      - reserved
-// 0x0100 ~
-// 0x011f : Memory 'stat_awb_out_cnt' (3 * 36b)
-//          Word 2n   : bit [31:0] - stat_awb_out_cnt[n][31: 0]
-//          Word 2n+1 : bit [ 3:0] - stat_awb_out_cnt[n][35:32]
-//                      others     - reserved
-// 0x0120 ~
-// 0x013f : Memory 'stat_awb_out_sum' (3 * 36b)
-//          Word 2n   : bit [31:0] - stat_awb_out_sum[n][31: 0]
-//          Word 2n+1 : bit [ 3:0] - stat_awb_out_sum[n][35:32]
-//                      others     - reserved
-// 0x0140 ~
-// 0x015f : Memory 'ccm_matrix' (9 * 12b)
-//          Word n : bit [11: 0] - ccm_matrix[2n]
-//                   bit [27:16] - ccm_matrix[2n+1]
-//                   others      - reserved
-// 0x0160 ~
-// 0x0167 : Memory 'ccm_offset' (3 * 12b)
+// 0x0130 ~
+// 0x0137 : Memory 'ccm_offset' (3 * 12b)
 //          Word n : bit [11: 0] - ccm_offset[2n]
 //                   bit [27:16] - ccm_offset[2n+1]
 //                   others      - reserved
-// 0x0170 ~
-// 0x017f : Memory 'ynr_color_curve_x' (9 * 8b)
+// 0x0140 ~
+// 0x015f : Memory 'stat_awb_out_cnt' (3 * 36b)
+//          Word 2n   : bit [31:0] - stat_awb_out_cnt[n][31: 0]
+//          Word 2n+1 : bit [ 3:0] - stat_awb_out_cnt[n][35:32]
+//                      others     - reserved
+// 0x0160 ~
+// 0x017f : Memory 'stat_awb_out_sum' (3 * 36b)
+//          Word 2n   : bit [31:0] - stat_awb_out_sum[n][31: 0]
+//          Word 2n+1 : bit [ 3:0] - stat_awb_out_sum[n][35:32]
+//                      others     - reserved
+// 0x0180 ~
+// 0x019f : Memory 'ccm_matrix' (9 * 12b)
+//          Word n : bit [11: 0] - ccm_matrix[2n]
+//                   bit [27:16] - ccm_matrix[2n+1]
+//                   others      - reserved
+// 0x01a0 ~
+// 0x01af : Memory 'ynr_color_curve_x' (9 * 8b)
 //          Word n : bit [ 7: 0] - ynr_color_curve_x[4n]
 //                   bit [15: 8] - ynr_color_curve_x[4n+1]
 //                   bit [23:16] - ynr_color_curve_x[4n+2]
 //                   bit [31:24] - ynr_color_curve_x[4n+3]
-// 0x0180 ~
-// 0x01bf : Memory 'ynr_space_kernel' (49 * 5b)
-//          Word n : bit [ 4: 0] - ynr_space_kernel[4n]
-//                   bit [12: 8] - ynr_space_kernel[4n+1]
-//                   bit [20:16] - ynr_space_kernel[4n+2]
-//                   bit [28:24] - ynr_space_kernel[4n+3]
-//                   others      - reserved
-// 0x01c0 ~
-// 0x01cf : Memory 'ynr_color_curve_y' (9 * 5b)
+// 0x01b0 ~
+// 0x01bf : Memory 'ynr_color_curve_y' (9 * 5b)
 //          Word n : bit [ 4: 0] - ynr_color_curve_y[4n]
 //                   bit [12: 8] - ynr_color_curve_y[4n+1]
 //                   bit [20:16] - ynr_color_curve_y[4n+2]
 //                   bit [28:24] - ynr_color_curve_y[4n+3]
 //                   others      - reserved
-// 0x01e0 ~
-// 0x01e7 : Memory 'crop_rect' (4 * 14b)
+// 0x01c0 ~
+// 0x01ff : Memory 'ynr_space_kernel' (49 * 5b)
+//          Word n : bit [ 4: 0] - ynr_space_kernel[4n]
+//                   bit [12: 8] - ynr_space_kernel[4n+1]
+//                   bit [20:16] - ynr_space_kernel[4n+2]
+//                   bit [28:24] - ynr_space_kernel[4n+3]
+//                   others      - reserved
+// 0x0210 ~
+// 0x0217 : Memory 'crop_rect' (4 * 14b)
 //          Word n : bit [13: 0] - crop_rect[2n]
 //                   bit [29:16] - crop_rect[2n+1]
 //                   others      - reserved
-// 0x0208 ~
-// 0x020f : Memory 'crop_rect_1' (4 * 14b)
+// 0x0238 ~
+// 0x023f : Memory 'crop_rect_1' (4 * 14b)
 //          Word n : bit [13: 0] - crop_rect_1[2n]
 //                   bit [29:16] - crop_rect_1[2n+1]
 //                   others      - reserved
@@ -336,6 +369,11 @@ module cisp_lite_CTRL_s_axi
 //                   bit [15: 8] - gamma_lut_table[4n+1]
 //                   bit [23:16] - gamma_lut_table[4n+2]
 //                   bit [31:24] - gamma_lut_table[4n+3]
+// 0x0800 ~
+// 0x0fff : Memory 'lsc_grid_gain_table' (768 * 12b)
+//          Word n : bit [11: 0] - lsc_grid_gain_table[2n]
+//                   bit [27:16] - lsc_grid_gain_table[2n+1]
+//                   others      - reserved
 // 0x2000 ~
 // 0x3fff : Memory 'stat_ae_out_hist' (1024 * 36b)
 //          Word 2n   : bit [31:0] - stat_ae_out_hist[n][31: 0]
@@ -345,97 +383,111 @@ module cisp_lite_CTRL_s_axi
 
 //------------------------Parameter----------------------
 localparam
-    ADDR_AP_CTRL                   = 14'h0000,
-    ADDR_GIE                       = 14'h0004,
-    ADDR_IER                       = 14'h0008,
-    ADDR_ISR                       = 14'h000c,
-    ADDR_BAYER_DATA_0              = 14'h0010,
-    ADDR_BAYER_CTRL                = 14'h0014,
-    ADDR_WIDTH_DATA_0              = 14'h0018,
-    ADDR_WIDTH_CTRL                = 14'h001c,
-    ADDR_HEIGHT_DATA_0             = 14'h0020,
-    ADDR_HEIGHT_CTRL               = 14'h0024,
-    ADDR_ENABLE_DATA_0             = 14'h0028,
-    ADDR_ENABLE_CTRL               = 14'h002c,
-    ADDR_DPC_THRESHOLD_DATA_0      = 14'h0030,
-    ADDR_DPC_THRESHOLD_CTRL        = 14'h0034,
-    ADDR_DGAIN_GAIN_DATA_0         = 14'h0090,
-    ADDR_DGAIN_GAIN_CTRL           = 14'h0094,
-    ADDR_YNR_CNR_LEVEL_DATA_0      = 14'h0168,
-    ADDR_YNR_CNR_LEVEL_CTRL        = 14'h016c,
-    ADDR_EE_STRENGTH_DATA_0        = 14'h01d0,
-    ADDR_EE_STRENGTH_CTRL          = 14'h01d4,
-    ADDR_VIP_ENABLE_DATA_0         = 14'h01d8,
-    ADDR_VIP_ENABLE_CTRL           = 14'h01dc,
-    ADDR_DSCALE_H_DATA_0           = 14'h01e8,
-    ADDR_DSCALE_H_CTRL             = 14'h01ec,
-    ADDR_DSCALE_V_DATA_0           = 14'h01f0,
-    ADDR_DSCALE_V_CTRL             = 14'h01f4,
-    ADDR_YUV444TO422_MODE_DATA_0   = 14'h01f8,
-    ADDR_YUV444TO422_MODE_CTRL     = 14'h01fc,
-    ADDR_VIP_ENABLE_1_DATA_0       = 14'h0200,
-    ADDR_VIP_ENABLE_1_CTRL         = 14'h0204,
-    ADDR_DSCALE_H_1_DATA_0         = 14'h0210,
-    ADDR_DSCALE_H_1_CTRL           = 14'h0214,
-    ADDR_DSCALE_V_1_DATA_0         = 14'h0218,
-    ADDR_DSCALE_V_1_CTRL           = 14'h021c,
-    ADDR_YUV444TO422_MODE_1_DATA_0 = 14'h0220,
-    ADDR_YUV444TO422_MODE_1_CTRL   = 14'h0224,
-    ADDR_BLC_BLACK_VAL_BASE        = 14'h0038,
-    ADDR_BLC_BLACK_VAL_HIGH        = 14'h003f,
-    ADDR_BLC_MUL_COEFF_BASE        = 14'h0040,
-    ADDR_BLC_MUL_COEFF_HIGH        = 14'h0047,
-    ADDR_BNR_SPACE_KERNEL_2_BASE   = 14'h0048,
-    ADDR_BNR_SPACE_KERNEL_2_HIGH   = 14'h004f,
-    ADDR_BNR_SPACE_KERNEL_1_BASE   = 14'h0050,
-    ADDR_BNR_SPACE_KERNEL_1_HIGH   = 14'h005f,
-    ADDR_BNR_COLOR_CURVE_X_BASE    = 14'h0060,
-    ADDR_BNR_COLOR_CURVE_X_HIGH    = 14'h007f,
-    ADDR_BNR_COLOR_CURVE_Y_BASE    = 14'h0080,
-    ADDR_BNR_COLOR_CURVE_Y_HIGH    = 14'h008f,
-    ADDR_STAT_AE_RECT_BASE         = 14'h0098,
-    ADDR_STAT_AE_RECT_HIGH         = 14'h009f,
-    ADDR_STAT_AE_OUT_CNT_BASE      = 14'h00a0,
-    ADDR_STAT_AE_OUT_CNT_HIGH      = 14'h00bf,
-    ADDR_STAT_AE_OUT_SUM_BASE      = 14'h00c0,
-    ADDR_STAT_AE_OUT_SUM_HIGH      = 14'h00df,
-    ADDR_STAT_AWB_RECT_BASE        = 14'h00e0,
-    ADDR_STAT_AWB_RECT_HIGH        = 14'h00e7,
-    ADDR_STAT_AWB_MIN_VAL_BASE     = 14'h00e8,
-    ADDR_STAT_AWB_MIN_VAL_HIGH     = 14'h00ef,
-    ADDR_STAT_AWB_MAX_VAL_BASE     = 14'h00f0,
-    ADDR_STAT_AWB_MAX_VAL_HIGH     = 14'h00f7,
-    ADDR_WB_GAIN_BASE              = 14'h00f8,
-    ADDR_WB_GAIN_HIGH              = 14'h00ff,
-    ADDR_STAT_AWB_OUT_CNT_BASE     = 14'h0100,
-    ADDR_STAT_AWB_OUT_CNT_HIGH     = 14'h011f,
-    ADDR_STAT_AWB_OUT_SUM_BASE     = 14'h0120,
-    ADDR_STAT_AWB_OUT_SUM_HIGH     = 14'h013f,
-    ADDR_CCM_MATRIX_BASE           = 14'h0140,
-    ADDR_CCM_MATRIX_HIGH           = 14'h015f,
-    ADDR_CCM_OFFSET_BASE           = 14'h0160,
-    ADDR_CCM_OFFSET_HIGH           = 14'h0167,
-    ADDR_YNR_COLOR_CURVE_X_BASE    = 14'h0170,
-    ADDR_YNR_COLOR_CURVE_X_HIGH    = 14'h017f,
-    ADDR_YNR_SPACE_KERNEL_BASE     = 14'h0180,
-    ADDR_YNR_SPACE_KERNEL_HIGH     = 14'h01bf,
-    ADDR_YNR_COLOR_CURVE_Y_BASE    = 14'h01c0,
-    ADDR_YNR_COLOR_CURVE_Y_HIGH    = 14'h01cf,
-    ADDR_CROP_RECT_BASE            = 14'h01e0,
-    ADDR_CROP_RECT_HIGH            = 14'h01e7,
-    ADDR_CROP_RECT_1_BASE          = 14'h0208,
-    ADDR_CROP_RECT_1_HIGH          = 14'h020f,
-    ADDR_GAMMA_LUT_TABLE_BASE      = 14'h0400,
-    ADDR_GAMMA_LUT_TABLE_HIGH      = 14'h07ff,
-    ADDR_STAT_AE_OUT_HIST_BASE     = 14'h2000,
-    ADDR_STAT_AE_OUT_HIST_HIGH     = 14'h3fff,
-    WRIDLE                         = 2'd0,
-    WRDATA                         = 2'd1,
-    WRRESP                         = 2'd2,
-    WRRESET                        = 2'd3,
-    RDIDLE                         = 2'd0,
-    RDDATA                         = 2'd1,
-    RDRESET                        = 2'd2,
+    ADDR_AP_CTRL                       = 14'h0000,
+    ADDR_GIE                           = 14'h0004,
+    ADDR_IER                           = 14'h0008,
+    ADDR_ISR                           = 14'h000c,
+    ADDR_BAYER_DATA_0                  = 14'h0010,
+    ADDR_BAYER_CTRL                    = 14'h0014,
+    ADDR_WIDTH_DATA_0                  = 14'h0018,
+    ADDR_WIDTH_CTRL                    = 14'h001c,
+    ADDR_HEIGHT_DATA_0                 = 14'h0020,
+    ADDR_HEIGHT_CTRL                   = 14'h0024,
+    ADDR_ENABLE_DATA_0                 = 14'h0028,
+    ADDR_ENABLE_CTRL                   = 14'h002c,
+    ADDR_DPC_THRESHOLD_DATA_0          = 14'h0030,
+    ADDR_DPC_THRESHOLD_CTRL            = 14'h0034,
+    ADDR_DGAIN_GAIN_DATA_0             = 14'h0090,
+    ADDR_DGAIN_GAIN_CTRL               = 14'h0094,
+    ADDR_LSC_GRID_WIDTH_DATA_0         = 14'h0098,
+    ADDR_LSC_GRID_WIDTH_CTRL           = 14'h009c,
+    ADDR_LSC_GRID_HEIGHT_DATA_0        = 14'h00a0,
+    ADDR_LSC_GRID_HEIGHT_CTRL          = 14'h00a4,
+    ADDR_LSC_GRID_WIDTH_MUL_DATA_0     = 14'h00a8,
+    ADDR_LSC_GRID_WIDTH_MUL_CTRL       = 14'h00ac,
+    ADDR_LSC_GRID_WIDTH_RSHIFT_DATA_0  = 14'h00b0,
+    ADDR_LSC_GRID_WIDTH_RSHIFT_CTRL    = 14'h00b4,
+    ADDR_LSC_GRID_HEIGHT_MUL_DATA_0    = 14'h00b8,
+    ADDR_LSC_GRID_HEIGHT_MUL_CTRL      = 14'h00bc,
+    ADDR_LSC_GRID_HEIGHT_RSHIFT_DATA_0 = 14'h00c0,
+    ADDR_LSC_GRID_HEIGHT_RSHIFT_CTRL   = 14'h00c4,
+    ADDR_YNR_CNR_LEVEL_DATA_0          = 14'h0138,
+    ADDR_YNR_CNR_LEVEL_CTRL            = 14'h013c,
+    ADDR_EE_STRENGTH_DATA_0            = 14'h0200,
+    ADDR_EE_STRENGTH_CTRL              = 14'h0204,
+    ADDR_VIP_ENABLE_DATA_0             = 14'h0208,
+    ADDR_VIP_ENABLE_CTRL               = 14'h020c,
+    ADDR_DSCALE_H_DATA_0               = 14'h0218,
+    ADDR_DSCALE_H_CTRL                 = 14'h021c,
+    ADDR_DSCALE_V_DATA_0               = 14'h0220,
+    ADDR_DSCALE_V_CTRL                 = 14'h0224,
+    ADDR_YUV444TO422_MODE_DATA_0       = 14'h0228,
+    ADDR_YUV444TO422_MODE_CTRL         = 14'h022c,
+    ADDR_VIP_ENABLE_1_DATA_0           = 14'h0230,
+    ADDR_VIP_ENABLE_1_CTRL             = 14'h0234,
+    ADDR_DSCALE_H_1_DATA_0             = 14'h0240,
+    ADDR_DSCALE_H_1_CTRL               = 14'h0244,
+    ADDR_DSCALE_V_1_DATA_0             = 14'h0248,
+    ADDR_DSCALE_V_1_CTRL               = 14'h024c,
+    ADDR_YUV444TO422_MODE_1_DATA_0     = 14'h0250,
+    ADDR_YUV444TO422_MODE_1_CTRL       = 14'h0254,
+    ADDR_BLC_BLACK_VAL_BASE            = 14'h0038,
+    ADDR_BLC_BLACK_VAL_HIGH            = 14'h003f,
+    ADDR_BLC_MUL_COEFF_BASE            = 14'h0040,
+    ADDR_BLC_MUL_COEFF_HIGH            = 14'h0047,
+    ADDR_BNR_SPACE_KERNEL_2_BASE       = 14'h0048,
+    ADDR_BNR_SPACE_KERNEL_2_HIGH       = 14'h004f,
+    ADDR_BNR_SPACE_KERNEL_1_BASE       = 14'h0050,
+    ADDR_BNR_SPACE_KERNEL_1_HIGH       = 14'h005f,
+    ADDR_BNR_COLOR_CURVE_X_BASE        = 14'h0060,
+    ADDR_BNR_COLOR_CURVE_X_HIGH        = 14'h007f,
+    ADDR_BNR_COLOR_CURVE_Y_BASE        = 14'h0080,
+    ADDR_BNR_COLOR_CURVE_Y_HIGH        = 14'h008f,
+    ADDR_STAT_AE_RECT_BASE             = 14'h00c8,
+    ADDR_STAT_AE_RECT_HIGH             = 14'h00cf,
+    ADDR_STAT_AWB_RECT_BASE            = 14'h00d0,
+    ADDR_STAT_AWB_RECT_HIGH            = 14'h00d7,
+    ADDR_STAT_AWB_MIN_VAL_BASE         = 14'h00d8,
+    ADDR_STAT_AWB_MIN_VAL_HIGH         = 14'h00df,
+    ADDR_STAT_AE_OUT_CNT_BASE          = 14'h00e0,
+    ADDR_STAT_AE_OUT_CNT_HIGH          = 14'h00ff,
+    ADDR_STAT_AE_OUT_SUM_BASE          = 14'h0100,
+    ADDR_STAT_AE_OUT_SUM_HIGH          = 14'h011f,
+    ADDR_STAT_AWB_MAX_VAL_BASE         = 14'h0120,
+    ADDR_STAT_AWB_MAX_VAL_HIGH         = 14'h0127,
+    ADDR_WB_GAIN_BASE                  = 14'h0128,
+    ADDR_WB_GAIN_HIGH                  = 14'h012f,
+    ADDR_CCM_OFFSET_BASE               = 14'h0130,
+    ADDR_CCM_OFFSET_HIGH               = 14'h0137,
+    ADDR_STAT_AWB_OUT_CNT_BASE         = 14'h0140,
+    ADDR_STAT_AWB_OUT_CNT_HIGH         = 14'h015f,
+    ADDR_STAT_AWB_OUT_SUM_BASE         = 14'h0160,
+    ADDR_STAT_AWB_OUT_SUM_HIGH         = 14'h017f,
+    ADDR_CCM_MATRIX_BASE               = 14'h0180,
+    ADDR_CCM_MATRIX_HIGH               = 14'h019f,
+    ADDR_YNR_COLOR_CURVE_X_BASE        = 14'h01a0,
+    ADDR_YNR_COLOR_CURVE_X_HIGH        = 14'h01af,
+    ADDR_YNR_COLOR_CURVE_Y_BASE        = 14'h01b0,
+    ADDR_YNR_COLOR_CURVE_Y_HIGH        = 14'h01bf,
+    ADDR_YNR_SPACE_KERNEL_BASE         = 14'h01c0,
+    ADDR_YNR_SPACE_KERNEL_HIGH         = 14'h01ff,
+    ADDR_CROP_RECT_BASE                = 14'h0210,
+    ADDR_CROP_RECT_HIGH                = 14'h0217,
+    ADDR_CROP_RECT_1_BASE              = 14'h0238,
+    ADDR_CROP_RECT_1_HIGH              = 14'h023f,
+    ADDR_GAMMA_LUT_TABLE_BASE          = 14'h0400,
+    ADDR_GAMMA_LUT_TABLE_HIGH          = 14'h07ff,
+    ADDR_LSC_GRID_GAIN_TABLE_BASE      = 14'h0800,
+    ADDR_LSC_GRID_GAIN_TABLE_HIGH      = 14'h0fff,
+    ADDR_STAT_AE_OUT_HIST_BASE         = 14'h2000,
+    ADDR_STAT_AE_OUT_HIST_HIGH         = 14'h3fff,
+    WRIDLE                             = 2'd0,
+    WRDATA                             = 2'd1,
+    WRRESP                             = 2'd2,
+    WRRESET                            = 2'd3,
+    RDIDLE                             = 2'd0,
+    RDDATA                             = 2'd1,
+    RDRESET                            = 2'd2,
     ADDR_BITS                = 14;
 
 //------------------------Local signal-------------------
@@ -471,6 +523,12 @@ localparam
     reg  [31:0]                   int_enable = 'b0;
     reg  [11:0]                   int_dpc_threshold = 'b0;
     reg  [11:0]                   int_dgain_gain = 'b0;
+    reg  [13:0]                   int_lsc_grid_width = 'b0;
+    reg  [13:0]                   int_lsc_grid_height = 'b0;
+    reg  [15:0]                   int_lsc_grid_width_mul = 'b0;
+    reg  [3:0]                    int_lsc_grid_width_rshift = 'b0;
+    reg  [15:0]                   int_lsc_grid_height_mul = 'b0;
+    reg  [3:0]                    int_lsc_grid_height_rshift = 'b0;
     reg  [3:0]                    int_ynr_cnr_level = 'b0;
     reg  [7:0]                    int_ee_strength = 'b0;
     reg  [31:0]                   int_vip_enable = 'b0;
@@ -566,26 +624,6 @@ localparam
     reg                           int_stat_ae_rect_read;
     reg                           int_stat_ae_rect_write;
     reg  [0:0]                    int_stat_ae_rect_shift0;
-    wire [1:0]                    int_stat_ae_out_cnt_address0;
-    wire                          int_stat_ae_out_cnt_ce0;
-    wire [4:0]                    int_stat_ae_out_cnt_be0;
-    wire [39:0]                   int_stat_ae_out_cnt_d0;
-    wire [1:0]                    int_stat_ae_out_cnt_address1;
-    wire                          int_stat_ae_out_cnt_ce1;
-    wire [39:0]                   int_stat_ae_out_cnt_q1;
-    reg                           int_stat_ae_out_cnt_read;
-    reg                           int_stat_ae_out_cnt_write;
-    reg  [0:0]                    int_stat_ae_out_cnt_shift1;
-    wire [1:0]                    int_stat_ae_out_sum_address0;
-    wire                          int_stat_ae_out_sum_ce0;
-    wire [4:0]                    int_stat_ae_out_sum_be0;
-    wire [39:0]                   int_stat_ae_out_sum_d0;
-    wire [1:0]                    int_stat_ae_out_sum_address1;
-    wire                          int_stat_ae_out_sum_ce1;
-    wire [39:0]                   int_stat_ae_out_sum_q1;
-    reg                           int_stat_ae_out_sum_read;
-    reg                           int_stat_ae_out_sum_write;
-    reg  [0:0]                    int_stat_ae_out_sum_shift1;
     wire [0:0]                    int_stat_awb_rect_address0;
     wire                          int_stat_awb_rect_ce0;
     wire [31:0]                   int_stat_awb_rect_q0;
@@ -610,6 +648,26 @@ localparam
     reg                           int_stat_awb_min_val_read;
     reg                           int_stat_awb_min_val_write;
     reg  [0:0]                    int_stat_awb_min_val_shift0;
+    wire [1:0]                    int_stat_ae_out_cnt_address0;
+    wire                          int_stat_ae_out_cnt_ce0;
+    wire [4:0]                    int_stat_ae_out_cnt_be0;
+    wire [39:0]                   int_stat_ae_out_cnt_d0;
+    wire [1:0]                    int_stat_ae_out_cnt_address1;
+    wire                          int_stat_ae_out_cnt_ce1;
+    wire [39:0]                   int_stat_ae_out_cnt_q1;
+    reg                           int_stat_ae_out_cnt_read;
+    reg                           int_stat_ae_out_cnt_write;
+    reg  [0:0]                    int_stat_ae_out_cnt_shift1;
+    wire [1:0]                    int_stat_ae_out_sum_address0;
+    wire                          int_stat_ae_out_sum_ce0;
+    wire [4:0]                    int_stat_ae_out_sum_be0;
+    wire [39:0]                   int_stat_ae_out_sum_d0;
+    wire [1:0]                    int_stat_ae_out_sum_address1;
+    wire                          int_stat_ae_out_sum_ce1;
+    wire [39:0]                   int_stat_ae_out_sum_q1;
+    reg                           int_stat_ae_out_sum_read;
+    reg                           int_stat_ae_out_sum_write;
+    reg  [0:0]                    int_stat_ae_out_sum_shift1;
     wire [0:0]                    int_stat_awb_max_val_address0;
     wire                          int_stat_awb_max_val_ce0;
     wire [31:0]                   int_stat_awb_max_val_q0;
@@ -634,6 +692,18 @@ localparam
     reg                           int_wb_gain_read;
     reg                           int_wb_gain_write;
     reg  [0:0]                    int_wb_gain_shift0;
+    wire [0:0]                    int_ccm_offset_address0;
+    wire                          int_ccm_offset_ce0;
+    wire [31:0]                   int_ccm_offset_q0;
+    wire [0:0]                    int_ccm_offset_address1;
+    wire                          int_ccm_offset_ce1;
+    wire                          int_ccm_offset_we1;
+    wire [3:0]                    int_ccm_offset_be1;
+    wire [31:0]                   int_ccm_offset_d1;
+    wire [31:0]                   int_ccm_offset_q1;
+    reg                           int_ccm_offset_read;
+    reg                           int_ccm_offset_write;
+    reg  [0:0]                    int_ccm_offset_shift0;
     wire [1:0]                    int_stat_awb_out_cnt_address0;
     wire                          int_stat_awb_out_cnt_ce0;
     wire [4:0]                    int_stat_awb_out_cnt_be0;
@@ -666,18 +736,6 @@ localparam
     reg                           int_ccm_matrix_read;
     reg                           int_ccm_matrix_write;
     reg  [0:0]                    int_ccm_matrix_shift0;
-    wire [0:0]                    int_ccm_offset_address0;
-    wire                          int_ccm_offset_ce0;
-    wire [31:0]                   int_ccm_offset_q0;
-    wire [0:0]                    int_ccm_offset_address1;
-    wire                          int_ccm_offset_ce1;
-    wire                          int_ccm_offset_we1;
-    wire [3:0]                    int_ccm_offset_be1;
-    wire [31:0]                   int_ccm_offset_d1;
-    wire [31:0]                   int_ccm_offset_q1;
-    reg                           int_ccm_offset_read;
-    reg                           int_ccm_offset_write;
-    reg  [0:0]                    int_ccm_offset_shift0;
     wire [1:0]                    int_ynr_color_curve_x_address0;
     wire                          int_ynr_color_curve_x_ce0;
     wire [31:0]                   int_ynr_color_curve_x_q0;
@@ -690,18 +748,6 @@ localparam
     reg                           int_ynr_color_curve_x_read;
     reg                           int_ynr_color_curve_x_write;
     reg  [1:0]                    int_ynr_color_curve_x_shift0;
-    wire [3:0]                    int_ynr_space_kernel_address0;
-    wire                          int_ynr_space_kernel_ce0;
-    wire [31:0]                   int_ynr_space_kernel_q0;
-    wire [3:0]                    int_ynr_space_kernel_address1;
-    wire                          int_ynr_space_kernel_ce1;
-    wire                          int_ynr_space_kernel_we1;
-    wire [3:0]                    int_ynr_space_kernel_be1;
-    wire [31:0]                   int_ynr_space_kernel_d1;
-    wire [31:0]                   int_ynr_space_kernel_q1;
-    reg                           int_ynr_space_kernel_read;
-    reg                           int_ynr_space_kernel_write;
-    reg  [1:0]                    int_ynr_space_kernel_shift0;
     wire [1:0]                    int_ynr_color_curve_y_address0;
     wire                          int_ynr_color_curve_y_ce0;
     wire [31:0]                   int_ynr_color_curve_y_q0;
@@ -714,6 +760,18 @@ localparam
     reg                           int_ynr_color_curve_y_read;
     reg                           int_ynr_color_curve_y_write;
     reg  [1:0]                    int_ynr_color_curve_y_shift0;
+    wire [3:0]                    int_ynr_space_kernel_address0;
+    wire                          int_ynr_space_kernel_ce0;
+    wire [31:0]                   int_ynr_space_kernel_q0;
+    wire [3:0]                    int_ynr_space_kernel_address1;
+    wire                          int_ynr_space_kernel_ce1;
+    wire                          int_ynr_space_kernel_we1;
+    wire [3:0]                    int_ynr_space_kernel_be1;
+    wire [31:0]                   int_ynr_space_kernel_d1;
+    wire [31:0]                   int_ynr_space_kernel_q1;
+    reg                           int_ynr_space_kernel_read;
+    reg                           int_ynr_space_kernel_write;
+    reg  [1:0]                    int_ynr_space_kernel_shift0;
     wire [0:0]                    int_crop_rect_address0;
     wire                          int_crop_rect_ce0;
     wire [31:0]                   int_crop_rect_q0;
@@ -750,6 +808,18 @@ localparam
     reg                           int_gamma_lut_table_read;
     reg                           int_gamma_lut_table_write;
     reg  [1:0]                    int_gamma_lut_table_shift0;
+    wire [8:0]                    int_lsc_grid_gain_table_address0;
+    wire                          int_lsc_grid_gain_table_ce0;
+    wire [31:0]                   int_lsc_grid_gain_table_q0;
+    wire [8:0]                    int_lsc_grid_gain_table_address1;
+    wire                          int_lsc_grid_gain_table_ce1;
+    wire                          int_lsc_grid_gain_table_we1;
+    wire [3:0]                    int_lsc_grid_gain_table_be1;
+    wire [31:0]                   int_lsc_grid_gain_table_d1;
+    wire [31:0]                   int_lsc_grid_gain_table_q1;
+    reg                           int_lsc_grid_gain_table_read;
+    reg                           int_lsc_grid_gain_table_write;
+    reg  [0:0]                    int_lsc_grid_gain_table_shift0;
     wire [9:0]                    int_stat_ae_out_hist_address0;
     wire                          int_stat_ae_out_hist_ce0;
     wire [4:0]                    int_stat_ae_out_hist_be0;
@@ -902,46 +972,6 @@ cisp_lite_CTRL_s_axi_ram #(
     .d1        ( int_stat_ae_rect_d1 ),
     .q1        ( int_stat_ae_rect_q1 )
 );
-// int_stat_ae_out_cnt
-cisp_lite_CTRL_s_axi_ram #(
-    .MEM_STYLE ( "auto" ),
-    .MEM_TYPE  ( "S2P" ),
-    .BYTES     ( 5 ),
-    .DEPTH     ( 4 )
-) int_stat_ae_out_cnt (
-    .clk0      ( ACLK ),
-    .address0  ( int_stat_ae_out_cnt_address0 ),
-    .ce0       ( int_stat_ae_out_cnt_ce0 ),
-    .we0       ( int_stat_ae_out_cnt_be0 ),
-    .d0        ( int_stat_ae_out_cnt_d0 ),
-    .q0        (  ),
-    .clk1      ( ACLK ),
-    .address1  ( int_stat_ae_out_cnt_address1 ),
-    .ce1       ( int_stat_ae_out_cnt_ce1 ),
-    .we1       ( {5{1'b0}} ),
-    .d1        ( {36{1'b0}} ),
-    .q1        ( int_stat_ae_out_cnt_q1 )
-);
-// int_stat_ae_out_sum
-cisp_lite_CTRL_s_axi_ram #(
-    .MEM_STYLE ( "auto" ),
-    .MEM_TYPE  ( "S2P" ),
-    .BYTES     ( 5 ),
-    .DEPTH     ( 4 )
-) int_stat_ae_out_sum (
-    .clk0      ( ACLK ),
-    .address0  ( int_stat_ae_out_sum_address0 ),
-    .ce0       ( int_stat_ae_out_sum_ce0 ),
-    .we0       ( int_stat_ae_out_sum_be0 ),
-    .d0        ( int_stat_ae_out_sum_d0 ),
-    .q0        (  ),
-    .clk1      ( ACLK ),
-    .address1  ( int_stat_ae_out_sum_address1 ),
-    .ce1       ( int_stat_ae_out_sum_ce1 ),
-    .we1       ( {5{1'b0}} ),
-    .d1        ( {36{1'b0}} ),
-    .q1        ( int_stat_ae_out_sum_q1 )
-);
 // int_stat_awb_rect
 cisp_lite_CTRL_s_axi_ram #(
     .MEM_STYLE ( "auto" ),
@@ -982,6 +1012,46 @@ cisp_lite_CTRL_s_axi_ram #(
     .d1        ( int_stat_awb_min_val_d1 ),
     .q1        ( int_stat_awb_min_val_q1 )
 );
+// int_stat_ae_out_cnt
+cisp_lite_CTRL_s_axi_ram #(
+    .MEM_STYLE ( "auto" ),
+    .MEM_TYPE  ( "S2P" ),
+    .BYTES     ( 5 ),
+    .DEPTH     ( 4 )
+) int_stat_ae_out_cnt (
+    .clk0      ( ACLK ),
+    .address0  ( int_stat_ae_out_cnt_address0 ),
+    .ce0       ( int_stat_ae_out_cnt_ce0 ),
+    .we0       ( int_stat_ae_out_cnt_be0 ),
+    .d0        ( int_stat_ae_out_cnt_d0 ),
+    .q0        (  ),
+    .clk1      ( ACLK ),
+    .address1  ( int_stat_ae_out_cnt_address1 ),
+    .ce1       ( int_stat_ae_out_cnt_ce1 ),
+    .we1       ( {5{1'b0}} ),
+    .d1        ( {36{1'b0}} ),
+    .q1        ( int_stat_ae_out_cnt_q1 )
+);
+// int_stat_ae_out_sum
+cisp_lite_CTRL_s_axi_ram #(
+    .MEM_STYLE ( "auto" ),
+    .MEM_TYPE  ( "S2P" ),
+    .BYTES     ( 5 ),
+    .DEPTH     ( 4 )
+) int_stat_ae_out_sum (
+    .clk0      ( ACLK ),
+    .address0  ( int_stat_ae_out_sum_address0 ),
+    .ce0       ( int_stat_ae_out_sum_ce0 ),
+    .we0       ( int_stat_ae_out_sum_be0 ),
+    .d0        ( int_stat_ae_out_sum_d0 ),
+    .q0        (  ),
+    .clk1      ( ACLK ),
+    .address1  ( int_stat_ae_out_sum_address1 ),
+    .ce1       ( int_stat_ae_out_sum_ce1 ),
+    .we1       ( {5{1'b0}} ),
+    .d1        ( {36{1'b0}} ),
+    .q1        ( int_stat_ae_out_sum_q1 )
+);
 // int_stat_awb_max_val
 cisp_lite_CTRL_s_axi_ram #(
     .MEM_STYLE ( "auto" ),
@@ -1021,6 +1091,26 @@ cisp_lite_CTRL_s_axi_ram #(
     .we1       ( int_wb_gain_be1 ),
     .d1        ( int_wb_gain_d1 ),
     .q1        ( int_wb_gain_q1 )
+);
+// int_ccm_offset
+cisp_lite_CTRL_s_axi_ram #(
+    .MEM_STYLE ( "auto" ),
+    .MEM_TYPE  ( "2P" ),
+    .BYTES     ( 4 ),
+    .DEPTH     ( 2 )
+) int_ccm_offset (
+    .clk0      ( ACLK ),
+    .address0  ( int_ccm_offset_address0 ),
+    .ce0       ( int_ccm_offset_ce0 ),
+    .we0       ( {4{1'b0}} ),
+    .d0        ( {12{1'b0}} ),
+    .q0        ( int_ccm_offset_q0 ),
+    .clk1      ( ACLK ),
+    .address1  ( int_ccm_offset_address1 ),
+    .ce1       ( int_ccm_offset_ce1 ),
+    .we1       ( int_ccm_offset_be1 ),
+    .d1        ( int_ccm_offset_d1 ),
+    .q1        ( int_ccm_offset_q1 )
 );
 // int_stat_awb_out_cnt
 cisp_lite_CTRL_s_axi_ram #(
@@ -1082,26 +1172,6 @@ cisp_lite_CTRL_s_axi_ram #(
     .d1        ( int_ccm_matrix_d1 ),
     .q1        ( int_ccm_matrix_q1 )
 );
-// int_ccm_offset
-cisp_lite_CTRL_s_axi_ram #(
-    .MEM_STYLE ( "auto" ),
-    .MEM_TYPE  ( "2P" ),
-    .BYTES     ( 4 ),
-    .DEPTH     ( 2 )
-) int_ccm_offset (
-    .clk0      ( ACLK ),
-    .address0  ( int_ccm_offset_address0 ),
-    .ce0       ( int_ccm_offset_ce0 ),
-    .we0       ( {4{1'b0}} ),
-    .d0        ( {12{1'b0}} ),
-    .q0        ( int_ccm_offset_q0 ),
-    .clk1      ( ACLK ),
-    .address1  ( int_ccm_offset_address1 ),
-    .ce1       ( int_ccm_offset_ce1 ),
-    .we1       ( int_ccm_offset_be1 ),
-    .d1        ( int_ccm_offset_d1 ),
-    .q1        ( int_ccm_offset_q1 )
-);
 // int_ynr_color_curve_x
 cisp_lite_CTRL_s_axi_ram #(
     .MEM_STYLE ( "auto" ),
@@ -1122,26 +1192,6 @@ cisp_lite_CTRL_s_axi_ram #(
     .d1        ( int_ynr_color_curve_x_d1 ),
     .q1        ( int_ynr_color_curve_x_q1 )
 );
-// int_ynr_space_kernel
-cisp_lite_CTRL_s_axi_ram #(
-    .MEM_STYLE ( "auto" ),
-    .MEM_TYPE  ( "2P" ),
-    .BYTES     ( 4 ),
-    .DEPTH     ( 13 )
-) int_ynr_space_kernel (
-    .clk0      ( ACLK ),
-    .address0  ( int_ynr_space_kernel_address0 ),
-    .ce0       ( int_ynr_space_kernel_ce0 ),
-    .we0       ( {4{1'b0}} ),
-    .d0        ( {5{1'b0}} ),
-    .q0        ( int_ynr_space_kernel_q0 ),
-    .clk1      ( ACLK ),
-    .address1  ( int_ynr_space_kernel_address1 ),
-    .ce1       ( int_ynr_space_kernel_ce1 ),
-    .we1       ( int_ynr_space_kernel_be1 ),
-    .d1        ( int_ynr_space_kernel_d1 ),
-    .q1        ( int_ynr_space_kernel_q1 )
-);
 // int_ynr_color_curve_y
 cisp_lite_CTRL_s_axi_ram #(
     .MEM_STYLE ( "auto" ),
@@ -1161,6 +1211,26 @@ cisp_lite_CTRL_s_axi_ram #(
     .we1       ( int_ynr_color_curve_y_be1 ),
     .d1        ( int_ynr_color_curve_y_d1 ),
     .q1        ( int_ynr_color_curve_y_q1 )
+);
+// int_ynr_space_kernel
+cisp_lite_CTRL_s_axi_ram #(
+    .MEM_STYLE ( "auto" ),
+    .MEM_TYPE  ( "2P" ),
+    .BYTES     ( 4 ),
+    .DEPTH     ( 13 )
+) int_ynr_space_kernel (
+    .clk0      ( ACLK ),
+    .address0  ( int_ynr_space_kernel_address0 ),
+    .ce0       ( int_ynr_space_kernel_ce0 ),
+    .we0       ( {4{1'b0}} ),
+    .d0        ( {5{1'b0}} ),
+    .q0        ( int_ynr_space_kernel_q0 ),
+    .clk1      ( ACLK ),
+    .address1  ( int_ynr_space_kernel_address1 ),
+    .ce1       ( int_ynr_space_kernel_ce1 ),
+    .we1       ( int_ynr_space_kernel_be1 ),
+    .d1        ( int_ynr_space_kernel_d1 ),
+    .q1        ( int_ynr_space_kernel_q1 )
 );
 // int_crop_rect
 cisp_lite_CTRL_s_axi_ram #(
@@ -1221,6 +1291,26 @@ cisp_lite_CTRL_s_axi_ram #(
     .we1       ( int_gamma_lut_table_be1 ),
     .d1        ( int_gamma_lut_table_d1 ),
     .q1        ( int_gamma_lut_table_q1 )
+);
+// int_lsc_grid_gain_table
+cisp_lite_CTRL_s_axi_ram #(
+    .MEM_STYLE ( "auto" ),
+    .MEM_TYPE  ( "2P" ),
+    .BYTES     ( 4 ),
+    .DEPTH     ( 384 )
+) int_lsc_grid_gain_table (
+    .clk0      ( ACLK ),
+    .address0  ( int_lsc_grid_gain_table_address0 ),
+    .ce0       ( int_lsc_grid_gain_table_ce0 ),
+    .we0       ( {4{1'b0}} ),
+    .d0        ( {12{1'b0}} ),
+    .q0        ( int_lsc_grid_gain_table_q0 ),
+    .clk1      ( ACLK ),
+    .address1  ( int_lsc_grid_gain_table_address1 ),
+    .ce1       ( int_lsc_grid_gain_table_ce1 ),
+    .we1       ( int_lsc_grid_gain_table_be1 ),
+    .d1        ( int_lsc_grid_gain_table_d1 ),
+    .q1        ( int_lsc_grid_gain_table_q1 )
 );
 // int_stat_ae_out_hist
 cisp_lite_CTRL_s_axi_ram #(
@@ -1296,7 +1386,7 @@ end
 assign ARREADY = (rstate == RDIDLE);
 assign RDATA   = rdata;
 assign RRESP   = 2'b00;  // OKAY
-assign RVALID  = (rstate == RDDATA) & !int_blc_black_val_read & !int_blc_mul_coeff_read & !int_bnr_space_kernel_2_read & !int_bnr_space_kernel_1_read & !int_bnr_color_curve_x_read & !int_bnr_color_curve_y_read & !int_stat_ae_rect_read & !int_stat_ae_out_cnt_read & !int_stat_ae_out_sum_read & !int_stat_awb_rect_read & !int_stat_awb_min_val_read & !int_stat_awb_max_val_read & !int_wb_gain_read & !int_stat_awb_out_cnt_read & !int_stat_awb_out_sum_read & !int_ccm_matrix_read & !int_ccm_offset_read & !int_ynr_color_curve_x_read & !int_ynr_space_kernel_read & !int_ynr_color_curve_y_read & !int_crop_rect_read & !int_crop_rect_1_read & !int_gamma_lut_table_read & !int_stat_ae_out_hist_read;
+assign RVALID  = (rstate == RDDATA) & !int_blc_black_val_read & !int_blc_mul_coeff_read & !int_bnr_space_kernel_2_read & !int_bnr_space_kernel_1_read & !int_bnr_color_curve_x_read & !int_bnr_color_curve_y_read & !int_stat_ae_rect_read & !int_stat_awb_rect_read & !int_stat_awb_min_val_read & !int_stat_ae_out_cnt_read & !int_stat_ae_out_sum_read & !int_stat_awb_max_val_read & !int_wb_gain_read & !int_ccm_offset_read & !int_stat_awb_out_cnt_read & !int_stat_awb_out_sum_read & !int_ccm_matrix_read & !int_ynr_color_curve_x_read & !int_ynr_color_curve_y_read & !int_ynr_space_kernel_read & !int_crop_rect_read & !int_crop_rect_1_read & !int_gamma_lut_table_read & !int_lsc_grid_gain_table_read & !int_stat_ae_out_hist_read;
 assign ar_hs   = ARVALID & ARREADY;
 assign raddr   = ARADDR[ADDR_BITS-1:0];
 
@@ -1367,6 +1457,24 @@ always @(posedge ACLK) begin
                 ADDR_DGAIN_GAIN_DATA_0: begin
                     rdata <= int_dgain_gain[11:0];
                 end
+                ADDR_LSC_GRID_WIDTH_DATA_0: begin
+                    rdata <= int_lsc_grid_width[13:0];
+                end
+                ADDR_LSC_GRID_HEIGHT_DATA_0: begin
+                    rdata <= int_lsc_grid_height[13:0];
+                end
+                ADDR_LSC_GRID_WIDTH_MUL_DATA_0: begin
+                    rdata <= int_lsc_grid_width_mul[15:0];
+                end
+                ADDR_LSC_GRID_WIDTH_RSHIFT_DATA_0: begin
+                    rdata <= int_lsc_grid_width_rshift[3:0];
+                end
+                ADDR_LSC_GRID_HEIGHT_MUL_DATA_0: begin
+                    rdata <= int_lsc_grid_height_mul[15:0];
+                end
+                ADDR_LSC_GRID_HEIGHT_RSHIFT_DATA_0: begin
+                    rdata <= int_lsc_grid_height_rshift[3:0];
+                end
                 ADDR_YNR_CNR_LEVEL_DATA_0: begin
                     rdata <= int_ynr_cnr_level[3:0];
                 end
@@ -1420,23 +1528,26 @@ always @(posedge ACLK) begin
         else if (int_stat_ae_rect_read) begin
             rdata <= int_stat_ae_rect_q1;
         end
-        else if (int_stat_ae_out_cnt_read) begin
-            rdata <= int_stat_ae_out_cnt_q1 >> (int_stat_ae_out_cnt_shift1 * 32);
-        end
-        else if (int_stat_ae_out_sum_read) begin
-            rdata <= int_stat_ae_out_sum_q1 >> (int_stat_ae_out_sum_shift1 * 32);
-        end
         else if (int_stat_awb_rect_read) begin
             rdata <= int_stat_awb_rect_q1;
         end
         else if (int_stat_awb_min_val_read) begin
             rdata <= int_stat_awb_min_val_q1;
         end
+        else if (int_stat_ae_out_cnt_read) begin
+            rdata <= int_stat_ae_out_cnt_q1 >> (int_stat_ae_out_cnt_shift1 * 32);
+        end
+        else if (int_stat_ae_out_sum_read) begin
+            rdata <= int_stat_ae_out_sum_q1 >> (int_stat_ae_out_sum_shift1 * 32);
+        end
         else if (int_stat_awb_max_val_read) begin
             rdata <= int_stat_awb_max_val_q1;
         end
         else if (int_wb_gain_read) begin
             rdata <= int_wb_gain_q1;
+        end
+        else if (int_ccm_offset_read) begin
+            rdata <= int_ccm_offset_q1;
         end
         else if (int_stat_awb_out_cnt_read) begin
             rdata <= int_stat_awb_out_cnt_q1 >> (int_stat_awb_out_cnt_shift1 * 32);
@@ -1447,17 +1558,14 @@ always @(posedge ACLK) begin
         else if (int_ccm_matrix_read) begin
             rdata <= int_ccm_matrix_q1;
         end
-        else if (int_ccm_offset_read) begin
-            rdata <= int_ccm_offset_q1;
-        end
         else if (int_ynr_color_curve_x_read) begin
             rdata <= int_ynr_color_curve_x_q1;
         end
-        else if (int_ynr_space_kernel_read) begin
-            rdata <= int_ynr_space_kernel_q1;
-        end
         else if (int_ynr_color_curve_y_read) begin
             rdata <= int_ynr_color_curve_y_q1;
+        end
+        else if (int_ynr_space_kernel_read) begin
+            rdata <= int_ynr_space_kernel_q1;
         end
         else if (int_crop_rect_read) begin
             rdata <= int_crop_rect_q1;
@@ -1468,6 +1576,9 @@ always @(posedge ACLK) begin
         else if (int_gamma_lut_table_read) begin
             rdata <= int_gamma_lut_table_q1;
         end
+        else if (int_lsc_grid_gain_table_read) begin
+            rdata <= int_lsc_grid_gain_table_q1;
+        end
         else if (int_stat_ae_out_hist_read) begin
             rdata <= int_stat_ae_out_hist_q1 >> (int_stat_ae_out_hist_shift1 * 32);
         end
@@ -1476,27 +1587,33 @@ end
 
 
 //------------------------Register logic-----------------
-assign interrupt          = int_interrupt;
-assign ap_start           = int_ap_start;
-assign task_ap_done       = (ap_done && !auto_restart_status) || auto_restart_done;
-assign task_ap_ready      = ap_ready && !int_auto_restart;
-assign auto_restart_done  = auto_restart_status && (ap_idle && !int_ap_idle);
-assign bayer              = int_bayer;
-assign width              = int_width;
-assign height             = int_height;
-assign enable             = int_enable;
-assign dpc_threshold      = int_dpc_threshold;
-assign dgain_gain         = int_dgain_gain;
-assign ynr_cnr_level      = int_ynr_cnr_level;
-assign ee_strength        = int_ee_strength;
-assign vip_enable         = int_vip_enable;
-assign dscale_h           = int_dscale_h;
-assign dscale_v           = int_dscale_v;
-assign yuv444to422_mode   = int_yuv444to422_mode;
-assign vip_enable_1       = int_vip_enable_1;
-assign dscale_h_1         = int_dscale_h_1;
-assign dscale_v_1         = int_dscale_v_1;
-assign yuv444to422_mode_1 = int_yuv444to422_mode_1;
+assign interrupt              = int_interrupt;
+assign ap_start               = int_ap_start;
+assign task_ap_done           = (ap_done && !auto_restart_status) || auto_restart_done;
+assign task_ap_ready          = ap_ready && !int_auto_restart;
+assign auto_restart_done      = auto_restart_status && (ap_idle && !int_ap_idle);
+assign bayer                  = int_bayer;
+assign width                  = int_width;
+assign height                 = int_height;
+assign enable                 = int_enable;
+assign dpc_threshold          = int_dpc_threshold;
+assign dgain_gain             = int_dgain_gain;
+assign lsc_grid_width         = int_lsc_grid_width;
+assign lsc_grid_height        = int_lsc_grid_height;
+assign lsc_grid_width_mul     = int_lsc_grid_width_mul;
+assign lsc_grid_width_rshift  = int_lsc_grid_width_rshift;
+assign lsc_grid_height_mul    = int_lsc_grid_height_mul;
+assign lsc_grid_height_rshift = int_lsc_grid_height_rshift;
+assign ynr_cnr_level          = int_ynr_cnr_level;
+assign ee_strength            = int_ee_strength;
+assign vip_enable             = int_vip_enable;
+assign dscale_h               = int_dscale_h;
+assign dscale_v               = int_dscale_v;
+assign yuv444to422_mode       = int_yuv444to422_mode;
+assign vip_enable_1           = int_vip_enable_1;
+assign dscale_h_1             = int_dscale_h_1;
+assign dscale_v_1             = int_dscale_v_1;
+assign yuv444to422_mode_1     = int_yuv444to422_mode_1;
 // int_interrupt
 always @(posedge ACLK) begin
     if (ARESET)
@@ -1689,6 +1806,66 @@ always @(posedge ACLK) begin
     end
 end
 
+// int_lsc_grid_width[13:0]
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_lsc_grid_width[13:0] <= 0;
+    else if (ACLK_EN) begin
+        if (w_hs && waddr == ADDR_LSC_GRID_WIDTH_DATA_0)
+            int_lsc_grid_width[13:0] <= (WDATA[31:0] & wmask) | (int_lsc_grid_width[13:0] & ~wmask);
+    end
+end
+
+// int_lsc_grid_height[13:0]
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_lsc_grid_height[13:0] <= 0;
+    else if (ACLK_EN) begin
+        if (w_hs && waddr == ADDR_LSC_GRID_HEIGHT_DATA_0)
+            int_lsc_grid_height[13:0] <= (WDATA[31:0] & wmask) | (int_lsc_grid_height[13:0] & ~wmask);
+    end
+end
+
+// int_lsc_grid_width_mul[15:0]
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_lsc_grid_width_mul[15:0] <= 0;
+    else if (ACLK_EN) begin
+        if (w_hs && waddr == ADDR_LSC_GRID_WIDTH_MUL_DATA_0)
+            int_lsc_grid_width_mul[15:0] <= (WDATA[31:0] & wmask) | (int_lsc_grid_width_mul[15:0] & ~wmask);
+    end
+end
+
+// int_lsc_grid_width_rshift[3:0]
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_lsc_grid_width_rshift[3:0] <= 0;
+    else if (ACLK_EN) begin
+        if (w_hs && waddr == ADDR_LSC_GRID_WIDTH_RSHIFT_DATA_0)
+            int_lsc_grid_width_rshift[3:0] <= (WDATA[31:0] & wmask) | (int_lsc_grid_width_rshift[3:0] & ~wmask);
+    end
+end
+
+// int_lsc_grid_height_mul[15:0]
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_lsc_grid_height_mul[15:0] <= 0;
+    else if (ACLK_EN) begin
+        if (w_hs && waddr == ADDR_LSC_GRID_HEIGHT_MUL_DATA_0)
+            int_lsc_grid_height_mul[15:0] <= (WDATA[31:0] & wmask) | (int_lsc_grid_height_mul[15:0] & ~wmask);
+    end
+end
+
+// int_lsc_grid_height_rshift[3:0]
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_lsc_grid_height_rshift[3:0] <= 0;
+    else if (ACLK_EN) begin
+        if (w_hs && waddr == ADDR_LSC_GRID_HEIGHT_RSHIFT_DATA_0)
+            int_lsc_grid_height_rshift[3:0] <= (WDATA[31:0] & wmask) | (int_lsc_grid_height_rshift[3:0] & ~wmask);
+    end
+end
+
 // int_ynr_cnr_level[3:0]
 always @(posedge ACLK) begin
     if (ARESET)
@@ -1802,211 +1979,220 @@ end
 
 //------------------------Memory logic-------------------
 // blc_black_val
-assign int_blc_black_val_address0      = blc_black_val_address0 >> 1;
-assign int_blc_black_val_ce0           = blc_black_val_ce0;
-assign blc_black_val_q0                = int_blc_black_val_q0 >> (int_blc_black_val_shift0 * 16);
-assign int_blc_black_val_address1      = ar_hs? raddr[2:2] : waddr[2:2];
-assign int_blc_black_val_ce1           = ar_hs | (int_blc_black_val_write & WVALID);
-assign int_blc_black_val_we1           = int_blc_black_val_write & w_hs;
-assign int_blc_black_val_be1           = int_blc_black_val_we1 ? WSTRB : 'b0;
-assign int_blc_black_val_d1            = WDATA;
+assign int_blc_black_val_address0       = blc_black_val_address0 >> 1;
+assign int_blc_black_val_ce0            = blc_black_val_ce0;
+assign blc_black_val_q0                 = int_blc_black_val_q0 >> (int_blc_black_val_shift0 * 16);
+assign int_blc_black_val_address1       = ar_hs? raddr[2:2] : waddr[2:2];
+assign int_blc_black_val_ce1            = ar_hs | (int_blc_black_val_write & WVALID);
+assign int_blc_black_val_we1            = int_blc_black_val_write & w_hs;
+assign int_blc_black_val_be1            = int_blc_black_val_we1 ? WSTRB : 'b0;
+assign int_blc_black_val_d1             = WDATA;
 // blc_mul_coeff
-assign int_blc_mul_coeff_address0      = blc_mul_coeff_address0 >> 1;
-assign int_blc_mul_coeff_ce0           = blc_mul_coeff_ce0;
-assign blc_mul_coeff_q0                = int_blc_mul_coeff_q0 >> (int_blc_mul_coeff_shift0 * 16);
-assign int_blc_mul_coeff_address1      = ar_hs? raddr[2:2] : waddr[2:2];
-assign int_blc_mul_coeff_ce1           = ar_hs | (int_blc_mul_coeff_write & WVALID);
-assign int_blc_mul_coeff_we1           = int_blc_mul_coeff_write & w_hs;
-assign int_blc_mul_coeff_be1           = int_blc_mul_coeff_we1 ? WSTRB : 'b0;
-assign int_blc_mul_coeff_d1            = WDATA;
+assign int_blc_mul_coeff_address0       = blc_mul_coeff_address0 >> 1;
+assign int_blc_mul_coeff_ce0            = blc_mul_coeff_ce0;
+assign blc_mul_coeff_q0                 = int_blc_mul_coeff_q0 >> (int_blc_mul_coeff_shift0 * 16);
+assign int_blc_mul_coeff_address1       = ar_hs? raddr[2:2] : waddr[2:2];
+assign int_blc_mul_coeff_ce1            = ar_hs | (int_blc_mul_coeff_write & WVALID);
+assign int_blc_mul_coeff_we1            = int_blc_mul_coeff_write & w_hs;
+assign int_blc_mul_coeff_be1            = int_blc_mul_coeff_we1 ? WSTRB : 'b0;
+assign int_blc_mul_coeff_d1             = WDATA;
 // bnr_space_kernel_2
-assign int_bnr_space_kernel_2_address0 = bnr_space_kernel_2_address0 >> 2;
-assign int_bnr_space_kernel_2_ce0      = bnr_space_kernel_2_ce0;
-assign bnr_space_kernel_2_q0           = int_bnr_space_kernel_2_q0 >> (int_bnr_space_kernel_2_shift0 * 8);
-assign int_bnr_space_kernel_2_address1 = ar_hs? raddr[2:2] : waddr[2:2];
-assign int_bnr_space_kernel_2_ce1      = ar_hs | (int_bnr_space_kernel_2_write & WVALID);
-assign int_bnr_space_kernel_2_we1      = int_bnr_space_kernel_2_write & w_hs;
-assign int_bnr_space_kernel_2_be1      = int_bnr_space_kernel_2_we1 ? WSTRB : 'b0;
-assign int_bnr_space_kernel_2_d1       = WDATA;
+assign int_bnr_space_kernel_2_address0  = bnr_space_kernel_2_address0 >> 2;
+assign int_bnr_space_kernel_2_ce0       = bnr_space_kernel_2_ce0;
+assign bnr_space_kernel_2_q0            = int_bnr_space_kernel_2_q0 >> (int_bnr_space_kernel_2_shift0 * 8);
+assign int_bnr_space_kernel_2_address1  = ar_hs? raddr[2:2] : waddr[2:2];
+assign int_bnr_space_kernel_2_ce1       = ar_hs | (int_bnr_space_kernel_2_write & WVALID);
+assign int_bnr_space_kernel_2_we1       = int_bnr_space_kernel_2_write & w_hs;
+assign int_bnr_space_kernel_2_be1       = int_bnr_space_kernel_2_we1 ? WSTRB : 'b0;
+assign int_bnr_space_kernel_2_d1        = WDATA;
 // bnr_space_kernel_1
-assign int_bnr_space_kernel_1_address0 = bnr_space_kernel_1_address0 >> 2;
-assign int_bnr_space_kernel_1_ce0      = bnr_space_kernel_1_ce0;
-assign bnr_space_kernel_1_q0           = int_bnr_space_kernel_1_q0 >> (int_bnr_space_kernel_1_shift0 * 8);
-assign int_bnr_space_kernel_1_address1 = ar_hs? raddr[3:2] : waddr[3:2];
-assign int_bnr_space_kernel_1_ce1      = ar_hs | (int_bnr_space_kernel_1_write & WVALID);
-assign int_bnr_space_kernel_1_we1      = int_bnr_space_kernel_1_write & w_hs;
-assign int_bnr_space_kernel_1_be1      = int_bnr_space_kernel_1_we1 ? WSTRB : 'b0;
-assign int_bnr_space_kernel_1_d1       = WDATA;
+assign int_bnr_space_kernel_1_address0  = bnr_space_kernel_1_address0 >> 2;
+assign int_bnr_space_kernel_1_ce0       = bnr_space_kernel_1_ce0;
+assign bnr_space_kernel_1_q0            = int_bnr_space_kernel_1_q0 >> (int_bnr_space_kernel_1_shift0 * 8);
+assign int_bnr_space_kernel_1_address1  = ar_hs? raddr[3:2] : waddr[3:2];
+assign int_bnr_space_kernel_1_ce1       = ar_hs | (int_bnr_space_kernel_1_write & WVALID);
+assign int_bnr_space_kernel_1_we1       = int_bnr_space_kernel_1_write & w_hs;
+assign int_bnr_space_kernel_1_be1       = int_bnr_space_kernel_1_we1 ? WSTRB : 'b0;
+assign int_bnr_space_kernel_1_d1        = WDATA;
 // bnr_color_curve_x
-assign int_bnr_color_curve_x_address0  = bnr_color_curve_x_address0 >> 1;
-assign int_bnr_color_curve_x_ce0       = bnr_color_curve_x_ce0;
-assign bnr_color_curve_x_q0            = int_bnr_color_curve_x_q0 >> (int_bnr_color_curve_x_shift0 * 16);
-assign int_bnr_color_curve_x_address1  = ar_hs? raddr[4:2] : waddr[4:2];
-assign int_bnr_color_curve_x_ce1       = ar_hs | (int_bnr_color_curve_x_write & WVALID);
-assign int_bnr_color_curve_x_we1       = int_bnr_color_curve_x_write & w_hs;
-assign int_bnr_color_curve_x_be1       = int_bnr_color_curve_x_we1 ? WSTRB : 'b0;
-assign int_bnr_color_curve_x_d1        = WDATA;
+assign int_bnr_color_curve_x_address0   = bnr_color_curve_x_address0 >> 1;
+assign int_bnr_color_curve_x_ce0        = bnr_color_curve_x_ce0;
+assign bnr_color_curve_x_q0             = int_bnr_color_curve_x_q0 >> (int_bnr_color_curve_x_shift0 * 16);
+assign int_bnr_color_curve_x_address1   = ar_hs? raddr[4:2] : waddr[4:2];
+assign int_bnr_color_curve_x_ce1        = ar_hs | (int_bnr_color_curve_x_write & WVALID);
+assign int_bnr_color_curve_x_we1        = int_bnr_color_curve_x_write & w_hs;
+assign int_bnr_color_curve_x_be1        = int_bnr_color_curve_x_we1 ? WSTRB : 'b0;
+assign int_bnr_color_curve_x_d1         = WDATA;
 // bnr_color_curve_y
-assign int_bnr_color_curve_y_address0  = bnr_color_curve_y_address0 >> 2;
-assign int_bnr_color_curve_y_ce0       = bnr_color_curve_y_ce0;
-assign bnr_color_curve_y_q0            = int_bnr_color_curve_y_q0 >> (int_bnr_color_curve_y_shift0 * 8);
-assign int_bnr_color_curve_y_address1  = ar_hs? raddr[3:2] : waddr[3:2];
-assign int_bnr_color_curve_y_ce1       = ar_hs | (int_bnr_color_curve_y_write & WVALID);
-assign int_bnr_color_curve_y_we1       = int_bnr_color_curve_y_write & w_hs;
-assign int_bnr_color_curve_y_be1       = int_bnr_color_curve_y_we1 ? WSTRB : 'b0;
-assign int_bnr_color_curve_y_d1        = WDATA;
+assign int_bnr_color_curve_y_address0   = bnr_color_curve_y_address0 >> 2;
+assign int_bnr_color_curve_y_ce0        = bnr_color_curve_y_ce0;
+assign bnr_color_curve_y_q0             = int_bnr_color_curve_y_q0 >> (int_bnr_color_curve_y_shift0 * 8);
+assign int_bnr_color_curve_y_address1   = ar_hs? raddr[3:2] : waddr[3:2];
+assign int_bnr_color_curve_y_ce1        = ar_hs | (int_bnr_color_curve_y_write & WVALID);
+assign int_bnr_color_curve_y_we1        = int_bnr_color_curve_y_write & w_hs;
+assign int_bnr_color_curve_y_be1        = int_bnr_color_curve_y_we1 ? WSTRB : 'b0;
+assign int_bnr_color_curve_y_d1         = WDATA;
 // stat_ae_rect
-assign int_stat_ae_rect_address0       = stat_ae_rect_address0 >> 1;
-assign int_stat_ae_rect_ce0            = stat_ae_rect_ce0;
-assign stat_ae_rect_q0                 = int_stat_ae_rect_q0 >> (int_stat_ae_rect_shift0 * 16);
-assign int_stat_ae_rect_address1       = ar_hs? raddr[2:2] : waddr[2:2];
-assign int_stat_ae_rect_ce1            = ar_hs | (int_stat_ae_rect_write & WVALID);
-assign int_stat_ae_rect_we1            = int_stat_ae_rect_write & w_hs;
-assign int_stat_ae_rect_be1            = int_stat_ae_rect_we1 ? WSTRB : 'b0;
-assign int_stat_ae_rect_d1             = WDATA;
-// stat_ae_out_cnt
-assign int_stat_ae_out_cnt_address0    = stat_ae_out_cnt_address0;
-assign int_stat_ae_out_cnt_ce0         = stat_ae_out_cnt_ce0;
-assign int_stat_ae_out_cnt_be0         = {5{stat_ae_out_cnt_we0}};
-assign int_stat_ae_out_cnt_d0          = stat_ae_out_cnt_d0;
-assign int_stat_ae_out_cnt_address1    = ar_hs? raddr[4:3] : waddr[4:3];
-assign int_stat_ae_out_cnt_ce1         = ar_hs | (int_stat_ae_out_cnt_write & WVALID);
-// stat_ae_out_sum
-assign int_stat_ae_out_sum_address0    = stat_ae_out_sum_address0;
-assign int_stat_ae_out_sum_ce0         = stat_ae_out_sum_ce0;
-assign int_stat_ae_out_sum_be0         = {5{stat_ae_out_sum_we0}};
-assign int_stat_ae_out_sum_d0          = stat_ae_out_sum_d0;
-assign int_stat_ae_out_sum_address1    = ar_hs? raddr[4:3] : waddr[4:3];
-assign int_stat_ae_out_sum_ce1         = ar_hs | (int_stat_ae_out_sum_write & WVALID);
+assign int_stat_ae_rect_address0        = stat_ae_rect_address0 >> 1;
+assign int_stat_ae_rect_ce0             = stat_ae_rect_ce0;
+assign stat_ae_rect_q0                  = int_stat_ae_rect_q0 >> (int_stat_ae_rect_shift0 * 16);
+assign int_stat_ae_rect_address1        = ar_hs? raddr[2:2] : waddr[2:2];
+assign int_stat_ae_rect_ce1             = ar_hs | (int_stat_ae_rect_write & WVALID);
+assign int_stat_ae_rect_we1             = int_stat_ae_rect_write & w_hs;
+assign int_stat_ae_rect_be1             = int_stat_ae_rect_we1 ? WSTRB : 'b0;
+assign int_stat_ae_rect_d1              = WDATA;
 // stat_awb_rect
-assign int_stat_awb_rect_address0      = stat_awb_rect_address0 >> 1;
-assign int_stat_awb_rect_ce0           = stat_awb_rect_ce0;
-assign stat_awb_rect_q0                = int_stat_awb_rect_q0 >> (int_stat_awb_rect_shift0 * 16);
-assign int_stat_awb_rect_address1      = ar_hs? raddr[2:2] : waddr[2:2];
-assign int_stat_awb_rect_ce1           = ar_hs | (int_stat_awb_rect_write & WVALID);
-assign int_stat_awb_rect_we1           = int_stat_awb_rect_write & w_hs;
-assign int_stat_awb_rect_be1           = int_stat_awb_rect_we1 ? WSTRB : 'b0;
-assign int_stat_awb_rect_d1            = WDATA;
+assign int_stat_awb_rect_address0       = stat_awb_rect_address0 >> 1;
+assign int_stat_awb_rect_ce0            = stat_awb_rect_ce0;
+assign stat_awb_rect_q0                 = int_stat_awb_rect_q0 >> (int_stat_awb_rect_shift0 * 16);
+assign int_stat_awb_rect_address1       = ar_hs? raddr[2:2] : waddr[2:2];
+assign int_stat_awb_rect_ce1            = ar_hs | (int_stat_awb_rect_write & WVALID);
+assign int_stat_awb_rect_we1            = int_stat_awb_rect_write & w_hs;
+assign int_stat_awb_rect_be1            = int_stat_awb_rect_we1 ? WSTRB : 'b0;
+assign int_stat_awb_rect_d1             = WDATA;
 // stat_awb_min_val
-assign int_stat_awb_min_val_address0   = stat_awb_min_val_address0 >> 1;
-assign int_stat_awb_min_val_ce0        = stat_awb_min_val_ce0;
-assign stat_awb_min_val_q0             = int_stat_awb_min_val_q0 >> (int_stat_awb_min_val_shift0 * 16);
-assign int_stat_awb_min_val_address1   = ar_hs? raddr[2:2] : waddr[2:2];
-assign int_stat_awb_min_val_ce1        = ar_hs | (int_stat_awb_min_val_write & WVALID);
-assign int_stat_awb_min_val_we1        = int_stat_awb_min_val_write & w_hs;
-assign int_stat_awb_min_val_be1        = int_stat_awb_min_val_we1 ? WSTRB : 'b0;
-assign int_stat_awb_min_val_d1         = WDATA;
+assign int_stat_awb_min_val_address0    = stat_awb_min_val_address0 >> 1;
+assign int_stat_awb_min_val_ce0         = stat_awb_min_val_ce0;
+assign stat_awb_min_val_q0              = int_stat_awb_min_val_q0 >> (int_stat_awb_min_val_shift0 * 16);
+assign int_stat_awb_min_val_address1    = ar_hs? raddr[2:2] : waddr[2:2];
+assign int_stat_awb_min_val_ce1         = ar_hs | (int_stat_awb_min_val_write & WVALID);
+assign int_stat_awb_min_val_we1         = int_stat_awb_min_val_write & w_hs;
+assign int_stat_awb_min_val_be1         = int_stat_awb_min_val_we1 ? WSTRB : 'b0;
+assign int_stat_awb_min_val_d1          = WDATA;
+// stat_ae_out_cnt
+assign int_stat_ae_out_cnt_address0     = stat_ae_out_cnt_address0;
+assign int_stat_ae_out_cnt_ce0          = stat_ae_out_cnt_ce0;
+assign int_stat_ae_out_cnt_be0          = {5{stat_ae_out_cnt_we0}};
+assign int_stat_ae_out_cnt_d0           = stat_ae_out_cnt_d0;
+assign int_stat_ae_out_cnt_address1     = ar_hs? raddr[4:3] : waddr[4:3];
+assign int_stat_ae_out_cnt_ce1          = ar_hs | (int_stat_ae_out_cnt_write & WVALID);
+// stat_ae_out_sum
+assign int_stat_ae_out_sum_address0     = stat_ae_out_sum_address0;
+assign int_stat_ae_out_sum_ce0          = stat_ae_out_sum_ce0;
+assign int_stat_ae_out_sum_be0          = {5{stat_ae_out_sum_we0}};
+assign int_stat_ae_out_sum_d0           = stat_ae_out_sum_d0;
+assign int_stat_ae_out_sum_address1     = ar_hs? raddr[4:3] : waddr[4:3];
+assign int_stat_ae_out_sum_ce1          = ar_hs | (int_stat_ae_out_sum_write & WVALID);
 // stat_awb_max_val
-assign int_stat_awb_max_val_address0   = stat_awb_max_val_address0 >> 1;
-assign int_stat_awb_max_val_ce0        = stat_awb_max_val_ce0;
-assign stat_awb_max_val_q0             = int_stat_awb_max_val_q0 >> (int_stat_awb_max_val_shift0 * 16);
-assign int_stat_awb_max_val_address1   = ar_hs? raddr[2:2] : waddr[2:2];
-assign int_stat_awb_max_val_ce1        = ar_hs | (int_stat_awb_max_val_write & WVALID);
-assign int_stat_awb_max_val_we1        = int_stat_awb_max_val_write & w_hs;
-assign int_stat_awb_max_val_be1        = int_stat_awb_max_val_we1 ? WSTRB : 'b0;
-assign int_stat_awb_max_val_d1         = WDATA;
+assign int_stat_awb_max_val_address0    = stat_awb_max_val_address0 >> 1;
+assign int_stat_awb_max_val_ce0         = stat_awb_max_val_ce0;
+assign stat_awb_max_val_q0              = int_stat_awb_max_val_q0 >> (int_stat_awb_max_val_shift0 * 16);
+assign int_stat_awb_max_val_address1    = ar_hs? raddr[2:2] : waddr[2:2];
+assign int_stat_awb_max_val_ce1         = ar_hs | (int_stat_awb_max_val_write & WVALID);
+assign int_stat_awb_max_val_we1         = int_stat_awb_max_val_write & w_hs;
+assign int_stat_awb_max_val_be1         = int_stat_awb_max_val_we1 ? WSTRB : 'b0;
+assign int_stat_awb_max_val_d1          = WDATA;
 // wb_gain
-assign int_wb_gain_address0            = wb_gain_address0 >> 1;
-assign int_wb_gain_ce0                 = wb_gain_ce0;
-assign wb_gain_q0                      = int_wb_gain_q0 >> (int_wb_gain_shift0 * 16);
-assign int_wb_gain_address1            = ar_hs? raddr[2:2] : waddr[2:2];
-assign int_wb_gain_ce1                 = ar_hs | (int_wb_gain_write & WVALID);
-assign int_wb_gain_we1                 = int_wb_gain_write & w_hs;
-assign int_wb_gain_be1                 = int_wb_gain_we1 ? WSTRB : 'b0;
-assign int_wb_gain_d1                  = WDATA;
-// stat_awb_out_cnt
-assign int_stat_awb_out_cnt_address0   = stat_awb_out_cnt_address0;
-assign int_stat_awb_out_cnt_ce0        = stat_awb_out_cnt_ce0;
-assign int_stat_awb_out_cnt_be0        = {5{stat_awb_out_cnt_we0}};
-assign int_stat_awb_out_cnt_d0         = stat_awb_out_cnt_d0;
-assign int_stat_awb_out_cnt_address1   = ar_hs? raddr[4:3] : waddr[4:3];
-assign int_stat_awb_out_cnt_ce1        = ar_hs | (int_stat_awb_out_cnt_write & WVALID);
-// stat_awb_out_sum
-assign int_stat_awb_out_sum_address0   = stat_awb_out_sum_address0;
-assign int_stat_awb_out_sum_ce0        = stat_awb_out_sum_ce0;
-assign int_stat_awb_out_sum_be0        = {5{stat_awb_out_sum_we0}};
-assign int_stat_awb_out_sum_d0         = stat_awb_out_sum_d0;
-assign int_stat_awb_out_sum_address1   = ar_hs? raddr[4:3] : waddr[4:3];
-assign int_stat_awb_out_sum_ce1        = ar_hs | (int_stat_awb_out_sum_write & WVALID);
-// ccm_matrix
-assign int_ccm_matrix_address0         = ccm_matrix_address0 >> 1;
-assign int_ccm_matrix_ce0              = ccm_matrix_ce0;
-assign ccm_matrix_q0                   = int_ccm_matrix_q0 >> (int_ccm_matrix_shift0 * 16);
-assign int_ccm_matrix_address1         = ar_hs? raddr[4:2] : waddr[4:2];
-assign int_ccm_matrix_ce1              = ar_hs | (int_ccm_matrix_write & WVALID);
-assign int_ccm_matrix_we1              = int_ccm_matrix_write & w_hs;
-assign int_ccm_matrix_be1              = int_ccm_matrix_we1 ? WSTRB : 'b0;
-assign int_ccm_matrix_d1               = WDATA;
+assign int_wb_gain_address0             = wb_gain_address0 >> 1;
+assign int_wb_gain_ce0                  = wb_gain_ce0;
+assign wb_gain_q0                       = int_wb_gain_q0 >> (int_wb_gain_shift0 * 16);
+assign int_wb_gain_address1             = ar_hs? raddr[2:2] : waddr[2:2];
+assign int_wb_gain_ce1                  = ar_hs | (int_wb_gain_write & WVALID);
+assign int_wb_gain_we1                  = int_wb_gain_write & w_hs;
+assign int_wb_gain_be1                  = int_wb_gain_we1 ? WSTRB : 'b0;
+assign int_wb_gain_d1                   = WDATA;
 // ccm_offset
-assign int_ccm_offset_address0         = ccm_offset_address0 >> 1;
-assign int_ccm_offset_ce0              = ccm_offset_ce0;
-assign ccm_offset_q0                   = int_ccm_offset_q0 >> (int_ccm_offset_shift0 * 16);
-assign int_ccm_offset_address1         = ar_hs? raddr[2:2] : waddr[2:2];
-assign int_ccm_offset_ce1              = ar_hs | (int_ccm_offset_write & WVALID);
-assign int_ccm_offset_we1              = int_ccm_offset_write & w_hs;
-assign int_ccm_offset_be1              = int_ccm_offset_we1 ? WSTRB : 'b0;
-assign int_ccm_offset_d1               = WDATA;
+assign int_ccm_offset_address0          = ccm_offset_address0 >> 1;
+assign int_ccm_offset_ce0               = ccm_offset_ce0;
+assign ccm_offset_q0                    = int_ccm_offset_q0 >> (int_ccm_offset_shift0 * 16);
+assign int_ccm_offset_address1          = ar_hs? raddr[2:2] : waddr[2:2];
+assign int_ccm_offset_ce1               = ar_hs | (int_ccm_offset_write & WVALID);
+assign int_ccm_offset_we1               = int_ccm_offset_write & w_hs;
+assign int_ccm_offset_be1               = int_ccm_offset_we1 ? WSTRB : 'b0;
+assign int_ccm_offset_d1                = WDATA;
+// stat_awb_out_cnt
+assign int_stat_awb_out_cnt_address0    = stat_awb_out_cnt_address0;
+assign int_stat_awb_out_cnt_ce0         = stat_awb_out_cnt_ce0;
+assign int_stat_awb_out_cnt_be0         = {5{stat_awb_out_cnt_we0}};
+assign int_stat_awb_out_cnt_d0          = stat_awb_out_cnt_d0;
+assign int_stat_awb_out_cnt_address1    = ar_hs? raddr[4:3] : waddr[4:3];
+assign int_stat_awb_out_cnt_ce1         = ar_hs | (int_stat_awb_out_cnt_write & WVALID);
+// stat_awb_out_sum
+assign int_stat_awb_out_sum_address0    = stat_awb_out_sum_address0;
+assign int_stat_awb_out_sum_ce0         = stat_awb_out_sum_ce0;
+assign int_stat_awb_out_sum_be0         = {5{stat_awb_out_sum_we0}};
+assign int_stat_awb_out_sum_d0          = stat_awb_out_sum_d0;
+assign int_stat_awb_out_sum_address1    = ar_hs? raddr[4:3] : waddr[4:3];
+assign int_stat_awb_out_sum_ce1         = ar_hs | (int_stat_awb_out_sum_write & WVALID);
+// ccm_matrix
+assign int_ccm_matrix_address0          = ccm_matrix_address0 >> 1;
+assign int_ccm_matrix_ce0               = ccm_matrix_ce0;
+assign ccm_matrix_q0                    = int_ccm_matrix_q0 >> (int_ccm_matrix_shift0 * 16);
+assign int_ccm_matrix_address1          = ar_hs? raddr[4:2] : waddr[4:2];
+assign int_ccm_matrix_ce1               = ar_hs | (int_ccm_matrix_write & WVALID);
+assign int_ccm_matrix_we1               = int_ccm_matrix_write & w_hs;
+assign int_ccm_matrix_be1               = int_ccm_matrix_we1 ? WSTRB : 'b0;
+assign int_ccm_matrix_d1                = WDATA;
 // ynr_color_curve_x
-assign int_ynr_color_curve_x_address0  = ynr_color_curve_x_address0 >> 2;
-assign int_ynr_color_curve_x_ce0       = ynr_color_curve_x_ce0;
-assign ynr_color_curve_x_q0            = int_ynr_color_curve_x_q0 >> (int_ynr_color_curve_x_shift0 * 8);
-assign int_ynr_color_curve_x_address1  = ar_hs? raddr[3:2] : waddr[3:2];
-assign int_ynr_color_curve_x_ce1       = ar_hs | (int_ynr_color_curve_x_write & WVALID);
-assign int_ynr_color_curve_x_we1       = int_ynr_color_curve_x_write & w_hs;
-assign int_ynr_color_curve_x_be1       = int_ynr_color_curve_x_we1 ? WSTRB : 'b0;
-assign int_ynr_color_curve_x_d1        = WDATA;
-// ynr_space_kernel
-assign int_ynr_space_kernel_address0   = ynr_space_kernel_address0 >> 2;
-assign int_ynr_space_kernel_ce0        = ynr_space_kernel_ce0;
-assign ynr_space_kernel_q0             = int_ynr_space_kernel_q0 >> (int_ynr_space_kernel_shift0 * 8);
-assign int_ynr_space_kernel_address1   = ar_hs? raddr[5:2] : waddr[5:2];
-assign int_ynr_space_kernel_ce1        = ar_hs | (int_ynr_space_kernel_write & WVALID);
-assign int_ynr_space_kernel_we1        = int_ynr_space_kernel_write & w_hs;
-assign int_ynr_space_kernel_be1        = int_ynr_space_kernel_we1 ? WSTRB : 'b0;
-assign int_ynr_space_kernel_d1         = WDATA;
+assign int_ynr_color_curve_x_address0   = ynr_color_curve_x_address0 >> 2;
+assign int_ynr_color_curve_x_ce0        = ynr_color_curve_x_ce0;
+assign ynr_color_curve_x_q0             = int_ynr_color_curve_x_q0 >> (int_ynr_color_curve_x_shift0 * 8);
+assign int_ynr_color_curve_x_address1   = ar_hs? raddr[3:2] : waddr[3:2];
+assign int_ynr_color_curve_x_ce1        = ar_hs | (int_ynr_color_curve_x_write & WVALID);
+assign int_ynr_color_curve_x_we1        = int_ynr_color_curve_x_write & w_hs;
+assign int_ynr_color_curve_x_be1        = int_ynr_color_curve_x_we1 ? WSTRB : 'b0;
+assign int_ynr_color_curve_x_d1         = WDATA;
 // ynr_color_curve_y
-assign int_ynr_color_curve_y_address0  = ynr_color_curve_y_address0 >> 2;
-assign int_ynr_color_curve_y_ce0       = ynr_color_curve_y_ce0;
-assign ynr_color_curve_y_q0            = int_ynr_color_curve_y_q0 >> (int_ynr_color_curve_y_shift0 * 8);
-assign int_ynr_color_curve_y_address1  = ar_hs? raddr[3:2] : waddr[3:2];
-assign int_ynr_color_curve_y_ce1       = ar_hs | (int_ynr_color_curve_y_write & WVALID);
-assign int_ynr_color_curve_y_we1       = int_ynr_color_curve_y_write & w_hs;
-assign int_ynr_color_curve_y_be1       = int_ynr_color_curve_y_we1 ? WSTRB : 'b0;
-assign int_ynr_color_curve_y_d1        = WDATA;
+assign int_ynr_color_curve_y_address0   = ynr_color_curve_y_address0 >> 2;
+assign int_ynr_color_curve_y_ce0        = ynr_color_curve_y_ce0;
+assign ynr_color_curve_y_q0             = int_ynr_color_curve_y_q0 >> (int_ynr_color_curve_y_shift0 * 8);
+assign int_ynr_color_curve_y_address1   = ar_hs? raddr[3:2] : waddr[3:2];
+assign int_ynr_color_curve_y_ce1        = ar_hs | (int_ynr_color_curve_y_write & WVALID);
+assign int_ynr_color_curve_y_we1        = int_ynr_color_curve_y_write & w_hs;
+assign int_ynr_color_curve_y_be1        = int_ynr_color_curve_y_we1 ? WSTRB : 'b0;
+assign int_ynr_color_curve_y_d1         = WDATA;
+// ynr_space_kernel
+assign int_ynr_space_kernel_address0    = ynr_space_kernel_address0 >> 2;
+assign int_ynr_space_kernel_ce0         = ynr_space_kernel_ce0;
+assign ynr_space_kernel_q0              = int_ynr_space_kernel_q0 >> (int_ynr_space_kernel_shift0 * 8);
+assign int_ynr_space_kernel_address1    = ar_hs? raddr[5:2] : waddr[5:2];
+assign int_ynr_space_kernel_ce1         = ar_hs | (int_ynr_space_kernel_write & WVALID);
+assign int_ynr_space_kernel_we1         = int_ynr_space_kernel_write & w_hs;
+assign int_ynr_space_kernel_be1         = int_ynr_space_kernel_we1 ? WSTRB : 'b0;
+assign int_ynr_space_kernel_d1          = WDATA;
 // crop_rect
-assign int_crop_rect_address0          = crop_rect_address0 >> 1;
-assign int_crop_rect_ce0               = crop_rect_ce0;
-assign crop_rect_q0                    = int_crop_rect_q0 >> (int_crop_rect_shift0 * 16);
-assign int_crop_rect_address1          = ar_hs? raddr[2:2] : waddr[2:2];
-assign int_crop_rect_ce1               = ar_hs | (int_crop_rect_write & WVALID);
-assign int_crop_rect_we1               = int_crop_rect_write & w_hs;
-assign int_crop_rect_be1               = int_crop_rect_we1 ? WSTRB : 'b0;
-assign int_crop_rect_d1                = WDATA;
+assign int_crop_rect_address0           = crop_rect_address0 >> 1;
+assign int_crop_rect_ce0                = crop_rect_ce0;
+assign crop_rect_q0                     = int_crop_rect_q0 >> (int_crop_rect_shift0 * 16);
+assign int_crop_rect_address1           = ar_hs? raddr[2:2] : waddr[2:2];
+assign int_crop_rect_ce1                = ar_hs | (int_crop_rect_write & WVALID);
+assign int_crop_rect_we1                = int_crop_rect_write & w_hs;
+assign int_crop_rect_be1                = int_crop_rect_we1 ? WSTRB : 'b0;
+assign int_crop_rect_d1                 = WDATA;
 // crop_rect_1
-assign int_crop_rect_1_address0        = crop_rect_1_address0 >> 1;
-assign int_crop_rect_1_ce0             = crop_rect_1_ce0;
-assign crop_rect_1_q0                  = int_crop_rect_1_q0 >> (int_crop_rect_1_shift0 * 16);
-assign int_crop_rect_1_address1        = ar_hs? raddr[2:2] : waddr[2:2];
-assign int_crop_rect_1_ce1             = ar_hs | (int_crop_rect_1_write & WVALID);
-assign int_crop_rect_1_we1             = int_crop_rect_1_write & w_hs;
-assign int_crop_rect_1_be1             = int_crop_rect_1_we1 ? WSTRB : 'b0;
-assign int_crop_rect_1_d1              = WDATA;
+assign int_crop_rect_1_address0         = crop_rect_1_address0 >> 1;
+assign int_crop_rect_1_ce0              = crop_rect_1_ce0;
+assign crop_rect_1_q0                   = int_crop_rect_1_q0 >> (int_crop_rect_1_shift0 * 16);
+assign int_crop_rect_1_address1         = ar_hs? raddr[2:2] : waddr[2:2];
+assign int_crop_rect_1_ce1              = ar_hs | (int_crop_rect_1_write & WVALID);
+assign int_crop_rect_1_we1              = int_crop_rect_1_write & w_hs;
+assign int_crop_rect_1_be1              = int_crop_rect_1_we1 ? WSTRB : 'b0;
+assign int_crop_rect_1_d1               = WDATA;
 // gamma_lut_table
-assign int_gamma_lut_table_address0    = gamma_lut_table_address0 >> 2;
-assign int_gamma_lut_table_ce0         = gamma_lut_table_ce0;
-assign gamma_lut_table_q0              = int_gamma_lut_table_q0 >> (int_gamma_lut_table_shift0 * 8);
-assign int_gamma_lut_table_address1    = ar_hs? raddr[9:2] : waddr[9:2];
-assign int_gamma_lut_table_ce1         = ar_hs | (int_gamma_lut_table_write & WVALID);
-assign int_gamma_lut_table_we1         = int_gamma_lut_table_write & w_hs;
-assign int_gamma_lut_table_be1         = int_gamma_lut_table_we1 ? WSTRB : 'b0;
-assign int_gamma_lut_table_d1          = WDATA;
+assign int_gamma_lut_table_address0     = gamma_lut_table_address0 >> 2;
+assign int_gamma_lut_table_ce0          = gamma_lut_table_ce0;
+assign gamma_lut_table_q0               = int_gamma_lut_table_q0 >> (int_gamma_lut_table_shift0 * 8);
+assign int_gamma_lut_table_address1     = ar_hs? raddr[9:2] : waddr[9:2];
+assign int_gamma_lut_table_ce1          = ar_hs | (int_gamma_lut_table_write & WVALID);
+assign int_gamma_lut_table_we1          = int_gamma_lut_table_write & w_hs;
+assign int_gamma_lut_table_be1          = int_gamma_lut_table_we1 ? WSTRB : 'b0;
+assign int_gamma_lut_table_d1           = WDATA;
+// lsc_grid_gain_table
+assign int_lsc_grid_gain_table_address0 = lsc_grid_gain_table_address0 >> 1;
+assign int_lsc_grid_gain_table_ce0      = lsc_grid_gain_table_ce0;
+assign lsc_grid_gain_table_q0           = int_lsc_grid_gain_table_q0 >> (int_lsc_grid_gain_table_shift0 * 16);
+assign int_lsc_grid_gain_table_address1 = ar_hs? raddr[10:2] : waddr[10:2];
+assign int_lsc_grid_gain_table_ce1      = ar_hs | (int_lsc_grid_gain_table_write & WVALID);
+assign int_lsc_grid_gain_table_we1      = int_lsc_grid_gain_table_write & w_hs;
+assign int_lsc_grid_gain_table_be1      = int_lsc_grid_gain_table_we1 ? WSTRB : 'b0;
+assign int_lsc_grid_gain_table_d1       = WDATA;
 // stat_ae_out_hist
-assign int_stat_ae_out_hist_address0   = stat_ae_out_hist_address0;
-assign int_stat_ae_out_hist_ce0        = stat_ae_out_hist_ce0;
-assign int_stat_ae_out_hist_be0        = {5{stat_ae_out_hist_we0}};
-assign int_stat_ae_out_hist_d0         = stat_ae_out_hist_d0;
-assign int_stat_ae_out_hist_address1   = ar_hs? raddr[12:3] : waddr[12:3];
-assign int_stat_ae_out_hist_ce1        = ar_hs | (int_stat_ae_out_hist_write & WVALID);
+assign int_stat_ae_out_hist_address0    = stat_ae_out_hist_address0;
+assign int_stat_ae_out_hist_ce0         = stat_ae_out_hist_ce0;
+assign int_stat_ae_out_hist_be0         = {5{stat_ae_out_hist_we0}};
+assign int_stat_ae_out_hist_d0          = stat_ae_out_hist_d0;
+assign int_stat_ae_out_hist_address1    = ar_hs? raddr[12:3] : waddr[12:3];
+assign int_stat_ae_out_hist_ce1         = ar_hs | (int_stat_ae_out_hist_write & WVALID);
 // int_blc_black_val_read
 always @(posedge ACLK) begin
     if (ARESET)
@@ -2245,50 +2431,6 @@ always @(posedge ACLK) begin
     end
 end
 
-// int_stat_ae_out_cnt_read
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_stat_ae_out_cnt_read <= 1'b0;
-    else if (ACLK_EN) begin
-        if (ar_hs && raddr >= ADDR_STAT_AE_OUT_CNT_BASE && raddr <= ADDR_STAT_AE_OUT_CNT_HIGH)
-            int_stat_ae_out_cnt_read <= 1'b1;
-        else
-            int_stat_ae_out_cnt_read <= 1'b0;
-    end
-end
-
-// int_stat_ae_out_cnt_shift1
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_stat_ae_out_cnt_shift1 <= 1'b0;
-    else if (ACLK_EN) begin
-        if (ar_hs)
-            int_stat_ae_out_cnt_shift1 <= raddr[2:2];
-    end
-end
-
-// int_stat_ae_out_sum_read
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_stat_ae_out_sum_read <= 1'b0;
-    else if (ACLK_EN) begin
-        if (ar_hs && raddr >= ADDR_STAT_AE_OUT_SUM_BASE && raddr <= ADDR_STAT_AE_OUT_SUM_HIGH)
-            int_stat_ae_out_sum_read <= 1'b1;
-        else
-            int_stat_ae_out_sum_read <= 1'b0;
-    end
-end
-
-// int_stat_ae_out_sum_shift1
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_stat_ae_out_sum_shift1 <= 1'b0;
-    else if (ACLK_EN) begin
-        if (ar_hs)
-            int_stat_ae_out_sum_shift1 <= raddr[2:2];
-    end
-end
-
 // int_stat_awb_rect_read
 always @(posedge ACLK) begin
     if (ARESET)
@@ -2357,6 +2499,50 @@ always @(posedge ACLK) begin
     end
 end
 
+// int_stat_ae_out_cnt_read
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_stat_ae_out_cnt_read <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ar_hs && raddr >= ADDR_STAT_AE_OUT_CNT_BASE && raddr <= ADDR_STAT_AE_OUT_CNT_HIGH)
+            int_stat_ae_out_cnt_read <= 1'b1;
+        else
+            int_stat_ae_out_cnt_read <= 1'b0;
+    end
+end
+
+// int_stat_ae_out_cnt_shift1
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_stat_ae_out_cnt_shift1 <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ar_hs)
+            int_stat_ae_out_cnt_shift1 <= raddr[2:2];
+    end
+end
+
+// int_stat_ae_out_sum_read
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_stat_ae_out_sum_read <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ar_hs && raddr >= ADDR_STAT_AE_OUT_SUM_BASE && raddr <= ADDR_STAT_AE_OUT_SUM_HIGH)
+            int_stat_ae_out_sum_read <= 1'b1;
+        else
+            int_stat_ae_out_sum_read <= 1'b0;
+    end
+end
+
+// int_stat_ae_out_sum_shift1
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_stat_ae_out_sum_shift1 <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ar_hs)
+            int_stat_ae_out_sum_shift1 <= raddr[2:2];
+    end
+end
+
 // int_stat_awb_max_val_read
 always @(posedge ACLK) begin
     if (ARESET)
@@ -2422,6 +2608,40 @@ always @(posedge ACLK) begin
     else if (ACLK_EN) begin
         if (wb_gain_ce0)
             int_wb_gain_shift0 <= wb_gain_address0[0];
+    end
+end
+
+// int_ccm_offset_read
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_ccm_offset_read <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ar_hs && raddr >= ADDR_CCM_OFFSET_BASE && raddr <= ADDR_CCM_OFFSET_HIGH)
+            int_ccm_offset_read <= 1'b1;
+        else
+            int_ccm_offset_read <= 1'b0;
+    end
+end
+
+// int_ccm_offset_write
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_ccm_offset_write <= 1'b0;
+    else if (ACLK_EN) begin
+        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_CCM_OFFSET_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_CCM_OFFSET_HIGH)
+            int_ccm_offset_write <= 1'b1;
+        else if (w_hs)
+            int_ccm_offset_write <= 1'b0;
+    end
+end
+
+// int_ccm_offset_shift0
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_ccm_offset_shift0 <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ccm_offset_ce0)
+            int_ccm_offset_shift0 <= ccm_offset_address0[0];
     end
 end
 
@@ -2503,40 +2723,6 @@ always @(posedge ACLK) begin
     end
 end
 
-// int_ccm_offset_read
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_ccm_offset_read <= 1'b0;
-    else if (ACLK_EN) begin
-        if (ar_hs && raddr >= ADDR_CCM_OFFSET_BASE && raddr <= ADDR_CCM_OFFSET_HIGH)
-            int_ccm_offset_read <= 1'b1;
-        else
-            int_ccm_offset_read <= 1'b0;
-    end
-end
-
-// int_ccm_offset_write
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_ccm_offset_write <= 1'b0;
-    else if (ACLK_EN) begin
-        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_CCM_OFFSET_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_CCM_OFFSET_HIGH)
-            int_ccm_offset_write <= 1'b1;
-        else if (w_hs)
-            int_ccm_offset_write <= 1'b0;
-    end
-end
-
-// int_ccm_offset_shift0
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_ccm_offset_shift0 <= 1'b0;
-    else if (ACLK_EN) begin
-        if (ccm_offset_ce0)
-            int_ccm_offset_shift0 <= ccm_offset_address0[0];
-    end
-end
-
 // int_ynr_color_curve_x_read
 always @(posedge ACLK) begin
     if (ARESET)
@@ -2571,40 +2757,6 @@ always @(posedge ACLK) begin
     end
 end
 
-// int_ynr_space_kernel_read
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_ynr_space_kernel_read <= 1'b0;
-    else if (ACLK_EN) begin
-        if (ar_hs && raddr >= ADDR_YNR_SPACE_KERNEL_BASE && raddr <= ADDR_YNR_SPACE_KERNEL_HIGH)
-            int_ynr_space_kernel_read <= 1'b1;
-        else
-            int_ynr_space_kernel_read <= 1'b0;
-    end
-end
-
-// int_ynr_space_kernel_write
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_ynr_space_kernel_write <= 1'b0;
-    else if (ACLK_EN) begin
-        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_YNR_SPACE_KERNEL_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_YNR_SPACE_KERNEL_HIGH)
-            int_ynr_space_kernel_write <= 1'b1;
-        else if (w_hs)
-            int_ynr_space_kernel_write <= 1'b0;
-    end
-end
-
-// int_ynr_space_kernel_shift0
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_ynr_space_kernel_shift0 <= 1'b0;
-    else if (ACLK_EN) begin
-        if (ynr_space_kernel_ce0)
-            int_ynr_space_kernel_shift0 <= ynr_space_kernel_address0[1:0];
-    end
-end
-
 // int_ynr_color_curve_y_read
 always @(posedge ACLK) begin
     if (ARESET)
@@ -2636,6 +2788,40 @@ always @(posedge ACLK) begin
     else if (ACLK_EN) begin
         if (ynr_color_curve_y_ce0)
             int_ynr_color_curve_y_shift0 <= ynr_color_curve_y_address0[1:0];
+    end
+end
+
+// int_ynr_space_kernel_read
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_ynr_space_kernel_read <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ar_hs && raddr >= ADDR_YNR_SPACE_KERNEL_BASE && raddr <= ADDR_YNR_SPACE_KERNEL_HIGH)
+            int_ynr_space_kernel_read <= 1'b1;
+        else
+            int_ynr_space_kernel_read <= 1'b0;
+    end
+end
+
+// int_ynr_space_kernel_write
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_ynr_space_kernel_write <= 1'b0;
+    else if (ACLK_EN) begin
+        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_YNR_SPACE_KERNEL_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_YNR_SPACE_KERNEL_HIGH)
+            int_ynr_space_kernel_write <= 1'b1;
+        else if (w_hs)
+            int_ynr_space_kernel_write <= 1'b0;
+    end
+end
+
+// int_ynr_space_kernel_shift0
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_ynr_space_kernel_shift0 <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ynr_space_kernel_ce0)
+            int_ynr_space_kernel_shift0 <= ynr_space_kernel_address0[1:0];
     end
 end
 
@@ -2738,6 +2924,40 @@ always @(posedge ACLK) begin
     else if (ACLK_EN) begin
         if (gamma_lut_table_ce0)
             int_gamma_lut_table_shift0 <= gamma_lut_table_address0[1:0];
+    end
+end
+
+// int_lsc_grid_gain_table_read
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_lsc_grid_gain_table_read <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ar_hs && raddr >= ADDR_LSC_GRID_GAIN_TABLE_BASE && raddr <= ADDR_LSC_GRID_GAIN_TABLE_HIGH)
+            int_lsc_grid_gain_table_read <= 1'b1;
+        else
+            int_lsc_grid_gain_table_read <= 1'b0;
+    end
+end
+
+// int_lsc_grid_gain_table_write
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_lsc_grid_gain_table_write <= 1'b0;
+    else if (ACLK_EN) begin
+        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_LSC_GRID_GAIN_TABLE_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_LSC_GRID_GAIN_TABLE_HIGH)
+            int_lsc_grid_gain_table_write <= 1'b1;
+        else if (w_hs)
+            int_lsc_grid_gain_table_write <= 1'b0;
+    end
+end
+
+// int_lsc_grid_gain_table_shift0
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_lsc_grid_gain_table_shift0 <= 1'b0;
+    else if (ACLK_EN) begin
+        if (lsc_grid_gain_table_ce0)
+            int_lsc_grid_gain_table_shift0 <= lsc_grid_gain_table_address0[0];
     end
 end
 

@@ -17,16 +17,16 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    strm_crop_out_i26_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-    strm_crop_out_i26_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_crop_out_i26_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_crop_out_i26_empty_n : IN STD_LOGIC;
-    strm_crop_out_i26_read : OUT STD_LOGIC;
-    strm_dscale_out_i27_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-    strm_dscale_out_i27_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_dscale_out_i27_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_dscale_out_i27_full_n : IN STD_LOGIC;
-    strm_dscale_out_i27_write : OUT STD_LOGIC;
+    strm_crop_out_i27_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+    strm_crop_out_i27_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_crop_out_i27_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_crop_out_i27_empty_n : IN STD_LOGIC;
+    strm_crop_out_i27_read : OUT STD_LOGIC;
+    strm_dscale_out_i28_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+    strm_dscale_out_i28_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_dscale_out_i28_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_dscale_out_i28_full_n : IN STD_LOGIC;
+    strm_dscale_out_i28_write : OUT STD_LOGIC;
     lshr_ln40_cast : IN STD_LOGIC_VECTOR (13 downto 0);
     cmp_i_i932 : IN STD_LOGIC_VECTOR (0 downto 0);
     h_cnt_max_V : IN STD_LOGIC_VECTOR (4 downto 0);
@@ -81,9 +81,9 @@ attribute shreg_extract : string;
     signal ap_condition_exit_pp0_iter0_stage0 : STD_LOGIC;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
-    signal strm_crop_out_i26_blk_n : STD_LOGIC;
+    signal strm_crop_out_i27_blk_n : STD_LOGIC;
     signal ap_block_pp0_stage0 : BOOLEAN;
-    signal strm_dscale_out_i27_blk_n : STD_LOGIC;
+    signal strm_dscale_out_i28_blk_n : STD_LOGIC;
     signal cmp_i_i932_read_read_fu_104_p2 : STD_LOGIC_VECTOR (0 downto 0);
     signal ap_block_pp0_stage0_11001 : BOOLEAN;
     signal icmp_ln1065_fu_162_p2 : STD_LOGIC_VECTOR (0 downto 0);
@@ -341,34 +341,34 @@ begin
     ap_CS_fsm_pp0_stage0 <= ap_CS_fsm(0);
         ap_block_pp0_stage0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
 
-    ap_block_pp0_stage0_01001_assign_proc : process(ap_enable_reg_pp0_iter1, ap_enable_reg_pp0_iter2, strm_crop_out_i26_empty_n, strm_dscale_out_i27_full_n, ap_predicate_op78_write_state3)
+    ap_block_pp0_stage0_01001_assign_proc : process(ap_enable_reg_pp0_iter1, ap_enable_reg_pp0_iter2, strm_crop_out_i27_empty_n, strm_dscale_out_i28_full_n, ap_predicate_op78_write_state3)
     begin
-                ap_block_pp0_stage0_01001 <= (((ap_predicate_op78_write_state3 = ap_const_boolean_1) and (strm_dscale_out_i27_full_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter2 = ap_const_logic_1)) or ((strm_crop_out_i26_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1)));
+                ap_block_pp0_stage0_01001 <= (((ap_predicate_op78_write_state3 = ap_const_boolean_1) and (strm_dscale_out_i28_full_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter2 = ap_const_logic_1)) or ((strm_crop_out_i27_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1)));
     end process;
 
 
-    ap_block_pp0_stage0_11001_assign_proc : process(ap_enable_reg_pp0_iter1, ap_enable_reg_pp0_iter2, strm_crop_out_i26_empty_n, strm_dscale_out_i27_full_n, ap_predicate_op78_write_state3)
+    ap_block_pp0_stage0_11001_assign_proc : process(ap_enable_reg_pp0_iter1, ap_enable_reg_pp0_iter2, strm_crop_out_i27_empty_n, strm_dscale_out_i28_full_n, ap_predicate_op78_write_state3)
     begin
-                ap_block_pp0_stage0_11001 <= (((ap_predicate_op78_write_state3 = ap_const_boolean_1) and (strm_dscale_out_i27_full_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter2 = ap_const_logic_1)) or ((strm_crop_out_i26_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1)));
+                ap_block_pp0_stage0_11001 <= (((ap_predicate_op78_write_state3 = ap_const_boolean_1) and (strm_dscale_out_i28_full_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter2 = ap_const_logic_1)) or ((strm_crop_out_i27_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1)));
     end process;
 
 
-    ap_block_pp0_stage0_subdone_assign_proc : process(ap_enable_reg_pp0_iter1, ap_enable_reg_pp0_iter2, strm_crop_out_i26_empty_n, strm_dscale_out_i27_full_n, ap_predicate_op78_write_state3)
+    ap_block_pp0_stage0_subdone_assign_proc : process(ap_enable_reg_pp0_iter1, ap_enable_reg_pp0_iter2, strm_crop_out_i27_empty_n, strm_dscale_out_i28_full_n, ap_predicate_op78_write_state3)
     begin
-                ap_block_pp0_stage0_subdone <= (((ap_predicate_op78_write_state3 = ap_const_boolean_1) and (strm_dscale_out_i27_full_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter2 = ap_const_logic_1)) or ((strm_crop_out_i26_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1)));
+                ap_block_pp0_stage0_subdone <= (((ap_predicate_op78_write_state3 = ap_const_boolean_1) and (strm_dscale_out_i28_full_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter2 = ap_const_logic_1)) or ((strm_crop_out_i27_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1)));
     end process;
 
         ap_block_state1_pp0_stage0_iter0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
 
-    ap_block_state2_pp0_stage0_iter1_assign_proc : process(strm_crop_out_i26_empty_n)
+    ap_block_state2_pp0_stage0_iter1_assign_proc : process(strm_crop_out_i27_empty_n)
     begin
-                ap_block_state2_pp0_stage0_iter1 <= (strm_crop_out_i26_empty_n = ap_const_logic_0);
+                ap_block_state2_pp0_stage0_iter1 <= (strm_crop_out_i27_empty_n = ap_const_logic_0);
     end process;
 
 
-    ap_block_state3_pp0_stage0_iter2_assign_proc : process(strm_dscale_out_i27_full_n, ap_predicate_op78_write_state3)
+    ap_block_state3_pp0_stage0_iter2_assign_proc : process(strm_dscale_out_i28_full_n, ap_predicate_op78_write_state3)
     begin
-                ap_block_state3_pp0_stage0_iter2 <= ((ap_predicate_op78_write_state3 = ap_const_boolean_1) and (strm_dscale_out_i27_full_n = ap_const_logic_0));
+                ap_block_state3_pp0_stage0_iter2 <= ((ap_predicate_op78_write_state3 = ap_const_boolean_1) and (strm_dscale_out_i28_full_n = ap_const_logic_0));
     end process;
 
 
@@ -506,7 +506,7 @@ begin
     j_24_fu_153_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_j) + unsigned(ap_const_lv14_1));
     lshr_ln414_fu_382_p2 <= std_logic_vector(shift_right(unsigned(ap_const_lv48_FFFFFFFFFFFF),to_integer(unsigned('0' & zext_ln414_2_fu_358_p1(31-1 downto 0)))));
     p_Result_5_fu_412_p2 <= (and_ln414_2_fu_406_p2 or and_ln414_1_fu_400_p2);
-    p_Result_s_fu_254_p1 <= strm_crop_out_i26_dout(24 - 1 downto 0);
+    p_Result_s_fu_254_p1 <= strm_crop_out_i27_dout(24 - 1 downto 0);
     ret_V_fu_175_p2 <= std_logic_vector(unsigned(zext_ln1541_fu_171_p1) + unsigned(ap_const_lv5_2));
     select_ln414_12_fu_349_p3 <= 
         add_ln414_reg_480 when (icmp_ln414_reg_469(0) = '1') else 
@@ -525,45 +525,45 @@ begin
     shl_ln598_1_fu_232_p3 <= (buf_p_V_fu_90 & ap_const_lv3_0);
     shl_ln_fu_220_p3 <= (buf_p_V_fu_90 & ap_const_lv5_0);
 
-    strm_crop_out_i26_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, strm_crop_out_i26_empty_n, ap_block_pp0_stage0)
+    strm_crop_out_i27_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, strm_crop_out_i27_empty_n, ap_block_pp0_stage0)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            strm_crop_out_i26_blk_n <= strm_crop_out_i26_empty_n;
+            strm_crop_out_i27_blk_n <= strm_crop_out_i27_empty_n;
         else 
-            strm_crop_out_i26_blk_n <= ap_const_logic_1;
+            strm_crop_out_i27_blk_n <= ap_const_logic_1;
         end if; 
     end process;
 
 
-    strm_crop_out_i26_read_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, ap_block_pp0_stage0_11001)
+    strm_crop_out_i27_read_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, ap_block_pp0_stage0_11001)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            strm_crop_out_i26_read <= ap_const_logic_1;
+            strm_crop_out_i27_read <= ap_const_logic_1;
         else 
-            strm_crop_out_i26_read <= ap_const_logic_0;
+            strm_crop_out_i27_read <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    strm_dscale_out_i27_blk_n_assign_proc : process(ap_enable_reg_pp0_iter2, strm_dscale_out_i27_full_n, ap_predicate_op78_write_state3, ap_block_pp0_stage0)
+    strm_dscale_out_i28_blk_n_assign_proc : process(ap_enable_reg_pp0_iter2, strm_dscale_out_i28_full_n, ap_predicate_op78_write_state3, ap_block_pp0_stage0)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_predicate_op78_write_state3 = ap_const_boolean_1) and (ap_enable_reg_pp0_iter2 = ap_const_logic_1))) then 
-            strm_dscale_out_i27_blk_n <= strm_dscale_out_i27_full_n;
+            strm_dscale_out_i28_blk_n <= strm_dscale_out_i28_full_n;
         else 
-            strm_dscale_out_i27_blk_n <= ap_const_logic_1;
+            strm_dscale_out_i28_blk_n <= ap_const_logic_1;
         end if; 
     end process;
 
-    strm_dscale_out_i27_din <= 
+    strm_dscale_out_i28_din <= 
         p_Result_5_fu_412_p2 when (icmp_ln1065_reg_463_pp0_iter1_reg(0) = '1') else 
         buff_V_5_out_i;
 
-    strm_dscale_out_i27_write_assign_proc : process(ap_enable_reg_pp0_iter2, ap_predicate_op78_write_state3, ap_block_pp0_stage0_11001)
+    strm_dscale_out_i28_write_assign_proc : process(ap_enable_reg_pp0_iter2, ap_predicate_op78_write_state3, ap_block_pp0_stage0_11001)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_predicate_op78_write_state3 = ap_const_boolean_1) and (ap_enable_reg_pp0_iter2 = ap_const_logic_1))) then 
-            strm_dscale_out_i27_write <= ap_const_logic_1;
+            strm_dscale_out_i28_write <= ap_const_logic_1;
         else 
-            strm_dscale_out_i27_write <= ap_const_logic_0;
+            strm_dscale_out_i28_write <= ap_const_logic_0;
         end if; 
     end process;
 

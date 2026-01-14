@@ -17,16 +17,16 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    strm_crop_out_i26_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-    strm_crop_out_i26_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_crop_out_i26_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_crop_out_i26_empty_n : IN STD_LOGIC;
-    strm_crop_out_i26_read : OUT STD_LOGIC;
-    strm_dscale_out_i27_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-    strm_dscale_out_i27_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_dscale_out_i27_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_dscale_out_i27_full_n : IN STD_LOGIC;
-    strm_dscale_out_i27_write : OUT STD_LOGIC;
+    strm_crop_out_i27_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+    strm_crop_out_i27_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_crop_out_i27_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_crop_out_i27_empty_n : IN STD_LOGIC;
+    strm_crop_out_i27_read : OUT STD_LOGIC;
+    strm_dscale_out_i28_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+    strm_dscale_out_i28_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_dscale_out_i28_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_dscale_out_i28_full_n : IN STD_LOGIC;
+    strm_dscale_out_i28_write : OUT STD_LOGIC;
     cols : IN STD_LOGIC_VECTOR (13 downto 0);
     rows : IN STD_LOGIC_VECTOR (13 downto 0);
     dscale_h : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -76,9 +76,9 @@ attribute shreg_extract : string;
     signal grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_ap_done : STD_LOGIC;
     signal grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_ap_idle : STD_LOGIC;
     signal grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_ap_ready : STD_LOGIC;
-    signal grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_crop_out_i26_read : STD_LOGIC;
-    signal grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i27_din : STD_LOGIC_VECTOR (47 downto 0);
-    signal grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i27_write : STD_LOGIC;
+    signal grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_crop_out_i27_read : STD_LOGIC;
+    signal grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i28_din : STD_LOGIC_VECTOR (47 downto 0);
+    signal grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i28_write : STD_LOGIC;
     signal grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_buff_V_5_out_o : STD_LOGIC_VECTOR (47 downto 0);
     signal grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_buff_V_5_out_o_ap_vld : STD_LOGIC;
     signal grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_ap_start_reg : STD_LOGIC := '0';
@@ -115,16 +115,16 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_crop_out_i26_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-        strm_crop_out_i26_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_crop_out_i26_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_crop_out_i26_empty_n : IN STD_LOGIC;
-        strm_crop_out_i26_read : OUT STD_LOGIC;
-        strm_dscale_out_i27_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-        strm_dscale_out_i27_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dscale_out_i27_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dscale_out_i27_full_n : IN STD_LOGIC;
-        strm_dscale_out_i27_write : OUT STD_LOGIC;
+        strm_crop_out_i27_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+        strm_crop_out_i27_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_crop_out_i27_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_crop_out_i27_empty_n : IN STD_LOGIC;
+        strm_crop_out_i27_read : OUT STD_LOGIC;
+        strm_dscale_out_i28_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+        strm_dscale_out_i28_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_dscale_out_i28_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_dscale_out_i28_full_n : IN STD_LOGIC;
+        strm_dscale_out_i28_write : OUT STD_LOGIC;
         lshr_ln40_cast : IN STD_LOGIC_VECTOR (13 downto 0);
         cmp_i_i932 : IN STD_LOGIC_VECTOR (0 downto 0);
         h_cnt_max_V : IN STD_LOGIC_VECTOR (4 downto 0);
@@ -144,16 +144,16 @@ begin
         ap_done => grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_ap_done,
         ap_idle => grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_ap_idle,
         ap_ready => grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_ap_ready,
-        strm_crop_out_i26_dout => strm_crop_out_i26_dout,
-        strm_crop_out_i26_num_data_valid => ap_const_lv2_0,
-        strm_crop_out_i26_fifo_cap => ap_const_lv2_0,
-        strm_crop_out_i26_empty_n => strm_crop_out_i26_empty_n,
-        strm_crop_out_i26_read => grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_crop_out_i26_read,
-        strm_dscale_out_i27_din => grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i27_din,
-        strm_dscale_out_i27_num_data_valid => ap_const_lv2_0,
-        strm_dscale_out_i27_fifo_cap => ap_const_lv2_0,
-        strm_dscale_out_i27_full_n => strm_dscale_out_i27_full_n,
-        strm_dscale_out_i27_write => grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i27_write,
+        strm_crop_out_i27_dout => strm_crop_out_i27_dout,
+        strm_crop_out_i27_num_data_valid => ap_const_lv2_0,
+        strm_crop_out_i27_fifo_cap => ap_const_lv2_0,
+        strm_crop_out_i27_empty_n => strm_crop_out_i27_empty_n,
+        strm_crop_out_i27_read => grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_crop_out_i27_read,
+        strm_dscale_out_i28_din => grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i28_din,
+        strm_dscale_out_i28_num_data_valid => ap_const_lv2_0,
+        strm_dscale_out_i28_fifo_cap => ap_const_lv2_0,
+        strm_dscale_out_i28_full_n => strm_dscale_out_i28_full_n,
+        strm_dscale_out_i28_write => grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i28_write,
         lshr_ln40_cast => lshr_ln40_cast_reg_277,
         cmp_i_i932 => cmp_i_i932_reg_285,
         h_cnt_max_V => h_cnt_max_V_reg_267,
@@ -331,23 +331,23 @@ begin
     icmp_ln1073_fu_183_p2 <= "1" when (i_9_fu_70 = rows) else "0";
     ret_V_fu_208_p2 <= std_logic_vector(unsigned(zext_ln1541_fu_204_p1) + unsigned(ap_const_lv5_1));
 
-    strm_crop_out_i26_read_assign_proc : process(grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_crop_out_i26_read, ap_CS_fsm_state3)
+    strm_crop_out_i27_read_assign_proc : process(grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_crop_out_i27_read, ap_CS_fsm_state3)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_crop_out_i26_read <= grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_crop_out_i26_read;
+            strm_crop_out_i27_read <= grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_crop_out_i27_read;
         else 
-            strm_crop_out_i26_read <= ap_const_logic_0;
+            strm_crop_out_i27_read <= ap_const_logic_0;
         end if; 
     end process;
 
-    strm_dscale_out_i27_din <= grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i27_din;
+    strm_dscale_out_i28_din <= grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i28_din;
 
-    strm_dscale_out_i27_write_assign_proc : process(grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i27_write, ap_CS_fsm_state3)
+    strm_dscale_out_i28_write_assign_proc : process(grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i28_write, ap_CS_fsm_state3)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_dscale_out_i27_write <= grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i27_write;
+            strm_dscale_out_i28_write <= grp_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop_fu_98_strm_dscale_out_i28_write;
         else 
-            strm_dscale_out_i27_write <= ap_const_logic_0;
+            strm_dscale_out_i28_write <= ap_const_logic_0;
         end if; 
     end process;
 

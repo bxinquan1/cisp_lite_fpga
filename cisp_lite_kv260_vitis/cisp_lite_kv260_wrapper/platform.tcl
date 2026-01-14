@@ -9,7 +9,7 @@
 # -out option specifies the output directory of the platform project.
 
 platform create -name {cisp_lite_kv260_wrapper}\
--hw {D:\CISP_Lite_Root\cisp_lite_fpga\cisp_lite_kv260_vitis\cisp_lite_kv260_wrapper.xsa}\
+-hw {D:\CISP_Lite_Root\cisp_lite_fpga\cisp_lite_kv260_vitis.bak\cisp_lite_kv260_wrapper\hw\cisp_lite_kv260_wrapper.xsa}\
 -arch {64-bit} -fsbl-target {psu_cortexa53_0} -out {D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis}
 
 platform write
@@ -27,6 +27,7 @@ bsp write
 bsp reload
 catch {bsp regenerate}
 platform generate
+platform active {cisp_lite_kv260_wrapper}
+platform config -updatehw {D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper.xsa}
 platform clean
-platform clean
-platform clean
+platform generate

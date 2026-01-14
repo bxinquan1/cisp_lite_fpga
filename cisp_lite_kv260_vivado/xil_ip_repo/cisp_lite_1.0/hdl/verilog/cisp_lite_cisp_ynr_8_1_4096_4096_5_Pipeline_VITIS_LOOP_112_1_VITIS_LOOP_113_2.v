@@ -291,7 +291,7 @@ wire   [0:0] icmp_ln112_fu_763_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-wire   [2:0] select_ln114_fu_784_p3;
+wire   [2:0] select_ln114_fu_790_p3;
 reg   [2:0] select_ln114_reg_1627;
 wire    ap_block_pp0_stage0_11001;
 wire   [2:0] select_ln112_fu_824_p3;
@@ -305,7 +305,7 @@ reg   [2:0] ap_sig_allocacmp_j_load;
 reg   [2:0] i_fu_164;
 reg   [2:0] ap_sig_allocacmp_i_27;
 reg   [5:0] indvar_flatten_fu_168;
-wire   [5:0] add_ln112_fu_769_p2;
+wire   [5:0] add_ln112_1_fu_769_p2;
 reg   [5:0] ap_sig_allocacmp_indvar_flatten_load;
 reg   [4:0] p_0_0_0230564_fu_172;
 reg   [4:0] p_0_0_0230567_fu_176;
@@ -359,8 +359,8 @@ reg   [4:0] p_0_0_0230708_fu_364;
 wire    ap_block_pp0_stage0_01001;
 wire   [5:0] p_shl_fu_749_p3;
 wire   [5:0] zext_ln114_fu_745_p1;
-wire   [0:0] icmp_ln113_fu_778_p2;
-wire   [2:0] add_ln112_1_fu_792_p2;
+wire   [0:0] icmp_ln113_fu_784_p2;
+wire   [2:0] add_ln112_fu_778_p2;
 wire   [5:0] p_shl_mid1_fu_802_p3;
 wire   [5:0] zext_ln114_2_fu_798_p1;
 wire   [5:0] p_mid1_fu_810_p2;
@@ -443,7 +443,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln112_fu_763_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            indvar_flatten_fu_168 <= add_ln112_fu_769_p2;
+            indvar_flatten_fu_168 <= add_ln112_1_fu_769_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             indvar_flatten_fu_168 <= 6'd0;
         end
@@ -757,7 +757,7 @@ end
 always @ (posedge ap_clk) begin
     if (((icmp_ln112_fu_763_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         select_ln112_reg_1631 <= select_ln112_fu_824_p3;
-        select_ln114_reg_1627 <= select_ln114_fu_784_p3;
+        select_ln114_reg_1627 <= select_ln114_fu_790_p3;
     end
 end
 
@@ -1236,11 +1236,11 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln112_1_fu_792_p2 = (ap_sig_allocacmp_i_27 + 3'd1);
+assign add_ln112_1_fu_769_p2 = (ap_sig_allocacmp_indvar_flatten_load + 6'd1);
 
-assign add_ln112_fu_769_p2 = (ap_sig_allocacmp_indvar_flatten_load + 6'd1);
+assign add_ln112_fu_778_p2 = (ap_sig_allocacmp_i_27 + 3'd1);
 
-assign add_ln113_fu_847_p2 = (select_ln114_fu_784_p3 + 3'd1);
+assign add_ln113_fu_847_p2 = (select_ln114_fu_790_p3 + 3'd1);
 
 assign add_ln114_fu_836_p2 = (select_ln114_1_fu_816_p3 + j_cast_fu_832_p1);
 
@@ -1268,9 +1268,9 @@ assign empty_fu_757_p2 = (p_shl_fu_749_p3 - zext_ln114_fu_745_p1);
 
 assign icmp_ln112_fu_763_p2 = ((ap_sig_allocacmp_indvar_flatten_load == 6'd49) ? 1'b1 : 1'b0);
 
-assign icmp_ln113_fu_778_p2 = ((ap_sig_allocacmp_j_load == 3'd7) ? 1'b1 : 1'b0);
+assign icmp_ln113_fu_784_p2 = ((ap_sig_allocacmp_j_load == 3'd7) ? 1'b1 : 1'b0);
 
-assign j_cast_fu_832_p1 = select_ln114_fu_784_p3;
+assign j_cast_fu_832_p1 = select_ln114_fu_790_p3;
 
 assign p_0_0_0230564_out = p_0_0_0230564_fu_172;
 
@@ -1374,19 +1374,19 @@ assign p_mid1_fu_810_p2 = (p_shl_mid1_fu_802_p3 - zext_ln114_2_fu_798_p1);
 
 assign p_shl_fu_749_p3 = {{ap_sig_allocacmp_i_27}, {3'd0}};
 
-assign p_shl_mid1_fu_802_p3 = {{add_ln112_1_fu_792_p2}, {3'd0}};
+assign p_shl_mid1_fu_802_p3 = {{add_ln112_fu_778_p2}, {3'd0}};
 
-assign select_ln112_fu_824_p3 = ((icmp_ln113_fu_778_p2[0:0] == 1'b1) ? add_ln112_1_fu_792_p2 : ap_sig_allocacmp_i_27);
+assign select_ln112_fu_824_p3 = ((icmp_ln113_fu_784_p2[0:0] == 1'b1) ? add_ln112_fu_778_p2 : ap_sig_allocacmp_i_27);
 
-assign select_ln114_1_fu_816_p3 = ((icmp_ln113_fu_778_p2[0:0] == 1'b1) ? p_mid1_fu_810_p2 : empty_fu_757_p2);
+assign select_ln114_1_fu_816_p3 = ((icmp_ln113_fu_784_p2[0:0] == 1'b1) ? p_mid1_fu_810_p2 : empty_fu_757_p2);
 
-assign select_ln114_fu_784_p3 = ((icmp_ln113_fu_778_p2[0:0] == 1'b1) ? 3'd0 : ap_sig_allocacmp_j_load);
+assign select_ln114_fu_790_p3 = ((icmp_ln113_fu_784_p2[0:0] == 1'b1) ? 3'd0 : ap_sig_allocacmp_j_load);
 
 assign ynr_space_kernel_address0 = zext_ln114_1_fu_842_p1;
 
 assign zext_ln114_1_fu_842_p1 = add_ln114_fu_836_p2;
 
-assign zext_ln114_2_fu_798_p1 = add_ln112_1_fu_792_p2;
+assign zext_ln114_2_fu_798_p1 = add_ln112_fu_778_p2;
 
 assign zext_ln114_fu_745_p1 = ap_sig_allocacmp_i_27;
 

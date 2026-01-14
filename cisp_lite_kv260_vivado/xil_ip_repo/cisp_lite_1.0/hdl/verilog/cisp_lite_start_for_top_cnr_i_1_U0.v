@@ -15,7 +15,7 @@ module cisp_lite_start_for_top_cnr_i_1_U0_shiftReg (
 
 parameter DATA_WIDTH = 32'd1;
 parameter ADDR_WIDTH = 32'd4;
-parameter DEPTH = 5'd15;
+parameter DEPTH = 5'd16;
 
 input clk;
 input [DATA_WIDTH-1:0] data;
@@ -55,7 +55,7 @@ module cisp_lite_start_for_top_cnr_i_1_U0 (
 parameter MEM_STYLE   = "shiftreg";
 parameter DATA_WIDTH  = 32'd1;
 parameter ADDR_WIDTH  = 32'd4;
-parameter DEPTH       = 5'd15;
+parameter DEPTH       = 5'd16;
 
 input clk;
 input reset;

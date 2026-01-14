@@ -35,7 +35,7 @@ port (
     bayer : IN STD_LOGIC_VECTOR (1 downto 0);
     width : IN STD_LOGIC_VECTOR (13 downto 0);
     height : IN STD_LOGIC_VECTOR (13 downto 0);
-    enable : IN STD_LOGIC_VECTOR (12 downto 0);
+    enable : IN STD_LOGIC_VECTOR (13 downto 0);
     dpc_threshold : IN STD_LOGIC_VECTOR (11 downto 0);
     blc_black_val_address0 : OUT STD_LOGIC_VECTOR (1 downto 0);
     blc_black_val_ce0 : OUT STD_LOGIC;
@@ -68,6 +68,17 @@ port (
     bnr_color_curve_y_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
     bnr_color_curve_y_we0 : OUT STD_LOGIC;
     dgain_gain : IN STD_LOGIC_VECTOR (11 downto 0);
+    lsc_grid_width : IN STD_LOGIC_VECTOR (13 downto 0);
+    lsc_grid_height : IN STD_LOGIC_VECTOR (13 downto 0);
+    lsc_grid_width_mul : IN STD_LOGIC_VECTOR (15 downto 0);
+    lsc_grid_width_rshift : IN STD_LOGIC_VECTOR (3 downto 0);
+    lsc_grid_height_mul : IN STD_LOGIC_VECTOR (15 downto 0);
+    lsc_grid_height_rshift : IN STD_LOGIC_VECTOR (3 downto 0);
+    lsc_grid_gain_table_address0 : OUT STD_LOGIC_VECTOR (9 downto 0);
+    lsc_grid_gain_table_ce0 : OUT STD_LOGIC;
+    lsc_grid_gain_table_d0 : OUT STD_LOGIC_VECTOR (11 downto 0);
+    lsc_grid_gain_table_q0 : IN STD_LOGIC_VECTOR (11 downto 0);
+    lsc_grid_gain_table_we0 : OUT STD_LOGIC;
     stat_ae_rect_address0 : OUT STD_LOGIC_VECTOR (1 downto 0);
     stat_ae_rect_ce0 : OUT STD_LOGIC;
     stat_ae_rect_d0 : OUT STD_LOGIC_VECTOR (13 downto 0);
@@ -205,6 +216,12 @@ port (
     s_axis_video_TREADY : OUT STD_LOGIC;
     width_ap_vld : IN STD_LOGIC;
     height_ap_vld : IN STD_LOGIC;
+    lsc_grid_width_ap_vld : IN STD_LOGIC;
+    lsc_grid_height_ap_vld : IN STD_LOGIC;
+    lsc_grid_width_mul_ap_vld : IN STD_LOGIC;
+    lsc_grid_width_rshift_ap_vld : IN STD_LOGIC;
+    lsc_grid_height_mul_ap_vld : IN STD_LOGIC;
+    lsc_grid_height_rshift_ap_vld : IN STD_LOGIC;
     ap_done : OUT STD_LOGIC;
     m_axis_video_TVALID : OUT STD_LOGIC;
     m_axis_video_TREADY : IN STD_LOGIC;
@@ -223,17 +240,17 @@ architecture behav of cisp_lite_top_pipeline is
     constant ap_const_lv5_0 : STD_LOGIC_VECTOR (4 downto 0) := "00000";
     constant ap_const_lv14_0 : STD_LOGIC_VECTOR (13 downto 0) := "00000000000000";
     constant ap_const_lv8_0 : STD_LOGIC_VECTOR (7 downto 0) := "00000000";
-    constant ap_const_lv13_0 : STD_LOGIC_VECTOR (12 downto 0) := "0000000000000";
-    constant ap_const_lv13_1 : STD_LOGIC_VECTOR (12 downto 0) := "0000000000001";
+    constant ap_const_lv14_1 : STD_LOGIC_VECTOR (13 downto 0) := "00000000000001";
     constant ap_const_lv4_1 : STD_LOGIC_VECTOR (3 downto 0) := "0001";
     constant ap_const_logic_1 : STD_LOGIC := '1';
-    constant ap_const_lv13_2 : STD_LOGIC_VECTOR (12 downto 0) := "0000000000010";
-    constant ap_const_lv13_5 : STD_LOGIC_VECTOR (12 downto 0) := "0000000000101";
-    constant ap_const_lv13_C : STD_LOGIC_VECTOR (12 downto 0) := "0000000001100";
-    constant ap_const_lv13_6 : STD_LOGIC_VECTOR (12 downto 0) := "0000000000110";
-    constant ap_const_lv13_7 : STD_LOGIC_VECTOR (12 downto 0) := "0000000000111";
-    constant ap_const_lv13_A : STD_LOGIC_VECTOR (12 downto 0) := "0000000001010";
-    constant ap_const_lv13_B : STD_LOGIC_VECTOR (12 downto 0) := "0000000001011";
+    constant ap_const_lv14_2 : STD_LOGIC_VECTOR (13 downto 0) := "00000000000010";
+    constant ap_const_lv14_4 : STD_LOGIC_VECTOR (13 downto 0) := "00000000000100";
+    constant ap_const_lv14_6 : STD_LOGIC_VECTOR (13 downto 0) := "00000000000110";
+    constant ap_const_lv14_D : STD_LOGIC_VECTOR (13 downto 0) := "00000000001101";
+    constant ap_const_lv14_7 : STD_LOGIC_VECTOR (13 downto 0) := "00000000000111";
+    constant ap_const_lv14_8 : STD_LOGIC_VECTOR (13 downto 0) := "00000000001000";
+    constant ap_const_lv14_B : STD_LOGIC_VECTOR (13 downto 0) := "00000000001011";
+    constant ap_const_lv14_C : STD_LOGIC_VECTOR (13 downto 0) := "00000000001100";
     constant ap_const_boolean_1 : BOOLEAN := true;
 
 attribute shreg_extract : string;
@@ -245,24 +262,24 @@ attribute shreg_extract : string;
     signal entry_proc_U0_ap_ready : STD_LOGIC;
     signal entry_proc_U0_start_out : STD_LOGIC;
     signal entry_proc_U0_start_write : STD_LOGIC;
-    signal entry_proc_U0_bayer_c73_din : STD_LOGIC_VECTOR (1 downto 0);
-    signal entry_proc_U0_bayer_c73_write : STD_LOGIC;
+    signal entry_proc_U0_bayer_c75_din : STD_LOGIC_VECTOR (1 downto 0);
+    signal entry_proc_U0_bayer_c75_write : STD_LOGIC;
     signal entry_proc_U0_enable : STD_LOGIC_VECTOR (0 downto 0);
-    signal entry_proc_U0_enable_c107_din : STD_LOGIC_VECTOR (0 downto 0);
-    signal entry_proc_U0_enable_c107_write : STD_LOGIC;
+    signal entry_proc_U0_enable_c109_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal entry_proc_U0_enable_c109_write : STD_LOGIC;
     signal entry_proc_U0_dpc_threshold_c_din : STD_LOGIC_VECTOR (11 downto 0);
     signal entry_proc_U0_dpc_threshold_c_write : STD_LOGIC;
     signal entry_proc_U0_dgain_gain_c_din : STD_LOGIC_VECTOR (11 downto 0);
     signal entry_proc_U0_dgain_gain_c_write : STD_LOGIC;
     signal entry_proc_U0_ynr_cnr_level_c_din : STD_LOGIC_VECTOR (3 downto 0);
     signal entry_proc_U0_ynr_cnr_level_c_write : STD_LOGIC;
-    signal entry_proc_U0_ynr_cnr_level_c108_din : STD_LOGIC_VECTOR (3 downto 0);
-    signal entry_proc_U0_ynr_cnr_level_c108_write : STD_LOGIC;
+    signal entry_proc_U0_ynr_cnr_level_c110_din : STD_LOGIC_VECTOR (3 downto 0);
+    signal entry_proc_U0_ynr_cnr_level_c110_write : STD_LOGIC;
     signal entry_proc_U0_ee_strength_c_din : STD_LOGIC_VECTOR (7 downto 0);
     signal entry_proc_U0_ee_strength_c_write : STD_LOGIC;
     signal entry_proc_U0_vip_enable : STD_LOGIC_VECTOR (0 downto 0);
-    signal entry_proc_U0_vip_enable_c110_din : STD_LOGIC_VECTOR (0 downto 0);
-    signal entry_proc_U0_vip_enable_c110_write : STD_LOGIC;
+    signal entry_proc_U0_vip_enable_c112_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal entry_proc_U0_vip_enable_c112_write : STD_LOGIC;
     signal entry_proc_U0_crop_width_c_din : STD_LOGIC_VECTOR (13 downto 0);
     signal entry_proc_U0_crop_width_c_write : STD_LOGIC;
     signal entry_proc_U0_crop_height_c_din : STD_LOGIC_VECTOR (13 downto 0);
@@ -271,15 +288,15 @@ attribute shreg_extract : string;
     signal entry_proc_U0_dscale_h_c_write : STD_LOGIC;
     signal entry_proc_U0_dscale_v_c_din : STD_LOGIC_VECTOR (1 downto 0);
     signal entry_proc_U0_dscale_v_c_write : STD_LOGIC;
-    signal entry_proc_U0_dscale_width_c111_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal entry_proc_U0_dscale_width_c111_write : STD_LOGIC;
-    signal entry_proc_U0_dscale_height_c112_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal entry_proc_U0_dscale_height_c112_write : STD_LOGIC;
+    signal entry_proc_U0_dscale_width_c113_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal entry_proc_U0_dscale_width_c113_write : STD_LOGIC;
+    signal entry_proc_U0_dscale_height_c114_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal entry_proc_U0_dscale_height_c114_write : STD_LOGIC;
     signal entry_proc_U0_yuv444to422_mode_c_din : STD_LOGIC_VECTOR (1 downto 0);
     signal entry_proc_U0_yuv444to422_mode_c_write : STD_LOGIC;
     signal entry_proc_U0_vip_enable_1 : STD_LOGIC_VECTOR (0 downto 0);
-    signal entry_proc_U0_vip_enable_1_c114_din : STD_LOGIC_VECTOR (0 downto 0);
-    signal entry_proc_U0_vip_enable_1_c114_write : STD_LOGIC;
+    signal entry_proc_U0_vip_enable_1_c116_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal entry_proc_U0_vip_enable_1_c116_write : STD_LOGIC;
     signal entry_proc_U0_crop_width_1_c_din : STD_LOGIC_VECTOR (13 downto 0);
     signal entry_proc_U0_crop_width_1_c_write : STD_LOGIC;
     signal entry_proc_U0_crop_height_1_c_din : STD_LOGIC_VECTOR (13 downto 0);
@@ -288,10 +305,10 @@ attribute shreg_extract : string;
     signal entry_proc_U0_dscale_h_1_c_write : STD_LOGIC;
     signal entry_proc_U0_dscale_v_1_c_din : STD_LOGIC_VECTOR (1 downto 0);
     signal entry_proc_U0_dscale_v_1_c_write : STD_LOGIC;
-    signal entry_proc_U0_dscale_width_1_c115_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal entry_proc_U0_dscale_width_1_c115_write : STD_LOGIC;
-    signal entry_proc_U0_dscale_height_1_c116_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal entry_proc_U0_dscale_height_1_c116_write : STD_LOGIC;
+    signal entry_proc_U0_dscale_width_1_c117_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal entry_proc_U0_dscale_width_1_c117_write : STD_LOGIC;
+    signal entry_proc_U0_dscale_height_1_c118_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal entry_proc_U0_dscale_height_1_c118_write : STD_LOGIC;
     signal entry_proc_U0_yuv444to422_mode_1_c_din : STD_LOGIC_VECTOR (1 downto 0);
     signal entry_proc_U0_yuv444to422_mode_1_c_write : STD_LOGIC;
     signal top_axis_video_to_stream_12_1_4096_4096_U0_ap_start : STD_LOGIC;
@@ -300,12 +317,12 @@ attribute shreg_extract : string;
     signal top_axis_video_to_stream_12_1_4096_4096_U0_ap_idle : STD_LOGIC;
     signal top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready : STD_LOGIC;
     signal top_axis_video_to_stream_12_1_4096_4096_U0_s_axis_video_TREADY : STD_LOGIC;
-    signal top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in28_din : STD_LOGIC_VECTOR (23 downto 0);
-    signal top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in28_write : STD_LOGIC;
-    signal top_axis_video_to_stream_12_1_4096_4096_U0_width_c87_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_axis_video_to_stream_12_1_4096_4096_U0_width_c87_write : STD_LOGIC;
-    signal top_axis_video_to_stream_12_1_4096_4096_U0_height_c101_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_axis_video_to_stream_12_1_4096_4096_U0_height_c101_write : STD_LOGIC;
+    signal top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in29_din : STD_LOGIC_VECTOR (23 downto 0);
+    signal top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in29_write : STD_LOGIC;
+    signal top_axis_video_to_stream_12_1_4096_4096_U0_width_c89_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_axis_video_to_stream_12_1_4096_4096_U0_width_c89_write : STD_LOGIC;
+    signal top_axis_video_to_stream_12_1_4096_4096_U0_height_c103_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_axis_video_to_stream_12_1_4096_4096_U0_height_c103_write : STD_LOGIC;
     signal top_dpc_i_U0_ap_start : STD_LOGIC;
     signal top_dpc_i_U0_ap_done : STD_LOGIC;
     signal top_dpc_i_U0_ap_continue : STD_LOGIC;
@@ -337,9 +354,7 @@ attribute shreg_extract : string;
     signal top_bnr_i_U0_ap_continue : STD_LOGIC;
     signal top_bnr_i_U0_ap_idle : STD_LOGIC;
     signal top_bnr_i_U0_ap_ready : STD_LOGIC;
-    signal top_bnr_i_U0_start_out : STD_LOGIC;
-    signal top_bnr_i_U0_start_write : STD_LOGIC;
-    signal top_bnr_i_U0_enable : STD_LOGIC_VECTOR (4 downto 0);
+    signal top_bnr_i_U0_enable : STD_LOGIC_VECTOR (3 downto 0);
     signal top_bnr_i_U0_strm_blc_out_read : STD_LOGIC;
     signal top_bnr_i_U0_strm_bnr_out_din : STD_LOGIC_VECTOR (23 downto 0);
     signal top_bnr_i_U0_strm_bnr_out_write : STD_LOGIC;
@@ -351,21 +366,17 @@ attribute shreg_extract : string;
     signal top_bnr_i_U0_bnr_color_curve_x_ce0 : STD_LOGIC;
     signal top_bnr_i_U0_bnr_color_curve_y_address0 : STD_LOGIC_VECTOR (3 downto 0);
     signal top_bnr_i_U0_bnr_color_curve_y_ce0 : STD_LOGIC;
-    signal top_bnr_i_U0_bayer_c_din : STD_LOGIC_VECTOR (1 downto 0);
-    signal top_bnr_i_U0_bayer_c_write : STD_LOGIC;
-    signal top_bnr_i_U0_width_c86_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_bnr_i_U0_width_c86_write : STD_LOGIC;
-    signal top_bnr_i_U0_height_c100_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_bnr_i_U0_height_c100_write : STD_LOGIC;
-    signal top_bnr_i_U0_enable_c106_din : STD_LOGIC_VECTOR (4 downto 0);
-    signal top_bnr_i_U0_enable_c106_write : STD_LOGIC;
+    signal top_bnr_i_U0_width_c88_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_bnr_i_U0_width_c88_write : STD_LOGIC;
+    signal top_bnr_i_U0_height_c102_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_bnr_i_U0_height_c102_write : STD_LOGIC;
+    signal top_bnr_i_U0_enable_c108_din : STD_LOGIC_VECTOR (3 downto 0);
+    signal top_bnr_i_U0_enable_c108_write : STD_LOGIC;
     signal top_dgain_i_U0_ap_start : STD_LOGIC;
     signal top_dgain_i_U0_ap_done : STD_LOGIC;
     signal top_dgain_i_U0_ap_continue : STD_LOGIC;
     signal top_dgain_i_U0_ap_idle : STD_LOGIC;
     signal top_dgain_i_U0_ap_ready : STD_LOGIC;
-    signal top_dgain_i_U0_start_out : STD_LOGIC;
-    signal top_dgain_i_U0_start_write : STD_LOGIC;
     signal top_dgain_i_U0_enable_read : STD_LOGIC;
     signal top_dgain_i_U0_strm_bnr_out_read : STD_LOGIC;
     signal top_dgain_i_U0_strm_dgain_out_din : STD_LOGIC_VECTOR (23 downto 0);
@@ -373,34 +384,50 @@ attribute shreg_extract : string;
     signal top_dgain_i_U0_width_read : STD_LOGIC;
     signal top_dgain_i_U0_height_read : STD_LOGIC;
     signal top_dgain_i_U0_dgain_gain_read : STD_LOGIC;
-    signal top_dgain_i_U0_width_c85_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_dgain_i_U0_width_c85_write : STD_LOGIC;
-    signal top_dgain_i_U0_height_c99_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_dgain_i_U0_height_c99_write : STD_LOGIC;
-    signal top_dgain_i_U0_enable_c105_din : STD_LOGIC_VECTOR (4 downto 0);
-    signal top_dgain_i_U0_enable_c105_write : STD_LOGIC;
+    signal top_lsc_i_U0_ap_start : STD_LOGIC;
+    signal top_lsc_i_U0_start_full_n : STD_LOGIC;
+    signal top_lsc_i_U0_ap_done : STD_LOGIC;
+    signal top_lsc_i_U0_ap_continue : STD_LOGIC;
+    signal top_lsc_i_U0_ap_idle : STD_LOGIC;
+    signal top_lsc_i_U0_ap_ready : STD_LOGIC;
+    signal top_lsc_i_U0_start_out : STD_LOGIC;
+    signal top_lsc_i_U0_start_write : STD_LOGIC;
+    signal top_lsc_i_U0_enable : STD_LOGIC_VECTOR (5 downto 0);
+    signal top_lsc_i_U0_strm_dgain_out_read : STD_LOGIC;
+    signal top_lsc_i_U0_strm_lsc_out_din : STD_LOGIC_VECTOR (23 downto 0);
+    signal top_lsc_i_U0_strm_lsc_out_write : STD_LOGIC;
+    signal top_lsc_i_U0_lsc_grid_gain_table_address0 : STD_LOGIC_VECTOR (9 downto 0);
+    signal top_lsc_i_U0_lsc_grid_gain_table_ce0 : STD_LOGIC;
+    signal top_lsc_i_U0_bayer_c_din : STD_LOGIC_VECTOR (1 downto 0);
+    signal top_lsc_i_U0_bayer_c_write : STD_LOGIC;
+    signal top_lsc_i_U0_width_c87_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_lsc_i_U0_width_c87_write : STD_LOGIC;
+    signal top_lsc_i_U0_height_c101_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_lsc_i_U0_height_c101_write : STD_LOGIC;
+    signal top_lsc_i_U0_enable_c107_din : STD_LOGIC_VECTOR (5 downto 0);
+    signal top_lsc_i_U0_enable_c107_write : STD_LOGIC;
     signal top_strm_copy2_12_1_4096_4096_U0_ap_start : STD_LOGIC;
     signal top_strm_copy2_12_1_4096_4096_U0_ap_done : STD_LOGIC;
     signal top_strm_copy2_12_1_4096_4096_U0_ap_continue : STD_LOGIC;
     signal top_strm_copy2_12_1_4096_4096_U0_ap_idle : STD_LOGIC;
     signal top_strm_copy2_12_1_4096_4096_U0_ap_ready : STD_LOGIC;
-    signal top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_i7_read : STD_LOGIC;
-    signal top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_copy_i8_din : STD_LOGIC_VECTOR (23 downto 0);
-    signal top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_copy_i8_write : STD_LOGIC;
-    signal top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i9_din : STD_LOGIC_VECTOR (23 downto 0);
-    signal top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i9_write : STD_LOGIC;
+    signal top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_i8_read : STD_LOGIC;
+    signal top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_copy_i9_din : STD_LOGIC_VECTOR (23 downto 0);
+    signal top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_copy_i9_write : STD_LOGIC;
+    signal top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i10_din : STD_LOGIC_VECTOR (23 downto 0);
+    signal top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i10_write : STD_LOGIC;
     signal top_strm_copy2_12_1_4096_4096_U0_width_read : STD_LOGIC;
     signal top_strm_copy2_12_1_4096_4096_U0_height_read : STD_LOGIC;
-    signal top_strm_copy2_12_1_4096_4096_U0_width_c84_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_copy2_12_1_4096_4096_U0_width_c84_write : STD_LOGIC;
-    signal top_strm_copy2_12_1_4096_4096_U0_height_c98_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_copy2_12_1_4096_4096_U0_height_c98_write : STD_LOGIC;
+    signal top_strm_copy2_12_1_4096_4096_U0_width_c86_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_strm_copy2_12_1_4096_4096_U0_width_c86_write : STD_LOGIC;
+    signal top_strm_copy2_12_1_4096_4096_U0_height_c100_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_strm_copy2_12_1_4096_4096_U0_height_c100_write : STD_LOGIC;
     signal top_stat_ae_i_U0_ap_start : STD_LOGIC;
     signal top_stat_ae_i_U0_ap_done : STD_LOGIC;
     signal top_stat_ae_i_U0_ap_continue : STD_LOGIC;
     signal top_stat_ae_i_U0_ap_idle : STD_LOGIC;
     signal top_stat_ae_i_U0_ap_ready : STD_LOGIC;
-    signal top_stat_ae_i_U0_enable : STD_LOGIC_VECTOR (11 downto 0);
+    signal top_stat_ae_i_U0_enable : STD_LOGIC_VECTOR (12 downto 0);
     signal top_stat_ae_i_U0_strm_stat_ae_in_read : STD_LOGIC;
     signal top_stat_ae_i_U0_stat_ae_rect_address0 : STD_LOGIC_VECTOR (1 downto 0);
     signal top_stat_ae_i_U0_stat_ae_rect_ce0 : STD_LOGIC;
@@ -425,26 +452,26 @@ attribute shreg_extract : string;
     signal top_demosaic_i_U0_start_out : STD_LOGIC;
     signal top_demosaic_i_U0_start_write : STD_LOGIC;
     signal top_demosaic_i_U0_enable_read : STD_LOGIC;
-    signal top_demosaic_i_U0_strm_dgain_out_copy_read : STD_LOGIC;
+    signal top_demosaic_i_U0_strm_lsc_out_copy_read : STD_LOGIC;
     signal top_demosaic_i_U0_strm_demosaic_out_din : STD_LOGIC_VECTOR (71 downto 0);
     signal top_demosaic_i_U0_strm_demosaic_out_write : STD_LOGIC;
     signal top_demosaic_i_U0_bayer_read : STD_LOGIC;
     signal top_demosaic_i_U0_width_read : STD_LOGIC;
     signal top_demosaic_i_U0_height_read : STD_LOGIC;
-    signal top_demosaic_i_U0_width_c83_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_demosaic_i_U0_width_c83_write : STD_LOGIC;
-    signal top_demosaic_i_U0_height_c97_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_demosaic_i_U0_height_c97_write : STD_LOGIC;
+    signal top_demosaic_i_U0_width_c85_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_demosaic_i_U0_width_c85_write : STD_LOGIC;
+    signal top_demosaic_i_U0_height_c99_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_demosaic_i_U0_height_c99_write : STD_LOGIC;
     signal top_strm_copy2_36_1_4096_4096_U0_ap_start : STD_LOGIC;
     signal top_strm_copy2_36_1_4096_4096_U0_ap_done : STD_LOGIC;
     signal top_strm_copy2_36_1_4096_4096_U0_ap_continue : STD_LOGIC;
     signal top_strm_copy2_36_1_4096_4096_U0_ap_idle : STD_LOGIC;
     signal top_strm_copy2_36_1_4096_4096_U0_ap_ready : STD_LOGIC;
-    signal top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_i10_read : STD_LOGIC;
-    signal top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i11_din : STD_LOGIC_VECTOR (71 downto 0);
-    signal top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i11_write : STD_LOGIC;
-    signal top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i12_din : STD_LOGIC_VECTOR (71 downto 0);
-    signal top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i12_write : STD_LOGIC;
+    signal top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_i11_read : STD_LOGIC;
+    signal top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i12_din : STD_LOGIC_VECTOR (71 downto 0);
+    signal top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i12_write : STD_LOGIC;
+    signal top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i13_din : STD_LOGIC_VECTOR (71 downto 0);
+    signal top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i13_write : STD_LOGIC;
     signal top_strm_copy2_36_1_4096_4096_U0_width_read : STD_LOGIC;
     signal top_strm_copy2_36_1_4096_4096_U0_height_read : STD_LOGIC;
     signal top_stat_awb_i_U0_ap_start : STD_LOGIC;
@@ -472,7 +499,7 @@ attribute shreg_extract : string;
     signal top_wb_i_U0_ap_continue : STD_LOGIC;
     signal top_wb_i_U0_ap_idle : STD_LOGIC;
     signal top_wb_i_U0_ap_ready : STD_LOGIC;
-    signal top_wb_i_U0_enable : STD_LOGIC_VECTOR (5 downto 0);
+    signal top_wb_i_U0_enable : STD_LOGIC_VECTOR (6 downto 0);
     signal top_wb_i_U0_strm_demosaic_out_copy_read : STD_LOGIC;
     signal top_wb_i_U0_strm_wb_out_din : STD_LOGIC_VECTOR (71 downto 0);
     signal top_wb_i_U0_strm_wb_out_write : STD_LOGIC;
@@ -483,7 +510,7 @@ attribute shreg_extract : string;
     signal top_ccm_i_U0_ap_continue : STD_LOGIC;
     signal top_ccm_i_U0_ap_idle : STD_LOGIC;
     signal top_ccm_i_U0_ap_ready : STD_LOGIC;
-    signal top_ccm_i_U0_enable : STD_LOGIC_VECTOR (6 downto 0);
+    signal top_ccm_i_U0_enable : STD_LOGIC_VECTOR (7 downto 0);
     signal top_ccm_i_U0_strm_wb_out_read : STD_LOGIC;
     signal top_ccm_i_U0_strm_ccm_out_din : STD_LOGIC_VECTOR (71 downto 0);
     signal top_ccm_i_U0_strm_ccm_out_write : STD_LOGIC;
@@ -499,32 +526,32 @@ attribute shreg_extract : string;
     signal top_gamma_i_U0_ap_ready : STD_LOGIC;
     signal top_gamma_i_U0_start_out : STD_LOGIC;
     signal top_gamma_i_U0_start_write : STD_LOGIC;
-    signal top_gamma_i_U0_enable : STD_LOGIC_VECTOR (9 downto 0);
+    signal top_gamma_i_U0_enable : STD_LOGIC_VECTOR (10 downto 0);
     signal top_gamma_i_U0_strm_ccm_out_read : STD_LOGIC;
     signal top_gamma_i_U0_strm_gamma_out_din : STD_LOGIC_VECTOR (71 downto 0);
     signal top_gamma_i_U0_strm_gamma_out_write : STD_LOGIC;
     signal top_gamma_i_U0_gamma_lut_table_address0 : STD_LOGIC_VECTOR (9 downto 0);
     signal top_gamma_i_U0_gamma_lut_table_ce0 : STD_LOGIC;
-    signal top_gamma_i_U0_width_c82_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_gamma_i_U0_width_c82_write : STD_LOGIC;
-    signal top_gamma_i_U0_height_c96_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_gamma_i_U0_height_c96_write : STD_LOGIC;
-    signal top_gamma_i_U0_enable_c104_din : STD_LOGIC_VECTOR (9 downto 0);
-    signal top_gamma_i_U0_enable_c104_write : STD_LOGIC;
+    signal top_gamma_i_U0_width_c84_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_gamma_i_U0_width_c84_write : STD_LOGIC;
+    signal top_gamma_i_U0_height_c98_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_gamma_i_U0_height_c98_write : STD_LOGIC;
+    signal top_gamma_i_U0_enable_c106_din : STD_LOGIC_VECTOR (10 downto 0);
+    signal top_gamma_i_U0_enable_c106_write : STD_LOGIC;
     signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_start : STD_LOGIC;
     signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_done : STD_LOGIC;
     signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_continue : STD_LOGIC;
     signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle : STD_LOGIC;
     signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_ready : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i15_read : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i16_din : STD_LOGIC_VECTOR (47 downto 0);
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i16_write : STD_LOGIC;
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i16_read : STD_LOGIC;
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_din : STD_LOGIC_VECTOR (47 downto 0);
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_write : STD_LOGIC;
     signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_read : STD_LOGIC;
     signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_read : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c81_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c81_write : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c95_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c95_write : STD_LOGIC;
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c83_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c83_write : STD_LOGIC;
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c97_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c97_write : STD_LOGIC;
     signal top_csc_i_U0_ap_start : STD_LOGIC;
     signal top_csc_i_U0_ap_done : STD_LOGIC;
     signal top_csc_i_U0_ap_continue : STD_LOGIC;
@@ -538,36 +565,36 @@ attribute shreg_extract : string;
     signal top_csc_i_U0_strm_csc_out_write : STD_LOGIC;
     signal top_csc_i_U0_width_read : STD_LOGIC;
     signal top_csc_i_U0_height_read : STD_LOGIC;
-    signal top_csc_i_U0_width_c80_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_csc_i_U0_width_c80_write : STD_LOGIC;
-    signal top_csc_i_U0_height_c94_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_csc_i_U0_height_c94_write : STD_LOGIC;
-    signal top_csc_i_U0_enable_c102_din : STD_LOGIC_VECTOR (9 downto 0);
-    signal top_csc_i_U0_enable_c102_write : STD_LOGIC;
-    signal top_csc_i_U0_enable_c103_din : STD_LOGIC_VECTOR (9 downto 0);
-    signal top_csc_i_U0_enable_c103_write : STD_LOGIC;
+    signal top_csc_i_U0_width_c82_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_csc_i_U0_width_c82_write : STD_LOGIC;
+    signal top_csc_i_U0_height_c96_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_csc_i_U0_height_c96_write : STD_LOGIC;
+    signal top_csc_i_U0_enable_c104_din : STD_LOGIC_VECTOR (10 downto 0);
+    signal top_csc_i_U0_enable_c104_write : STD_LOGIC;
+    signal top_csc_i_U0_enable_c105_din : STD_LOGIC_VECTOR (10 downto 0);
+    signal top_csc_i_U0_enable_c105_write : STD_LOGIC;
     signal top_strm_chn_split3_8_1_4096_4096_U0_ap_start : STD_LOGIC;
     signal top_strm_chn_split3_8_1_4096_4096_U0_ap_done : STD_LOGIC;
     signal top_strm_chn_split3_8_1_4096_4096_U0_ap_continue : STD_LOGIC;
     signal top_strm_chn_split3_8_1_4096_4096_U0_ap_idle : STD_LOGIC;
     signal top_strm_chn_split3_8_1_4096_4096_U0_ap_ready : STD_LOGIC;
-    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_i17_read : STD_LOGIC;
-    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i18_din : STD_LOGIC_VECTOR (15 downto 0);
-    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i18_write : STD_LOGIC;
-    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i19_din : STD_LOGIC_VECTOR (15 downto 0);
-    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i19_write : STD_LOGIC;
-    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i20_din : STD_LOGIC_VECTOR (15 downto 0);
-    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i20_write : STD_LOGIC;
+    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_i18_read : STD_LOGIC;
+    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i19_din : STD_LOGIC_VECTOR (15 downto 0);
+    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i19_write : STD_LOGIC;
+    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i20_din : STD_LOGIC_VECTOR (15 downto 0);
+    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i20_write : STD_LOGIC;
+    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i21_din : STD_LOGIC_VECTOR (15 downto 0);
+    signal top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i21_write : STD_LOGIC;
     signal top_strm_chn_split3_8_1_4096_4096_U0_width_read : STD_LOGIC;
     signal top_strm_chn_split3_8_1_4096_4096_U0_height_read : STD_LOGIC;
-    signal top_strm_chn_split3_8_1_4096_4096_U0_width_c78_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_chn_split3_8_1_4096_4096_U0_width_c78_write : STD_LOGIC;
-    signal top_strm_chn_split3_8_1_4096_4096_U0_width_c79_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_chn_split3_8_1_4096_4096_U0_width_c79_write : STD_LOGIC;
-    signal top_strm_chn_split3_8_1_4096_4096_U0_height_c92_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_chn_split3_8_1_4096_4096_U0_height_c92_write : STD_LOGIC;
-    signal top_strm_chn_split3_8_1_4096_4096_U0_height_c93_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_chn_split3_8_1_4096_4096_U0_height_c93_write : STD_LOGIC;
+    signal top_strm_chn_split3_8_1_4096_4096_U0_width_c80_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_strm_chn_split3_8_1_4096_4096_U0_width_c80_write : STD_LOGIC;
+    signal top_strm_chn_split3_8_1_4096_4096_U0_width_c81_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_strm_chn_split3_8_1_4096_4096_U0_width_c81_write : STD_LOGIC;
+    signal top_strm_chn_split3_8_1_4096_4096_U0_height_c94_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_strm_chn_split3_8_1_4096_4096_U0_height_c94_write : STD_LOGIC;
+    signal top_strm_chn_split3_8_1_4096_4096_U0_height_c95_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_strm_chn_split3_8_1_4096_4096_U0_height_c95_write : STD_LOGIC;
     signal top_ynr_i_U0_ap_start : STD_LOGIC;
     signal top_ynr_i_U0_ap_done : STD_LOGIC;
     signal top_ynr_i_U0_ap_continue : STD_LOGIC;
@@ -575,7 +602,7 @@ attribute shreg_extract : string;
     signal top_ynr_i_U0_ap_ready : STD_LOGIC;
     signal top_ynr_i_U0_start_out : STD_LOGIC;
     signal top_ynr_i_U0_start_write : STD_LOGIC;
-    signal top_ynr_i_U0_enable : STD_LOGIC_VECTOR (10 downto 0);
+    signal top_ynr_i_U0_enable : STD_LOGIC_VECTOR (11 downto 0);
     signal top_ynr_i_U0_strm_csc_out_y_read : STD_LOGIC;
     signal top_ynr_i_U0_strm_ynr_out_y_din : STD_LOGIC_VECTOR (15 downto 0);
     signal top_ynr_i_U0_strm_ynr_out_y_write : STD_LOGIC;
@@ -585,11 +612,11 @@ attribute shreg_extract : string;
     signal top_ynr_i_U0_ynr_color_curve_x_ce0 : STD_LOGIC;
     signal top_ynr_i_U0_ynr_color_curve_y_address0 : STD_LOGIC_VECTOR (3 downto 0);
     signal top_ynr_i_U0_ynr_color_curve_y_ce0 : STD_LOGIC;
-    signal top_ynr_i_U0_width_c77_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_ynr_i_U0_width_c77_write : STD_LOGIC;
-    signal top_ynr_i_U0_height_c91_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_ynr_i_U0_height_c91_write : STD_LOGIC;
-    signal top_ynr_i_U0_enable_c_din : STD_LOGIC_VECTOR (10 downto 0);
+    signal top_ynr_i_U0_width_c79_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_ynr_i_U0_width_c79_write : STD_LOGIC;
+    signal top_ynr_i_U0_height_c93_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_ynr_i_U0_height_c93_write : STD_LOGIC;
+    signal top_ynr_i_U0_enable_c_din : STD_LOGIC_VECTOR (11 downto 0);
     signal top_ynr_i_U0_enable_c_write : STD_LOGIC;
     signal top_cnr_i_U0_ap_start : STD_LOGIC;
     signal top_cnr_i_U0_ap_done : STD_LOGIC;
@@ -620,17 +647,17 @@ attribute shreg_extract : string;
     signal top_strm_chn_merge3_8_1_4096_4096_U0_ap_continue : STD_LOGIC;
     signal top_strm_chn_merge3_8_1_4096_4096_U0_ap_idle : STD_LOGIC;
     signal top_strm_chn_merge3_8_1_4096_4096_U0_ap_ready : STD_LOGIC;
-    signal top_strm_chn_merge3_8_1_4096_4096_U0_strm_ynr_out_y_i21_read : STD_LOGIC;
-    signal top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_u_i22_read : STD_LOGIC;
-    signal top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_v_i23_read : STD_LOGIC;
-    signal top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i24_din : STD_LOGIC_VECTOR (47 downto 0);
-    signal top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i24_write : STD_LOGIC;
+    signal top_strm_chn_merge3_8_1_4096_4096_U0_strm_ynr_out_y_i22_read : STD_LOGIC;
+    signal top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_u_i23_read : STD_LOGIC;
+    signal top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_v_i24_read : STD_LOGIC;
+    signal top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i25_din : STD_LOGIC_VECTOR (47 downto 0);
+    signal top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i25_write : STD_LOGIC;
     signal top_strm_chn_merge3_8_1_4096_4096_U0_width_read : STD_LOGIC;
     signal top_strm_chn_merge3_8_1_4096_4096_U0_height_read : STD_LOGIC;
-    signal top_strm_chn_merge3_8_1_4096_4096_U0_width_c76_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_chn_merge3_8_1_4096_4096_U0_width_c76_write : STD_LOGIC;
-    signal top_strm_chn_merge3_8_1_4096_4096_U0_height_c90_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_chn_merge3_8_1_4096_4096_U0_height_c90_write : STD_LOGIC;
+    signal top_strm_chn_merge3_8_1_4096_4096_U0_width_c78_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_strm_chn_merge3_8_1_4096_4096_U0_width_c78_write : STD_LOGIC;
+    signal top_strm_chn_merge3_8_1_4096_4096_U0_height_c92_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_strm_chn_merge3_8_1_4096_4096_U0_height_c92_write : STD_LOGIC;
     signal top_ee_i_U0_ap_start : STD_LOGIC;
     signal top_ee_i_U0_ap_done : STD_LOGIC;
     signal top_ee_i_U0_ap_continue : STD_LOGIC;
@@ -645,30 +672,30 @@ attribute shreg_extract : string;
     signal top_ee_i_U0_width_read : STD_LOGIC;
     signal top_ee_i_U0_height_read : STD_LOGIC;
     signal top_ee_i_U0_ee_strength_read : STD_LOGIC;
-    signal top_ee_i_U0_width_c75_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_ee_i_U0_width_c75_write : STD_LOGIC;
-    signal top_ee_i_U0_height_c89_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_ee_i_U0_height_c89_write : STD_LOGIC;
+    signal top_ee_i_U0_width_c77_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_ee_i_U0_width_c77_write : STD_LOGIC;
+    signal top_ee_i_U0_height_c91_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_ee_i_U0_height_c91_write : STD_LOGIC;
     signal top_strm_copy2_24_1_4096_4096_U0_ap_start : STD_LOGIC;
     signal top_strm_copy2_24_1_4096_4096_U0_ap_done : STD_LOGIC;
     signal top_strm_copy2_24_1_4096_4096_U0_ap_continue : STD_LOGIC;
     signal top_strm_copy2_24_1_4096_4096_U0_ap_idle : STD_LOGIC;
     signal top_strm_copy2_24_1_4096_4096_U0_ap_ready : STD_LOGIC;
-    signal top_strm_copy2_24_1_4096_4096_U0_strm_isp_out29_read : STD_LOGIC;
-    signal top_strm_copy2_24_1_4096_4096_U0_strm_vip_in30_din : STD_LOGIC_VECTOR (47 downto 0);
-    signal top_strm_copy2_24_1_4096_4096_U0_strm_vip_in30_write : STD_LOGIC;
-    signal top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_131_din : STD_LOGIC_VECTOR (47 downto 0);
-    signal top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_131_write : STD_LOGIC;
+    signal top_strm_copy2_24_1_4096_4096_U0_strm_isp_out30_read : STD_LOGIC;
+    signal top_strm_copy2_24_1_4096_4096_U0_strm_vip_in31_din : STD_LOGIC_VECTOR (47 downto 0);
+    signal top_strm_copy2_24_1_4096_4096_U0_strm_vip_in31_write : STD_LOGIC;
+    signal top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_132_din : STD_LOGIC_VECTOR (47 downto 0);
+    signal top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_132_write : STD_LOGIC;
     signal top_strm_copy2_24_1_4096_4096_U0_width_read : STD_LOGIC;
     signal top_strm_copy2_24_1_4096_4096_U0_height_read : STD_LOGIC;
     signal top_strm_copy2_24_1_4096_4096_U0_width_c_din : STD_LOGIC_VECTOR (13 downto 0);
     signal top_strm_copy2_24_1_4096_4096_U0_width_c_write : STD_LOGIC;
-    signal top_strm_copy2_24_1_4096_4096_U0_width_c74_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_copy2_24_1_4096_4096_U0_width_c74_write : STD_LOGIC;
+    signal top_strm_copy2_24_1_4096_4096_U0_width_c76_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_strm_copy2_24_1_4096_4096_U0_width_c76_write : STD_LOGIC;
     signal top_strm_copy2_24_1_4096_4096_U0_height_c_din : STD_LOGIC_VECTOR (13 downto 0);
     signal top_strm_copy2_24_1_4096_4096_U0_height_c_write : STD_LOGIC;
-    signal top_strm_copy2_24_1_4096_4096_U0_height_c88_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_copy2_24_1_4096_4096_U0_height_c88_write : STD_LOGIC;
+    signal top_strm_copy2_24_1_4096_4096_U0_height_c90_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_strm_copy2_24_1_4096_4096_U0_height_c90_write : STD_LOGIC;
     signal top_yuv2rgb_i_U0_ap_start : STD_LOGIC;
     signal top_yuv2rgb_i_U0_ap_done : STD_LOGIC;
     signal top_yuv2rgb_i_U0_ap_continue : STD_LOGIC;
@@ -690,8 +717,8 @@ attribute shreg_extract : string;
     signal top_crop_i_U0_strm_crop_out_write : STD_LOGIC;
     signal top_crop_i_U0_crop_rect_address0 : STD_LOGIC_VECTOR (1 downto 0);
     signal top_crop_i_U0_crop_rect_ce0 : STD_LOGIC;
-    signal top_crop_i_U0_vip_enable_c109_din : STD_LOGIC_VECTOR (3 downto 0);
-    signal top_crop_i_U0_vip_enable_c109_write : STD_LOGIC;
+    signal top_crop_i_U0_vip_enable_c111_din : STD_LOGIC_VECTOR (3 downto 0);
+    signal top_crop_i_U0_vip_enable_c111_write : STD_LOGIC;
     signal top_dscale_i_U0_ap_start : STD_LOGIC;
     signal top_dscale_i_U0_ap_done : STD_LOGIC;
     signal top_dscale_i_U0_ap_continue : STD_LOGIC;
@@ -746,8 +773,8 @@ attribute shreg_extract : string;
     signal top_crop_i_3_U0_strm_crop_out_1_write : STD_LOGIC;
     signal top_crop_i_3_U0_crop_rect_1_address0 : STD_LOGIC_VECTOR (1 downto 0);
     signal top_crop_i_3_U0_crop_rect_1_ce0 : STD_LOGIC;
-    signal top_crop_i_3_U0_vip_enable_1_c113_din : STD_LOGIC_VECTOR (3 downto 0);
-    signal top_crop_i_3_U0_vip_enable_1_c113_write : STD_LOGIC;
+    signal top_crop_i_3_U0_vip_enable_1_c115_din : STD_LOGIC_VECTOR (3 downto 0);
+    signal top_crop_i_3_U0_vip_enable_1_c115_write : STD_LOGIC;
     signal top_dscale_i_4_U0_ap_start : STD_LOGIC;
     signal top_dscale_i_4_U0_ap_done : STD_LOGIC;
     signal top_dscale_i_4_U0_ap_continue : STD_LOGIC;
@@ -786,7 +813,7 @@ attribute shreg_extract : string;
     signal top_strm_to_axis_video_8_1_4096_4096_U0_ap_continue : STD_LOGIC;
     signal top_strm_to_axis_video_8_1_4096_4096_U0_ap_idle : STD_LOGIC;
     signal top_strm_to_axis_video_8_1_4096_4096_U0_ap_ready : STD_LOGIC;
-    signal top_strm_to_axis_video_8_1_4096_4096_U0_strm_vip_out32_read : STD_LOGIC;
+    signal top_strm_to_axis_video_8_1_4096_4096_U0_strm_vip_out33_read : STD_LOGIC;
     signal top_strm_to_axis_video_8_1_4096_4096_U0_m_axis_video_TDATA : STD_LOGIC_VECTOR (47 downto 0);
     signal top_strm_to_axis_video_8_1_4096_4096_U0_m_axis_video_TVALID : STD_LOGIC;
     signal top_strm_to_axis_video_8_1_4096_4096_U0_m_axis_video_TKEEP : STD_LOGIC_VECTOR (5 downto 0);
@@ -802,7 +829,7 @@ attribute shreg_extract : string;
     signal top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_continue : STD_LOGIC;
     signal top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_idle : STD_LOGIC;
     signal top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_ready : STD_LOGIC;
-    signal top_strm_to_axis_video_8_1_4096_4096_6_U0_strm_vip_out_133_read : STD_LOGIC;
+    signal top_strm_to_axis_video_8_1_4096_4096_6_U0_strm_vip_out_134_read : STD_LOGIC;
     signal top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TDATA : STD_LOGIC_VECTOR (47 downto 0);
     signal top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TVALID : STD_LOGIC;
     signal top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TKEEP : STD_LOGIC_VECTOR (5 downto 0);
@@ -813,16 +840,16 @@ attribute shreg_extract : string;
     signal top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TDEST : STD_LOGIC_VECTOR (0 downto 0);
     signal top_strm_to_axis_video_8_1_4096_4096_6_U0_width_read : STD_LOGIC;
     signal top_strm_to_axis_video_8_1_4096_4096_6_U0_height_read : STD_LOGIC;
-    signal bayer_c73_full_n : STD_LOGIC;
-    signal bayer_c73_dout : STD_LOGIC_VECTOR (1 downto 0);
-    signal bayer_c73_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
-    signal bayer_c73_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
-    signal bayer_c73_empty_n : STD_LOGIC;
-    signal enable_c107_full_n : STD_LOGIC;
-    signal enable_c107_dout : STD_LOGIC_VECTOR (0 downto 0);
-    signal enable_c107_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
-    signal enable_c107_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
-    signal enable_c107_empty_n : STD_LOGIC;
+    signal bayer_c75_full_n : STD_LOGIC;
+    signal bayer_c75_dout : STD_LOGIC_VECTOR (1 downto 0);
+    signal bayer_c75_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
+    signal bayer_c75_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
+    signal bayer_c75_empty_n : STD_LOGIC;
+    signal enable_c109_full_n : STD_LOGIC;
+    signal enable_c109_dout : STD_LOGIC_VECTOR (0 downto 0);
+    signal enable_c109_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
+    signal enable_c109_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
+    signal enable_c109_empty_n : STD_LOGIC;
     signal dpc_threshold_c_full_n : STD_LOGIC;
     signal dpc_threshold_c_dout : STD_LOGIC_VECTOR (11 downto 0);
     signal dpc_threshold_c_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
@@ -835,24 +862,24 @@ attribute shreg_extract : string;
     signal dgain_gain_c_empty_n : STD_LOGIC;
     signal ynr_cnr_level_c_full_n : STD_LOGIC;
     signal ynr_cnr_level_c_dout : STD_LOGIC_VECTOR (3 downto 0);
-    signal ynr_cnr_level_c_num_data_valid : STD_LOGIC_VECTOR (4 downto 0);
-    signal ynr_cnr_level_c_fifo_cap : STD_LOGIC_VECTOR (4 downto 0);
+    signal ynr_cnr_level_c_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
+    signal ynr_cnr_level_c_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
     signal ynr_cnr_level_c_empty_n : STD_LOGIC;
-    signal ynr_cnr_level_c108_full_n : STD_LOGIC;
-    signal ynr_cnr_level_c108_dout : STD_LOGIC_VECTOR (3 downto 0);
-    signal ynr_cnr_level_c108_num_data_valid : STD_LOGIC_VECTOR (4 downto 0);
-    signal ynr_cnr_level_c108_fifo_cap : STD_LOGIC_VECTOR (4 downto 0);
-    signal ynr_cnr_level_c108_empty_n : STD_LOGIC;
+    signal ynr_cnr_level_c110_full_n : STD_LOGIC;
+    signal ynr_cnr_level_c110_dout : STD_LOGIC_VECTOR (3 downto 0);
+    signal ynr_cnr_level_c110_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
+    signal ynr_cnr_level_c110_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
+    signal ynr_cnr_level_c110_empty_n : STD_LOGIC;
     signal ee_strength_c_full_n : STD_LOGIC;
     signal ee_strength_c_dout : STD_LOGIC_VECTOR (7 downto 0);
     signal ee_strength_c_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
     signal ee_strength_c_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
     signal ee_strength_c_empty_n : STD_LOGIC;
-    signal vip_enable_c110_full_n : STD_LOGIC;
-    signal vip_enable_c110_dout : STD_LOGIC_VECTOR (0 downto 0);
-    signal vip_enable_c110_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
-    signal vip_enable_c110_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
-    signal vip_enable_c110_empty_n : STD_LOGIC;
+    signal vip_enable_c112_full_n : STD_LOGIC;
+    signal vip_enable_c112_dout : STD_LOGIC_VECTOR (0 downto 0);
+    signal vip_enable_c112_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
+    signal vip_enable_c112_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
+    signal vip_enable_c112_empty_n : STD_LOGIC;
     signal crop_width_c_full_n : STD_LOGIC;
     signal crop_width_c_dout : STD_LOGIC_VECTOR (13 downto 0);
     signal crop_width_c_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
@@ -873,26 +900,26 @@ attribute shreg_extract : string;
     signal dscale_v_c_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
     signal dscale_v_c_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
     signal dscale_v_c_empty_n : STD_LOGIC;
-    signal dscale_width_c111_full_n : STD_LOGIC;
-    signal dscale_width_c111_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal dscale_width_c111_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
-    signal dscale_width_c111_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
-    signal dscale_width_c111_empty_n : STD_LOGIC;
-    signal dscale_height_c112_full_n : STD_LOGIC;
-    signal dscale_height_c112_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal dscale_height_c112_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
-    signal dscale_height_c112_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
-    signal dscale_height_c112_empty_n : STD_LOGIC;
+    signal dscale_width_c113_full_n : STD_LOGIC;
+    signal dscale_width_c113_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal dscale_width_c113_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
+    signal dscale_width_c113_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
+    signal dscale_width_c113_empty_n : STD_LOGIC;
+    signal dscale_height_c114_full_n : STD_LOGIC;
+    signal dscale_height_c114_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal dscale_height_c114_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
+    signal dscale_height_c114_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
+    signal dscale_height_c114_empty_n : STD_LOGIC;
     signal yuv444to422_mode_c_full_n : STD_LOGIC;
     signal yuv444to422_mode_c_dout : STD_LOGIC_VECTOR (1 downto 0);
     signal yuv444to422_mode_c_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
     signal yuv444to422_mode_c_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
     signal yuv444to422_mode_c_empty_n : STD_LOGIC;
-    signal vip_enable_1_c114_full_n : STD_LOGIC;
-    signal vip_enable_1_c114_dout : STD_LOGIC_VECTOR (0 downto 0);
-    signal vip_enable_1_c114_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
-    signal vip_enable_1_c114_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
-    signal vip_enable_1_c114_empty_n : STD_LOGIC;
+    signal vip_enable_1_c116_full_n : STD_LOGIC;
+    signal vip_enable_1_c116_dout : STD_LOGIC_VECTOR (0 downto 0);
+    signal vip_enable_1_c116_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
+    signal vip_enable_1_c116_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
+    signal vip_enable_1_c116_empty_n : STD_LOGIC;
     signal crop_width_1_c_full_n : STD_LOGIC;
     signal crop_width_1_c_dout : STD_LOGIC_VECTOR (13 downto 0);
     signal crop_width_1_c_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
@@ -913,16 +940,16 @@ attribute shreg_extract : string;
     signal dscale_v_1_c_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
     signal dscale_v_1_c_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
     signal dscale_v_1_c_empty_n : STD_LOGIC;
-    signal dscale_width_1_c115_full_n : STD_LOGIC;
-    signal dscale_width_1_c115_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal dscale_width_1_c115_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
-    signal dscale_width_1_c115_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
-    signal dscale_width_1_c115_empty_n : STD_LOGIC;
-    signal dscale_height_1_c116_full_n : STD_LOGIC;
-    signal dscale_height_1_c116_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal dscale_height_1_c116_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
-    signal dscale_height_1_c116_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
-    signal dscale_height_1_c116_empty_n : STD_LOGIC;
+    signal dscale_width_1_c117_full_n : STD_LOGIC;
+    signal dscale_width_1_c117_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal dscale_width_1_c117_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
+    signal dscale_width_1_c117_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
+    signal dscale_width_1_c117_empty_n : STD_LOGIC;
+    signal dscale_height_1_c118_full_n : STD_LOGIC;
+    signal dscale_height_1_c118_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal dscale_height_1_c118_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
+    signal dscale_height_1_c118_fifo_cap : STD_LOGIC_VECTOR (5 downto 0);
+    signal dscale_height_1_c118_empty_n : STD_LOGIC;
     signal yuv444to422_mode_1_c_full_n : STD_LOGIC;
     signal yuv444to422_mode_1_c_dout : STD_LOGIC_VECTOR (1 downto 0);
     signal yuv444to422_mode_1_c_num_data_valid : STD_LOGIC_VECTOR (5 downto 0);
@@ -933,16 +960,16 @@ attribute shreg_extract : string;
     signal strm_top_in_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_top_in_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_top_in_empty_n : STD_LOGIC;
-    signal width_c87_full_n : STD_LOGIC;
-    signal width_c87_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal width_c87_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c87_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c87_empty_n : STD_LOGIC;
-    signal height_c101_full_n : STD_LOGIC;
-    signal height_c101_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal height_c101_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c101_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c101_empty_n : STD_LOGIC;
+    signal width_c89_full_n : STD_LOGIC;
+    signal width_c89_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal width_c89_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c89_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c89_empty_n : STD_LOGIC;
+    signal height_c103_full_n : STD_LOGIC;
+    signal height_c103_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal height_c103_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c103_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c103_empty_n : STD_LOGIC;
     signal strm_dpc_out_full_n : STD_LOGIC;
     signal strm_dpc_out_dout : STD_LOGIC_VECTOR (23 downto 0);
     signal strm_dpc_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
@@ -958,11 +985,61 @@ attribute shreg_extract : string;
     signal strm_bnr_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_bnr_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_bnr_out_empty_n : STD_LOGIC;
+    signal width_c88_full_n : STD_LOGIC;
+    signal width_c88_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal width_c88_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c88_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c88_empty_n : STD_LOGIC;
+    signal height_c102_full_n : STD_LOGIC;
+    signal height_c102_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal height_c102_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c102_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c102_empty_n : STD_LOGIC;
+    signal enable_c108_full_n : STD_LOGIC;
+    signal enable_c108_dout : STD_LOGIC_VECTOR (3 downto 0);
+    signal enable_c108_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal enable_c108_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal enable_c108_empty_n : STD_LOGIC;
+    signal strm_dgain_out_full_n : STD_LOGIC;
+    signal strm_dgain_out_dout : STD_LOGIC_VECTOR (23 downto 0);
+    signal strm_dgain_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_dgain_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_dgain_out_empty_n : STD_LOGIC;
+    signal strm_lsc_out_full_n : STD_LOGIC;
+    signal strm_lsc_out_dout : STD_LOGIC_VECTOR (23 downto 0);
+    signal strm_lsc_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_lsc_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_lsc_out_empty_n : STD_LOGIC;
     signal bayer_c_full_n : STD_LOGIC;
     signal bayer_c_dout : STD_LOGIC_VECTOR (1 downto 0);
     signal bayer_c_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
     signal bayer_c_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
     signal bayer_c_empty_n : STD_LOGIC;
+    signal width_c87_full_n : STD_LOGIC;
+    signal width_c87_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal width_c87_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c87_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c87_empty_n : STD_LOGIC;
+    signal height_c101_full_n : STD_LOGIC;
+    signal height_c101_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal height_c101_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c101_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c101_empty_n : STD_LOGIC;
+    signal enable_c107_full_n : STD_LOGIC;
+    signal enable_c107_dout : STD_LOGIC_VECTOR (5 downto 0);
+    signal enable_c107_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
+    signal enable_c107_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
+    signal enable_c107_empty_n : STD_LOGIC;
+    signal strm_lsc_out_copy_full_n : STD_LOGIC;
+    signal strm_lsc_out_copy_dout : STD_LOGIC_VECTOR (23 downto 0);
+    signal strm_lsc_out_copy_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_lsc_out_copy_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_lsc_out_copy_empty_n : STD_LOGIC;
+    signal strm_stat_ae_in_full_n : STD_LOGIC;
+    signal strm_stat_ae_in_dout : STD_LOGIC_VECTOR (23 downto 0);
+    signal strm_stat_ae_in_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_stat_ae_in_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_stat_ae_in_empty_n : STD_LOGIC;
     signal width_c86_full_n : STD_LOGIC;
     signal width_c86_dout : STD_LOGIC_VECTOR (13 downto 0);
     signal width_c86_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
@@ -973,16 +1050,11 @@ attribute shreg_extract : string;
     signal height_c100_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal height_c100_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal height_c100_empty_n : STD_LOGIC;
-    signal enable_c106_full_n : STD_LOGIC;
-    signal enable_c106_dout : STD_LOGIC_VECTOR (4 downto 0);
-    signal enable_c106_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal enable_c106_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal enable_c106_empty_n : STD_LOGIC;
-    signal strm_dgain_out_full_n : STD_LOGIC;
-    signal strm_dgain_out_dout : STD_LOGIC_VECTOR (23 downto 0);
-    signal strm_dgain_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_dgain_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_dgain_out_empty_n : STD_LOGIC;
+    signal strm_demosaic_out_full_n : STD_LOGIC;
+    signal strm_demosaic_out_dout : STD_LOGIC_VECTOR (71 downto 0);
+    signal strm_demosaic_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_demosaic_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_demosaic_out_empty_n : STD_LOGIC;
     signal width_c85_full_n : STD_LOGIC;
     signal width_c85_dout : STD_LOGIC_VECTOR (13 downto 0);
     signal width_c85_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
@@ -993,46 +1065,6 @@ attribute shreg_extract : string;
     signal height_c99_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal height_c99_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal height_c99_empty_n : STD_LOGIC;
-    signal enable_c105_full_n : STD_LOGIC;
-    signal enable_c105_dout : STD_LOGIC_VECTOR (4 downto 0);
-    signal enable_c105_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
-    signal enable_c105_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
-    signal enable_c105_empty_n : STD_LOGIC;
-    signal strm_dgain_out_copy_full_n : STD_LOGIC;
-    signal strm_dgain_out_copy_dout : STD_LOGIC_VECTOR (23 downto 0);
-    signal strm_dgain_out_copy_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_dgain_out_copy_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_dgain_out_copy_empty_n : STD_LOGIC;
-    signal strm_stat_ae_in_full_n : STD_LOGIC;
-    signal strm_stat_ae_in_dout : STD_LOGIC_VECTOR (23 downto 0);
-    signal strm_stat_ae_in_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_stat_ae_in_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_stat_ae_in_empty_n : STD_LOGIC;
-    signal width_c84_full_n : STD_LOGIC;
-    signal width_c84_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal width_c84_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c84_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c84_empty_n : STD_LOGIC;
-    signal height_c98_full_n : STD_LOGIC;
-    signal height_c98_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal height_c98_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c98_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c98_empty_n : STD_LOGIC;
-    signal strm_demosaic_out_full_n : STD_LOGIC;
-    signal strm_demosaic_out_dout : STD_LOGIC_VECTOR (71 downto 0);
-    signal strm_demosaic_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_demosaic_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_demosaic_out_empty_n : STD_LOGIC;
-    signal width_c83_full_n : STD_LOGIC;
-    signal width_c83_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal width_c83_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c83_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c83_empty_n : STD_LOGIC;
-    signal height_c97_full_n : STD_LOGIC;
-    signal height_c97_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal height_c97_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c97_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c97_empty_n : STD_LOGIC;
     signal strm_demosaic_out_copy_full_n : STD_LOGIC;
     signal strm_demosaic_out_copy_dout : STD_LOGIC_VECTOR (71 downto 0);
     signal strm_demosaic_out_copy_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
@@ -1058,6 +1090,41 @@ attribute shreg_extract : string;
     signal strm_gamma_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_gamma_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_gamma_out_empty_n : STD_LOGIC;
+    signal width_c84_full_n : STD_LOGIC;
+    signal width_c84_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal width_c84_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c84_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c84_empty_n : STD_LOGIC;
+    signal height_c98_full_n : STD_LOGIC;
+    signal height_c98_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal height_c98_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c98_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c98_empty_n : STD_LOGIC;
+    signal enable_c106_full_n : STD_LOGIC;
+    signal enable_c106_dout : STD_LOGIC_VECTOR (10 downto 0);
+    signal enable_c106_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
+    signal enable_c106_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
+    signal enable_c106_empty_n : STD_LOGIC;
+    signal strm_ltm_out_full_n : STD_LOGIC;
+    signal strm_ltm_out_dout : STD_LOGIC_VECTOR (47 downto 0);
+    signal strm_ltm_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_ltm_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_ltm_out_empty_n : STD_LOGIC;
+    signal width_c83_full_n : STD_LOGIC;
+    signal width_c83_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal width_c83_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c83_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c83_empty_n : STD_LOGIC;
+    signal height_c97_full_n : STD_LOGIC;
+    signal height_c97_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal height_c97_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c97_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c97_empty_n : STD_LOGIC;
+    signal strm_csc_out_full_n : STD_LOGIC;
+    signal strm_csc_out_dout : STD_LOGIC_VECTOR (47 downto 0);
+    signal strm_csc_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_csc_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_csc_out_empty_n : STD_LOGIC;
     signal width_c82_full_n : STD_LOGIC;
     signal width_c82_dout : STD_LOGIC_VECTOR (13 downto 0);
     signal width_c82_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
@@ -1069,50 +1136,15 @@ attribute shreg_extract : string;
     signal height_c96_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal height_c96_empty_n : STD_LOGIC;
     signal enable_c104_full_n : STD_LOGIC;
-    signal enable_c104_dout : STD_LOGIC_VECTOR (9 downto 0);
+    signal enable_c104_dout : STD_LOGIC_VECTOR (10 downto 0);
     signal enable_c104_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
     signal enable_c104_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
     signal enable_c104_empty_n : STD_LOGIC;
-    signal strm_ltm_out_full_n : STD_LOGIC;
-    signal strm_ltm_out_dout : STD_LOGIC_VECTOR (47 downto 0);
-    signal strm_ltm_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_ltm_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_ltm_out_empty_n : STD_LOGIC;
-    signal width_c81_full_n : STD_LOGIC;
-    signal width_c81_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal width_c81_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c81_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c81_empty_n : STD_LOGIC;
-    signal height_c95_full_n : STD_LOGIC;
-    signal height_c95_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal height_c95_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c95_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c95_empty_n : STD_LOGIC;
-    signal strm_csc_out_full_n : STD_LOGIC;
-    signal strm_csc_out_dout : STD_LOGIC_VECTOR (47 downto 0);
-    signal strm_csc_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_csc_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_csc_out_empty_n : STD_LOGIC;
-    signal width_c80_full_n : STD_LOGIC;
-    signal width_c80_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal width_c80_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c80_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c80_empty_n : STD_LOGIC;
-    signal height_c94_full_n : STD_LOGIC;
-    signal height_c94_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal height_c94_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c94_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c94_empty_n : STD_LOGIC;
-    signal enable_c102_full_n : STD_LOGIC;
-    signal enable_c102_dout : STD_LOGIC_VECTOR (9 downto 0);
-    signal enable_c102_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
-    signal enable_c102_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
-    signal enable_c102_empty_n : STD_LOGIC;
-    signal enable_c103_full_n : STD_LOGIC;
-    signal enable_c103_dout : STD_LOGIC_VECTOR (9 downto 0);
-    signal enable_c103_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
-    signal enable_c103_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
-    signal enable_c103_empty_n : STD_LOGIC;
+    signal enable_c105_full_n : STD_LOGIC;
+    signal enable_c105_dout : STD_LOGIC_VECTOR (10 downto 0);
+    signal enable_c105_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
+    signal enable_c105_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
+    signal enable_c105_empty_n : STD_LOGIC;
     signal strm_csc_out_y_full_n : STD_LOGIC;
     signal strm_csc_out_y_dout : STD_LOGIC_VECTOR (15 downto 0);
     signal strm_csc_out_y_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
@@ -1128,43 +1160,43 @@ attribute shreg_extract : string;
     signal strm_csc_out_v_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_csc_out_v_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_csc_out_v_empty_n : STD_LOGIC;
-    signal width_c78_full_n : STD_LOGIC;
-    signal width_c78_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal width_c78_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c78_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c78_empty_n : STD_LOGIC;
-    signal width_c79_full_n : STD_LOGIC;
-    signal width_c79_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal width_c79_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c79_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c79_empty_n : STD_LOGIC;
-    signal height_c92_full_n : STD_LOGIC;
-    signal height_c92_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal height_c92_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c92_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c92_empty_n : STD_LOGIC;
-    signal height_c93_full_n : STD_LOGIC;
-    signal height_c93_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal height_c93_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c93_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c93_empty_n : STD_LOGIC;
+    signal width_c80_full_n : STD_LOGIC;
+    signal width_c80_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal width_c80_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c80_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c80_empty_n : STD_LOGIC;
+    signal width_c81_full_n : STD_LOGIC;
+    signal width_c81_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal width_c81_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c81_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c81_empty_n : STD_LOGIC;
+    signal height_c94_full_n : STD_LOGIC;
+    signal height_c94_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal height_c94_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c94_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c94_empty_n : STD_LOGIC;
+    signal height_c95_full_n : STD_LOGIC;
+    signal height_c95_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal height_c95_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c95_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c95_empty_n : STD_LOGIC;
     signal strm_ynr_out_y_full_n : STD_LOGIC;
     signal strm_ynr_out_y_dout : STD_LOGIC_VECTOR (15 downto 0);
     signal strm_ynr_out_y_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_ynr_out_y_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_ynr_out_y_empty_n : STD_LOGIC;
-    signal width_c77_full_n : STD_LOGIC;
-    signal width_c77_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal width_c77_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c77_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c77_empty_n : STD_LOGIC;
-    signal height_c91_full_n : STD_LOGIC;
-    signal height_c91_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal height_c91_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c91_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c91_empty_n : STD_LOGIC;
+    signal width_c79_full_n : STD_LOGIC;
+    signal width_c79_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal width_c79_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c79_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c79_empty_n : STD_LOGIC;
+    signal height_c93_full_n : STD_LOGIC;
+    signal height_c93_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal height_c93_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c93_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c93_empty_n : STD_LOGIC;
     signal enable_c_full_n : STD_LOGIC;
-    signal enable_c_dout : STD_LOGIC_VECTOR (10 downto 0);
+    signal enable_c_dout : STD_LOGIC_VECTOR (11 downto 0);
     signal enable_c_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
     signal enable_c_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
     signal enable_c_empty_n : STD_LOGIC;
@@ -1183,31 +1215,31 @@ attribute shreg_extract : string;
     signal strm_yuv_merge_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_yuv_merge_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_yuv_merge_out_empty_n : STD_LOGIC;
-    signal width_c76_full_n : STD_LOGIC;
-    signal width_c76_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal width_c76_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c76_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c76_empty_n : STD_LOGIC;
-    signal height_c90_full_n : STD_LOGIC;
-    signal height_c90_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal height_c90_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c90_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c90_empty_n : STD_LOGIC;
+    signal width_c78_full_n : STD_LOGIC;
+    signal width_c78_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal width_c78_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c78_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c78_empty_n : STD_LOGIC;
+    signal height_c92_full_n : STD_LOGIC;
+    signal height_c92_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal height_c92_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c92_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c92_empty_n : STD_LOGIC;
     signal strm_isp_out_full_n : STD_LOGIC;
     signal strm_isp_out_dout : STD_LOGIC_VECTOR (47 downto 0);
     signal strm_isp_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_isp_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_isp_out_empty_n : STD_LOGIC;
-    signal width_c75_full_n : STD_LOGIC;
-    signal width_c75_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal width_c75_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c75_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c75_empty_n : STD_LOGIC;
-    signal height_c89_full_n : STD_LOGIC;
-    signal height_c89_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal height_c89_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c89_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c89_empty_n : STD_LOGIC;
+    signal width_c77_full_n : STD_LOGIC;
+    signal width_c77_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal width_c77_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c77_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c77_empty_n : STD_LOGIC;
+    signal height_c91_full_n : STD_LOGIC;
+    signal height_c91_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal height_c91_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c91_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c91_empty_n : STD_LOGIC;
     signal strm_vip_in_full_n : STD_LOGIC;
     signal strm_vip_in_dout : STD_LOGIC_VECTOR (47 downto 0);
     signal strm_vip_in_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
@@ -1223,21 +1255,21 @@ attribute shreg_extract : string;
     signal width_c_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal width_c_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal width_c_empty_n : STD_LOGIC;
-    signal width_c74_full_n : STD_LOGIC;
-    signal width_c74_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal width_c74_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c74_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal width_c74_empty_n : STD_LOGIC;
+    signal width_c76_full_n : STD_LOGIC;
+    signal width_c76_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal width_c76_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c76_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal width_c76_empty_n : STD_LOGIC;
     signal height_c_full_n : STD_LOGIC;
     signal height_c_dout : STD_LOGIC_VECTOR (13 downto 0);
     signal height_c_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal height_c_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal height_c_empty_n : STD_LOGIC;
-    signal height_c88_full_n : STD_LOGIC;
-    signal height_c88_dout : STD_LOGIC_VECTOR (13 downto 0);
-    signal height_c88_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c88_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal height_c88_empty_n : STD_LOGIC;
+    signal height_c90_full_n : STD_LOGIC;
+    signal height_c90_dout : STD_LOGIC_VECTOR (13 downto 0);
+    signal height_c90_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c90_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal height_c90_empty_n : STD_LOGIC;
     signal strm_yuv2rgb_out_full_n : STD_LOGIC;
     signal strm_yuv2rgb_out_dout : STD_LOGIC_VECTOR (47 downto 0);
     signal strm_yuv2rgb_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
@@ -1248,11 +1280,11 @@ attribute shreg_extract : string;
     signal strm_crop_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_crop_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_crop_out_empty_n : STD_LOGIC;
-    signal vip_enable_c109_full_n : STD_LOGIC;
-    signal vip_enable_c109_dout : STD_LOGIC_VECTOR (3 downto 0);
-    signal vip_enable_c109_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal vip_enable_c109_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal vip_enable_c109_empty_n : STD_LOGIC;
+    signal vip_enable_c111_full_n : STD_LOGIC;
+    signal vip_enable_c111_dout : STD_LOGIC_VECTOR (3 downto 0);
+    signal vip_enable_c111_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal vip_enable_c111_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal vip_enable_c111_empty_n : STD_LOGIC;
     signal strm_dscale_out_full_n : STD_LOGIC;
     signal strm_dscale_out_dout : STD_LOGIC_VECTOR (47 downto 0);
     signal strm_dscale_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
@@ -1288,11 +1320,11 @@ attribute shreg_extract : string;
     signal strm_crop_out_1_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_crop_out_1_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_crop_out_1_empty_n : STD_LOGIC;
-    signal vip_enable_1_c113_full_n : STD_LOGIC;
-    signal vip_enable_1_c113_dout : STD_LOGIC_VECTOR (3 downto 0);
-    signal vip_enable_1_c113_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal vip_enable_1_c113_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal vip_enable_1_c113_empty_n : STD_LOGIC;
+    signal vip_enable_1_c115_full_n : STD_LOGIC;
+    signal vip_enable_1_c115_dout : STD_LOGIC_VECTOR (3 downto 0);
+    signal vip_enable_1_c115_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal vip_enable_1_c115_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal vip_enable_1_c115_empty_n : STD_LOGIC;
     signal strm_dscale_out_1_full_n : STD_LOGIC;
     signal strm_dscale_out_1_dout : STD_LOGIC_VECTOR (47 downto 0);
     signal strm_dscale_out_1_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
@@ -1328,6 +1360,8 @@ attribute shreg_extract : string;
     signal ap_sync_top_blc_i_U0_ap_ready : STD_LOGIC;
     signal ap_sync_reg_top_bnr_i_U0_ap_ready : STD_LOGIC := '0';
     signal ap_sync_top_bnr_i_U0_ap_ready : STD_LOGIC;
+    signal ap_sync_reg_top_lsc_i_U0_ap_ready : STD_LOGIC := '0';
+    signal ap_sync_top_lsc_i_U0_ap_ready : STD_LOGIC;
     signal ap_sync_reg_top_stat_ae_i_U0_ap_ready : STD_LOGIC := '0';
     signal ap_sync_top_stat_ae_i_U0_ap_ready : STD_LOGIC;
     signal ap_sync_reg_top_stat_awb_i_U0_ap_ready : STD_LOGIC := '0';
@@ -1388,14 +1422,14 @@ attribute shreg_extract : string;
     signal start_for_top_yuv444to422_i_5_U0_full_n : STD_LOGIC;
     signal start_for_top_yuv444to422_i_5_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
     signal start_for_top_yuv444to422_i_5_U0_empty_n : STD_LOGIC;
-    signal start_for_top_demosaic_i_U0_din : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_top_demosaic_i_U0_full_n : STD_LOGIC;
-    signal start_for_top_demosaic_i_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_top_demosaic_i_U0_empty_n : STD_LOGIC;
     signal start_for_top_strm_copy2_12_1_4096_4096_U0_din : STD_LOGIC_VECTOR (0 downto 0);
     signal start_for_top_strm_copy2_12_1_4096_4096_U0_full_n : STD_LOGIC;
     signal start_for_top_strm_copy2_12_1_4096_4096_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
     signal start_for_top_strm_copy2_12_1_4096_4096_U0_empty_n : STD_LOGIC;
+    signal start_for_top_demosaic_i_U0_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_top_demosaic_i_U0_full_n : STD_LOGIC;
+    signal start_for_top_demosaic_i_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_top_demosaic_i_U0_empty_n : STD_LOGIC;
     signal start_for_top_strm_copy2_36_1_4096_4096_U0_din : STD_LOGIC_VECTOR (0 downto 0);
     signal start_for_top_strm_copy2_36_1_4096_4096_U0_full_n : STD_LOGIC;
     signal start_for_top_strm_copy2_36_1_4096_4096_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
@@ -1443,17 +1477,17 @@ attribute shreg_extract : string;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
         bayer : IN STD_LOGIC_VECTOR (1 downto 0);
-        bayer_c73_din : OUT STD_LOGIC_VECTOR (1 downto 0);
-        bayer_c73_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-        bayer_c73_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-        bayer_c73_full_n : IN STD_LOGIC;
-        bayer_c73_write : OUT STD_LOGIC;
+        bayer_c75_din : OUT STD_LOGIC_VECTOR (1 downto 0);
+        bayer_c75_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        bayer_c75_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        bayer_c75_full_n : IN STD_LOGIC;
+        bayer_c75_write : OUT STD_LOGIC;
         enable : IN STD_LOGIC_VECTOR (0 downto 0);
-        enable_c107_din : OUT STD_LOGIC_VECTOR (0 downto 0);
-        enable_c107_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-        enable_c107_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-        enable_c107_full_n : IN STD_LOGIC;
-        enable_c107_write : OUT STD_LOGIC;
+        enable_c109_din : OUT STD_LOGIC_VECTOR (0 downto 0);
+        enable_c109_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        enable_c109_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        enable_c109_full_n : IN STD_LOGIC;
+        enable_c109_write : OUT STD_LOGIC;
         dpc_threshold : IN STD_LOGIC_VECTOR (11 downto 0);
         dpc_threshold_c_din : OUT STD_LOGIC_VECTOR (11 downto 0);
         dpc_threshold_c_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
@@ -1468,15 +1502,15 @@ attribute shreg_extract : string;
         dgain_gain_c_write : OUT STD_LOGIC;
         ynr_cnr_level : IN STD_LOGIC_VECTOR (3 downto 0);
         ynr_cnr_level_c_din : OUT STD_LOGIC_VECTOR (3 downto 0);
-        ynr_cnr_level_c_num_data_valid : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_cnr_level_c_fifo_cap : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_cnr_level_c_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
+        ynr_cnr_level_c_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
         ynr_cnr_level_c_full_n : IN STD_LOGIC;
         ynr_cnr_level_c_write : OUT STD_LOGIC;
-        ynr_cnr_level_c108_din : OUT STD_LOGIC_VECTOR (3 downto 0);
-        ynr_cnr_level_c108_num_data_valid : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_cnr_level_c108_fifo_cap : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_cnr_level_c108_full_n : IN STD_LOGIC;
-        ynr_cnr_level_c108_write : OUT STD_LOGIC;
+        ynr_cnr_level_c110_din : OUT STD_LOGIC_VECTOR (3 downto 0);
+        ynr_cnr_level_c110_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
+        ynr_cnr_level_c110_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
+        ynr_cnr_level_c110_full_n : IN STD_LOGIC;
+        ynr_cnr_level_c110_write : OUT STD_LOGIC;
         ee_strength : IN STD_LOGIC_VECTOR (7 downto 0);
         ee_strength_c_din : OUT STD_LOGIC_VECTOR (7 downto 0);
         ee_strength_c_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
@@ -1484,11 +1518,11 @@ attribute shreg_extract : string;
         ee_strength_c_full_n : IN STD_LOGIC;
         ee_strength_c_write : OUT STD_LOGIC;
         vip_enable : IN STD_LOGIC_VECTOR (0 downto 0);
-        vip_enable_c110_din : OUT STD_LOGIC_VECTOR (0 downto 0);
-        vip_enable_c110_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
-        vip_enable_c110_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-        vip_enable_c110_full_n : IN STD_LOGIC;
-        vip_enable_c110_write : OUT STD_LOGIC;
+        vip_enable_c112_din : OUT STD_LOGIC_VECTOR (0 downto 0);
+        vip_enable_c112_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
+        vip_enable_c112_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
+        vip_enable_c112_full_n : IN STD_LOGIC;
+        vip_enable_c112_write : OUT STD_LOGIC;
         crop_width : IN STD_LOGIC_VECTOR (13 downto 0);
         crop_width_c_din : OUT STD_LOGIC_VECTOR (13 downto 0);
         crop_width_c_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
@@ -1514,17 +1548,17 @@ attribute shreg_extract : string;
         dscale_v_c_full_n : IN STD_LOGIC;
         dscale_v_c_write : OUT STD_LOGIC;
         dscale_width : IN STD_LOGIC_VECTOR (13 downto 0);
-        dscale_width_c111_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        dscale_width_c111_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
-        dscale_width_c111_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-        dscale_width_c111_full_n : IN STD_LOGIC;
-        dscale_width_c111_write : OUT STD_LOGIC;
+        dscale_width_c113_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        dscale_width_c113_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
+        dscale_width_c113_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
+        dscale_width_c113_full_n : IN STD_LOGIC;
+        dscale_width_c113_write : OUT STD_LOGIC;
         dscale_height : IN STD_LOGIC_VECTOR (13 downto 0);
-        dscale_height_c112_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        dscale_height_c112_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
-        dscale_height_c112_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-        dscale_height_c112_full_n : IN STD_LOGIC;
-        dscale_height_c112_write : OUT STD_LOGIC;
+        dscale_height_c114_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        dscale_height_c114_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
+        dscale_height_c114_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
+        dscale_height_c114_full_n : IN STD_LOGIC;
+        dscale_height_c114_write : OUT STD_LOGIC;
         yuv444to422_mode : IN STD_LOGIC_VECTOR (1 downto 0);
         yuv444to422_mode_c_din : OUT STD_LOGIC_VECTOR (1 downto 0);
         yuv444to422_mode_c_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
@@ -1532,11 +1566,11 @@ attribute shreg_extract : string;
         yuv444to422_mode_c_full_n : IN STD_LOGIC;
         yuv444to422_mode_c_write : OUT STD_LOGIC;
         vip_enable_1 : IN STD_LOGIC_VECTOR (0 downto 0);
-        vip_enable_1_c114_din : OUT STD_LOGIC_VECTOR (0 downto 0);
-        vip_enable_1_c114_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
-        vip_enable_1_c114_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-        vip_enable_1_c114_full_n : IN STD_LOGIC;
-        vip_enable_1_c114_write : OUT STD_LOGIC;
+        vip_enable_1_c116_din : OUT STD_LOGIC_VECTOR (0 downto 0);
+        vip_enable_1_c116_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
+        vip_enable_1_c116_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
+        vip_enable_1_c116_full_n : IN STD_LOGIC;
+        vip_enable_1_c116_write : OUT STD_LOGIC;
         crop_width_1 : IN STD_LOGIC_VECTOR (13 downto 0);
         crop_width_1_c_din : OUT STD_LOGIC_VECTOR (13 downto 0);
         crop_width_1_c_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
@@ -1562,17 +1596,17 @@ attribute shreg_extract : string;
         dscale_v_1_c_full_n : IN STD_LOGIC;
         dscale_v_1_c_write : OUT STD_LOGIC;
         dscale_width_1 : IN STD_LOGIC_VECTOR (13 downto 0);
-        dscale_width_1_c115_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        dscale_width_1_c115_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
-        dscale_width_1_c115_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-        dscale_width_1_c115_full_n : IN STD_LOGIC;
-        dscale_width_1_c115_write : OUT STD_LOGIC;
+        dscale_width_1_c117_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        dscale_width_1_c117_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
+        dscale_width_1_c117_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
+        dscale_width_1_c117_full_n : IN STD_LOGIC;
+        dscale_width_1_c117_write : OUT STD_LOGIC;
         dscale_height_1 : IN STD_LOGIC_VECTOR (13 downto 0);
-        dscale_height_1_c116_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        dscale_height_1_c116_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
-        dscale_height_1_c116_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-        dscale_height_1_c116_full_n : IN STD_LOGIC;
-        dscale_height_1_c116_write : OUT STD_LOGIC;
+        dscale_height_1_c118_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        dscale_height_1_c118_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
+        dscale_height_1_c118_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
+        dscale_height_1_c118_full_n : IN STD_LOGIC;
+        dscale_height_1_c118_write : OUT STD_LOGIC;
         yuv444to422_mode_1 : IN STD_LOGIC_VECTOR (1 downto 0);
         yuv444to422_mode_1_c_din : OUT STD_LOGIC_VECTOR (1 downto 0);
         yuv444to422_mode_1_c_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
@@ -1600,23 +1634,23 @@ attribute shreg_extract : string;
         s_axis_video_TLAST : IN STD_LOGIC_VECTOR (0 downto 0);
         s_axis_video_TID : IN STD_LOGIC_VECTOR (0 downto 0);
         s_axis_video_TDEST : IN STD_LOGIC_VECTOR (0 downto 0);
-        strm_top_in28_din : OUT STD_LOGIC_VECTOR (23 downto 0);
-        strm_top_in28_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_top_in28_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_top_in28_full_n : IN STD_LOGIC;
-        strm_top_in28_write : OUT STD_LOGIC;
+        strm_top_in29_din : OUT STD_LOGIC_VECTOR (23 downto 0);
+        strm_top_in29_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_top_in29_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_top_in29_full_n : IN STD_LOGIC;
+        strm_top_in29_write : OUT STD_LOGIC;
         width : IN STD_LOGIC_VECTOR (13 downto 0);
         height : IN STD_LOGIC_VECTOR (13 downto 0);
-        width_c87_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c87_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c87_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c87_full_n : IN STD_LOGIC;
-        width_c87_write : OUT STD_LOGIC;
-        height_c101_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c101_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c101_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c101_full_n : IN STD_LOGIC;
-        height_c101_write : OUT STD_LOGIC );
+        width_c89_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c89_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c89_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c89_full_n : IN STD_LOGIC;
+        width_c89_write : OUT STD_LOGIC;
+        height_c103_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c103_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c103_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c103_full_n : IN STD_LOGIC;
+        height_c103_write : OUT STD_LOGIC );
     end component;
 
 
@@ -1704,14 +1738,11 @@ attribute shreg_extract : string;
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
         ap_start : IN STD_LOGIC;
-        start_full_n : IN STD_LOGIC;
         ap_done : OUT STD_LOGIC;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        start_out : OUT STD_LOGIC;
-        start_write : OUT STD_LOGIC;
-        enable : IN STD_LOGIC_VECTOR (4 downto 0);
+        enable : IN STD_LOGIC_VECTOR (3 downto 0);
         strm_blc_out_dout : IN STD_LOGIC_VECTOR (23 downto 0);
         strm_blc_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_blc_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -1737,26 +1768,21 @@ attribute shreg_extract : string;
         bnr_color_curve_y_address0 : OUT STD_LOGIC_VECTOR (3 downto 0);
         bnr_color_curve_y_ce0 : OUT STD_LOGIC;
         bnr_color_curve_y_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bayer_c_din : OUT STD_LOGIC_VECTOR (1 downto 0);
-        bayer_c_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-        bayer_c_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-        bayer_c_full_n : IN STD_LOGIC;
-        bayer_c_write : OUT STD_LOGIC;
-        width_c86_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c86_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c86_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c86_full_n : IN STD_LOGIC;
-        width_c86_write : OUT STD_LOGIC;
-        height_c100_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c100_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c100_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c100_full_n : IN STD_LOGIC;
-        height_c100_write : OUT STD_LOGIC;
-        enable_c106_din : OUT STD_LOGIC_VECTOR (4 downto 0);
-        enable_c106_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        enable_c106_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        enable_c106_full_n : IN STD_LOGIC;
-        enable_c106_write : OUT STD_LOGIC );
+        width_c88_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c88_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c88_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c88_full_n : IN STD_LOGIC;
+        width_c88_write : OUT STD_LOGIC;
+        height_c102_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c102_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c102_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c102_full_n : IN STD_LOGIC;
+        height_c102_write : OUT STD_LOGIC;
+        enable_c108_din : OUT STD_LOGIC_VECTOR (3 downto 0);
+        enable_c108_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        enable_c108_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        enable_c108_full_n : IN STD_LOGIC;
+        enable_c108_write : OUT STD_LOGIC );
     end component;
 
 
@@ -1765,14 +1791,11 @@ attribute shreg_extract : string;
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
         ap_start : IN STD_LOGIC;
-        start_full_n : IN STD_LOGIC;
         ap_done : OUT STD_LOGIC;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        start_out : OUT STD_LOGIC;
-        start_write : OUT STD_LOGIC;
-        enable_dout : IN STD_LOGIC_VECTOR (4 downto 0);
+        enable_dout : IN STD_LOGIC_VECTOR (3 downto 0);
         enable_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         enable_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         enable_empty_n : IN STD_LOGIC;
@@ -1801,22 +1824,65 @@ attribute shreg_extract : string;
         dgain_gain_num_data_valid : IN STD_LOGIC_VECTOR (3 downto 0);
         dgain_gain_fifo_cap : IN STD_LOGIC_VECTOR (3 downto 0);
         dgain_gain_empty_n : IN STD_LOGIC;
-        dgain_gain_read : OUT STD_LOGIC;
-        width_c85_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c85_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c85_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c85_full_n : IN STD_LOGIC;
-        width_c85_write : OUT STD_LOGIC;
-        height_c99_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c99_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c99_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c99_full_n : IN STD_LOGIC;
-        height_c99_write : OUT STD_LOGIC;
-        enable_c105_din : OUT STD_LOGIC_VECTOR (4 downto 0);
-        enable_c105_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-        enable_c105_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-        enable_c105_full_n : IN STD_LOGIC;
-        enable_c105_write : OUT STD_LOGIC );
+        dgain_gain_read : OUT STD_LOGIC );
+    end component;
+
+
+    component cisp_lite_top_lsc_i IS
+    port (
+        ap_clk : IN STD_LOGIC;
+        ap_rst : IN STD_LOGIC;
+        ap_start : IN STD_LOGIC;
+        start_full_n : IN STD_LOGIC;
+        ap_done : OUT STD_LOGIC;
+        ap_continue : IN STD_LOGIC;
+        ap_idle : OUT STD_LOGIC;
+        ap_ready : OUT STD_LOGIC;
+        start_out : OUT STD_LOGIC;
+        start_write : OUT STD_LOGIC;
+        enable : IN STD_LOGIC_VECTOR (5 downto 0);
+        strm_dgain_out_dout : IN STD_LOGIC_VECTOR (23 downto 0);
+        strm_dgain_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_dgain_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_dgain_out_empty_n : IN STD_LOGIC;
+        strm_dgain_out_read : OUT STD_LOGIC;
+        strm_lsc_out_din : OUT STD_LOGIC_VECTOR (23 downto 0);
+        strm_lsc_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_lsc_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_lsc_out_full_n : IN STD_LOGIC;
+        strm_lsc_out_write : OUT STD_LOGIC;
+        bayer : IN STD_LOGIC_VECTOR (1 downto 0);
+        width : IN STD_LOGIC_VECTOR (13 downto 0);
+        height : IN STD_LOGIC_VECTOR (13 downto 0);
+        lsc_grid_width : IN STD_LOGIC_VECTOR (13 downto 0);
+        lsc_grid_height : IN STD_LOGIC_VECTOR (13 downto 0);
+        lsc_grid_width_mul : IN STD_LOGIC_VECTOR (15 downto 0);
+        lsc_grid_width_rshift : IN STD_LOGIC_VECTOR (3 downto 0);
+        lsc_grid_height_mul : IN STD_LOGIC_VECTOR (15 downto 0);
+        lsc_grid_height_rshift : IN STD_LOGIC_VECTOR (3 downto 0);
+        lsc_grid_gain_table_address0 : OUT STD_LOGIC_VECTOR (9 downto 0);
+        lsc_grid_gain_table_ce0 : OUT STD_LOGIC;
+        lsc_grid_gain_table_q0 : IN STD_LOGIC_VECTOR (11 downto 0);
+        bayer_c_din : OUT STD_LOGIC_VECTOR (1 downto 0);
+        bayer_c_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        bayer_c_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        bayer_c_full_n : IN STD_LOGIC;
+        bayer_c_write : OUT STD_LOGIC;
+        width_c87_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c87_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c87_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c87_full_n : IN STD_LOGIC;
+        width_c87_write : OUT STD_LOGIC;
+        height_c101_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c101_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c101_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c101_full_n : IN STD_LOGIC;
+        height_c101_write : OUT STD_LOGIC;
+        enable_c107_din : OUT STD_LOGIC_VECTOR (5 downto 0);
+        enable_c107_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        enable_c107_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        enable_c107_full_n : IN STD_LOGIC;
+        enable_c107_write : OUT STD_LOGIC );
     end component;
 
 
@@ -1829,21 +1895,21 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_dgain_out_i7_dout : IN STD_LOGIC_VECTOR (23 downto 0);
-        strm_dgain_out_i7_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dgain_out_i7_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dgain_out_i7_empty_n : IN STD_LOGIC;
-        strm_dgain_out_i7_read : OUT STD_LOGIC;
-        strm_dgain_out_copy_i8_din : OUT STD_LOGIC_VECTOR (23 downto 0);
-        strm_dgain_out_copy_i8_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dgain_out_copy_i8_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dgain_out_copy_i8_full_n : IN STD_LOGIC;
-        strm_dgain_out_copy_i8_write : OUT STD_LOGIC;
-        strm_stat_ae_in_i9_din : OUT STD_LOGIC_VECTOR (23 downto 0);
-        strm_stat_ae_in_i9_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_ae_in_i9_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_ae_in_i9_full_n : IN STD_LOGIC;
-        strm_stat_ae_in_i9_write : OUT STD_LOGIC;
+        strm_lsc_out_i8_dout : IN STD_LOGIC_VECTOR (23 downto 0);
+        strm_lsc_out_i8_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_lsc_out_i8_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_lsc_out_i8_empty_n : IN STD_LOGIC;
+        strm_lsc_out_i8_read : OUT STD_LOGIC;
+        strm_lsc_out_copy_i9_din : OUT STD_LOGIC_VECTOR (23 downto 0);
+        strm_lsc_out_copy_i9_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_lsc_out_copy_i9_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_lsc_out_copy_i9_full_n : IN STD_LOGIC;
+        strm_lsc_out_copy_i9_write : OUT STD_LOGIC;
+        strm_stat_ae_in_i10_din : OUT STD_LOGIC_VECTOR (23 downto 0);
+        strm_stat_ae_in_i10_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_ae_in_i10_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_ae_in_i10_full_n : IN STD_LOGIC;
+        strm_stat_ae_in_i10_write : OUT STD_LOGIC;
         width_dout : IN STD_LOGIC_VECTOR (13 downto 0);
         width_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         width_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -1854,16 +1920,16 @@ attribute shreg_extract : string;
         height_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         height_empty_n : IN STD_LOGIC;
         height_read : OUT STD_LOGIC;
-        width_c84_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c84_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c84_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c84_full_n : IN STD_LOGIC;
-        width_c84_write : OUT STD_LOGIC;
-        height_c98_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c98_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c98_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c98_full_n : IN STD_LOGIC;
-        height_c98_write : OUT STD_LOGIC );
+        width_c86_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c86_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c86_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c86_full_n : IN STD_LOGIC;
+        width_c86_write : OUT STD_LOGIC;
+        height_c100_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c100_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c100_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c100_full_n : IN STD_LOGIC;
+        height_c100_write : OUT STD_LOGIC );
     end component;
 
 
@@ -1876,7 +1942,7 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        enable : IN STD_LOGIC_VECTOR (11 downto 0);
+        enable : IN STD_LOGIC_VECTOR (12 downto 0);
         strm_stat_ae_in_dout : IN STD_LOGIC_VECTOR (23 downto 0);
         strm_stat_ae_in_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_stat_ae_in_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -1915,16 +1981,16 @@ attribute shreg_extract : string;
         ap_ready : OUT STD_LOGIC;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
-        enable_dout : IN STD_LOGIC_VECTOR (4 downto 0);
+        enable_dout : IN STD_LOGIC_VECTOR (5 downto 0);
         enable_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
         enable_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
         enable_empty_n : IN STD_LOGIC;
         enable_read : OUT STD_LOGIC;
-        strm_dgain_out_copy_dout : IN STD_LOGIC_VECTOR (23 downto 0);
-        strm_dgain_out_copy_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dgain_out_copy_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dgain_out_copy_empty_n : IN STD_LOGIC;
-        strm_dgain_out_copy_read : OUT STD_LOGIC;
+        strm_lsc_out_copy_dout : IN STD_LOGIC_VECTOR (23 downto 0);
+        strm_lsc_out_copy_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_lsc_out_copy_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_lsc_out_copy_empty_n : IN STD_LOGIC;
+        strm_lsc_out_copy_read : OUT STD_LOGIC;
         strm_demosaic_out_din : OUT STD_LOGIC_VECTOR (71 downto 0);
         strm_demosaic_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_demosaic_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -1945,16 +2011,16 @@ attribute shreg_extract : string;
         height_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         height_empty_n : IN STD_LOGIC;
         height_read : OUT STD_LOGIC;
-        width_c83_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c83_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c83_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c83_full_n : IN STD_LOGIC;
-        width_c83_write : OUT STD_LOGIC;
-        height_c97_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c97_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c97_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c97_full_n : IN STD_LOGIC;
-        height_c97_write : OUT STD_LOGIC );
+        width_c85_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c85_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c85_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c85_full_n : IN STD_LOGIC;
+        width_c85_write : OUT STD_LOGIC;
+        height_c99_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c99_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c99_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c99_full_n : IN STD_LOGIC;
+        height_c99_write : OUT STD_LOGIC );
     end component;
 
 
@@ -1967,21 +2033,21 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_demosaic_out_i10_dout : IN STD_LOGIC_VECTOR (71 downto 0);
-        strm_demosaic_out_i10_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_demosaic_out_i10_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_demosaic_out_i10_empty_n : IN STD_LOGIC;
-        strm_demosaic_out_i10_read : OUT STD_LOGIC;
-        strm_demosaic_out_copy_i11_din : OUT STD_LOGIC_VECTOR (71 downto 0);
-        strm_demosaic_out_copy_i11_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_demosaic_out_copy_i11_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_demosaic_out_copy_i11_full_n : IN STD_LOGIC;
-        strm_demosaic_out_copy_i11_write : OUT STD_LOGIC;
-        strm_stat_awb_in_i12_din : OUT STD_LOGIC_VECTOR (71 downto 0);
-        strm_stat_awb_in_i12_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_awb_in_i12_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_awb_in_i12_full_n : IN STD_LOGIC;
-        strm_stat_awb_in_i12_write : OUT STD_LOGIC;
+        strm_demosaic_out_i11_dout : IN STD_LOGIC_VECTOR (71 downto 0);
+        strm_demosaic_out_i11_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_demosaic_out_i11_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_demosaic_out_i11_empty_n : IN STD_LOGIC;
+        strm_demosaic_out_i11_read : OUT STD_LOGIC;
+        strm_demosaic_out_copy_i12_din : OUT STD_LOGIC_VECTOR (71 downto 0);
+        strm_demosaic_out_copy_i12_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_demosaic_out_copy_i12_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_demosaic_out_copy_i12_full_n : IN STD_LOGIC;
+        strm_demosaic_out_copy_i12_write : OUT STD_LOGIC;
+        strm_stat_awb_in_i13_din : OUT STD_LOGIC_VECTOR (71 downto 0);
+        strm_stat_awb_in_i13_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_awb_in_i13_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_awb_in_i13_full_n : IN STD_LOGIC;
+        strm_stat_awb_in_i13_write : OUT STD_LOGIC;
         width_dout : IN STD_LOGIC_VECTOR (13 downto 0);
         width_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         width_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -2004,7 +2070,7 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        enable : IN STD_LOGIC_VECTOR (12 downto 0);
+        enable : IN STD_LOGIC_VECTOR (13 downto 0);
         strm_stat_awb_in_dout : IN STD_LOGIC_VECTOR (71 downto 0);
         strm_stat_awb_in_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_stat_awb_in_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -2041,7 +2107,7 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        enable : IN STD_LOGIC_VECTOR (5 downto 0);
+        enable : IN STD_LOGIC_VECTOR (6 downto 0);
         strm_demosaic_out_copy_dout : IN STD_LOGIC_VECTOR (71 downto 0);
         strm_demosaic_out_copy_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_demosaic_out_copy_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -2069,7 +2135,7 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        enable : IN STD_LOGIC_VECTOR (6 downto 0);
+        enable : IN STD_LOGIC_VECTOR (7 downto 0);
         strm_wb_out_dout : IN STD_LOGIC_VECTOR (71 downto 0);
         strm_wb_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_wb_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -2103,7 +2169,7 @@ attribute shreg_extract : string;
         ap_ready : OUT STD_LOGIC;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
-        enable : IN STD_LOGIC_VECTOR (9 downto 0);
+        enable : IN STD_LOGIC_VECTOR (10 downto 0);
         strm_ccm_out_dout : IN STD_LOGIC_VECTOR (71 downto 0);
         strm_ccm_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_ccm_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -2119,21 +2185,21 @@ attribute shreg_extract : string;
         gamma_lut_table_address0 : OUT STD_LOGIC_VECTOR (9 downto 0);
         gamma_lut_table_ce0 : OUT STD_LOGIC;
         gamma_lut_table_q0 : IN STD_LOGIC_VECTOR (7 downto 0);
-        width_c82_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c82_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c82_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c82_full_n : IN STD_LOGIC;
-        width_c82_write : OUT STD_LOGIC;
-        height_c96_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c96_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c96_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c96_full_n : IN STD_LOGIC;
-        height_c96_write : OUT STD_LOGIC;
-        enable_c104_din : OUT STD_LOGIC_VECTOR (9 downto 0);
-        enable_c104_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-        enable_c104_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-        enable_c104_full_n : IN STD_LOGIC;
-        enable_c104_write : OUT STD_LOGIC );
+        width_c84_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c84_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c84_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c84_full_n : IN STD_LOGIC;
+        width_c84_write : OUT STD_LOGIC;
+        height_c98_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c98_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c98_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c98_full_n : IN STD_LOGIC;
+        height_c98_write : OUT STD_LOGIC;
+        enable_c106_din : OUT STD_LOGIC_VECTOR (10 downto 0);
+        enable_c106_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        enable_c106_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        enable_c106_full_n : IN STD_LOGIC;
+        enable_c106_write : OUT STD_LOGIC );
     end component;
 
 
@@ -2146,16 +2212,16 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_gamma_out_i15_dout : IN STD_LOGIC_VECTOR (71 downto 0);
-        strm_gamma_out_i15_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_gamma_out_i15_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_gamma_out_i15_empty_n : IN STD_LOGIC;
-        strm_gamma_out_i15_read : OUT STD_LOGIC;
-        strm_ltm_out_i16_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-        strm_ltm_out_i16_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ltm_out_i16_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ltm_out_i16_full_n : IN STD_LOGIC;
-        strm_ltm_out_i16_write : OUT STD_LOGIC;
+        strm_gamma_out_i16_dout : IN STD_LOGIC_VECTOR (71 downto 0);
+        strm_gamma_out_i16_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_gamma_out_i16_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_gamma_out_i16_empty_n : IN STD_LOGIC;
+        strm_gamma_out_i16_read : OUT STD_LOGIC;
+        strm_ltm_out_i17_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+        strm_ltm_out_i17_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ltm_out_i17_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ltm_out_i17_full_n : IN STD_LOGIC;
+        strm_ltm_out_i17_write : OUT STD_LOGIC;
         width_dout : IN STD_LOGIC_VECTOR (13 downto 0);
         width_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         width_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -2166,16 +2232,16 @@ attribute shreg_extract : string;
         height_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         height_empty_n : IN STD_LOGIC;
         height_read : OUT STD_LOGIC;
-        width_c81_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c81_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c81_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c81_full_n : IN STD_LOGIC;
-        width_c81_write : OUT STD_LOGIC;
-        height_c95_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c95_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c95_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c95_full_n : IN STD_LOGIC;
-        height_c95_write : OUT STD_LOGIC );
+        width_c83_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c83_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c83_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c83_full_n : IN STD_LOGIC;
+        width_c83_write : OUT STD_LOGIC;
+        height_c97_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c97_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c97_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c97_full_n : IN STD_LOGIC;
+        height_c97_write : OUT STD_LOGIC );
     end component;
 
 
@@ -2191,7 +2257,7 @@ attribute shreg_extract : string;
         ap_ready : OUT STD_LOGIC;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
-        enable_dout : IN STD_LOGIC_VECTOR (9 downto 0);
+        enable_dout : IN STD_LOGIC_VECTOR (10 downto 0);
         enable_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
         enable_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
         enable_empty_n : IN STD_LOGIC;
@@ -2216,26 +2282,26 @@ attribute shreg_extract : string;
         height_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         height_empty_n : IN STD_LOGIC;
         height_read : OUT STD_LOGIC;
-        width_c80_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c80_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c80_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c80_full_n : IN STD_LOGIC;
-        width_c80_write : OUT STD_LOGIC;
-        height_c94_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c94_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c94_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c94_full_n : IN STD_LOGIC;
-        height_c94_write : OUT STD_LOGIC;
-        enable_c102_din : OUT STD_LOGIC_VECTOR (9 downto 0);
-        enable_c102_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-        enable_c102_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-        enable_c102_full_n : IN STD_LOGIC;
-        enable_c102_write : OUT STD_LOGIC;
-        enable_c103_din : OUT STD_LOGIC_VECTOR (9 downto 0);
-        enable_c103_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-        enable_c103_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-        enable_c103_full_n : IN STD_LOGIC;
-        enable_c103_write : OUT STD_LOGIC );
+        width_c82_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c82_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c82_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c82_full_n : IN STD_LOGIC;
+        width_c82_write : OUT STD_LOGIC;
+        height_c96_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c96_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c96_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c96_full_n : IN STD_LOGIC;
+        height_c96_write : OUT STD_LOGIC;
+        enable_c104_din : OUT STD_LOGIC_VECTOR (10 downto 0);
+        enable_c104_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        enable_c104_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        enable_c104_full_n : IN STD_LOGIC;
+        enable_c104_write : OUT STD_LOGIC;
+        enable_c105_din : OUT STD_LOGIC_VECTOR (10 downto 0);
+        enable_c105_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+        enable_c105_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        enable_c105_full_n : IN STD_LOGIC;
+        enable_c105_write : OUT STD_LOGIC );
     end component;
 
 
@@ -2248,26 +2314,26 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_csc_out_i17_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-        strm_csc_out_i17_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_csc_out_i17_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_csc_out_i17_empty_n : IN STD_LOGIC;
-        strm_csc_out_i17_read : OUT STD_LOGIC;
-        strm_csc_out_y_i18_din : OUT STD_LOGIC_VECTOR (15 downto 0);
-        strm_csc_out_y_i18_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_csc_out_y_i18_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_csc_out_y_i18_full_n : IN STD_LOGIC;
-        strm_csc_out_y_i18_write : OUT STD_LOGIC;
-        strm_csc_out_u_i19_din : OUT STD_LOGIC_VECTOR (15 downto 0);
-        strm_csc_out_u_i19_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_csc_out_u_i19_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_csc_out_u_i19_full_n : IN STD_LOGIC;
-        strm_csc_out_u_i19_write : OUT STD_LOGIC;
-        strm_csc_out_v_i20_din : OUT STD_LOGIC_VECTOR (15 downto 0);
-        strm_csc_out_v_i20_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_csc_out_v_i20_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_csc_out_v_i20_full_n : IN STD_LOGIC;
-        strm_csc_out_v_i20_write : OUT STD_LOGIC;
+        strm_csc_out_i18_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+        strm_csc_out_i18_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_i18_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_i18_empty_n : IN STD_LOGIC;
+        strm_csc_out_i18_read : OUT STD_LOGIC;
+        strm_csc_out_y_i19_din : OUT STD_LOGIC_VECTOR (15 downto 0);
+        strm_csc_out_y_i19_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_y_i19_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_y_i19_full_n : IN STD_LOGIC;
+        strm_csc_out_y_i19_write : OUT STD_LOGIC;
+        strm_csc_out_u_i20_din : OUT STD_LOGIC_VECTOR (15 downto 0);
+        strm_csc_out_u_i20_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_u_i20_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_u_i20_full_n : IN STD_LOGIC;
+        strm_csc_out_u_i20_write : OUT STD_LOGIC;
+        strm_csc_out_v_i21_din : OUT STD_LOGIC_VECTOR (15 downto 0);
+        strm_csc_out_v_i21_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_v_i21_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_v_i21_full_n : IN STD_LOGIC;
+        strm_csc_out_v_i21_write : OUT STD_LOGIC;
         width_dout : IN STD_LOGIC_VECTOR (13 downto 0);
         width_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         width_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -2278,26 +2344,26 @@ attribute shreg_extract : string;
         height_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         height_empty_n : IN STD_LOGIC;
         height_read : OUT STD_LOGIC;
-        width_c78_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c78_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c78_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c78_full_n : IN STD_LOGIC;
-        width_c78_write : OUT STD_LOGIC;
-        width_c79_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c79_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c79_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c79_full_n : IN STD_LOGIC;
-        width_c79_write : OUT STD_LOGIC;
-        height_c92_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c92_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c92_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c92_full_n : IN STD_LOGIC;
-        height_c92_write : OUT STD_LOGIC;
-        height_c93_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c93_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c93_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c93_full_n : IN STD_LOGIC;
-        height_c93_write : OUT STD_LOGIC );
+        width_c80_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c80_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c80_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c80_full_n : IN STD_LOGIC;
+        width_c80_write : OUT STD_LOGIC;
+        width_c81_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c81_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c81_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c81_full_n : IN STD_LOGIC;
+        width_c81_write : OUT STD_LOGIC;
+        height_c94_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c94_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c94_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c94_full_n : IN STD_LOGIC;
+        height_c94_write : OUT STD_LOGIC;
+        height_c95_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c95_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c95_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c95_full_n : IN STD_LOGIC;
+        height_c95_write : OUT STD_LOGIC );
     end component;
 
 
@@ -2313,7 +2379,7 @@ attribute shreg_extract : string;
         ap_ready : OUT STD_LOGIC;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
-        enable : IN STD_LOGIC_VECTOR (10 downto 0);
+        enable : IN STD_LOGIC_VECTOR (11 downto 0);
         strm_csc_out_y_dout : IN STD_LOGIC_VECTOR (15 downto 0);
         strm_csc_out_y_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_csc_out_y_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -2335,17 +2401,17 @@ attribute shreg_extract : string;
         ynr_color_curve_y_address0 : OUT STD_LOGIC_VECTOR (3 downto 0);
         ynr_color_curve_y_ce0 : OUT STD_LOGIC;
         ynr_color_curve_y_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        width_c77_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c77_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c77_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c77_full_n : IN STD_LOGIC;
-        width_c77_write : OUT STD_LOGIC;
-        height_c91_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c91_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c91_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c91_full_n : IN STD_LOGIC;
-        height_c91_write : OUT STD_LOGIC;
-        enable_c_din : OUT STD_LOGIC_VECTOR (10 downto 0);
+        width_c79_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c79_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c79_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c79_full_n : IN STD_LOGIC;
+        width_c79_write : OUT STD_LOGIC;
+        height_c93_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c93_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c93_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c93_full_n : IN STD_LOGIC;
+        height_c93_write : OUT STD_LOGIC;
+        enable_c_din : OUT STD_LOGIC_VECTOR (11 downto 0);
         enable_c_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
         enable_c_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
         enable_c_full_n : IN STD_LOGIC;
@@ -2362,7 +2428,7 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        enable_dout : IN STD_LOGIC_VECTOR (9 downto 0);
+        enable_dout : IN STD_LOGIC_VECTOR (10 downto 0);
         enable_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
         enable_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
         enable_empty_n : IN STD_LOGIC;
@@ -2388,8 +2454,8 @@ attribute shreg_extract : string;
         height_empty_n : IN STD_LOGIC;
         height_read : OUT STD_LOGIC;
         ynr_cnr_level_dout : IN STD_LOGIC_VECTOR (3 downto 0);
-        ynr_cnr_level_num_data_valid : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_cnr_level_fifo_cap : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_cnr_level_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
+        ynr_cnr_level_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
         ynr_cnr_level_empty_n : IN STD_LOGIC;
         ynr_cnr_level_read : OUT STD_LOGIC );
     end component;
@@ -2404,7 +2470,7 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        enable_dout : IN STD_LOGIC_VECTOR (9 downto 0);
+        enable_dout : IN STD_LOGIC_VECTOR (10 downto 0);
         enable_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
         enable_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
         enable_empty_n : IN STD_LOGIC;
@@ -2430,8 +2496,8 @@ attribute shreg_extract : string;
         height_empty_n : IN STD_LOGIC;
         height_read : OUT STD_LOGIC;
         ynr_cnr_level_dout : IN STD_LOGIC_VECTOR (3 downto 0);
-        ynr_cnr_level_num_data_valid : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_cnr_level_fifo_cap : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_cnr_level_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
+        ynr_cnr_level_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
         ynr_cnr_level_empty_n : IN STD_LOGIC;
         ynr_cnr_level_read : OUT STD_LOGIC );
     end component;
@@ -2446,26 +2512,26 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_ynr_out_y_i21_dout : IN STD_LOGIC_VECTOR (15 downto 0);
-        strm_ynr_out_y_i21_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ynr_out_y_i21_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ynr_out_y_i21_empty_n : IN STD_LOGIC;
-        strm_ynr_out_y_i21_read : OUT STD_LOGIC;
-        strm_cnr_out_u_i22_dout : IN STD_LOGIC_VECTOR (15 downto 0);
-        strm_cnr_out_u_i22_num_data_valid : IN STD_LOGIC_VECTOR (12 downto 0);
-        strm_cnr_out_u_i22_fifo_cap : IN STD_LOGIC_VECTOR (12 downto 0);
-        strm_cnr_out_u_i22_empty_n : IN STD_LOGIC;
-        strm_cnr_out_u_i22_read : OUT STD_LOGIC;
-        strm_cnr_out_v_i23_dout : IN STD_LOGIC_VECTOR (15 downto 0);
-        strm_cnr_out_v_i23_num_data_valid : IN STD_LOGIC_VECTOR (12 downto 0);
-        strm_cnr_out_v_i23_fifo_cap : IN STD_LOGIC_VECTOR (12 downto 0);
-        strm_cnr_out_v_i23_empty_n : IN STD_LOGIC;
-        strm_cnr_out_v_i23_read : OUT STD_LOGIC;
-        strm_yuv_merge_out_i24_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-        strm_yuv_merge_out_i24_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_yuv_merge_out_i24_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_yuv_merge_out_i24_full_n : IN STD_LOGIC;
-        strm_yuv_merge_out_i24_write : OUT STD_LOGIC;
+        strm_ynr_out_y_i22_dout : IN STD_LOGIC_VECTOR (15 downto 0);
+        strm_ynr_out_y_i22_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ynr_out_y_i22_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ynr_out_y_i22_empty_n : IN STD_LOGIC;
+        strm_ynr_out_y_i22_read : OUT STD_LOGIC;
+        strm_cnr_out_u_i23_dout : IN STD_LOGIC_VECTOR (15 downto 0);
+        strm_cnr_out_u_i23_num_data_valid : IN STD_LOGIC_VECTOR (12 downto 0);
+        strm_cnr_out_u_i23_fifo_cap : IN STD_LOGIC_VECTOR (12 downto 0);
+        strm_cnr_out_u_i23_empty_n : IN STD_LOGIC;
+        strm_cnr_out_u_i23_read : OUT STD_LOGIC;
+        strm_cnr_out_v_i24_dout : IN STD_LOGIC_VECTOR (15 downto 0);
+        strm_cnr_out_v_i24_num_data_valid : IN STD_LOGIC_VECTOR (12 downto 0);
+        strm_cnr_out_v_i24_fifo_cap : IN STD_LOGIC_VECTOR (12 downto 0);
+        strm_cnr_out_v_i24_empty_n : IN STD_LOGIC;
+        strm_cnr_out_v_i24_read : OUT STD_LOGIC;
+        strm_yuv_merge_out_i25_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+        strm_yuv_merge_out_i25_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_yuv_merge_out_i25_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_yuv_merge_out_i25_full_n : IN STD_LOGIC;
+        strm_yuv_merge_out_i25_write : OUT STD_LOGIC;
         width_dout : IN STD_LOGIC_VECTOR (13 downto 0);
         width_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         width_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -2476,16 +2542,16 @@ attribute shreg_extract : string;
         height_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         height_empty_n : IN STD_LOGIC;
         height_read : OUT STD_LOGIC;
-        width_c76_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c76_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c76_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c76_full_n : IN STD_LOGIC;
-        width_c76_write : OUT STD_LOGIC;
-        height_c90_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c90_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c90_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c90_full_n : IN STD_LOGIC;
-        height_c90_write : OUT STD_LOGIC );
+        width_c78_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c78_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c78_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c78_full_n : IN STD_LOGIC;
+        width_c78_write : OUT STD_LOGIC;
+        height_c92_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c92_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c92_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c92_full_n : IN STD_LOGIC;
+        height_c92_write : OUT STD_LOGIC );
     end component;
 
 
@@ -2501,7 +2567,7 @@ attribute shreg_extract : string;
         ap_ready : OUT STD_LOGIC;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
-        enable_dout : IN STD_LOGIC_VECTOR (10 downto 0);
+        enable_dout : IN STD_LOGIC_VECTOR (11 downto 0);
         enable_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
         enable_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
         enable_empty_n : IN STD_LOGIC;
@@ -2531,16 +2597,16 @@ attribute shreg_extract : string;
         ee_strength_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
         ee_strength_empty_n : IN STD_LOGIC;
         ee_strength_read : OUT STD_LOGIC;
-        width_c75_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c75_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c75_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c75_full_n : IN STD_LOGIC;
-        width_c75_write : OUT STD_LOGIC;
-        height_c89_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c89_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c89_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c89_full_n : IN STD_LOGIC;
-        height_c89_write : OUT STD_LOGIC );
+        width_c77_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c77_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c77_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c77_full_n : IN STD_LOGIC;
+        width_c77_write : OUT STD_LOGIC;
+        height_c91_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c91_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c91_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c91_full_n : IN STD_LOGIC;
+        height_c91_write : OUT STD_LOGIC );
     end component;
 
 
@@ -2553,21 +2619,21 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_isp_out29_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-        strm_isp_out29_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_isp_out29_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_isp_out29_empty_n : IN STD_LOGIC;
-        strm_isp_out29_read : OUT STD_LOGIC;
-        strm_vip_in30_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-        strm_vip_in30_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_vip_in30_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_vip_in30_full_n : IN STD_LOGIC;
-        strm_vip_in30_write : OUT STD_LOGIC;
-        strm_vip_in_131_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-        strm_vip_in_131_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_vip_in_131_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_vip_in_131_full_n : IN STD_LOGIC;
-        strm_vip_in_131_write : OUT STD_LOGIC;
+        strm_isp_out30_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+        strm_isp_out30_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_isp_out30_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_isp_out30_empty_n : IN STD_LOGIC;
+        strm_isp_out30_read : OUT STD_LOGIC;
+        strm_vip_in31_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+        strm_vip_in31_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_vip_in31_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_vip_in31_full_n : IN STD_LOGIC;
+        strm_vip_in31_write : OUT STD_LOGIC;
+        strm_vip_in_132_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+        strm_vip_in_132_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_vip_in_132_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_vip_in_132_full_n : IN STD_LOGIC;
+        strm_vip_in_132_write : OUT STD_LOGIC;
         width_dout : IN STD_LOGIC_VECTOR (13 downto 0);
         width_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         width_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -2583,21 +2649,21 @@ attribute shreg_extract : string;
         width_c_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         width_c_full_n : IN STD_LOGIC;
         width_c_write : OUT STD_LOGIC;
-        width_c74_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c74_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c74_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c74_full_n : IN STD_LOGIC;
-        width_c74_write : OUT STD_LOGIC;
+        width_c76_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c76_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c76_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c76_full_n : IN STD_LOGIC;
+        width_c76_write : OUT STD_LOGIC;
         height_c_din : OUT STD_LOGIC_VECTOR (13 downto 0);
         height_c_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         height_c_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         height_c_full_n : IN STD_LOGIC;
         height_c_write : OUT STD_LOGIC;
-        height_c88_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c88_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c88_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c88_full_n : IN STD_LOGIC;
-        height_c88_write : OUT STD_LOGIC );
+        height_c90_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c90_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c90_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c90_full_n : IN STD_LOGIC;
+        height_c90_write : OUT STD_LOGIC );
     end component;
 
 
@@ -2663,11 +2729,11 @@ attribute shreg_extract : string;
         crop_rect_address0 : OUT STD_LOGIC_VECTOR (1 downto 0);
         crop_rect_ce0 : OUT STD_LOGIC;
         crop_rect_q0 : IN STD_LOGIC_VECTOR (13 downto 0);
-        vip_enable_c109_din : OUT STD_LOGIC_VECTOR (3 downto 0);
-        vip_enable_c109_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        vip_enable_c109_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        vip_enable_c109_full_n : IN STD_LOGIC;
-        vip_enable_c109_write : OUT STD_LOGIC );
+        vip_enable_c111_din : OUT STD_LOGIC_VECTOR (3 downto 0);
+        vip_enable_c111_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        vip_enable_c111_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        vip_enable_c111_full_n : IN STD_LOGIC;
+        vip_enable_c111_write : OUT STD_LOGIC );
     end component;
 
 
@@ -2840,11 +2906,11 @@ attribute shreg_extract : string;
         crop_rect_1_address0 : OUT STD_LOGIC_VECTOR (1 downto 0);
         crop_rect_1_ce0 : OUT STD_LOGIC;
         crop_rect_1_q0 : IN STD_LOGIC_VECTOR (13 downto 0);
-        vip_enable_1_c113_din : OUT STD_LOGIC_VECTOR (3 downto 0);
-        vip_enable_1_c113_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        vip_enable_1_c113_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        vip_enable_1_c113_full_n : IN STD_LOGIC;
-        vip_enable_1_c113_write : OUT STD_LOGIC );
+        vip_enable_1_c115_din : OUT STD_LOGIC_VECTOR (3 downto 0);
+        vip_enable_1_c115_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        vip_enable_1_c115_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        vip_enable_1_c115_full_n : IN STD_LOGIC;
+        vip_enable_1_c115_write : OUT STD_LOGIC );
     end component;
 
 
@@ -2964,11 +3030,11 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_vip_out32_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-        strm_vip_out32_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_vip_out32_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_vip_out32_empty_n : IN STD_LOGIC;
-        strm_vip_out32_read : OUT STD_LOGIC;
+        strm_vip_out33_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+        strm_vip_out33_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_vip_out33_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_vip_out33_empty_n : IN STD_LOGIC;
+        strm_vip_out33_read : OUT STD_LOGIC;
         m_axis_video_TDATA : OUT STD_LOGIC_VECTOR (47 downto 0);
         m_axis_video_TVALID : OUT STD_LOGIC;
         m_axis_video_TREADY : IN STD_LOGIC;
@@ -3000,11 +3066,11 @@ attribute shreg_extract : string;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_vip_out_133_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-        strm_vip_out_133_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_vip_out_133_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_vip_out_133_empty_n : IN STD_LOGIC;
-        strm_vip_out_133_read : OUT STD_LOGIC;
+        strm_vip_out_134_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+        strm_vip_out_134_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_vip_out_134_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_vip_out_134_empty_n : IN STD_LOGIC;
+        strm_vip_out_134_read : OUT STD_LOGIC;
         m_axis_video_1_TDATA : OUT STD_LOGIC_VECTOR (47 downto 0);
         m_axis_video_1_TVALID : OUT STD_LOGIC;
         m_axis_video_1_TREADY : IN STD_LOGIC;
@@ -3095,7 +3161,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_fifo_w4_d16_S IS
+    component cisp_lite_fifo_w4_d17_S IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -3105,14 +3171,14 @@ attribute shreg_extract : string;
         if_full_n : OUT STD_LOGIC;
         if_write : IN STD_LOGIC;
         if_dout : OUT STD_LOGIC_VECTOR (3 downto 0);
-        if_num_data_valid : OUT STD_LOGIC_VECTOR (4 downto 0);
-        if_fifo_cap : OUT STD_LOGIC_VECTOR (4 downto 0);
+        if_num_data_valid : OUT STD_LOGIC_VECTOR (5 downto 0);
+        if_fifo_cap : OUT STD_LOGIC_VECTOR (5 downto 0);
         if_empty_n : OUT STD_LOGIC;
         if_read : IN STD_LOGIC );
     end component;
 
 
-    component cisp_lite_fifo_w8_d18_S IS
+    component cisp_lite_fifo_w8_d19_S IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -3129,7 +3195,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_fifo_w1_d20_S IS
+    component cisp_lite_fifo_w1_d21_S IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -3139,40 +3205,6 @@ attribute shreg_extract : string;
         if_full_n : OUT STD_LOGIC;
         if_write : IN STD_LOGIC;
         if_dout : OUT STD_LOGIC_VECTOR (0 downto 0);
-        if_num_data_valid : OUT STD_LOGIC_VECTOR (5 downto 0);
-        if_fifo_cap : OUT STD_LOGIC_VECTOR (5 downto 0);
-        if_empty_n : OUT STD_LOGIC;
-        if_read : IN STD_LOGIC );
-    end component;
-
-
-    component cisp_lite_fifo_w14_d22_S IS
-    port (
-        clk : IN STD_LOGIC;
-        reset : IN STD_LOGIC;
-        if_read_ce : IN STD_LOGIC;
-        if_write_ce : IN STD_LOGIC;
-        if_din : IN STD_LOGIC_VECTOR (13 downto 0);
-        if_full_n : OUT STD_LOGIC;
-        if_write : IN STD_LOGIC;
-        if_dout : OUT STD_LOGIC_VECTOR (13 downto 0);
-        if_num_data_valid : OUT STD_LOGIC_VECTOR (5 downto 0);
-        if_fifo_cap : OUT STD_LOGIC_VECTOR (5 downto 0);
-        if_empty_n : OUT STD_LOGIC;
-        if_read : IN STD_LOGIC );
-    end component;
-
-
-    component cisp_lite_fifo_w2_d22_S IS
-    port (
-        clk : IN STD_LOGIC;
-        reset : IN STD_LOGIC;
-        if_read_ce : IN STD_LOGIC;
-        if_write_ce : IN STD_LOGIC;
-        if_din : IN STD_LOGIC_VECTOR (1 downto 0);
-        if_full_n : OUT STD_LOGIC;
-        if_write : IN STD_LOGIC;
-        if_dout : OUT STD_LOGIC_VECTOR (1 downto 0);
         if_num_data_valid : OUT STD_LOGIC_VECTOR (5 downto 0);
         if_fifo_cap : OUT STD_LOGIC_VECTOR (5 downto 0);
         if_empty_n : OUT STD_LOGIC;
@@ -3198,6 +3230,40 @@ attribute shreg_extract : string;
 
 
     component cisp_lite_fifo_w2_d23_S IS
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        if_read_ce : IN STD_LOGIC;
+        if_write_ce : IN STD_LOGIC;
+        if_din : IN STD_LOGIC_VECTOR (1 downto 0);
+        if_full_n : OUT STD_LOGIC;
+        if_write : IN STD_LOGIC;
+        if_dout : OUT STD_LOGIC_VECTOR (1 downto 0);
+        if_num_data_valid : OUT STD_LOGIC_VECTOR (5 downto 0);
+        if_fifo_cap : OUT STD_LOGIC_VECTOR (5 downto 0);
+        if_empty_n : OUT STD_LOGIC;
+        if_read : IN STD_LOGIC );
+    end component;
+
+
+    component cisp_lite_fifo_w14_d24_S IS
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        if_read_ce : IN STD_LOGIC;
+        if_write_ce : IN STD_LOGIC;
+        if_din : IN STD_LOGIC_VECTOR (13 downto 0);
+        if_full_n : OUT STD_LOGIC;
+        if_write : IN STD_LOGIC;
+        if_dout : OUT STD_LOGIC_VECTOR (13 downto 0);
+        if_num_data_valid : OUT STD_LOGIC_VECTOR (5 downto 0);
+        if_fifo_cap : OUT STD_LOGIC_VECTOR (5 downto 0);
+        if_empty_n : OUT STD_LOGIC;
+        if_read : IN STD_LOGIC );
+    end component;
+
+
+    component cisp_lite_fifo_w2_d24_S IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -3248,33 +3314,16 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_fifo_w2_d4_S IS
+    component cisp_lite_fifo_w4_d2_S IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
         if_read_ce : IN STD_LOGIC;
         if_write_ce : IN STD_LOGIC;
-        if_din : IN STD_LOGIC_VECTOR (1 downto 0);
+        if_din : IN STD_LOGIC_VECTOR (3 downto 0);
         if_full_n : OUT STD_LOGIC;
         if_write : IN STD_LOGIC;
-        if_dout : OUT STD_LOGIC_VECTOR (1 downto 0);
-        if_num_data_valid : OUT STD_LOGIC_VECTOR (2 downto 0);
-        if_fifo_cap : OUT STD_LOGIC_VECTOR (2 downto 0);
-        if_empty_n : OUT STD_LOGIC;
-        if_read : IN STD_LOGIC );
-    end component;
-
-
-    component cisp_lite_fifo_w5_d2_S IS
-    port (
-        clk : IN STD_LOGIC;
-        reset : IN STD_LOGIC;
-        if_read_ce : IN STD_LOGIC;
-        if_write_ce : IN STD_LOGIC;
-        if_din : IN STD_LOGIC_VECTOR (4 downto 0);
-        if_full_n : OUT STD_LOGIC;
-        if_write : IN STD_LOGIC;
-        if_dout : OUT STD_LOGIC_VECTOR (4 downto 0);
+        if_dout : OUT STD_LOGIC_VECTOR (3 downto 0);
         if_num_data_valid : OUT STD_LOGIC_VECTOR (1 downto 0);
         if_fifo_cap : OUT STD_LOGIC_VECTOR (1 downto 0);
         if_empty_n : OUT STD_LOGIC;
@@ -3282,16 +3331,16 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_fifo_w5_d3_S IS
+    component cisp_lite_fifo_w6_d3_S IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
         if_read_ce : IN STD_LOGIC;
         if_write_ce : IN STD_LOGIC;
-        if_din : IN STD_LOGIC_VECTOR (4 downto 0);
+        if_din : IN STD_LOGIC_VECTOR (5 downto 0);
         if_full_n : OUT STD_LOGIC;
         if_write : IN STD_LOGIC;
-        if_dout : OUT STD_LOGIC_VECTOR (4 downto 0);
+        if_dout : OUT STD_LOGIC_VECTOR (5 downto 0);
         if_num_data_valid : OUT STD_LOGIC_VECTOR (2 downto 0);
         if_fifo_cap : OUT STD_LOGIC_VECTOR (2 downto 0);
         if_empty_n : OUT STD_LOGIC;
@@ -3316,16 +3365,16 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_fifo_w10_d3_S IS
+    component cisp_lite_fifo_w11_d3_S IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
         if_read_ce : IN STD_LOGIC;
         if_write_ce : IN STD_LOGIC;
-        if_din : IN STD_LOGIC_VECTOR (9 downto 0);
+        if_din : IN STD_LOGIC_VECTOR (10 downto 0);
         if_full_n : OUT STD_LOGIC;
         if_write : IN STD_LOGIC;
-        if_dout : OUT STD_LOGIC_VECTOR (9 downto 0);
+        if_dout : OUT STD_LOGIC_VECTOR (10 downto 0);
         if_num_data_valid : OUT STD_LOGIC_VECTOR (2 downto 0);
         if_fifo_cap : OUT STD_LOGIC_VECTOR (2 downto 0);
         if_empty_n : OUT STD_LOGIC;
@@ -3367,23 +3416,6 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_fifo_w11_d3_S IS
-    port (
-        clk : IN STD_LOGIC;
-        reset : IN STD_LOGIC;
-        if_read_ce : IN STD_LOGIC;
-        if_write_ce : IN STD_LOGIC;
-        if_din : IN STD_LOGIC_VECTOR (10 downto 0);
-        if_full_n : OUT STD_LOGIC;
-        if_write : IN STD_LOGIC;
-        if_dout : OUT STD_LOGIC_VECTOR (10 downto 0);
-        if_num_data_valid : OUT STD_LOGIC_VECTOR (2 downto 0);
-        if_fifo_cap : OUT STD_LOGIC_VECTOR (2 downto 0);
-        if_empty_n : OUT STD_LOGIC;
-        if_read : IN STD_LOGIC );
-    end component;
-
-
     component cisp_lite_fifo_w16_d3072_A IS
     port (
         clk : IN STD_LOGIC;
@@ -3396,23 +3428,6 @@ attribute shreg_extract : string;
         if_dout : OUT STD_LOGIC_VECTOR (15 downto 0);
         if_num_data_valid : OUT STD_LOGIC_VECTOR (12 downto 0);
         if_fifo_cap : OUT STD_LOGIC_VECTOR (12 downto 0);
-        if_empty_n : OUT STD_LOGIC;
-        if_read : IN STD_LOGIC );
-    end component;
-
-
-    component cisp_lite_fifo_w4_d2_S IS
-    port (
-        clk : IN STD_LOGIC;
-        reset : IN STD_LOGIC;
-        if_read_ce : IN STD_LOGIC;
-        if_write_ce : IN STD_LOGIC;
-        if_din : IN STD_LOGIC_VECTOR (3 downto 0);
-        if_full_n : OUT STD_LOGIC;
-        if_write : IN STD_LOGIC;
-        if_dout : OUT STD_LOGIC_VECTOR (3 downto 0);
-        if_num_data_valid : OUT STD_LOGIC_VECTOR (1 downto 0);
-        if_fifo_cap : OUT STD_LOGIC_VECTOR (1 downto 0);
         if_empty_n : OUT STD_LOGIC;
         if_read : IN STD_LOGIC );
     end component;
@@ -3583,7 +3598,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_start_for_top_demosaic_i_U0 IS
+    component cisp_lite_start_for_top_strm_copy2_12_1_4096_4096_U0 IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -3598,7 +3613,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_start_for_top_strm_copy2_12_1_4096_4096_U0 IS
+    component cisp_lite_start_for_top_demosaic_i_U0 IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -3748,17 +3763,17 @@ begin
         start_out => entry_proc_U0_start_out,
         start_write => entry_proc_U0_start_write,
         bayer => bayer,
-        bayer_c73_din => entry_proc_U0_bayer_c73_din,
-        bayer_c73_num_data_valid => bayer_c73_num_data_valid,
-        bayer_c73_fifo_cap => bayer_c73_fifo_cap,
-        bayer_c73_full_n => bayer_c73_full_n,
-        bayer_c73_write => entry_proc_U0_bayer_c73_write,
+        bayer_c75_din => entry_proc_U0_bayer_c75_din,
+        bayer_c75_num_data_valid => bayer_c75_num_data_valid,
+        bayer_c75_fifo_cap => bayer_c75_fifo_cap,
+        bayer_c75_full_n => bayer_c75_full_n,
+        bayer_c75_write => entry_proc_U0_bayer_c75_write,
         enable => entry_proc_U0_enable,
-        enable_c107_din => entry_proc_U0_enable_c107_din,
-        enable_c107_num_data_valid => enable_c107_num_data_valid,
-        enable_c107_fifo_cap => enable_c107_fifo_cap,
-        enable_c107_full_n => enable_c107_full_n,
-        enable_c107_write => entry_proc_U0_enable_c107_write,
+        enable_c109_din => entry_proc_U0_enable_c109_din,
+        enable_c109_num_data_valid => enable_c109_num_data_valid,
+        enable_c109_fifo_cap => enable_c109_fifo_cap,
+        enable_c109_full_n => enable_c109_full_n,
+        enable_c109_write => entry_proc_U0_enable_c109_write,
         dpc_threshold => dpc_threshold,
         dpc_threshold_c_din => entry_proc_U0_dpc_threshold_c_din,
         dpc_threshold_c_num_data_valid => dpc_threshold_c_num_data_valid,
@@ -3777,11 +3792,11 @@ begin
         ynr_cnr_level_c_fifo_cap => ynr_cnr_level_c_fifo_cap,
         ynr_cnr_level_c_full_n => ynr_cnr_level_c_full_n,
         ynr_cnr_level_c_write => entry_proc_U0_ynr_cnr_level_c_write,
-        ynr_cnr_level_c108_din => entry_proc_U0_ynr_cnr_level_c108_din,
-        ynr_cnr_level_c108_num_data_valid => ynr_cnr_level_c108_num_data_valid,
-        ynr_cnr_level_c108_fifo_cap => ynr_cnr_level_c108_fifo_cap,
-        ynr_cnr_level_c108_full_n => ynr_cnr_level_c108_full_n,
-        ynr_cnr_level_c108_write => entry_proc_U0_ynr_cnr_level_c108_write,
+        ynr_cnr_level_c110_din => entry_proc_U0_ynr_cnr_level_c110_din,
+        ynr_cnr_level_c110_num_data_valid => ynr_cnr_level_c110_num_data_valid,
+        ynr_cnr_level_c110_fifo_cap => ynr_cnr_level_c110_fifo_cap,
+        ynr_cnr_level_c110_full_n => ynr_cnr_level_c110_full_n,
+        ynr_cnr_level_c110_write => entry_proc_U0_ynr_cnr_level_c110_write,
         ee_strength => ee_strength,
         ee_strength_c_din => entry_proc_U0_ee_strength_c_din,
         ee_strength_c_num_data_valid => ee_strength_c_num_data_valid,
@@ -3789,11 +3804,11 @@ begin
         ee_strength_c_full_n => ee_strength_c_full_n,
         ee_strength_c_write => entry_proc_U0_ee_strength_c_write,
         vip_enable => entry_proc_U0_vip_enable,
-        vip_enable_c110_din => entry_proc_U0_vip_enable_c110_din,
-        vip_enable_c110_num_data_valid => vip_enable_c110_num_data_valid,
-        vip_enable_c110_fifo_cap => vip_enable_c110_fifo_cap,
-        vip_enable_c110_full_n => vip_enable_c110_full_n,
-        vip_enable_c110_write => entry_proc_U0_vip_enable_c110_write,
+        vip_enable_c112_din => entry_proc_U0_vip_enable_c112_din,
+        vip_enable_c112_num_data_valid => vip_enable_c112_num_data_valid,
+        vip_enable_c112_fifo_cap => vip_enable_c112_fifo_cap,
+        vip_enable_c112_full_n => vip_enable_c112_full_n,
+        vip_enable_c112_write => entry_proc_U0_vip_enable_c112_write,
         crop_width => crop_width,
         crop_width_c_din => entry_proc_U0_crop_width_c_din,
         crop_width_c_num_data_valid => crop_width_c_num_data_valid,
@@ -3819,17 +3834,17 @@ begin
         dscale_v_c_full_n => dscale_v_c_full_n,
         dscale_v_c_write => entry_proc_U0_dscale_v_c_write,
         dscale_width => dscale_width,
-        dscale_width_c111_din => entry_proc_U0_dscale_width_c111_din,
-        dscale_width_c111_num_data_valid => dscale_width_c111_num_data_valid,
-        dscale_width_c111_fifo_cap => dscale_width_c111_fifo_cap,
-        dscale_width_c111_full_n => dscale_width_c111_full_n,
-        dscale_width_c111_write => entry_proc_U0_dscale_width_c111_write,
+        dscale_width_c113_din => entry_proc_U0_dscale_width_c113_din,
+        dscale_width_c113_num_data_valid => dscale_width_c113_num_data_valid,
+        dscale_width_c113_fifo_cap => dscale_width_c113_fifo_cap,
+        dscale_width_c113_full_n => dscale_width_c113_full_n,
+        dscale_width_c113_write => entry_proc_U0_dscale_width_c113_write,
         dscale_height => dscale_height,
-        dscale_height_c112_din => entry_proc_U0_dscale_height_c112_din,
-        dscale_height_c112_num_data_valid => dscale_height_c112_num_data_valid,
-        dscale_height_c112_fifo_cap => dscale_height_c112_fifo_cap,
-        dscale_height_c112_full_n => dscale_height_c112_full_n,
-        dscale_height_c112_write => entry_proc_U0_dscale_height_c112_write,
+        dscale_height_c114_din => entry_proc_U0_dscale_height_c114_din,
+        dscale_height_c114_num_data_valid => dscale_height_c114_num_data_valid,
+        dscale_height_c114_fifo_cap => dscale_height_c114_fifo_cap,
+        dscale_height_c114_full_n => dscale_height_c114_full_n,
+        dscale_height_c114_write => entry_proc_U0_dscale_height_c114_write,
         yuv444to422_mode => yuv444to422_mode,
         yuv444to422_mode_c_din => entry_proc_U0_yuv444to422_mode_c_din,
         yuv444to422_mode_c_num_data_valid => yuv444to422_mode_c_num_data_valid,
@@ -3837,11 +3852,11 @@ begin
         yuv444to422_mode_c_full_n => yuv444to422_mode_c_full_n,
         yuv444to422_mode_c_write => entry_proc_U0_yuv444to422_mode_c_write,
         vip_enable_1 => entry_proc_U0_vip_enable_1,
-        vip_enable_1_c114_din => entry_proc_U0_vip_enable_1_c114_din,
-        vip_enable_1_c114_num_data_valid => vip_enable_1_c114_num_data_valid,
-        vip_enable_1_c114_fifo_cap => vip_enable_1_c114_fifo_cap,
-        vip_enable_1_c114_full_n => vip_enable_1_c114_full_n,
-        vip_enable_1_c114_write => entry_proc_U0_vip_enable_1_c114_write,
+        vip_enable_1_c116_din => entry_proc_U0_vip_enable_1_c116_din,
+        vip_enable_1_c116_num_data_valid => vip_enable_1_c116_num_data_valid,
+        vip_enable_1_c116_fifo_cap => vip_enable_1_c116_fifo_cap,
+        vip_enable_1_c116_full_n => vip_enable_1_c116_full_n,
+        vip_enable_1_c116_write => entry_proc_U0_vip_enable_1_c116_write,
         crop_width_1 => crop_width_1,
         crop_width_1_c_din => entry_proc_U0_crop_width_1_c_din,
         crop_width_1_c_num_data_valid => crop_width_1_c_num_data_valid,
@@ -3867,17 +3882,17 @@ begin
         dscale_v_1_c_full_n => dscale_v_1_c_full_n,
         dscale_v_1_c_write => entry_proc_U0_dscale_v_1_c_write,
         dscale_width_1 => dscale_width_1,
-        dscale_width_1_c115_din => entry_proc_U0_dscale_width_1_c115_din,
-        dscale_width_1_c115_num_data_valid => dscale_width_1_c115_num_data_valid,
-        dscale_width_1_c115_fifo_cap => dscale_width_1_c115_fifo_cap,
-        dscale_width_1_c115_full_n => dscale_width_1_c115_full_n,
-        dscale_width_1_c115_write => entry_proc_U0_dscale_width_1_c115_write,
+        dscale_width_1_c117_din => entry_proc_U0_dscale_width_1_c117_din,
+        dscale_width_1_c117_num_data_valid => dscale_width_1_c117_num_data_valid,
+        dscale_width_1_c117_fifo_cap => dscale_width_1_c117_fifo_cap,
+        dscale_width_1_c117_full_n => dscale_width_1_c117_full_n,
+        dscale_width_1_c117_write => entry_proc_U0_dscale_width_1_c117_write,
         dscale_height_1 => dscale_height_1,
-        dscale_height_1_c116_din => entry_proc_U0_dscale_height_1_c116_din,
-        dscale_height_1_c116_num_data_valid => dscale_height_1_c116_num_data_valid,
-        dscale_height_1_c116_fifo_cap => dscale_height_1_c116_fifo_cap,
-        dscale_height_1_c116_full_n => dscale_height_1_c116_full_n,
-        dscale_height_1_c116_write => entry_proc_U0_dscale_height_1_c116_write,
+        dscale_height_1_c118_din => entry_proc_U0_dscale_height_1_c118_din,
+        dscale_height_1_c118_num_data_valid => dscale_height_1_c118_num_data_valid,
+        dscale_height_1_c118_fifo_cap => dscale_height_1_c118_fifo_cap,
+        dscale_height_1_c118_full_n => dscale_height_1_c118_full_n,
+        dscale_height_1_c118_write => entry_proc_U0_dscale_height_1_c118_write,
         yuv444to422_mode_1 => yuv444to422_mode_1,
         yuv444to422_mode_1_c_din => entry_proc_U0_yuv444to422_mode_1_c_din,
         yuv444to422_mode_1_c_num_data_valid => yuv444to422_mode_1_c_num_data_valid,
@@ -3903,23 +3918,23 @@ begin
         s_axis_video_TLAST => s_axis_video_TLAST,
         s_axis_video_TID => s_axis_video_TID,
         s_axis_video_TDEST => s_axis_video_TDEST,
-        strm_top_in28_din => top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in28_din,
-        strm_top_in28_num_data_valid => strm_top_in_num_data_valid,
-        strm_top_in28_fifo_cap => strm_top_in_fifo_cap,
-        strm_top_in28_full_n => strm_top_in_full_n,
-        strm_top_in28_write => top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in28_write,
+        strm_top_in29_din => top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in29_din,
+        strm_top_in29_num_data_valid => strm_top_in_num_data_valid,
+        strm_top_in29_fifo_cap => strm_top_in_fifo_cap,
+        strm_top_in29_full_n => strm_top_in_full_n,
+        strm_top_in29_write => top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in29_write,
         width => width,
         height => height,
-        width_c87_din => top_axis_video_to_stream_12_1_4096_4096_U0_width_c87_din,
-        width_c87_num_data_valid => width_c87_num_data_valid,
-        width_c87_fifo_cap => width_c87_fifo_cap,
-        width_c87_full_n => width_c87_full_n,
-        width_c87_write => top_axis_video_to_stream_12_1_4096_4096_U0_width_c87_write,
-        height_c101_din => top_axis_video_to_stream_12_1_4096_4096_U0_height_c101_din,
-        height_c101_num_data_valid => height_c101_num_data_valid,
-        height_c101_fifo_cap => height_c101_fifo_cap,
-        height_c101_full_n => height_c101_full_n,
-        height_c101_write => top_axis_video_to_stream_12_1_4096_4096_U0_height_c101_write);
+        width_c89_din => top_axis_video_to_stream_12_1_4096_4096_U0_width_c89_din,
+        width_c89_num_data_valid => width_c89_num_data_valid,
+        width_c89_fifo_cap => width_c89_fifo_cap,
+        width_c89_full_n => width_c89_full_n,
+        width_c89_write => top_axis_video_to_stream_12_1_4096_4096_U0_width_c89_write,
+        height_c103_din => top_axis_video_to_stream_12_1_4096_4096_U0_height_c103_din,
+        height_c103_num_data_valid => height_c103_num_data_valid,
+        height_c103_fifo_cap => height_c103_fifo_cap,
+        height_c103_full_n => height_c103_full_n,
+        height_c103_write => top_axis_video_to_stream_12_1_4096_4096_U0_height_c103_write);
 
     top_dpc_i_U0 : component cisp_lite_top_dpc_i
     port map (
@@ -3930,10 +3945,10 @@ begin
         ap_continue => top_dpc_i_U0_ap_continue,
         ap_idle => top_dpc_i_U0_ap_idle,
         ap_ready => top_dpc_i_U0_ap_ready,
-        enable_dout => enable_c107_dout,
-        enable_num_data_valid => enable_c107_num_data_valid,
-        enable_fifo_cap => enable_c107_fifo_cap,
-        enable_empty_n => enable_c107_empty_n,
+        enable_dout => enable_c109_dout,
+        enable_num_data_valid => enable_c109_num_data_valid,
+        enable_fifo_cap => enable_c109_fifo_cap,
+        enable_empty_n => enable_c109_empty_n,
         enable_read => top_dpc_i_U0_enable_read,
         strm_top_in_dout => strm_top_in_dout,
         strm_top_in_num_data_valid => strm_top_in_num_data_valid,
@@ -3945,20 +3960,20 @@ begin
         strm_dpc_out_fifo_cap => strm_dpc_out_fifo_cap,
         strm_dpc_out_full_n => strm_dpc_out_full_n,
         strm_dpc_out_write => top_dpc_i_U0_strm_dpc_out_write,
-        bayer_dout => bayer_c73_dout,
-        bayer_num_data_valid => bayer_c73_num_data_valid,
-        bayer_fifo_cap => bayer_c73_fifo_cap,
-        bayer_empty_n => bayer_c73_empty_n,
+        bayer_dout => bayer_c75_dout,
+        bayer_num_data_valid => bayer_c75_num_data_valid,
+        bayer_fifo_cap => bayer_c75_fifo_cap,
+        bayer_empty_n => bayer_c75_empty_n,
         bayer_read => top_dpc_i_U0_bayer_read,
-        width_dout => width_c87_dout,
-        width_num_data_valid => width_c87_num_data_valid,
-        width_fifo_cap => width_c87_fifo_cap,
-        width_empty_n => width_c87_empty_n,
+        width_dout => width_c89_dout,
+        width_num_data_valid => width_c89_num_data_valid,
+        width_fifo_cap => width_c89_fifo_cap,
+        width_empty_n => width_c89_empty_n,
         width_read => top_dpc_i_U0_width_read,
-        height_dout => height_c101_dout,
-        height_num_data_valid => height_c101_num_data_valid,
-        height_fifo_cap => height_c101_fifo_cap,
-        height_empty_n => height_c101_empty_n,
+        height_dout => height_c103_dout,
+        height_num_data_valid => height_c103_num_data_valid,
+        height_fifo_cap => height_c103_fifo_cap,
+        height_empty_n => height_c103_empty_n,
         height_read => top_dpc_i_U0_height_read,
         dpc_threshold_dout => dpc_threshold_c_dout,
         dpc_threshold_num_data_valid => dpc_threshold_c_num_data_valid,
@@ -4001,13 +4016,10 @@ begin
         ap_clk => ap_clk,
         ap_rst => ap_rst,
         ap_start => top_bnr_i_U0_ap_start,
-        start_full_n => start_for_top_demosaic_i_U0_full_n,
         ap_done => top_bnr_i_U0_ap_done,
         ap_continue => top_bnr_i_U0_ap_continue,
         ap_idle => top_bnr_i_U0_ap_idle,
         ap_ready => top_bnr_i_U0_ap_ready,
-        start_out => top_bnr_i_U0_start_out,
-        start_write => top_bnr_i_U0_start_write,
         enable => top_bnr_i_U0_enable,
         strm_blc_out_dout => strm_blc_out_dout,
         strm_blc_out_num_data_valid => strm_blc_out_num_data_valid,
@@ -4034,43 +4046,35 @@ begin
         bnr_color_curve_y_address0 => top_bnr_i_U0_bnr_color_curve_y_address0,
         bnr_color_curve_y_ce0 => top_bnr_i_U0_bnr_color_curve_y_ce0,
         bnr_color_curve_y_q0 => bnr_color_curve_y_q0,
-        bayer_c_din => top_bnr_i_U0_bayer_c_din,
-        bayer_c_num_data_valid => bayer_c_num_data_valid,
-        bayer_c_fifo_cap => bayer_c_fifo_cap,
-        bayer_c_full_n => bayer_c_full_n,
-        bayer_c_write => top_bnr_i_U0_bayer_c_write,
-        width_c86_din => top_bnr_i_U0_width_c86_din,
-        width_c86_num_data_valid => width_c86_num_data_valid,
-        width_c86_fifo_cap => width_c86_fifo_cap,
-        width_c86_full_n => width_c86_full_n,
-        width_c86_write => top_bnr_i_U0_width_c86_write,
-        height_c100_din => top_bnr_i_U0_height_c100_din,
-        height_c100_num_data_valid => height_c100_num_data_valid,
-        height_c100_fifo_cap => height_c100_fifo_cap,
-        height_c100_full_n => height_c100_full_n,
-        height_c100_write => top_bnr_i_U0_height_c100_write,
-        enable_c106_din => top_bnr_i_U0_enable_c106_din,
-        enable_c106_num_data_valid => enable_c106_num_data_valid,
-        enable_c106_fifo_cap => enable_c106_fifo_cap,
-        enable_c106_full_n => enable_c106_full_n,
-        enable_c106_write => top_bnr_i_U0_enable_c106_write);
+        width_c88_din => top_bnr_i_U0_width_c88_din,
+        width_c88_num_data_valid => width_c88_num_data_valid,
+        width_c88_fifo_cap => width_c88_fifo_cap,
+        width_c88_full_n => width_c88_full_n,
+        width_c88_write => top_bnr_i_U0_width_c88_write,
+        height_c102_din => top_bnr_i_U0_height_c102_din,
+        height_c102_num_data_valid => height_c102_num_data_valid,
+        height_c102_fifo_cap => height_c102_fifo_cap,
+        height_c102_full_n => height_c102_full_n,
+        height_c102_write => top_bnr_i_U0_height_c102_write,
+        enable_c108_din => top_bnr_i_U0_enable_c108_din,
+        enable_c108_num_data_valid => enable_c108_num_data_valid,
+        enable_c108_fifo_cap => enable_c108_fifo_cap,
+        enable_c108_full_n => enable_c108_full_n,
+        enable_c108_write => top_bnr_i_U0_enable_c108_write);
 
     top_dgain_i_U0 : component cisp_lite_top_dgain_i
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
         ap_start => top_dgain_i_U0_ap_start,
-        start_full_n => start_for_top_strm_copy2_12_1_4096_4096_U0_full_n,
         ap_done => top_dgain_i_U0_ap_done,
         ap_continue => top_dgain_i_U0_ap_continue,
         ap_idle => top_dgain_i_U0_ap_idle,
         ap_ready => top_dgain_i_U0_ap_ready,
-        start_out => top_dgain_i_U0_start_out,
-        start_write => top_dgain_i_U0_start_write,
-        enable_dout => enable_c106_dout,
-        enable_num_data_valid => enable_c106_num_data_valid,
-        enable_fifo_cap => enable_c106_fifo_cap,
-        enable_empty_n => enable_c106_empty_n,
+        enable_dout => enable_c108_dout,
+        enable_num_data_valid => enable_c108_num_data_valid,
+        enable_fifo_cap => enable_c108_fifo_cap,
+        enable_empty_n => enable_c108_empty_n,
         enable_read => top_dgain_i_U0_enable_read,
         strm_bnr_out_dout => strm_bnr_out_dout,
         strm_bnr_out_num_data_valid => strm_bnr_out_num_data_valid,
@@ -4082,36 +4086,77 @@ begin
         strm_dgain_out_fifo_cap => strm_dgain_out_fifo_cap,
         strm_dgain_out_full_n => strm_dgain_out_full_n,
         strm_dgain_out_write => top_dgain_i_U0_strm_dgain_out_write,
-        width_dout => width_c86_dout,
-        width_num_data_valid => width_c86_num_data_valid,
-        width_fifo_cap => width_c86_fifo_cap,
-        width_empty_n => width_c86_empty_n,
+        width_dout => width_c88_dout,
+        width_num_data_valid => width_c88_num_data_valid,
+        width_fifo_cap => width_c88_fifo_cap,
+        width_empty_n => width_c88_empty_n,
         width_read => top_dgain_i_U0_width_read,
-        height_dout => height_c100_dout,
-        height_num_data_valid => height_c100_num_data_valid,
-        height_fifo_cap => height_c100_fifo_cap,
-        height_empty_n => height_c100_empty_n,
+        height_dout => height_c102_dout,
+        height_num_data_valid => height_c102_num_data_valid,
+        height_fifo_cap => height_c102_fifo_cap,
+        height_empty_n => height_c102_empty_n,
         height_read => top_dgain_i_U0_height_read,
         dgain_gain_dout => dgain_gain_c_dout,
         dgain_gain_num_data_valid => dgain_gain_c_num_data_valid,
         dgain_gain_fifo_cap => dgain_gain_c_fifo_cap,
         dgain_gain_empty_n => dgain_gain_c_empty_n,
-        dgain_gain_read => top_dgain_i_U0_dgain_gain_read,
-        width_c85_din => top_dgain_i_U0_width_c85_din,
-        width_c85_num_data_valid => width_c85_num_data_valid,
-        width_c85_fifo_cap => width_c85_fifo_cap,
-        width_c85_full_n => width_c85_full_n,
-        width_c85_write => top_dgain_i_U0_width_c85_write,
-        height_c99_din => top_dgain_i_U0_height_c99_din,
-        height_c99_num_data_valid => height_c99_num_data_valid,
-        height_c99_fifo_cap => height_c99_fifo_cap,
-        height_c99_full_n => height_c99_full_n,
-        height_c99_write => top_dgain_i_U0_height_c99_write,
-        enable_c105_din => top_dgain_i_U0_enable_c105_din,
-        enable_c105_num_data_valid => enable_c105_num_data_valid,
-        enable_c105_fifo_cap => enable_c105_fifo_cap,
-        enable_c105_full_n => enable_c105_full_n,
-        enable_c105_write => top_dgain_i_U0_enable_c105_write);
+        dgain_gain_read => top_dgain_i_U0_dgain_gain_read);
+
+    top_lsc_i_U0 : component cisp_lite_top_lsc_i
+    port map (
+        ap_clk => ap_clk,
+        ap_rst => ap_rst,
+        ap_start => top_lsc_i_U0_ap_start,
+        start_full_n => top_lsc_i_U0_start_full_n,
+        ap_done => top_lsc_i_U0_ap_done,
+        ap_continue => top_lsc_i_U0_ap_continue,
+        ap_idle => top_lsc_i_U0_ap_idle,
+        ap_ready => top_lsc_i_U0_ap_ready,
+        start_out => top_lsc_i_U0_start_out,
+        start_write => top_lsc_i_U0_start_write,
+        enable => top_lsc_i_U0_enable,
+        strm_dgain_out_dout => strm_dgain_out_dout,
+        strm_dgain_out_num_data_valid => strm_dgain_out_num_data_valid,
+        strm_dgain_out_fifo_cap => strm_dgain_out_fifo_cap,
+        strm_dgain_out_empty_n => strm_dgain_out_empty_n,
+        strm_dgain_out_read => top_lsc_i_U0_strm_dgain_out_read,
+        strm_lsc_out_din => top_lsc_i_U0_strm_lsc_out_din,
+        strm_lsc_out_num_data_valid => strm_lsc_out_num_data_valid,
+        strm_lsc_out_fifo_cap => strm_lsc_out_fifo_cap,
+        strm_lsc_out_full_n => strm_lsc_out_full_n,
+        strm_lsc_out_write => top_lsc_i_U0_strm_lsc_out_write,
+        bayer => bayer,
+        width => width,
+        height => height,
+        lsc_grid_width => lsc_grid_width,
+        lsc_grid_height => lsc_grid_height,
+        lsc_grid_width_mul => lsc_grid_width_mul,
+        lsc_grid_width_rshift => lsc_grid_width_rshift,
+        lsc_grid_height_mul => lsc_grid_height_mul,
+        lsc_grid_height_rshift => lsc_grid_height_rshift,
+        lsc_grid_gain_table_address0 => top_lsc_i_U0_lsc_grid_gain_table_address0,
+        lsc_grid_gain_table_ce0 => top_lsc_i_U0_lsc_grid_gain_table_ce0,
+        lsc_grid_gain_table_q0 => lsc_grid_gain_table_q0,
+        bayer_c_din => top_lsc_i_U0_bayer_c_din,
+        bayer_c_num_data_valid => bayer_c_num_data_valid,
+        bayer_c_fifo_cap => bayer_c_fifo_cap,
+        bayer_c_full_n => bayer_c_full_n,
+        bayer_c_write => top_lsc_i_U0_bayer_c_write,
+        width_c87_din => top_lsc_i_U0_width_c87_din,
+        width_c87_num_data_valid => width_c87_num_data_valid,
+        width_c87_fifo_cap => width_c87_fifo_cap,
+        width_c87_full_n => width_c87_full_n,
+        width_c87_write => top_lsc_i_U0_width_c87_write,
+        height_c101_din => top_lsc_i_U0_height_c101_din,
+        height_c101_num_data_valid => height_c101_num_data_valid,
+        height_c101_fifo_cap => height_c101_fifo_cap,
+        height_c101_full_n => height_c101_full_n,
+        height_c101_write => top_lsc_i_U0_height_c101_write,
+        enable_c107_din => top_lsc_i_U0_enable_c107_din,
+        enable_c107_num_data_valid => enable_c107_num_data_valid,
+        enable_c107_fifo_cap => enable_c107_fifo_cap,
+        enable_c107_full_n => enable_c107_full_n,
+        enable_c107_write => top_lsc_i_U0_enable_c107_write);
 
     top_strm_copy2_12_1_4096_4096_U0 : component cisp_lite_top_strm_copy2_12_1_4096_4096_s
     port map (
@@ -4122,41 +4167,41 @@ begin
         ap_continue => top_strm_copy2_12_1_4096_4096_U0_ap_continue,
         ap_idle => top_strm_copy2_12_1_4096_4096_U0_ap_idle,
         ap_ready => top_strm_copy2_12_1_4096_4096_U0_ap_ready,
-        strm_dgain_out_i7_dout => strm_dgain_out_dout,
-        strm_dgain_out_i7_num_data_valid => strm_dgain_out_num_data_valid,
-        strm_dgain_out_i7_fifo_cap => strm_dgain_out_fifo_cap,
-        strm_dgain_out_i7_empty_n => strm_dgain_out_empty_n,
-        strm_dgain_out_i7_read => top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_i7_read,
-        strm_dgain_out_copy_i8_din => top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_copy_i8_din,
-        strm_dgain_out_copy_i8_num_data_valid => strm_dgain_out_copy_num_data_valid,
-        strm_dgain_out_copy_i8_fifo_cap => strm_dgain_out_copy_fifo_cap,
-        strm_dgain_out_copy_i8_full_n => strm_dgain_out_copy_full_n,
-        strm_dgain_out_copy_i8_write => top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_copy_i8_write,
-        strm_stat_ae_in_i9_din => top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i9_din,
-        strm_stat_ae_in_i9_num_data_valid => strm_stat_ae_in_num_data_valid,
-        strm_stat_ae_in_i9_fifo_cap => strm_stat_ae_in_fifo_cap,
-        strm_stat_ae_in_i9_full_n => strm_stat_ae_in_full_n,
-        strm_stat_ae_in_i9_write => top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i9_write,
-        width_dout => width_c85_dout,
-        width_num_data_valid => width_c85_num_data_valid,
-        width_fifo_cap => width_c85_fifo_cap,
-        width_empty_n => width_c85_empty_n,
+        strm_lsc_out_i8_dout => strm_lsc_out_dout,
+        strm_lsc_out_i8_num_data_valid => strm_lsc_out_num_data_valid,
+        strm_lsc_out_i8_fifo_cap => strm_lsc_out_fifo_cap,
+        strm_lsc_out_i8_empty_n => strm_lsc_out_empty_n,
+        strm_lsc_out_i8_read => top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_i8_read,
+        strm_lsc_out_copy_i9_din => top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_copy_i9_din,
+        strm_lsc_out_copy_i9_num_data_valid => strm_lsc_out_copy_num_data_valid,
+        strm_lsc_out_copy_i9_fifo_cap => strm_lsc_out_copy_fifo_cap,
+        strm_lsc_out_copy_i9_full_n => strm_lsc_out_copy_full_n,
+        strm_lsc_out_copy_i9_write => top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_copy_i9_write,
+        strm_stat_ae_in_i10_din => top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i10_din,
+        strm_stat_ae_in_i10_num_data_valid => strm_stat_ae_in_num_data_valid,
+        strm_stat_ae_in_i10_fifo_cap => strm_stat_ae_in_fifo_cap,
+        strm_stat_ae_in_i10_full_n => strm_stat_ae_in_full_n,
+        strm_stat_ae_in_i10_write => top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i10_write,
+        width_dout => width_c87_dout,
+        width_num_data_valid => width_c87_num_data_valid,
+        width_fifo_cap => width_c87_fifo_cap,
+        width_empty_n => width_c87_empty_n,
         width_read => top_strm_copy2_12_1_4096_4096_U0_width_read,
-        height_dout => height_c99_dout,
-        height_num_data_valid => height_c99_num_data_valid,
-        height_fifo_cap => height_c99_fifo_cap,
-        height_empty_n => height_c99_empty_n,
+        height_dout => height_c101_dout,
+        height_num_data_valid => height_c101_num_data_valid,
+        height_fifo_cap => height_c101_fifo_cap,
+        height_empty_n => height_c101_empty_n,
         height_read => top_strm_copy2_12_1_4096_4096_U0_height_read,
-        width_c84_din => top_strm_copy2_12_1_4096_4096_U0_width_c84_din,
-        width_c84_num_data_valid => width_c84_num_data_valid,
-        width_c84_fifo_cap => width_c84_fifo_cap,
-        width_c84_full_n => width_c84_full_n,
-        width_c84_write => top_strm_copy2_12_1_4096_4096_U0_width_c84_write,
-        height_c98_din => top_strm_copy2_12_1_4096_4096_U0_height_c98_din,
-        height_c98_num_data_valid => height_c98_num_data_valid,
-        height_c98_fifo_cap => height_c98_fifo_cap,
-        height_c98_full_n => height_c98_full_n,
-        height_c98_write => top_strm_copy2_12_1_4096_4096_U0_height_c98_write);
+        width_c86_din => top_strm_copy2_12_1_4096_4096_U0_width_c86_din,
+        width_c86_num_data_valid => width_c86_num_data_valid,
+        width_c86_fifo_cap => width_c86_fifo_cap,
+        width_c86_full_n => width_c86_full_n,
+        width_c86_write => top_strm_copy2_12_1_4096_4096_U0_width_c86_write,
+        height_c100_din => top_strm_copy2_12_1_4096_4096_U0_height_c100_din,
+        height_c100_num_data_valid => height_c100_num_data_valid,
+        height_c100_fifo_cap => height_c100_fifo_cap,
+        height_c100_full_n => height_c100_full_n,
+        height_c100_write => top_strm_copy2_12_1_4096_4096_U0_height_c100_write);
 
     top_stat_ae_i_U0 : component cisp_lite_top_stat_ae_i
     port map (
@@ -4204,16 +4249,16 @@ begin
         ap_ready => top_demosaic_i_U0_ap_ready,
         start_out => top_demosaic_i_U0_start_out,
         start_write => top_demosaic_i_U0_start_write,
-        enable_dout => enable_c105_dout,
-        enable_num_data_valid => enable_c105_num_data_valid,
-        enable_fifo_cap => enable_c105_fifo_cap,
-        enable_empty_n => enable_c105_empty_n,
+        enable_dout => enable_c107_dout,
+        enable_num_data_valid => enable_c107_num_data_valid,
+        enable_fifo_cap => enable_c107_fifo_cap,
+        enable_empty_n => enable_c107_empty_n,
         enable_read => top_demosaic_i_U0_enable_read,
-        strm_dgain_out_copy_dout => strm_dgain_out_copy_dout,
-        strm_dgain_out_copy_num_data_valid => strm_dgain_out_copy_num_data_valid,
-        strm_dgain_out_copy_fifo_cap => strm_dgain_out_copy_fifo_cap,
-        strm_dgain_out_copy_empty_n => strm_dgain_out_copy_empty_n,
-        strm_dgain_out_copy_read => top_demosaic_i_U0_strm_dgain_out_copy_read,
+        strm_lsc_out_copy_dout => strm_lsc_out_copy_dout,
+        strm_lsc_out_copy_num_data_valid => strm_lsc_out_copy_num_data_valid,
+        strm_lsc_out_copy_fifo_cap => strm_lsc_out_copy_fifo_cap,
+        strm_lsc_out_copy_empty_n => strm_lsc_out_copy_empty_n,
+        strm_lsc_out_copy_read => top_demosaic_i_U0_strm_lsc_out_copy_read,
         strm_demosaic_out_din => top_demosaic_i_U0_strm_demosaic_out_din,
         strm_demosaic_out_num_data_valid => strm_demosaic_out_num_data_valid,
         strm_demosaic_out_fifo_cap => strm_demosaic_out_fifo_cap,
@@ -4224,26 +4269,26 @@ begin
         bayer_fifo_cap => bayer_c_fifo_cap,
         bayer_empty_n => bayer_c_empty_n,
         bayer_read => top_demosaic_i_U0_bayer_read,
-        width_dout => width_c84_dout,
-        width_num_data_valid => width_c84_num_data_valid,
-        width_fifo_cap => width_c84_fifo_cap,
-        width_empty_n => width_c84_empty_n,
+        width_dout => width_c86_dout,
+        width_num_data_valid => width_c86_num_data_valid,
+        width_fifo_cap => width_c86_fifo_cap,
+        width_empty_n => width_c86_empty_n,
         width_read => top_demosaic_i_U0_width_read,
-        height_dout => height_c98_dout,
-        height_num_data_valid => height_c98_num_data_valid,
-        height_fifo_cap => height_c98_fifo_cap,
-        height_empty_n => height_c98_empty_n,
+        height_dout => height_c100_dout,
+        height_num_data_valid => height_c100_num_data_valid,
+        height_fifo_cap => height_c100_fifo_cap,
+        height_empty_n => height_c100_empty_n,
         height_read => top_demosaic_i_U0_height_read,
-        width_c83_din => top_demosaic_i_U0_width_c83_din,
-        width_c83_num_data_valid => width_c83_num_data_valid,
-        width_c83_fifo_cap => width_c83_fifo_cap,
-        width_c83_full_n => width_c83_full_n,
-        width_c83_write => top_demosaic_i_U0_width_c83_write,
-        height_c97_din => top_demosaic_i_U0_height_c97_din,
-        height_c97_num_data_valid => height_c97_num_data_valid,
-        height_c97_fifo_cap => height_c97_fifo_cap,
-        height_c97_full_n => height_c97_full_n,
-        height_c97_write => top_demosaic_i_U0_height_c97_write);
+        width_c85_din => top_demosaic_i_U0_width_c85_din,
+        width_c85_num_data_valid => width_c85_num_data_valid,
+        width_c85_fifo_cap => width_c85_fifo_cap,
+        width_c85_full_n => width_c85_full_n,
+        width_c85_write => top_demosaic_i_U0_width_c85_write,
+        height_c99_din => top_demosaic_i_U0_height_c99_din,
+        height_c99_num_data_valid => height_c99_num_data_valid,
+        height_c99_fifo_cap => height_c99_fifo_cap,
+        height_c99_full_n => height_c99_full_n,
+        height_c99_write => top_demosaic_i_U0_height_c99_write);
 
     top_strm_copy2_36_1_4096_4096_U0 : component cisp_lite_top_strm_copy2_36_1_4096_4096_s
     port map (
@@ -4254,30 +4299,30 @@ begin
         ap_continue => top_strm_copy2_36_1_4096_4096_U0_ap_continue,
         ap_idle => top_strm_copy2_36_1_4096_4096_U0_ap_idle,
         ap_ready => top_strm_copy2_36_1_4096_4096_U0_ap_ready,
-        strm_demosaic_out_i10_dout => strm_demosaic_out_dout,
-        strm_demosaic_out_i10_num_data_valid => strm_demosaic_out_num_data_valid,
-        strm_demosaic_out_i10_fifo_cap => strm_demosaic_out_fifo_cap,
-        strm_demosaic_out_i10_empty_n => strm_demosaic_out_empty_n,
-        strm_demosaic_out_i10_read => top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_i10_read,
-        strm_demosaic_out_copy_i11_din => top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i11_din,
-        strm_demosaic_out_copy_i11_num_data_valid => strm_demosaic_out_copy_num_data_valid,
-        strm_demosaic_out_copy_i11_fifo_cap => strm_demosaic_out_copy_fifo_cap,
-        strm_demosaic_out_copy_i11_full_n => strm_demosaic_out_copy_full_n,
-        strm_demosaic_out_copy_i11_write => top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i11_write,
-        strm_stat_awb_in_i12_din => top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i12_din,
-        strm_stat_awb_in_i12_num_data_valid => strm_stat_awb_in_num_data_valid,
-        strm_stat_awb_in_i12_fifo_cap => strm_stat_awb_in_fifo_cap,
-        strm_stat_awb_in_i12_full_n => strm_stat_awb_in_full_n,
-        strm_stat_awb_in_i12_write => top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i12_write,
-        width_dout => width_c83_dout,
-        width_num_data_valid => width_c83_num_data_valid,
-        width_fifo_cap => width_c83_fifo_cap,
-        width_empty_n => width_c83_empty_n,
+        strm_demosaic_out_i11_dout => strm_demosaic_out_dout,
+        strm_demosaic_out_i11_num_data_valid => strm_demosaic_out_num_data_valid,
+        strm_demosaic_out_i11_fifo_cap => strm_demosaic_out_fifo_cap,
+        strm_demosaic_out_i11_empty_n => strm_demosaic_out_empty_n,
+        strm_demosaic_out_i11_read => top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_i11_read,
+        strm_demosaic_out_copy_i12_din => top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i12_din,
+        strm_demosaic_out_copy_i12_num_data_valid => strm_demosaic_out_copy_num_data_valid,
+        strm_demosaic_out_copy_i12_fifo_cap => strm_demosaic_out_copy_fifo_cap,
+        strm_demosaic_out_copy_i12_full_n => strm_demosaic_out_copy_full_n,
+        strm_demosaic_out_copy_i12_write => top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i12_write,
+        strm_stat_awb_in_i13_din => top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i13_din,
+        strm_stat_awb_in_i13_num_data_valid => strm_stat_awb_in_num_data_valid,
+        strm_stat_awb_in_i13_fifo_cap => strm_stat_awb_in_fifo_cap,
+        strm_stat_awb_in_i13_full_n => strm_stat_awb_in_full_n,
+        strm_stat_awb_in_i13_write => top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i13_write,
+        width_dout => width_c85_dout,
+        width_num_data_valid => width_c85_num_data_valid,
+        width_fifo_cap => width_c85_fifo_cap,
+        width_empty_n => width_c85_empty_n,
         width_read => top_strm_copy2_36_1_4096_4096_U0_width_read,
-        height_dout => height_c97_dout,
-        height_num_data_valid => height_c97_num_data_valid,
-        height_fifo_cap => height_c97_fifo_cap,
-        height_empty_n => height_c97_empty_n,
+        height_dout => height_c99_dout,
+        height_num_data_valid => height_c99_num_data_valid,
+        height_fifo_cap => height_c99_fifo_cap,
+        height_empty_n => height_c99_empty_n,
         height_read => top_strm_copy2_36_1_4096_4096_U0_height_read);
 
     top_stat_awb_i_U0 : component cisp_lite_top_stat_awb_i
@@ -4398,21 +4443,21 @@ begin
         gamma_lut_table_address0 => top_gamma_i_U0_gamma_lut_table_address0,
         gamma_lut_table_ce0 => top_gamma_i_U0_gamma_lut_table_ce0,
         gamma_lut_table_q0 => gamma_lut_table_q0,
-        width_c82_din => top_gamma_i_U0_width_c82_din,
-        width_c82_num_data_valid => width_c82_num_data_valid,
-        width_c82_fifo_cap => width_c82_fifo_cap,
-        width_c82_full_n => width_c82_full_n,
-        width_c82_write => top_gamma_i_U0_width_c82_write,
-        height_c96_din => top_gamma_i_U0_height_c96_din,
-        height_c96_num_data_valid => height_c96_num_data_valid,
-        height_c96_fifo_cap => height_c96_fifo_cap,
-        height_c96_full_n => height_c96_full_n,
-        height_c96_write => top_gamma_i_U0_height_c96_write,
-        enable_c104_din => top_gamma_i_U0_enable_c104_din,
-        enable_c104_num_data_valid => enable_c104_num_data_valid,
-        enable_c104_fifo_cap => enable_c104_fifo_cap,
-        enable_c104_full_n => enable_c104_full_n,
-        enable_c104_write => top_gamma_i_U0_enable_c104_write);
+        width_c84_din => top_gamma_i_U0_width_c84_din,
+        width_c84_num_data_valid => width_c84_num_data_valid,
+        width_c84_fifo_cap => width_c84_fifo_cap,
+        width_c84_full_n => width_c84_full_n,
+        width_c84_write => top_gamma_i_U0_width_c84_write,
+        height_c98_din => top_gamma_i_U0_height_c98_din,
+        height_c98_num_data_valid => height_c98_num_data_valid,
+        height_c98_fifo_cap => height_c98_fifo_cap,
+        height_c98_full_n => height_c98_full_n,
+        height_c98_write => top_gamma_i_U0_height_c98_write,
+        enable_c106_din => top_gamma_i_U0_enable_c106_din,
+        enable_c106_num_data_valid => enable_c106_num_data_valid,
+        enable_c106_fifo_cap => enable_c106_fifo_cap,
+        enable_c106_full_n => enable_c106_full_n,
+        enable_c106_write => top_gamma_i_U0_enable_c106_write);
 
     top_strm_chn_bits_cut_12_8_1_4096_4096_U0 : component cisp_lite_top_strm_chn_bits_cut_12_8_1_4096_4096_s
     port map (
@@ -4423,36 +4468,36 @@ begin
         ap_continue => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_continue,
         ap_idle => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle,
         ap_ready => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_ready,
-        strm_gamma_out_i15_dout => strm_gamma_out_dout,
-        strm_gamma_out_i15_num_data_valid => strm_gamma_out_num_data_valid,
-        strm_gamma_out_i15_fifo_cap => strm_gamma_out_fifo_cap,
-        strm_gamma_out_i15_empty_n => strm_gamma_out_empty_n,
-        strm_gamma_out_i15_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i15_read,
-        strm_ltm_out_i16_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i16_din,
-        strm_ltm_out_i16_num_data_valid => strm_ltm_out_num_data_valid,
-        strm_ltm_out_i16_fifo_cap => strm_ltm_out_fifo_cap,
-        strm_ltm_out_i16_full_n => strm_ltm_out_full_n,
-        strm_ltm_out_i16_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i16_write,
-        width_dout => width_c82_dout,
-        width_num_data_valid => width_c82_num_data_valid,
-        width_fifo_cap => width_c82_fifo_cap,
-        width_empty_n => width_c82_empty_n,
+        strm_gamma_out_i16_dout => strm_gamma_out_dout,
+        strm_gamma_out_i16_num_data_valid => strm_gamma_out_num_data_valid,
+        strm_gamma_out_i16_fifo_cap => strm_gamma_out_fifo_cap,
+        strm_gamma_out_i16_empty_n => strm_gamma_out_empty_n,
+        strm_gamma_out_i16_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i16_read,
+        strm_ltm_out_i17_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_din,
+        strm_ltm_out_i17_num_data_valid => strm_ltm_out_num_data_valid,
+        strm_ltm_out_i17_fifo_cap => strm_ltm_out_fifo_cap,
+        strm_ltm_out_i17_full_n => strm_ltm_out_full_n,
+        strm_ltm_out_i17_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_write,
+        width_dout => width_c84_dout,
+        width_num_data_valid => width_c84_num_data_valid,
+        width_fifo_cap => width_c84_fifo_cap,
+        width_empty_n => width_c84_empty_n,
         width_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_read,
-        height_dout => height_c96_dout,
-        height_num_data_valid => height_c96_num_data_valid,
-        height_fifo_cap => height_c96_fifo_cap,
-        height_empty_n => height_c96_empty_n,
+        height_dout => height_c98_dout,
+        height_num_data_valid => height_c98_num_data_valid,
+        height_fifo_cap => height_c98_fifo_cap,
+        height_empty_n => height_c98_empty_n,
         height_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_read,
-        width_c81_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c81_din,
-        width_c81_num_data_valid => width_c81_num_data_valid,
-        width_c81_fifo_cap => width_c81_fifo_cap,
-        width_c81_full_n => width_c81_full_n,
-        width_c81_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c81_write,
-        height_c95_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c95_din,
-        height_c95_num_data_valid => height_c95_num_data_valid,
-        height_c95_fifo_cap => height_c95_fifo_cap,
-        height_c95_full_n => height_c95_full_n,
-        height_c95_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c95_write);
+        width_c83_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c83_din,
+        width_c83_num_data_valid => width_c83_num_data_valid,
+        width_c83_fifo_cap => width_c83_fifo_cap,
+        width_c83_full_n => width_c83_full_n,
+        width_c83_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c83_write,
+        height_c97_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c97_din,
+        height_c97_num_data_valid => height_c97_num_data_valid,
+        height_c97_fifo_cap => height_c97_fifo_cap,
+        height_c97_full_n => height_c97_full_n,
+        height_c97_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c97_write);
 
     top_csc_i_U0 : component cisp_lite_top_csc_i
     port map (
@@ -4466,10 +4511,10 @@ begin
         ap_ready => top_csc_i_U0_ap_ready,
         start_out => top_csc_i_U0_start_out,
         start_write => top_csc_i_U0_start_write,
-        enable_dout => enable_c104_dout,
-        enable_num_data_valid => enable_c104_num_data_valid,
-        enable_fifo_cap => enable_c104_fifo_cap,
-        enable_empty_n => enable_c104_empty_n,
+        enable_dout => enable_c106_dout,
+        enable_num_data_valid => enable_c106_num_data_valid,
+        enable_fifo_cap => enable_c106_fifo_cap,
+        enable_empty_n => enable_c106_empty_n,
         enable_read => top_csc_i_U0_enable_read,
         strm_ltm_out_dout => strm_ltm_out_dout,
         strm_ltm_out_num_data_valid => strm_ltm_out_num_data_valid,
@@ -4481,36 +4526,36 @@ begin
         strm_csc_out_fifo_cap => strm_csc_out_fifo_cap,
         strm_csc_out_full_n => strm_csc_out_full_n,
         strm_csc_out_write => top_csc_i_U0_strm_csc_out_write,
-        width_dout => width_c81_dout,
-        width_num_data_valid => width_c81_num_data_valid,
-        width_fifo_cap => width_c81_fifo_cap,
-        width_empty_n => width_c81_empty_n,
+        width_dout => width_c83_dout,
+        width_num_data_valid => width_c83_num_data_valid,
+        width_fifo_cap => width_c83_fifo_cap,
+        width_empty_n => width_c83_empty_n,
         width_read => top_csc_i_U0_width_read,
-        height_dout => height_c95_dout,
-        height_num_data_valid => height_c95_num_data_valid,
-        height_fifo_cap => height_c95_fifo_cap,
-        height_empty_n => height_c95_empty_n,
+        height_dout => height_c97_dout,
+        height_num_data_valid => height_c97_num_data_valid,
+        height_fifo_cap => height_c97_fifo_cap,
+        height_empty_n => height_c97_empty_n,
         height_read => top_csc_i_U0_height_read,
-        width_c80_din => top_csc_i_U0_width_c80_din,
-        width_c80_num_data_valid => width_c80_num_data_valid,
-        width_c80_fifo_cap => width_c80_fifo_cap,
-        width_c80_full_n => width_c80_full_n,
-        width_c80_write => top_csc_i_U0_width_c80_write,
-        height_c94_din => top_csc_i_U0_height_c94_din,
-        height_c94_num_data_valid => height_c94_num_data_valid,
-        height_c94_fifo_cap => height_c94_fifo_cap,
-        height_c94_full_n => height_c94_full_n,
-        height_c94_write => top_csc_i_U0_height_c94_write,
-        enable_c102_din => top_csc_i_U0_enable_c102_din,
-        enable_c102_num_data_valid => enable_c102_num_data_valid,
-        enable_c102_fifo_cap => enable_c102_fifo_cap,
-        enable_c102_full_n => enable_c102_full_n,
-        enable_c102_write => top_csc_i_U0_enable_c102_write,
-        enable_c103_din => top_csc_i_U0_enable_c103_din,
-        enable_c103_num_data_valid => enable_c103_num_data_valid,
-        enable_c103_fifo_cap => enable_c103_fifo_cap,
-        enable_c103_full_n => enable_c103_full_n,
-        enable_c103_write => top_csc_i_U0_enable_c103_write);
+        width_c82_din => top_csc_i_U0_width_c82_din,
+        width_c82_num_data_valid => width_c82_num_data_valid,
+        width_c82_fifo_cap => width_c82_fifo_cap,
+        width_c82_full_n => width_c82_full_n,
+        width_c82_write => top_csc_i_U0_width_c82_write,
+        height_c96_din => top_csc_i_U0_height_c96_din,
+        height_c96_num_data_valid => height_c96_num_data_valid,
+        height_c96_fifo_cap => height_c96_fifo_cap,
+        height_c96_full_n => height_c96_full_n,
+        height_c96_write => top_csc_i_U0_height_c96_write,
+        enable_c104_din => top_csc_i_U0_enable_c104_din,
+        enable_c104_num_data_valid => enable_c104_num_data_valid,
+        enable_c104_fifo_cap => enable_c104_fifo_cap,
+        enable_c104_full_n => enable_c104_full_n,
+        enable_c104_write => top_csc_i_U0_enable_c104_write,
+        enable_c105_din => top_csc_i_U0_enable_c105_din,
+        enable_c105_num_data_valid => enable_c105_num_data_valid,
+        enable_c105_fifo_cap => enable_c105_fifo_cap,
+        enable_c105_full_n => enable_c105_full_n,
+        enable_c105_write => top_csc_i_U0_enable_c105_write);
 
     top_strm_chn_split3_8_1_4096_4096_U0 : component cisp_lite_top_strm_chn_split3_8_1_4096_4096_s
     port map (
@@ -4521,56 +4566,56 @@ begin
         ap_continue => top_strm_chn_split3_8_1_4096_4096_U0_ap_continue,
         ap_idle => top_strm_chn_split3_8_1_4096_4096_U0_ap_idle,
         ap_ready => top_strm_chn_split3_8_1_4096_4096_U0_ap_ready,
-        strm_csc_out_i17_dout => strm_csc_out_dout,
-        strm_csc_out_i17_num_data_valid => strm_csc_out_num_data_valid,
-        strm_csc_out_i17_fifo_cap => strm_csc_out_fifo_cap,
-        strm_csc_out_i17_empty_n => strm_csc_out_empty_n,
-        strm_csc_out_i17_read => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_i17_read,
-        strm_csc_out_y_i18_din => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i18_din,
-        strm_csc_out_y_i18_num_data_valid => strm_csc_out_y_num_data_valid,
-        strm_csc_out_y_i18_fifo_cap => strm_csc_out_y_fifo_cap,
-        strm_csc_out_y_i18_full_n => strm_csc_out_y_full_n,
-        strm_csc_out_y_i18_write => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i18_write,
-        strm_csc_out_u_i19_din => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i19_din,
-        strm_csc_out_u_i19_num_data_valid => strm_csc_out_u_num_data_valid,
-        strm_csc_out_u_i19_fifo_cap => strm_csc_out_u_fifo_cap,
-        strm_csc_out_u_i19_full_n => strm_csc_out_u_full_n,
-        strm_csc_out_u_i19_write => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i19_write,
-        strm_csc_out_v_i20_din => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i20_din,
-        strm_csc_out_v_i20_num_data_valid => strm_csc_out_v_num_data_valid,
-        strm_csc_out_v_i20_fifo_cap => strm_csc_out_v_fifo_cap,
-        strm_csc_out_v_i20_full_n => strm_csc_out_v_full_n,
-        strm_csc_out_v_i20_write => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i20_write,
-        width_dout => width_c80_dout,
-        width_num_data_valid => width_c80_num_data_valid,
-        width_fifo_cap => width_c80_fifo_cap,
-        width_empty_n => width_c80_empty_n,
+        strm_csc_out_i18_dout => strm_csc_out_dout,
+        strm_csc_out_i18_num_data_valid => strm_csc_out_num_data_valid,
+        strm_csc_out_i18_fifo_cap => strm_csc_out_fifo_cap,
+        strm_csc_out_i18_empty_n => strm_csc_out_empty_n,
+        strm_csc_out_i18_read => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_i18_read,
+        strm_csc_out_y_i19_din => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i19_din,
+        strm_csc_out_y_i19_num_data_valid => strm_csc_out_y_num_data_valid,
+        strm_csc_out_y_i19_fifo_cap => strm_csc_out_y_fifo_cap,
+        strm_csc_out_y_i19_full_n => strm_csc_out_y_full_n,
+        strm_csc_out_y_i19_write => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i19_write,
+        strm_csc_out_u_i20_din => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i20_din,
+        strm_csc_out_u_i20_num_data_valid => strm_csc_out_u_num_data_valid,
+        strm_csc_out_u_i20_fifo_cap => strm_csc_out_u_fifo_cap,
+        strm_csc_out_u_i20_full_n => strm_csc_out_u_full_n,
+        strm_csc_out_u_i20_write => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i20_write,
+        strm_csc_out_v_i21_din => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i21_din,
+        strm_csc_out_v_i21_num_data_valid => strm_csc_out_v_num_data_valid,
+        strm_csc_out_v_i21_fifo_cap => strm_csc_out_v_fifo_cap,
+        strm_csc_out_v_i21_full_n => strm_csc_out_v_full_n,
+        strm_csc_out_v_i21_write => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i21_write,
+        width_dout => width_c82_dout,
+        width_num_data_valid => width_c82_num_data_valid,
+        width_fifo_cap => width_c82_fifo_cap,
+        width_empty_n => width_c82_empty_n,
         width_read => top_strm_chn_split3_8_1_4096_4096_U0_width_read,
-        height_dout => height_c94_dout,
-        height_num_data_valid => height_c94_num_data_valid,
-        height_fifo_cap => height_c94_fifo_cap,
-        height_empty_n => height_c94_empty_n,
+        height_dout => height_c96_dout,
+        height_num_data_valid => height_c96_num_data_valid,
+        height_fifo_cap => height_c96_fifo_cap,
+        height_empty_n => height_c96_empty_n,
         height_read => top_strm_chn_split3_8_1_4096_4096_U0_height_read,
-        width_c78_din => top_strm_chn_split3_8_1_4096_4096_U0_width_c78_din,
-        width_c78_num_data_valid => width_c78_num_data_valid,
-        width_c78_fifo_cap => width_c78_fifo_cap,
-        width_c78_full_n => width_c78_full_n,
-        width_c78_write => top_strm_chn_split3_8_1_4096_4096_U0_width_c78_write,
-        width_c79_din => top_strm_chn_split3_8_1_4096_4096_U0_width_c79_din,
-        width_c79_num_data_valid => width_c79_num_data_valid,
-        width_c79_fifo_cap => width_c79_fifo_cap,
-        width_c79_full_n => width_c79_full_n,
-        width_c79_write => top_strm_chn_split3_8_1_4096_4096_U0_width_c79_write,
-        height_c92_din => top_strm_chn_split3_8_1_4096_4096_U0_height_c92_din,
-        height_c92_num_data_valid => height_c92_num_data_valid,
-        height_c92_fifo_cap => height_c92_fifo_cap,
-        height_c92_full_n => height_c92_full_n,
-        height_c92_write => top_strm_chn_split3_8_1_4096_4096_U0_height_c92_write,
-        height_c93_din => top_strm_chn_split3_8_1_4096_4096_U0_height_c93_din,
-        height_c93_num_data_valid => height_c93_num_data_valid,
-        height_c93_fifo_cap => height_c93_fifo_cap,
-        height_c93_full_n => height_c93_full_n,
-        height_c93_write => top_strm_chn_split3_8_1_4096_4096_U0_height_c93_write);
+        width_c80_din => top_strm_chn_split3_8_1_4096_4096_U0_width_c80_din,
+        width_c80_num_data_valid => width_c80_num_data_valid,
+        width_c80_fifo_cap => width_c80_fifo_cap,
+        width_c80_full_n => width_c80_full_n,
+        width_c80_write => top_strm_chn_split3_8_1_4096_4096_U0_width_c80_write,
+        width_c81_din => top_strm_chn_split3_8_1_4096_4096_U0_width_c81_din,
+        width_c81_num_data_valid => width_c81_num_data_valid,
+        width_c81_fifo_cap => width_c81_fifo_cap,
+        width_c81_full_n => width_c81_full_n,
+        width_c81_write => top_strm_chn_split3_8_1_4096_4096_U0_width_c81_write,
+        height_c94_din => top_strm_chn_split3_8_1_4096_4096_U0_height_c94_din,
+        height_c94_num_data_valid => height_c94_num_data_valid,
+        height_c94_fifo_cap => height_c94_fifo_cap,
+        height_c94_full_n => height_c94_full_n,
+        height_c94_write => top_strm_chn_split3_8_1_4096_4096_U0_height_c94_write,
+        height_c95_din => top_strm_chn_split3_8_1_4096_4096_U0_height_c95_din,
+        height_c95_num_data_valid => height_c95_num_data_valid,
+        height_c95_fifo_cap => height_c95_fifo_cap,
+        height_c95_full_n => height_c95_full_n,
+        height_c95_write => top_strm_chn_split3_8_1_4096_4096_U0_height_c95_write);
 
     top_ynr_i_U0 : component cisp_lite_top_ynr_i
     port map (
@@ -4606,16 +4651,16 @@ begin
         ynr_color_curve_y_address0 => top_ynr_i_U0_ynr_color_curve_y_address0,
         ynr_color_curve_y_ce0 => top_ynr_i_U0_ynr_color_curve_y_ce0,
         ynr_color_curve_y_q0 => ynr_color_curve_y_q0,
-        width_c77_din => top_ynr_i_U0_width_c77_din,
-        width_c77_num_data_valid => width_c77_num_data_valid,
-        width_c77_fifo_cap => width_c77_fifo_cap,
-        width_c77_full_n => width_c77_full_n,
-        width_c77_write => top_ynr_i_U0_width_c77_write,
-        height_c91_din => top_ynr_i_U0_height_c91_din,
-        height_c91_num_data_valid => height_c91_num_data_valid,
-        height_c91_fifo_cap => height_c91_fifo_cap,
-        height_c91_full_n => height_c91_full_n,
-        height_c91_write => top_ynr_i_U0_height_c91_write,
+        width_c79_din => top_ynr_i_U0_width_c79_din,
+        width_c79_num_data_valid => width_c79_num_data_valid,
+        width_c79_fifo_cap => width_c79_fifo_cap,
+        width_c79_full_n => width_c79_full_n,
+        width_c79_write => top_ynr_i_U0_width_c79_write,
+        height_c93_din => top_ynr_i_U0_height_c93_din,
+        height_c93_num_data_valid => height_c93_num_data_valid,
+        height_c93_fifo_cap => height_c93_fifo_cap,
+        height_c93_full_n => height_c93_full_n,
+        height_c93_write => top_ynr_i_U0_height_c93_write,
         enable_c_din => top_ynr_i_U0_enable_c_din,
         enable_c_num_data_valid => enable_c_num_data_valid,
         enable_c_fifo_cap => enable_c_fifo_cap,
@@ -4631,10 +4676,10 @@ begin
         ap_continue => top_cnr_i_U0_ap_continue,
         ap_idle => top_cnr_i_U0_ap_idle,
         ap_ready => top_cnr_i_U0_ap_ready,
-        enable_dout => enable_c103_dout,
-        enable_num_data_valid => enable_c103_num_data_valid,
-        enable_fifo_cap => enable_c103_fifo_cap,
-        enable_empty_n => enable_c103_empty_n,
+        enable_dout => enable_c105_dout,
+        enable_num_data_valid => enable_c105_num_data_valid,
+        enable_fifo_cap => enable_c105_fifo_cap,
+        enable_empty_n => enable_c105_empty_n,
         enable_read => top_cnr_i_U0_enable_read,
         strm_csc_out_u_dout => strm_csc_out_u_dout,
         strm_csc_out_u_num_data_valid => strm_csc_out_u_num_data_valid,
@@ -4646,20 +4691,20 @@ begin
         strm_cnr_out_u_fifo_cap => strm_cnr_out_u_fifo_cap,
         strm_cnr_out_u_full_n => strm_cnr_out_u_full_n,
         strm_cnr_out_u_write => top_cnr_i_U0_strm_cnr_out_u_write,
-        width_dout => width_c79_dout,
-        width_num_data_valid => width_c79_num_data_valid,
-        width_fifo_cap => width_c79_fifo_cap,
-        width_empty_n => width_c79_empty_n,
+        width_dout => width_c81_dout,
+        width_num_data_valid => width_c81_num_data_valid,
+        width_fifo_cap => width_c81_fifo_cap,
+        width_empty_n => width_c81_empty_n,
         width_read => top_cnr_i_U0_width_read,
-        height_dout => height_c93_dout,
-        height_num_data_valid => height_c93_num_data_valid,
-        height_fifo_cap => height_c93_fifo_cap,
-        height_empty_n => height_c93_empty_n,
+        height_dout => height_c95_dout,
+        height_num_data_valid => height_c95_num_data_valid,
+        height_fifo_cap => height_c95_fifo_cap,
+        height_empty_n => height_c95_empty_n,
         height_read => top_cnr_i_U0_height_read,
-        ynr_cnr_level_dout => ynr_cnr_level_c108_dout,
-        ynr_cnr_level_num_data_valid => ynr_cnr_level_c108_num_data_valid,
-        ynr_cnr_level_fifo_cap => ynr_cnr_level_c108_fifo_cap,
-        ynr_cnr_level_empty_n => ynr_cnr_level_c108_empty_n,
+        ynr_cnr_level_dout => ynr_cnr_level_c110_dout,
+        ynr_cnr_level_num_data_valid => ynr_cnr_level_c110_num_data_valid,
+        ynr_cnr_level_fifo_cap => ynr_cnr_level_c110_fifo_cap,
+        ynr_cnr_level_empty_n => ynr_cnr_level_c110_empty_n,
         ynr_cnr_level_read => top_cnr_i_U0_ynr_cnr_level_read);
 
     top_cnr_i_1_U0 : component cisp_lite_top_cnr_i_1
@@ -4671,10 +4716,10 @@ begin
         ap_continue => top_cnr_i_1_U0_ap_continue,
         ap_idle => top_cnr_i_1_U0_ap_idle,
         ap_ready => top_cnr_i_1_U0_ap_ready,
-        enable_dout => enable_c102_dout,
-        enable_num_data_valid => enable_c102_num_data_valid,
-        enable_fifo_cap => enable_c102_fifo_cap,
-        enable_empty_n => enable_c102_empty_n,
+        enable_dout => enable_c104_dout,
+        enable_num_data_valid => enable_c104_num_data_valid,
+        enable_fifo_cap => enable_c104_fifo_cap,
+        enable_empty_n => enable_c104_empty_n,
         enable_read => top_cnr_i_1_U0_enable_read,
         strm_csc_out_v_dout => strm_csc_out_v_dout,
         strm_csc_out_v_num_data_valid => strm_csc_out_v_num_data_valid,
@@ -4686,15 +4731,15 @@ begin
         strm_cnr_out_v_fifo_cap => strm_cnr_out_v_fifo_cap,
         strm_cnr_out_v_full_n => strm_cnr_out_v_full_n,
         strm_cnr_out_v_write => top_cnr_i_1_U0_strm_cnr_out_v_write,
-        width_dout => width_c78_dout,
-        width_num_data_valid => width_c78_num_data_valid,
-        width_fifo_cap => width_c78_fifo_cap,
-        width_empty_n => width_c78_empty_n,
+        width_dout => width_c80_dout,
+        width_num_data_valid => width_c80_num_data_valid,
+        width_fifo_cap => width_c80_fifo_cap,
+        width_empty_n => width_c80_empty_n,
         width_read => top_cnr_i_1_U0_width_read,
-        height_dout => height_c92_dout,
-        height_num_data_valid => height_c92_num_data_valid,
-        height_fifo_cap => height_c92_fifo_cap,
-        height_empty_n => height_c92_empty_n,
+        height_dout => height_c94_dout,
+        height_num_data_valid => height_c94_num_data_valid,
+        height_fifo_cap => height_c94_fifo_cap,
+        height_empty_n => height_c94_empty_n,
         height_read => top_cnr_i_1_U0_height_read,
         ynr_cnr_level_dout => ynr_cnr_level_c_dout,
         ynr_cnr_level_num_data_valid => ynr_cnr_level_c_num_data_valid,
@@ -4711,46 +4756,46 @@ begin
         ap_continue => top_strm_chn_merge3_8_1_4096_4096_U0_ap_continue,
         ap_idle => top_strm_chn_merge3_8_1_4096_4096_U0_ap_idle,
         ap_ready => top_strm_chn_merge3_8_1_4096_4096_U0_ap_ready,
-        strm_ynr_out_y_i21_dout => strm_ynr_out_y_dout,
-        strm_ynr_out_y_i21_num_data_valid => strm_ynr_out_y_num_data_valid,
-        strm_ynr_out_y_i21_fifo_cap => strm_ynr_out_y_fifo_cap,
-        strm_ynr_out_y_i21_empty_n => strm_ynr_out_y_empty_n,
-        strm_ynr_out_y_i21_read => top_strm_chn_merge3_8_1_4096_4096_U0_strm_ynr_out_y_i21_read,
-        strm_cnr_out_u_i22_dout => strm_cnr_out_u_dout,
-        strm_cnr_out_u_i22_num_data_valid => strm_cnr_out_u_num_data_valid,
-        strm_cnr_out_u_i22_fifo_cap => strm_cnr_out_u_fifo_cap,
-        strm_cnr_out_u_i22_empty_n => strm_cnr_out_u_empty_n,
-        strm_cnr_out_u_i22_read => top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_u_i22_read,
-        strm_cnr_out_v_i23_dout => strm_cnr_out_v_dout,
-        strm_cnr_out_v_i23_num_data_valid => strm_cnr_out_v_num_data_valid,
-        strm_cnr_out_v_i23_fifo_cap => strm_cnr_out_v_fifo_cap,
-        strm_cnr_out_v_i23_empty_n => strm_cnr_out_v_empty_n,
-        strm_cnr_out_v_i23_read => top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_v_i23_read,
-        strm_yuv_merge_out_i24_din => top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i24_din,
-        strm_yuv_merge_out_i24_num_data_valid => strm_yuv_merge_out_num_data_valid,
-        strm_yuv_merge_out_i24_fifo_cap => strm_yuv_merge_out_fifo_cap,
-        strm_yuv_merge_out_i24_full_n => strm_yuv_merge_out_full_n,
-        strm_yuv_merge_out_i24_write => top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i24_write,
-        width_dout => width_c77_dout,
-        width_num_data_valid => width_c77_num_data_valid,
-        width_fifo_cap => width_c77_fifo_cap,
-        width_empty_n => width_c77_empty_n,
+        strm_ynr_out_y_i22_dout => strm_ynr_out_y_dout,
+        strm_ynr_out_y_i22_num_data_valid => strm_ynr_out_y_num_data_valid,
+        strm_ynr_out_y_i22_fifo_cap => strm_ynr_out_y_fifo_cap,
+        strm_ynr_out_y_i22_empty_n => strm_ynr_out_y_empty_n,
+        strm_ynr_out_y_i22_read => top_strm_chn_merge3_8_1_4096_4096_U0_strm_ynr_out_y_i22_read,
+        strm_cnr_out_u_i23_dout => strm_cnr_out_u_dout,
+        strm_cnr_out_u_i23_num_data_valid => strm_cnr_out_u_num_data_valid,
+        strm_cnr_out_u_i23_fifo_cap => strm_cnr_out_u_fifo_cap,
+        strm_cnr_out_u_i23_empty_n => strm_cnr_out_u_empty_n,
+        strm_cnr_out_u_i23_read => top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_u_i23_read,
+        strm_cnr_out_v_i24_dout => strm_cnr_out_v_dout,
+        strm_cnr_out_v_i24_num_data_valid => strm_cnr_out_v_num_data_valid,
+        strm_cnr_out_v_i24_fifo_cap => strm_cnr_out_v_fifo_cap,
+        strm_cnr_out_v_i24_empty_n => strm_cnr_out_v_empty_n,
+        strm_cnr_out_v_i24_read => top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_v_i24_read,
+        strm_yuv_merge_out_i25_din => top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i25_din,
+        strm_yuv_merge_out_i25_num_data_valid => strm_yuv_merge_out_num_data_valid,
+        strm_yuv_merge_out_i25_fifo_cap => strm_yuv_merge_out_fifo_cap,
+        strm_yuv_merge_out_i25_full_n => strm_yuv_merge_out_full_n,
+        strm_yuv_merge_out_i25_write => top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i25_write,
+        width_dout => width_c79_dout,
+        width_num_data_valid => width_c79_num_data_valid,
+        width_fifo_cap => width_c79_fifo_cap,
+        width_empty_n => width_c79_empty_n,
         width_read => top_strm_chn_merge3_8_1_4096_4096_U0_width_read,
-        height_dout => height_c91_dout,
-        height_num_data_valid => height_c91_num_data_valid,
-        height_fifo_cap => height_c91_fifo_cap,
-        height_empty_n => height_c91_empty_n,
+        height_dout => height_c93_dout,
+        height_num_data_valid => height_c93_num_data_valid,
+        height_fifo_cap => height_c93_fifo_cap,
+        height_empty_n => height_c93_empty_n,
         height_read => top_strm_chn_merge3_8_1_4096_4096_U0_height_read,
-        width_c76_din => top_strm_chn_merge3_8_1_4096_4096_U0_width_c76_din,
-        width_c76_num_data_valid => width_c76_num_data_valid,
-        width_c76_fifo_cap => width_c76_fifo_cap,
-        width_c76_full_n => width_c76_full_n,
-        width_c76_write => top_strm_chn_merge3_8_1_4096_4096_U0_width_c76_write,
-        height_c90_din => top_strm_chn_merge3_8_1_4096_4096_U0_height_c90_din,
-        height_c90_num_data_valid => height_c90_num_data_valid,
-        height_c90_fifo_cap => height_c90_fifo_cap,
-        height_c90_full_n => height_c90_full_n,
-        height_c90_write => top_strm_chn_merge3_8_1_4096_4096_U0_height_c90_write);
+        width_c78_din => top_strm_chn_merge3_8_1_4096_4096_U0_width_c78_din,
+        width_c78_num_data_valid => width_c78_num_data_valid,
+        width_c78_fifo_cap => width_c78_fifo_cap,
+        width_c78_full_n => width_c78_full_n,
+        width_c78_write => top_strm_chn_merge3_8_1_4096_4096_U0_width_c78_write,
+        height_c92_din => top_strm_chn_merge3_8_1_4096_4096_U0_height_c92_din,
+        height_c92_num_data_valid => height_c92_num_data_valid,
+        height_c92_fifo_cap => height_c92_fifo_cap,
+        height_c92_full_n => height_c92_full_n,
+        height_c92_write => top_strm_chn_merge3_8_1_4096_4096_U0_height_c92_write);
 
     top_ee_i_U0 : component cisp_lite_top_ee_i
     port map (
@@ -4779,31 +4824,31 @@ begin
         strm_isp_out_fifo_cap => strm_isp_out_fifo_cap,
         strm_isp_out_full_n => strm_isp_out_full_n,
         strm_isp_out_write => top_ee_i_U0_strm_isp_out_write,
-        width_dout => width_c76_dout,
-        width_num_data_valid => width_c76_num_data_valid,
-        width_fifo_cap => width_c76_fifo_cap,
-        width_empty_n => width_c76_empty_n,
+        width_dout => width_c78_dout,
+        width_num_data_valid => width_c78_num_data_valid,
+        width_fifo_cap => width_c78_fifo_cap,
+        width_empty_n => width_c78_empty_n,
         width_read => top_ee_i_U0_width_read,
-        height_dout => height_c90_dout,
-        height_num_data_valid => height_c90_num_data_valid,
-        height_fifo_cap => height_c90_fifo_cap,
-        height_empty_n => height_c90_empty_n,
+        height_dout => height_c92_dout,
+        height_num_data_valid => height_c92_num_data_valid,
+        height_fifo_cap => height_c92_fifo_cap,
+        height_empty_n => height_c92_empty_n,
         height_read => top_ee_i_U0_height_read,
         ee_strength_dout => ee_strength_c_dout,
         ee_strength_num_data_valid => ee_strength_c_num_data_valid,
         ee_strength_fifo_cap => ee_strength_c_fifo_cap,
         ee_strength_empty_n => ee_strength_c_empty_n,
         ee_strength_read => top_ee_i_U0_ee_strength_read,
-        width_c75_din => top_ee_i_U0_width_c75_din,
-        width_c75_num_data_valid => width_c75_num_data_valid,
-        width_c75_fifo_cap => width_c75_fifo_cap,
-        width_c75_full_n => width_c75_full_n,
-        width_c75_write => top_ee_i_U0_width_c75_write,
-        height_c89_din => top_ee_i_U0_height_c89_din,
-        height_c89_num_data_valid => height_c89_num_data_valid,
-        height_c89_fifo_cap => height_c89_fifo_cap,
-        height_c89_full_n => height_c89_full_n,
-        height_c89_write => top_ee_i_U0_height_c89_write);
+        width_c77_din => top_ee_i_U0_width_c77_din,
+        width_c77_num_data_valid => width_c77_num_data_valid,
+        width_c77_fifo_cap => width_c77_fifo_cap,
+        width_c77_full_n => width_c77_full_n,
+        width_c77_write => top_ee_i_U0_width_c77_write,
+        height_c91_din => top_ee_i_U0_height_c91_din,
+        height_c91_num_data_valid => height_c91_num_data_valid,
+        height_c91_fifo_cap => height_c91_fifo_cap,
+        height_c91_full_n => height_c91_full_n,
+        height_c91_write => top_ee_i_U0_height_c91_write);
 
     top_strm_copy2_24_1_4096_4096_U0 : component cisp_lite_top_strm_copy2_24_1_4096_4096_s
     port map (
@@ -4814,51 +4859,51 @@ begin
         ap_continue => top_strm_copy2_24_1_4096_4096_U0_ap_continue,
         ap_idle => top_strm_copy2_24_1_4096_4096_U0_ap_idle,
         ap_ready => top_strm_copy2_24_1_4096_4096_U0_ap_ready,
-        strm_isp_out29_dout => strm_isp_out_dout,
-        strm_isp_out29_num_data_valid => strm_isp_out_num_data_valid,
-        strm_isp_out29_fifo_cap => strm_isp_out_fifo_cap,
-        strm_isp_out29_empty_n => strm_isp_out_empty_n,
-        strm_isp_out29_read => top_strm_copy2_24_1_4096_4096_U0_strm_isp_out29_read,
-        strm_vip_in30_din => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in30_din,
-        strm_vip_in30_num_data_valid => strm_vip_in_num_data_valid,
-        strm_vip_in30_fifo_cap => strm_vip_in_fifo_cap,
-        strm_vip_in30_full_n => strm_vip_in_full_n,
-        strm_vip_in30_write => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in30_write,
-        strm_vip_in_131_din => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_131_din,
-        strm_vip_in_131_num_data_valid => strm_vip_in_1_num_data_valid,
-        strm_vip_in_131_fifo_cap => strm_vip_in_1_fifo_cap,
-        strm_vip_in_131_full_n => strm_vip_in_1_full_n,
-        strm_vip_in_131_write => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_131_write,
-        width_dout => width_c75_dout,
-        width_num_data_valid => width_c75_num_data_valid,
-        width_fifo_cap => width_c75_fifo_cap,
-        width_empty_n => width_c75_empty_n,
+        strm_isp_out30_dout => strm_isp_out_dout,
+        strm_isp_out30_num_data_valid => strm_isp_out_num_data_valid,
+        strm_isp_out30_fifo_cap => strm_isp_out_fifo_cap,
+        strm_isp_out30_empty_n => strm_isp_out_empty_n,
+        strm_isp_out30_read => top_strm_copy2_24_1_4096_4096_U0_strm_isp_out30_read,
+        strm_vip_in31_din => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in31_din,
+        strm_vip_in31_num_data_valid => strm_vip_in_num_data_valid,
+        strm_vip_in31_fifo_cap => strm_vip_in_fifo_cap,
+        strm_vip_in31_full_n => strm_vip_in_full_n,
+        strm_vip_in31_write => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in31_write,
+        strm_vip_in_132_din => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_132_din,
+        strm_vip_in_132_num_data_valid => strm_vip_in_1_num_data_valid,
+        strm_vip_in_132_fifo_cap => strm_vip_in_1_fifo_cap,
+        strm_vip_in_132_full_n => strm_vip_in_1_full_n,
+        strm_vip_in_132_write => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_132_write,
+        width_dout => width_c77_dout,
+        width_num_data_valid => width_c77_num_data_valid,
+        width_fifo_cap => width_c77_fifo_cap,
+        width_empty_n => width_c77_empty_n,
         width_read => top_strm_copy2_24_1_4096_4096_U0_width_read,
-        height_dout => height_c89_dout,
-        height_num_data_valid => height_c89_num_data_valid,
-        height_fifo_cap => height_c89_fifo_cap,
-        height_empty_n => height_c89_empty_n,
+        height_dout => height_c91_dout,
+        height_num_data_valid => height_c91_num_data_valid,
+        height_fifo_cap => height_c91_fifo_cap,
+        height_empty_n => height_c91_empty_n,
         height_read => top_strm_copy2_24_1_4096_4096_U0_height_read,
         width_c_din => top_strm_copy2_24_1_4096_4096_U0_width_c_din,
         width_c_num_data_valid => width_c_num_data_valid,
         width_c_fifo_cap => width_c_fifo_cap,
         width_c_full_n => width_c_full_n,
         width_c_write => top_strm_copy2_24_1_4096_4096_U0_width_c_write,
-        width_c74_din => top_strm_copy2_24_1_4096_4096_U0_width_c74_din,
-        width_c74_num_data_valid => width_c74_num_data_valid,
-        width_c74_fifo_cap => width_c74_fifo_cap,
-        width_c74_full_n => width_c74_full_n,
-        width_c74_write => top_strm_copy2_24_1_4096_4096_U0_width_c74_write,
+        width_c76_din => top_strm_copy2_24_1_4096_4096_U0_width_c76_din,
+        width_c76_num_data_valid => width_c76_num_data_valid,
+        width_c76_fifo_cap => width_c76_fifo_cap,
+        width_c76_full_n => width_c76_full_n,
+        width_c76_write => top_strm_copy2_24_1_4096_4096_U0_width_c76_write,
         height_c_din => top_strm_copy2_24_1_4096_4096_U0_height_c_din,
         height_c_num_data_valid => height_c_num_data_valid,
         height_c_fifo_cap => height_c_fifo_cap,
         height_c_full_n => height_c_full_n,
         height_c_write => top_strm_copy2_24_1_4096_4096_U0_height_c_write,
-        height_c88_din => top_strm_copy2_24_1_4096_4096_U0_height_c88_din,
-        height_c88_num_data_valid => height_c88_num_data_valid,
-        height_c88_fifo_cap => height_c88_fifo_cap,
-        height_c88_full_n => height_c88_full_n,
-        height_c88_write => top_strm_copy2_24_1_4096_4096_U0_height_c88_write);
+        height_c90_din => top_strm_copy2_24_1_4096_4096_U0_height_c90_din,
+        height_c90_num_data_valid => height_c90_num_data_valid,
+        height_c90_fifo_cap => height_c90_fifo_cap,
+        height_c90_full_n => height_c90_full_n,
+        height_c90_write => top_strm_copy2_24_1_4096_4096_U0_height_c90_write);
 
     top_yuv2rgb_i_U0 : component cisp_lite_top_yuv2rgb_i
     port map (
@@ -4869,10 +4914,10 @@ begin
         ap_continue => top_yuv2rgb_i_U0_ap_continue,
         ap_idle => top_yuv2rgb_i_U0_ap_idle,
         ap_ready => top_yuv2rgb_i_U0_ap_ready,
-        vip_enable_dout => vip_enable_c110_dout,
-        vip_enable_num_data_valid => vip_enable_c110_num_data_valid,
-        vip_enable_fifo_cap => vip_enable_c110_fifo_cap,
-        vip_enable_empty_n => vip_enable_c110_empty_n,
+        vip_enable_dout => vip_enable_c112_dout,
+        vip_enable_num_data_valid => vip_enable_c112_num_data_valid,
+        vip_enable_fifo_cap => vip_enable_c112_fifo_cap,
+        vip_enable_empty_n => vip_enable_c112_empty_n,
         vip_enable_read => top_yuv2rgb_i_U0_vip_enable_read,
         strm_vip_in_dout => strm_vip_in_dout,
         strm_vip_in_num_data_valid => strm_vip_in_num_data_valid,
@@ -4884,15 +4929,15 @@ begin
         strm_yuv2rgb_out_fifo_cap => strm_yuv2rgb_out_fifo_cap,
         strm_yuv2rgb_out_full_n => strm_yuv2rgb_out_full_n,
         strm_yuv2rgb_out_write => top_yuv2rgb_i_U0_strm_yuv2rgb_out_write,
-        width_dout => width_c74_dout,
-        width_num_data_valid => width_c74_num_data_valid,
-        width_fifo_cap => width_c74_fifo_cap,
-        width_empty_n => width_c74_empty_n,
+        width_dout => width_c76_dout,
+        width_num_data_valid => width_c76_num_data_valid,
+        width_fifo_cap => width_c76_fifo_cap,
+        width_empty_n => width_c76_empty_n,
         width_read => top_yuv2rgb_i_U0_width_read,
-        height_dout => height_c88_dout,
-        height_num_data_valid => height_c88_num_data_valid,
-        height_fifo_cap => height_c88_fifo_cap,
-        height_empty_n => height_c88_empty_n,
+        height_dout => height_c90_dout,
+        height_num_data_valid => height_c90_num_data_valid,
+        height_fifo_cap => height_c90_fifo_cap,
+        height_empty_n => height_c90_empty_n,
         height_read => top_yuv2rgb_i_U0_height_read);
 
     top_crop_i_U0 : component cisp_lite_top_crop_i
@@ -4920,11 +4965,11 @@ begin
         crop_rect_address0 => top_crop_i_U0_crop_rect_address0,
         crop_rect_ce0 => top_crop_i_U0_crop_rect_ce0,
         crop_rect_q0 => crop_rect_q0,
-        vip_enable_c109_din => top_crop_i_U0_vip_enable_c109_din,
-        vip_enable_c109_num_data_valid => vip_enable_c109_num_data_valid,
-        vip_enable_c109_fifo_cap => vip_enable_c109_fifo_cap,
-        vip_enable_c109_full_n => vip_enable_c109_full_n,
-        vip_enable_c109_write => top_crop_i_U0_vip_enable_c109_write);
+        vip_enable_c111_din => top_crop_i_U0_vip_enable_c111_din,
+        vip_enable_c111_num_data_valid => vip_enable_c111_num_data_valid,
+        vip_enable_c111_fifo_cap => vip_enable_c111_fifo_cap,
+        vip_enable_c111_full_n => vip_enable_c111_full_n,
+        vip_enable_c111_write => top_crop_i_U0_vip_enable_c111_write);
 
     top_dscale_i_U0 : component cisp_lite_top_dscale_i
     port map (
@@ -4935,10 +4980,10 @@ begin
         ap_continue => top_dscale_i_U0_ap_continue,
         ap_idle => top_dscale_i_U0_ap_idle,
         ap_ready => top_dscale_i_U0_ap_ready,
-        vip_enable_dout => vip_enable_c109_dout,
-        vip_enable_num_data_valid => vip_enable_c109_num_data_valid,
-        vip_enable_fifo_cap => vip_enable_c109_fifo_cap,
-        vip_enable_empty_n => vip_enable_c109_empty_n,
+        vip_enable_dout => vip_enable_c111_dout,
+        vip_enable_num_data_valid => vip_enable_c111_num_data_valid,
+        vip_enable_fifo_cap => vip_enable_c111_fifo_cap,
+        vip_enable_empty_n => vip_enable_c111_empty_n,
         vip_enable_read => top_dscale_i_U0_vip_enable_read,
         strm_crop_out_dout => strm_crop_out_dout,
         strm_crop_out_num_data_valid => strm_crop_out_num_data_valid,
@@ -5003,15 +5048,15 @@ begin
         strm_vip_out_fifo_cap => strm_vip_out_fifo_cap,
         strm_vip_out_full_n => strm_vip_out_full_n,
         strm_vip_out_write => top_yuv444to422_i_U0_strm_vip_out_write,
-        dscale_width_dout => dscale_width_c111_dout,
-        dscale_width_num_data_valid => dscale_width_c111_num_data_valid,
-        dscale_width_fifo_cap => dscale_width_c111_fifo_cap,
-        dscale_width_empty_n => dscale_width_c111_empty_n,
+        dscale_width_dout => dscale_width_c113_dout,
+        dscale_width_num_data_valid => dscale_width_c113_num_data_valid,
+        dscale_width_fifo_cap => dscale_width_c113_fifo_cap,
+        dscale_width_empty_n => dscale_width_c113_empty_n,
         dscale_width_read => top_yuv444to422_i_U0_dscale_width_read,
-        dscale_height_dout => dscale_height_c112_dout,
-        dscale_height_num_data_valid => dscale_height_c112_num_data_valid,
-        dscale_height_fifo_cap => dscale_height_c112_fifo_cap,
-        dscale_height_empty_n => dscale_height_c112_empty_n,
+        dscale_height_dout => dscale_height_c114_dout,
+        dscale_height_num_data_valid => dscale_height_c114_num_data_valid,
+        dscale_height_fifo_cap => dscale_height_c114_fifo_cap,
+        dscale_height_empty_n => dscale_height_c114_empty_n,
         dscale_height_read => top_yuv444to422_i_U0_dscale_height_read,
         yuv444to422_mode_dout => yuv444to422_mode_c_dout,
         yuv444to422_mode_num_data_valid => yuv444to422_mode_c_num_data_valid,
@@ -5038,10 +5083,10 @@ begin
         ap_continue => top_yuv2rgb_i_2_U0_ap_continue,
         ap_idle => top_yuv2rgb_i_2_U0_ap_idle,
         ap_ready => top_yuv2rgb_i_2_U0_ap_ready,
-        vip_enable_1_dout => vip_enable_1_c114_dout,
-        vip_enable_1_num_data_valid => vip_enable_1_c114_num_data_valid,
-        vip_enable_1_fifo_cap => vip_enable_1_c114_fifo_cap,
-        vip_enable_1_empty_n => vip_enable_1_c114_empty_n,
+        vip_enable_1_dout => vip_enable_1_c116_dout,
+        vip_enable_1_num_data_valid => vip_enable_1_c116_num_data_valid,
+        vip_enable_1_fifo_cap => vip_enable_1_c116_fifo_cap,
+        vip_enable_1_empty_n => vip_enable_1_c116_empty_n,
         vip_enable_1_read => top_yuv2rgb_i_2_U0_vip_enable_1_read,
         strm_vip_in_1_dout => strm_vip_in_1_dout,
         strm_vip_in_1_num_data_valid => strm_vip_in_1_num_data_valid,
@@ -5089,11 +5134,11 @@ begin
         crop_rect_1_address0 => top_crop_i_3_U0_crop_rect_1_address0,
         crop_rect_1_ce0 => top_crop_i_3_U0_crop_rect_1_ce0,
         crop_rect_1_q0 => crop_rect_1_q0,
-        vip_enable_1_c113_din => top_crop_i_3_U0_vip_enable_1_c113_din,
-        vip_enable_1_c113_num_data_valid => vip_enable_1_c113_num_data_valid,
-        vip_enable_1_c113_fifo_cap => vip_enable_1_c113_fifo_cap,
-        vip_enable_1_c113_full_n => vip_enable_1_c113_full_n,
-        vip_enable_1_c113_write => top_crop_i_3_U0_vip_enable_1_c113_write);
+        vip_enable_1_c115_din => top_crop_i_3_U0_vip_enable_1_c115_din,
+        vip_enable_1_c115_num_data_valid => vip_enable_1_c115_num_data_valid,
+        vip_enable_1_c115_fifo_cap => vip_enable_1_c115_fifo_cap,
+        vip_enable_1_c115_full_n => vip_enable_1_c115_full_n,
+        vip_enable_1_c115_write => top_crop_i_3_U0_vip_enable_1_c115_write);
 
     top_dscale_i_4_U0 : component cisp_lite_top_dscale_i_4
     port map (
@@ -5104,10 +5149,10 @@ begin
         ap_continue => top_dscale_i_4_U0_ap_continue,
         ap_idle => top_dscale_i_4_U0_ap_idle,
         ap_ready => top_dscale_i_4_U0_ap_ready,
-        vip_enable_1_dout => vip_enable_1_c113_dout,
-        vip_enable_1_num_data_valid => vip_enable_1_c113_num_data_valid,
-        vip_enable_1_fifo_cap => vip_enable_1_c113_fifo_cap,
-        vip_enable_1_empty_n => vip_enable_1_c113_empty_n,
+        vip_enable_1_dout => vip_enable_1_c115_dout,
+        vip_enable_1_num_data_valid => vip_enable_1_c115_num_data_valid,
+        vip_enable_1_fifo_cap => vip_enable_1_c115_fifo_cap,
+        vip_enable_1_empty_n => vip_enable_1_c115_empty_n,
         vip_enable_1_read => top_dscale_i_4_U0_vip_enable_1_read,
         strm_crop_out_1_dout => strm_crop_out_1_dout,
         strm_crop_out_1_num_data_valid => strm_crop_out_1_num_data_valid,
@@ -5172,15 +5217,15 @@ begin
         strm_vip_out_1_fifo_cap => strm_vip_out_1_fifo_cap,
         strm_vip_out_1_full_n => strm_vip_out_1_full_n,
         strm_vip_out_1_write => top_yuv444to422_i_5_U0_strm_vip_out_1_write,
-        dscale_width_1_dout => dscale_width_1_c115_dout,
-        dscale_width_1_num_data_valid => dscale_width_1_c115_num_data_valid,
-        dscale_width_1_fifo_cap => dscale_width_1_c115_fifo_cap,
-        dscale_width_1_empty_n => dscale_width_1_c115_empty_n,
+        dscale_width_1_dout => dscale_width_1_c117_dout,
+        dscale_width_1_num_data_valid => dscale_width_1_c117_num_data_valid,
+        dscale_width_1_fifo_cap => dscale_width_1_c117_fifo_cap,
+        dscale_width_1_empty_n => dscale_width_1_c117_empty_n,
         dscale_width_1_read => top_yuv444to422_i_5_U0_dscale_width_1_read,
-        dscale_height_1_dout => dscale_height_1_c116_dout,
-        dscale_height_1_num_data_valid => dscale_height_1_c116_num_data_valid,
-        dscale_height_1_fifo_cap => dscale_height_1_c116_fifo_cap,
-        dscale_height_1_empty_n => dscale_height_1_c116_empty_n,
+        dscale_height_1_dout => dscale_height_1_c118_dout,
+        dscale_height_1_num_data_valid => dscale_height_1_c118_num_data_valid,
+        dscale_height_1_fifo_cap => dscale_height_1_c118_fifo_cap,
+        dscale_height_1_empty_n => dscale_height_1_c118_empty_n,
         dscale_height_1_read => top_yuv444to422_i_5_U0_dscale_height_1_read,
         yuv444to422_mode_1_dout => yuv444to422_mode_1_c_dout,
         yuv444to422_mode_1_num_data_valid => yuv444to422_mode_1_c_num_data_valid,
@@ -5207,11 +5252,11 @@ begin
         ap_continue => top_strm_to_axis_video_8_1_4096_4096_U0_ap_continue,
         ap_idle => top_strm_to_axis_video_8_1_4096_4096_U0_ap_idle,
         ap_ready => top_strm_to_axis_video_8_1_4096_4096_U0_ap_ready,
-        strm_vip_out32_dout => strm_vip_out_dout,
-        strm_vip_out32_num_data_valid => strm_vip_out_num_data_valid,
-        strm_vip_out32_fifo_cap => strm_vip_out_fifo_cap,
-        strm_vip_out32_empty_n => strm_vip_out_empty_n,
-        strm_vip_out32_read => top_strm_to_axis_video_8_1_4096_4096_U0_strm_vip_out32_read,
+        strm_vip_out33_dout => strm_vip_out_dout,
+        strm_vip_out33_num_data_valid => strm_vip_out_num_data_valid,
+        strm_vip_out33_fifo_cap => strm_vip_out_fifo_cap,
+        strm_vip_out33_empty_n => strm_vip_out_empty_n,
+        strm_vip_out33_read => top_strm_to_axis_video_8_1_4096_4096_U0_strm_vip_out33_read,
         m_axis_video_TDATA => top_strm_to_axis_video_8_1_4096_4096_U0_m_axis_video_TDATA,
         m_axis_video_TVALID => top_strm_to_axis_video_8_1_4096_4096_U0_m_axis_video_TVALID,
         m_axis_video_TREADY => m_axis_video_TREADY,
@@ -5241,11 +5286,11 @@ begin
         ap_continue => top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_continue,
         ap_idle => top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_idle,
         ap_ready => top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_ready,
-        strm_vip_out_133_dout => strm_vip_out_1_dout,
-        strm_vip_out_133_num_data_valid => strm_vip_out_1_num_data_valid,
-        strm_vip_out_133_fifo_cap => strm_vip_out_1_fifo_cap,
-        strm_vip_out_133_empty_n => strm_vip_out_1_empty_n,
-        strm_vip_out_133_read => top_strm_to_axis_video_8_1_4096_4096_6_U0_strm_vip_out_133_read,
+        strm_vip_out_134_dout => strm_vip_out_1_dout,
+        strm_vip_out_134_num_data_valid => strm_vip_out_1_num_data_valid,
+        strm_vip_out_134_fifo_cap => strm_vip_out_1_fifo_cap,
+        strm_vip_out_134_empty_n => strm_vip_out_1_empty_n,
+        strm_vip_out_134_read => top_strm_to_axis_video_8_1_4096_4096_6_U0_strm_vip_out_134_read,
         m_axis_video_1_TDATA => top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TDATA,
         m_axis_video_1_TVALID => top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TVALID,
         m_axis_video_1_TREADY => m_axis_video_1_TREADY,
@@ -5266,34 +5311,34 @@ begin
         height_empty_n => dscale_height_1_c_empty_n,
         height_read => top_strm_to_axis_video_8_1_4096_4096_6_U0_height_read);
 
-    bayer_c73_U : component cisp_lite_fifo_w2_d3_S
+    bayer_c75_U : component cisp_lite_fifo_w2_d3_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => entry_proc_U0_bayer_c73_din,
-        if_full_n => bayer_c73_full_n,
-        if_write => entry_proc_U0_bayer_c73_write,
-        if_dout => bayer_c73_dout,
-        if_num_data_valid => bayer_c73_num_data_valid,
-        if_fifo_cap => bayer_c73_fifo_cap,
-        if_empty_n => bayer_c73_empty_n,
+        if_din => entry_proc_U0_bayer_c75_din,
+        if_full_n => bayer_c75_full_n,
+        if_write => entry_proc_U0_bayer_c75_write,
+        if_dout => bayer_c75_dout,
+        if_num_data_valid => bayer_c75_num_data_valid,
+        if_fifo_cap => bayer_c75_fifo_cap,
+        if_empty_n => bayer_c75_empty_n,
         if_read => top_dpc_i_U0_bayer_read);
 
-    enable_c107_U : component cisp_lite_fifo_w1_d3_S
+    enable_c109_U : component cisp_lite_fifo_w1_d3_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => entry_proc_U0_enable_c107_din,
-        if_full_n => enable_c107_full_n,
-        if_write => entry_proc_U0_enable_c107_write,
-        if_dout => enable_c107_dout,
-        if_num_data_valid => enable_c107_num_data_valid,
-        if_fifo_cap => enable_c107_fifo_cap,
-        if_empty_n => enable_c107_empty_n,
+        if_din => entry_proc_U0_enable_c109_din,
+        if_full_n => enable_c109_full_n,
+        if_write => entry_proc_U0_enable_c109_write,
+        if_dout => enable_c109_dout,
+        if_num_data_valid => enable_c109_num_data_valid,
+        if_fifo_cap => enable_c109_fifo_cap,
+        if_empty_n => enable_c109_empty_n,
         if_read => top_dpc_i_U0_enable_read);
 
     dpc_threshold_c_U : component cisp_lite_fifo_w12_d3_S
@@ -5326,7 +5371,7 @@ begin
         if_empty_n => dgain_gain_c_empty_n,
         if_read => top_dgain_i_U0_dgain_gain_read);
 
-    ynr_cnr_level_c_U : component cisp_lite_fifo_w4_d16_S
+    ynr_cnr_level_c_U : component cisp_lite_fifo_w4_d17_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -5341,22 +5386,22 @@ begin
         if_empty_n => ynr_cnr_level_c_empty_n,
         if_read => top_cnr_i_1_U0_ynr_cnr_level_read);
 
-    ynr_cnr_level_c108_U : component cisp_lite_fifo_w4_d16_S
+    ynr_cnr_level_c110_U : component cisp_lite_fifo_w4_d17_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => entry_proc_U0_ynr_cnr_level_c108_din,
-        if_full_n => ynr_cnr_level_c108_full_n,
-        if_write => entry_proc_U0_ynr_cnr_level_c108_write,
-        if_dout => ynr_cnr_level_c108_dout,
-        if_num_data_valid => ynr_cnr_level_c108_num_data_valid,
-        if_fifo_cap => ynr_cnr_level_c108_fifo_cap,
-        if_empty_n => ynr_cnr_level_c108_empty_n,
+        if_din => entry_proc_U0_ynr_cnr_level_c110_din,
+        if_full_n => ynr_cnr_level_c110_full_n,
+        if_write => entry_proc_U0_ynr_cnr_level_c110_write,
+        if_dout => ynr_cnr_level_c110_dout,
+        if_num_data_valid => ynr_cnr_level_c110_num_data_valid,
+        if_fifo_cap => ynr_cnr_level_c110_fifo_cap,
+        if_empty_n => ynr_cnr_level_c110_empty_n,
         if_read => top_cnr_i_U0_ynr_cnr_level_read);
 
-    ee_strength_c_U : component cisp_lite_fifo_w8_d18_S
+    ee_strength_c_U : component cisp_lite_fifo_w8_d19_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -5371,22 +5416,22 @@ begin
         if_empty_n => ee_strength_c_empty_n,
         if_read => top_ee_i_U0_ee_strength_read);
 
-    vip_enable_c110_U : component cisp_lite_fifo_w1_d20_S
+    vip_enable_c112_U : component cisp_lite_fifo_w1_d21_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => entry_proc_U0_vip_enable_c110_din,
-        if_full_n => vip_enable_c110_full_n,
-        if_write => entry_proc_U0_vip_enable_c110_write,
-        if_dout => vip_enable_c110_dout,
-        if_num_data_valid => vip_enable_c110_num_data_valid,
-        if_fifo_cap => vip_enable_c110_fifo_cap,
-        if_empty_n => vip_enable_c110_empty_n,
+        if_din => entry_proc_U0_vip_enable_c112_din,
+        if_full_n => vip_enable_c112_full_n,
+        if_write => entry_proc_U0_vip_enable_c112_write,
+        if_dout => vip_enable_c112_dout,
+        if_num_data_valid => vip_enable_c112_num_data_valid,
+        if_fifo_cap => vip_enable_c112_fifo_cap,
+        if_empty_n => vip_enable_c112_empty_n,
         if_read => top_yuv2rgb_i_U0_vip_enable_read);
 
-    crop_width_c_U : component cisp_lite_fifo_w14_d22_S
+    crop_width_c_U : component cisp_lite_fifo_w14_d23_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -5401,7 +5446,7 @@ begin
         if_empty_n => crop_width_c_empty_n,
         if_read => top_dscale_i_U0_crop_width_read);
 
-    crop_height_c_U : component cisp_lite_fifo_w14_d22_S
+    crop_height_c_U : component cisp_lite_fifo_w14_d23_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -5416,7 +5461,7 @@ begin
         if_empty_n => crop_height_c_empty_n,
         if_read => top_dscale_i_U0_crop_height_read);
 
-    dscale_h_c_U : component cisp_lite_fifo_w2_d22_S
+    dscale_h_c_U : component cisp_lite_fifo_w2_d23_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -5431,7 +5476,7 @@ begin
         if_empty_n => dscale_h_c_empty_n,
         if_read => top_dscale_i_U0_dscale_h_read);
 
-    dscale_v_c_U : component cisp_lite_fifo_w2_d22_S
+    dscale_v_c_U : component cisp_lite_fifo_w2_d23_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -5446,37 +5491,37 @@ begin
         if_empty_n => dscale_v_c_empty_n,
         if_read => top_dscale_i_U0_dscale_v_read);
 
-    dscale_width_c111_U : component cisp_lite_fifo_w14_d23_S
+    dscale_width_c113_U : component cisp_lite_fifo_w14_d24_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => entry_proc_U0_dscale_width_c111_din,
-        if_full_n => dscale_width_c111_full_n,
-        if_write => entry_proc_U0_dscale_width_c111_write,
-        if_dout => dscale_width_c111_dout,
-        if_num_data_valid => dscale_width_c111_num_data_valid,
-        if_fifo_cap => dscale_width_c111_fifo_cap,
-        if_empty_n => dscale_width_c111_empty_n,
+        if_din => entry_proc_U0_dscale_width_c113_din,
+        if_full_n => dscale_width_c113_full_n,
+        if_write => entry_proc_U0_dscale_width_c113_write,
+        if_dout => dscale_width_c113_dout,
+        if_num_data_valid => dscale_width_c113_num_data_valid,
+        if_fifo_cap => dscale_width_c113_fifo_cap,
+        if_empty_n => dscale_width_c113_empty_n,
         if_read => top_yuv444to422_i_U0_dscale_width_read);
 
-    dscale_height_c112_U : component cisp_lite_fifo_w14_d23_S
+    dscale_height_c114_U : component cisp_lite_fifo_w14_d24_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => entry_proc_U0_dscale_height_c112_din,
-        if_full_n => dscale_height_c112_full_n,
-        if_write => entry_proc_U0_dscale_height_c112_write,
-        if_dout => dscale_height_c112_dout,
-        if_num_data_valid => dscale_height_c112_num_data_valid,
-        if_fifo_cap => dscale_height_c112_fifo_cap,
-        if_empty_n => dscale_height_c112_empty_n,
+        if_din => entry_proc_U0_dscale_height_c114_din,
+        if_full_n => dscale_height_c114_full_n,
+        if_write => entry_proc_U0_dscale_height_c114_write,
+        if_dout => dscale_height_c114_dout,
+        if_num_data_valid => dscale_height_c114_num_data_valid,
+        if_fifo_cap => dscale_height_c114_fifo_cap,
+        if_empty_n => dscale_height_c114_empty_n,
         if_read => top_yuv444to422_i_U0_dscale_height_read);
 
-    yuv444to422_mode_c_U : component cisp_lite_fifo_w2_d23_S
+    yuv444to422_mode_c_U : component cisp_lite_fifo_w2_d24_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -5491,22 +5536,22 @@ begin
         if_empty_n => yuv444to422_mode_c_empty_n,
         if_read => top_yuv444to422_i_U0_yuv444to422_mode_read);
 
-    vip_enable_1_c114_U : component cisp_lite_fifo_w1_d20_S
+    vip_enable_1_c116_U : component cisp_lite_fifo_w1_d21_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => entry_proc_U0_vip_enable_1_c114_din,
-        if_full_n => vip_enable_1_c114_full_n,
-        if_write => entry_proc_U0_vip_enable_1_c114_write,
-        if_dout => vip_enable_1_c114_dout,
-        if_num_data_valid => vip_enable_1_c114_num_data_valid,
-        if_fifo_cap => vip_enable_1_c114_fifo_cap,
-        if_empty_n => vip_enable_1_c114_empty_n,
+        if_din => entry_proc_U0_vip_enable_1_c116_din,
+        if_full_n => vip_enable_1_c116_full_n,
+        if_write => entry_proc_U0_vip_enable_1_c116_write,
+        if_dout => vip_enable_1_c116_dout,
+        if_num_data_valid => vip_enable_1_c116_num_data_valid,
+        if_fifo_cap => vip_enable_1_c116_fifo_cap,
+        if_empty_n => vip_enable_1_c116_empty_n,
         if_read => top_yuv2rgb_i_2_U0_vip_enable_1_read);
 
-    crop_width_1_c_U : component cisp_lite_fifo_w14_d22_S
+    crop_width_1_c_U : component cisp_lite_fifo_w14_d23_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -5521,7 +5566,7 @@ begin
         if_empty_n => crop_width_1_c_empty_n,
         if_read => top_dscale_i_4_U0_crop_width_1_read);
 
-    crop_height_1_c_U : component cisp_lite_fifo_w14_d22_S
+    crop_height_1_c_U : component cisp_lite_fifo_w14_d23_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -5536,7 +5581,7 @@ begin
         if_empty_n => crop_height_1_c_empty_n,
         if_read => top_dscale_i_4_U0_crop_height_1_read);
 
-    dscale_h_1_c_U : component cisp_lite_fifo_w2_d22_S
+    dscale_h_1_c_U : component cisp_lite_fifo_w2_d23_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -5551,7 +5596,7 @@ begin
         if_empty_n => dscale_h_1_c_empty_n,
         if_read => top_dscale_i_4_U0_dscale_h_1_read);
 
-    dscale_v_1_c_U : component cisp_lite_fifo_w2_d22_S
+    dscale_v_1_c_U : component cisp_lite_fifo_w2_d23_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -5566,37 +5611,37 @@ begin
         if_empty_n => dscale_v_1_c_empty_n,
         if_read => top_dscale_i_4_U0_dscale_v_1_read);
 
-    dscale_width_1_c115_U : component cisp_lite_fifo_w14_d23_S
+    dscale_width_1_c117_U : component cisp_lite_fifo_w14_d24_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => entry_proc_U0_dscale_width_1_c115_din,
-        if_full_n => dscale_width_1_c115_full_n,
-        if_write => entry_proc_U0_dscale_width_1_c115_write,
-        if_dout => dscale_width_1_c115_dout,
-        if_num_data_valid => dscale_width_1_c115_num_data_valid,
-        if_fifo_cap => dscale_width_1_c115_fifo_cap,
-        if_empty_n => dscale_width_1_c115_empty_n,
+        if_din => entry_proc_U0_dscale_width_1_c117_din,
+        if_full_n => dscale_width_1_c117_full_n,
+        if_write => entry_proc_U0_dscale_width_1_c117_write,
+        if_dout => dscale_width_1_c117_dout,
+        if_num_data_valid => dscale_width_1_c117_num_data_valid,
+        if_fifo_cap => dscale_width_1_c117_fifo_cap,
+        if_empty_n => dscale_width_1_c117_empty_n,
         if_read => top_yuv444to422_i_5_U0_dscale_width_1_read);
 
-    dscale_height_1_c116_U : component cisp_lite_fifo_w14_d23_S
+    dscale_height_1_c118_U : component cisp_lite_fifo_w14_d24_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => entry_proc_U0_dscale_height_1_c116_din,
-        if_full_n => dscale_height_1_c116_full_n,
-        if_write => entry_proc_U0_dscale_height_1_c116_write,
-        if_dout => dscale_height_1_c116_dout,
-        if_num_data_valid => dscale_height_1_c116_num_data_valid,
-        if_fifo_cap => dscale_height_1_c116_fifo_cap,
-        if_empty_n => dscale_height_1_c116_empty_n,
+        if_din => entry_proc_U0_dscale_height_1_c118_din,
+        if_full_n => dscale_height_1_c118_full_n,
+        if_write => entry_proc_U0_dscale_height_1_c118_write,
+        if_dout => dscale_height_1_c118_dout,
+        if_num_data_valid => dscale_height_1_c118_num_data_valid,
+        if_fifo_cap => dscale_height_1_c118_fifo_cap,
+        if_empty_n => dscale_height_1_c118_empty_n,
         if_read => top_yuv444to422_i_5_U0_dscale_height_1_read);
 
-    yuv444to422_mode_1_c_U : component cisp_lite_fifo_w2_d23_S
+    yuv444to422_mode_1_c_U : component cisp_lite_fifo_w2_d24_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -5617,43 +5662,43 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in28_din,
+        if_din => top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in29_din,
         if_full_n => strm_top_in_full_n,
-        if_write => top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in28_write,
+        if_write => top_axis_video_to_stream_12_1_4096_4096_U0_strm_top_in29_write,
         if_dout => strm_top_in_dout,
         if_num_data_valid => strm_top_in_num_data_valid,
         if_fifo_cap => strm_top_in_fifo_cap,
         if_empty_n => strm_top_in_empty_n,
         if_read => top_dpc_i_U0_strm_top_in_read);
 
-    width_c87_U : component cisp_lite_fifo_w14_d2_S
+    width_c89_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_axis_video_to_stream_12_1_4096_4096_U0_width_c87_din,
-        if_full_n => width_c87_full_n,
-        if_write => top_axis_video_to_stream_12_1_4096_4096_U0_width_c87_write,
-        if_dout => width_c87_dout,
-        if_num_data_valid => width_c87_num_data_valid,
-        if_fifo_cap => width_c87_fifo_cap,
-        if_empty_n => width_c87_empty_n,
+        if_din => top_axis_video_to_stream_12_1_4096_4096_U0_width_c89_din,
+        if_full_n => width_c89_full_n,
+        if_write => top_axis_video_to_stream_12_1_4096_4096_U0_width_c89_write,
+        if_dout => width_c89_dout,
+        if_num_data_valid => width_c89_num_data_valid,
+        if_fifo_cap => width_c89_fifo_cap,
+        if_empty_n => width_c89_empty_n,
         if_read => top_dpc_i_U0_width_read);
 
-    height_c101_U : component cisp_lite_fifo_w14_d2_S
+    height_c103_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_axis_video_to_stream_12_1_4096_4096_U0_height_c101_din,
-        if_full_n => height_c101_full_n,
-        if_write => top_axis_video_to_stream_12_1_4096_4096_U0_height_c101_write,
-        if_dout => height_c101_dout,
-        if_num_data_valid => height_c101_num_data_valid,
-        if_fifo_cap => height_c101_fifo_cap,
-        if_empty_n => height_c101_empty_n,
+        if_din => top_axis_video_to_stream_12_1_4096_4096_U0_height_c103_din,
+        if_full_n => height_c103_full_n,
+        if_write => top_axis_video_to_stream_12_1_4096_4096_U0_height_c103_write,
+        if_dout => height_c103_dout,
+        if_num_data_valid => height_c103_num_data_valid,
+        if_fifo_cap => height_c103_fifo_cap,
+        if_empty_n => height_c103_empty_n,
         if_read => top_dpc_i_U0_height_read);
 
     strm_dpc_out_U : component cisp_lite_fifo_w24_d2_S
@@ -5701,64 +5746,49 @@ begin
         if_empty_n => strm_bnr_out_empty_n,
         if_read => top_dgain_i_U0_strm_bnr_out_read);
 
-    bayer_c_U : component cisp_lite_fifo_w2_d4_S
+    width_c88_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_bnr_i_U0_bayer_c_din,
-        if_full_n => bayer_c_full_n,
-        if_write => top_bnr_i_U0_bayer_c_write,
-        if_dout => bayer_c_dout,
-        if_num_data_valid => bayer_c_num_data_valid,
-        if_fifo_cap => bayer_c_fifo_cap,
-        if_empty_n => bayer_c_empty_n,
-        if_read => top_demosaic_i_U0_bayer_read);
-
-    width_c86_U : component cisp_lite_fifo_w14_d2_S
-    port map (
-        clk => ap_clk,
-        reset => ap_rst,
-        if_read_ce => ap_const_logic_1,
-        if_write_ce => ap_const_logic_1,
-        if_din => top_bnr_i_U0_width_c86_din,
-        if_full_n => width_c86_full_n,
-        if_write => top_bnr_i_U0_width_c86_write,
-        if_dout => width_c86_dout,
-        if_num_data_valid => width_c86_num_data_valid,
-        if_fifo_cap => width_c86_fifo_cap,
-        if_empty_n => width_c86_empty_n,
+        if_din => top_bnr_i_U0_width_c88_din,
+        if_full_n => width_c88_full_n,
+        if_write => top_bnr_i_U0_width_c88_write,
+        if_dout => width_c88_dout,
+        if_num_data_valid => width_c88_num_data_valid,
+        if_fifo_cap => width_c88_fifo_cap,
+        if_empty_n => width_c88_empty_n,
         if_read => top_dgain_i_U0_width_read);
 
-    height_c100_U : component cisp_lite_fifo_w14_d2_S
+    height_c102_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_bnr_i_U0_height_c100_din,
-        if_full_n => height_c100_full_n,
-        if_write => top_bnr_i_U0_height_c100_write,
-        if_dout => height_c100_dout,
-        if_num_data_valid => height_c100_num_data_valid,
-        if_fifo_cap => height_c100_fifo_cap,
-        if_empty_n => height_c100_empty_n,
+        if_din => top_bnr_i_U0_height_c102_din,
+        if_full_n => height_c102_full_n,
+        if_write => top_bnr_i_U0_height_c102_write,
+        if_dout => height_c102_dout,
+        if_num_data_valid => height_c102_num_data_valid,
+        if_fifo_cap => height_c102_fifo_cap,
+        if_empty_n => height_c102_empty_n,
         if_read => top_dgain_i_U0_height_read);
 
-    enable_c106_U : component cisp_lite_fifo_w5_d2_S
+    enable_c108_U : component cisp_lite_fifo_w4_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_bnr_i_U0_enable_c106_din,
-        if_full_n => enable_c106_full_n,
-        if_write => top_bnr_i_U0_enable_c106_write,
-        if_dout => enable_c106_dout,
-        if_num_data_valid => enable_c106_num_data_valid,
-        if_fifo_cap => enable_c106_fifo_cap,
-        if_empty_n => enable_c106_empty_n,
+        if_din => top_bnr_i_U0_enable_c108_din,
+        if_full_n => enable_c108_full_n,
+        if_write => top_bnr_i_U0_enable_c108_write,
+        if_dout => enable_c108_dout,
+        if_num_data_valid => enable_c108_num_data_valid,
+        if_fifo_cap => enable_c108_fifo_cap,
+        if_empty_n => enable_c108_empty_n,
         if_read => top_dgain_i_U0_enable_read);
 
     strm_dgain_out_U : component cisp_lite_fifo_w24_d2_S
@@ -5774,67 +5804,97 @@ begin
         if_num_data_valid => strm_dgain_out_num_data_valid,
         if_fifo_cap => strm_dgain_out_fifo_cap,
         if_empty_n => strm_dgain_out_empty_n,
-        if_read => top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_i7_read);
+        if_read => top_lsc_i_U0_strm_dgain_out_read);
 
-    width_c85_U : component cisp_lite_fifo_w14_d2_S
+    strm_lsc_out_U : component cisp_lite_fifo_w24_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_dgain_i_U0_width_c85_din,
-        if_full_n => width_c85_full_n,
-        if_write => top_dgain_i_U0_width_c85_write,
-        if_dout => width_c85_dout,
-        if_num_data_valid => width_c85_num_data_valid,
-        if_fifo_cap => width_c85_fifo_cap,
-        if_empty_n => width_c85_empty_n,
+        if_din => top_lsc_i_U0_strm_lsc_out_din,
+        if_full_n => strm_lsc_out_full_n,
+        if_write => top_lsc_i_U0_strm_lsc_out_write,
+        if_dout => strm_lsc_out_dout,
+        if_num_data_valid => strm_lsc_out_num_data_valid,
+        if_fifo_cap => strm_lsc_out_fifo_cap,
+        if_empty_n => strm_lsc_out_empty_n,
+        if_read => top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_i8_read);
+
+    bayer_c_U : component cisp_lite_fifo_w2_d3_S
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => top_lsc_i_U0_bayer_c_din,
+        if_full_n => bayer_c_full_n,
+        if_write => top_lsc_i_U0_bayer_c_write,
+        if_dout => bayer_c_dout,
+        if_num_data_valid => bayer_c_num_data_valid,
+        if_fifo_cap => bayer_c_fifo_cap,
+        if_empty_n => bayer_c_empty_n,
+        if_read => top_demosaic_i_U0_bayer_read);
+
+    width_c87_U : component cisp_lite_fifo_w14_d2_S
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => top_lsc_i_U0_width_c87_din,
+        if_full_n => width_c87_full_n,
+        if_write => top_lsc_i_U0_width_c87_write,
+        if_dout => width_c87_dout,
+        if_num_data_valid => width_c87_num_data_valid,
+        if_fifo_cap => width_c87_fifo_cap,
+        if_empty_n => width_c87_empty_n,
         if_read => top_strm_copy2_12_1_4096_4096_U0_width_read);
 
-    height_c99_U : component cisp_lite_fifo_w14_d2_S
+    height_c101_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_dgain_i_U0_height_c99_din,
-        if_full_n => height_c99_full_n,
-        if_write => top_dgain_i_U0_height_c99_write,
-        if_dout => height_c99_dout,
-        if_num_data_valid => height_c99_num_data_valid,
-        if_fifo_cap => height_c99_fifo_cap,
-        if_empty_n => height_c99_empty_n,
+        if_din => top_lsc_i_U0_height_c101_din,
+        if_full_n => height_c101_full_n,
+        if_write => top_lsc_i_U0_height_c101_write,
+        if_dout => height_c101_dout,
+        if_num_data_valid => height_c101_num_data_valid,
+        if_fifo_cap => height_c101_fifo_cap,
+        if_empty_n => height_c101_empty_n,
         if_read => top_strm_copy2_12_1_4096_4096_U0_height_read);
 
-    enable_c105_U : component cisp_lite_fifo_w5_d3_S
+    enable_c107_U : component cisp_lite_fifo_w6_d3_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_dgain_i_U0_enable_c105_din,
-        if_full_n => enable_c105_full_n,
-        if_write => top_dgain_i_U0_enable_c105_write,
-        if_dout => enable_c105_dout,
-        if_num_data_valid => enable_c105_num_data_valid,
-        if_fifo_cap => enable_c105_fifo_cap,
-        if_empty_n => enable_c105_empty_n,
+        if_din => top_lsc_i_U0_enable_c107_din,
+        if_full_n => enable_c107_full_n,
+        if_write => top_lsc_i_U0_enable_c107_write,
+        if_dout => enable_c107_dout,
+        if_num_data_valid => enable_c107_num_data_valid,
+        if_fifo_cap => enable_c107_fifo_cap,
+        if_empty_n => enable_c107_empty_n,
         if_read => top_demosaic_i_U0_enable_read);
 
-    strm_dgain_out_copy_U : component cisp_lite_fifo_w24_d2_S
+    strm_lsc_out_copy_U : component cisp_lite_fifo_w24_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_copy_i8_din,
-        if_full_n => strm_dgain_out_copy_full_n,
-        if_write => top_strm_copy2_12_1_4096_4096_U0_strm_dgain_out_copy_i8_write,
-        if_dout => strm_dgain_out_copy_dout,
-        if_num_data_valid => strm_dgain_out_copy_num_data_valid,
-        if_fifo_cap => strm_dgain_out_copy_fifo_cap,
-        if_empty_n => strm_dgain_out_copy_empty_n,
-        if_read => top_demosaic_i_U0_strm_dgain_out_copy_read);
+        if_din => top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_copy_i9_din,
+        if_full_n => strm_lsc_out_copy_full_n,
+        if_write => top_strm_copy2_12_1_4096_4096_U0_strm_lsc_out_copy_i9_write,
+        if_dout => strm_lsc_out_copy_dout,
+        if_num_data_valid => strm_lsc_out_copy_num_data_valid,
+        if_fifo_cap => strm_lsc_out_copy_fifo_cap,
+        if_empty_n => strm_lsc_out_copy_empty_n,
+        if_read => top_demosaic_i_U0_strm_lsc_out_copy_read);
 
     strm_stat_ae_in_U : component cisp_lite_fifo_w24_d2_S
     port map (
@@ -5842,43 +5902,43 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i9_din,
+        if_din => top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i10_din,
         if_full_n => strm_stat_ae_in_full_n,
-        if_write => top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i9_write,
+        if_write => top_strm_copy2_12_1_4096_4096_U0_strm_stat_ae_in_i10_write,
         if_dout => strm_stat_ae_in_dout,
         if_num_data_valid => strm_stat_ae_in_num_data_valid,
         if_fifo_cap => strm_stat_ae_in_fifo_cap,
         if_empty_n => strm_stat_ae_in_empty_n,
         if_read => top_stat_ae_i_U0_strm_stat_ae_in_read);
 
-    width_c84_U : component cisp_lite_fifo_w14_d2_S
+    width_c86_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_copy2_12_1_4096_4096_U0_width_c84_din,
-        if_full_n => width_c84_full_n,
-        if_write => top_strm_copy2_12_1_4096_4096_U0_width_c84_write,
-        if_dout => width_c84_dout,
-        if_num_data_valid => width_c84_num_data_valid,
-        if_fifo_cap => width_c84_fifo_cap,
-        if_empty_n => width_c84_empty_n,
+        if_din => top_strm_copy2_12_1_4096_4096_U0_width_c86_din,
+        if_full_n => width_c86_full_n,
+        if_write => top_strm_copy2_12_1_4096_4096_U0_width_c86_write,
+        if_dout => width_c86_dout,
+        if_num_data_valid => width_c86_num_data_valid,
+        if_fifo_cap => width_c86_fifo_cap,
+        if_empty_n => width_c86_empty_n,
         if_read => top_demosaic_i_U0_width_read);
 
-    height_c98_U : component cisp_lite_fifo_w14_d2_S
+    height_c100_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_copy2_12_1_4096_4096_U0_height_c98_din,
-        if_full_n => height_c98_full_n,
-        if_write => top_strm_copy2_12_1_4096_4096_U0_height_c98_write,
-        if_dout => height_c98_dout,
-        if_num_data_valid => height_c98_num_data_valid,
-        if_fifo_cap => height_c98_fifo_cap,
-        if_empty_n => height_c98_empty_n,
+        if_din => top_strm_copy2_12_1_4096_4096_U0_height_c100_din,
+        if_full_n => height_c100_full_n,
+        if_write => top_strm_copy2_12_1_4096_4096_U0_height_c100_write,
+        if_dout => height_c100_dout,
+        if_num_data_valid => height_c100_num_data_valid,
+        if_fifo_cap => height_c100_fifo_cap,
+        if_empty_n => height_c100_empty_n,
         if_read => top_demosaic_i_U0_height_read);
 
     strm_demosaic_out_U : component cisp_lite_fifo_w72_d2_S
@@ -5894,36 +5954,36 @@ begin
         if_num_data_valid => strm_demosaic_out_num_data_valid,
         if_fifo_cap => strm_demosaic_out_fifo_cap,
         if_empty_n => strm_demosaic_out_empty_n,
-        if_read => top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_i10_read);
+        if_read => top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_i11_read);
 
-    width_c83_U : component cisp_lite_fifo_w14_d2_S
+    width_c85_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_demosaic_i_U0_width_c83_din,
-        if_full_n => width_c83_full_n,
-        if_write => top_demosaic_i_U0_width_c83_write,
-        if_dout => width_c83_dout,
-        if_num_data_valid => width_c83_num_data_valid,
-        if_fifo_cap => width_c83_fifo_cap,
-        if_empty_n => width_c83_empty_n,
+        if_din => top_demosaic_i_U0_width_c85_din,
+        if_full_n => width_c85_full_n,
+        if_write => top_demosaic_i_U0_width_c85_write,
+        if_dout => width_c85_dout,
+        if_num_data_valid => width_c85_num_data_valid,
+        if_fifo_cap => width_c85_fifo_cap,
+        if_empty_n => width_c85_empty_n,
         if_read => top_strm_copy2_36_1_4096_4096_U0_width_read);
 
-    height_c97_U : component cisp_lite_fifo_w14_d2_S
+    height_c99_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_demosaic_i_U0_height_c97_din,
-        if_full_n => height_c97_full_n,
-        if_write => top_demosaic_i_U0_height_c97_write,
-        if_dout => height_c97_dout,
-        if_num_data_valid => height_c97_num_data_valid,
-        if_fifo_cap => height_c97_fifo_cap,
-        if_empty_n => height_c97_empty_n,
+        if_din => top_demosaic_i_U0_height_c99_din,
+        if_full_n => height_c99_full_n,
+        if_write => top_demosaic_i_U0_height_c99_write,
+        if_dout => height_c99_dout,
+        if_num_data_valid => height_c99_num_data_valid,
+        if_fifo_cap => height_c99_fifo_cap,
+        if_empty_n => height_c99_empty_n,
         if_read => top_strm_copy2_36_1_4096_4096_U0_height_read);
 
     strm_demosaic_out_copy_U : component cisp_lite_fifo_w72_d2_S
@@ -5932,9 +5992,9 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i11_din,
+        if_din => top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i12_din,
         if_full_n => strm_demosaic_out_copy_full_n,
-        if_write => top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i11_write,
+        if_write => top_strm_copy2_36_1_4096_4096_U0_strm_demosaic_out_copy_i12_write,
         if_dout => strm_demosaic_out_copy_dout,
         if_num_data_valid => strm_demosaic_out_copy_num_data_valid,
         if_fifo_cap => strm_demosaic_out_copy_fifo_cap,
@@ -5947,9 +6007,9 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i12_din,
+        if_din => top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i13_din,
         if_full_n => strm_stat_awb_in_full_n,
-        if_write => top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i12_write,
+        if_write => top_strm_copy2_36_1_4096_4096_U0_strm_stat_awb_in_i13_write,
         if_dout => strm_stat_awb_in_dout,
         if_num_data_valid => strm_stat_awb_in_num_data_valid,
         if_fifo_cap => strm_stat_awb_in_fifo_cap,
@@ -5999,51 +6059,51 @@ begin
         if_num_data_valid => strm_gamma_out_num_data_valid,
         if_fifo_cap => strm_gamma_out_fifo_cap,
         if_empty_n => strm_gamma_out_empty_n,
-        if_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i15_read);
+        if_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i16_read);
 
-    width_c82_U : component cisp_lite_fifo_w14_d2_S
+    width_c84_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_gamma_i_U0_width_c82_din,
-        if_full_n => width_c82_full_n,
-        if_write => top_gamma_i_U0_width_c82_write,
-        if_dout => width_c82_dout,
-        if_num_data_valid => width_c82_num_data_valid,
-        if_fifo_cap => width_c82_fifo_cap,
-        if_empty_n => width_c82_empty_n,
+        if_din => top_gamma_i_U0_width_c84_din,
+        if_full_n => width_c84_full_n,
+        if_write => top_gamma_i_U0_width_c84_write,
+        if_dout => width_c84_dout,
+        if_num_data_valid => width_c84_num_data_valid,
+        if_fifo_cap => width_c84_fifo_cap,
+        if_empty_n => width_c84_empty_n,
         if_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_read);
 
-    height_c96_U : component cisp_lite_fifo_w14_d2_S
+    height_c98_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_gamma_i_U0_height_c96_din,
-        if_full_n => height_c96_full_n,
-        if_write => top_gamma_i_U0_height_c96_write,
-        if_dout => height_c96_dout,
-        if_num_data_valid => height_c96_num_data_valid,
-        if_fifo_cap => height_c96_fifo_cap,
-        if_empty_n => height_c96_empty_n,
+        if_din => top_gamma_i_U0_height_c98_din,
+        if_full_n => height_c98_full_n,
+        if_write => top_gamma_i_U0_height_c98_write,
+        if_dout => height_c98_dout,
+        if_num_data_valid => height_c98_num_data_valid,
+        if_fifo_cap => height_c98_fifo_cap,
+        if_empty_n => height_c98_empty_n,
         if_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_read);
 
-    enable_c104_U : component cisp_lite_fifo_w10_d3_S
+    enable_c106_U : component cisp_lite_fifo_w11_d3_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_gamma_i_U0_enable_c104_din,
-        if_full_n => enable_c104_full_n,
-        if_write => top_gamma_i_U0_enable_c104_write,
-        if_dout => enable_c104_dout,
-        if_num_data_valid => enable_c104_num_data_valid,
-        if_fifo_cap => enable_c104_fifo_cap,
-        if_empty_n => enable_c104_empty_n,
+        if_din => top_gamma_i_U0_enable_c106_din,
+        if_full_n => enable_c106_full_n,
+        if_write => top_gamma_i_U0_enable_c106_write,
+        if_dout => enable_c106_dout,
+        if_num_data_valid => enable_c106_num_data_valid,
+        if_fifo_cap => enable_c106_fifo_cap,
+        if_empty_n => enable_c106_empty_n,
         if_read => top_csc_i_U0_enable_read);
 
     strm_ltm_out_U : component cisp_lite_fifo_w48_d2_S
@@ -6052,43 +6112,43 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i16_din,
+        if_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_din,
         if_full_n => strm_ltm_out_full_n,
-        if_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i16_write,
+        if_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_write,
         if_dout => strm_ltm_out_dout,
         if_num_data_valid => strm_ltm_out_num_data_valid,
         if_fifo_cap => strm_ltm_out_fifo_cap,
         if_empty_n => strm_ltm_out_empty_n,
         if_read => top_csc_i_U0_strm_ltm_out_read);
 
-    width_c81_U : component cisp_lite_fifo_w14_d2_S
+    width_c83_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c81_din,
-        if_full_n => width_c81_full_n,
-        if_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c81_write,
-        if_dout => width_c81_dout,
-        if_num_data_valid => width_c81_num_data_valid,
-        if_fifo_cap => width_c81_fifo_cap,
-        if_empty_n => width_c81_empty_n,
+        if_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c83_din,
+        if_full_n => width_c83_full_n,
+        if_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c83_write,
+        if_dout => width_c83_dout,
+        if_num_data_valid => width_c83_num_data_valid,
+        if_fifo_cap => width_c83_fifo_cap,
+        if_empty_n => width_c83_empty_n,
         if_read => top_csc_i_U0_width_read);
 
-    height_c95_U : component cisp_lite_fifo_w14_d2_S
+    height_c97_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c95_din,
-        if_full_n => height_c95_full_n,
-        if_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c95_write,
-        if_dout => height_c95_dout,
-        if_num_data_valid => height_c95_num_data_valid,
-        if_fifo_cap => height_c95_fifo_cap,
-        if_empty_n => height_c95_empty_n,
+        if_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c97_din,
+        if_full_n => height_c97_full_n,
+        if_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c97_write,
+        if_dout => height_c97_dout,
+        if_num_data_valid => height_c97_num_data_valid,
+        if_fifo_cap => height_c97_fifo_cap,
+        if_empty_n => height_c97_empty_n,
         if_read => top_csc_i_U0_height_read);
 
     strm_csc_out_U : component cisp_lite_fifo_w48_d2_S
@@ -6104,66 +6164,66 @@ begin
         if_num_data_valid => strm_csc_out_num_data_valid,
         if_fifo_cap => strm_csc_out_fifo_cap,
         if_empty_n => strm_csc_out_empty_n,
-        if_read => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_i17_read);
+        if_read => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_i18_read);
 
-    width_c80_U : component cisp_lite_fifo_w14_d2_S
+    width_c82_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_csc_i_U0_width_c80_din,
-        if_full_n => width_c80_full_n,
-        if_write => top_csc_i_U0_width_c80_write,
-        if_dout => width_c80_dout,
-        if_num_data_valid => width_c80_num_data_valid,
-        if_fifo_cap => width_c80_fifo_cap,
-        if_empty_n => width_c80_empty_n,
+        if_din => top_csc_i_U0_width_c82_din,
+        if_full_n => width_c82_full_n,
+        if_write => top_csc_i_U0_width_c82_write,
+        if_dout => width_c82_dout,
+        if_num_data_valid => width_c82_num_data_valid,
+        if_fifo_cap => width_c82_fifo_cap,
+        if_empty_n => width_c82_empty_n,
         if_read => top_strm_chn_split3_8_1_4096_4096_U0_width_read);
 
-    height_c94_U : component cisp_lite_fifo_w14_d2_S
+    height_c96_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_csc_i_U0_height_c94_din,
-        if_full_n => height_c94_full_n,
-        if_write => top_csc_i_U0_height_c94_write,
-        if_dout => height_c94_dout,
-        if_num_data_valid => height_c94_num_data_valid,
-        if_fifo_cap => height_c94_fifo_cap,
-        if_empty_n => height_c94_empty_n,
+        if_din => top_csc_i_U0_height_c96_din,
+        if_full_n => height_c96_full_n,
+        if_write => top_csc_i_U0_height_c96_write,
+        if_dout => height_c96_dout,
+        if_num_data_valid => height_c96_num_data_valid,
+        if_fifo_cap => height_c96_fifo_cap,
+        if_empty_n => height_c96_empty_n,
         if_read => top_strm_chn_split3_8_1_4096_4096_U0_height_read);
 
-    enable_c102_U : component cisp_lite_fifo_w10_d3_S
+    enable_c104_U : component cisp_lite_fifo_w11_d3_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_csc_i_U0_enable_c102_din,
-        if_full_n => enable_c102_full_n,
-        if_write => top_csc_i_U0_enable_c102_write,
-        if_dout => enable_c102_dout,
-        if_num_data_valid => enable_c102_num_data_valid,
-        if_fifo_cap => enable_c102_fifo_cap,
-        if_empty_n => enable_c102_empty_n,
+        if_din => top_csc_i_U0_enable_c104_din,
+        if_full_n => enable_c104_full_n,
+        if_write => top_csc_i_U0_enable_c104_write,
+        if_dout => enable_c104_dout,
+        if_num_data_valid => enable_c104_num_data_valid,
+        if_fifo_cap => enable_c104_fifo_cap,
+        if_empty_n => enable_c104_empty_n,
         if_read => top_cnr_i_1_U0_enable_read);
 
-    enable_c103_U : component cisp_lite_fifo_w10_d3_S
+    enable_c105_U : component cisp_lite_fifo_w11_d3_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_csc_i_U0_enable_c103_din,
-        if_full_n => enable_c103_full_n,
-        if_write => top_csc_i_U0_enable_c103_write,
-        if_dout => enable_c103_dout,
-        if_num_data_valid => enable_c103_num_data_valid,
-        if_fifo_cap => enable_c103_fifo_cap,
-        if_empty_n => enable_c103_empty_n,
+        if_din => top_csc_i_U0_enable_c105_din,
+        if_full_n => enable_c105_full_n,
+        if_write => top_csc_i_U0_enable_c105_write,
+        if_dout => enable_c105_dout,
+        if_num_data_valid => enable_c105_num_data_valid,
+        if_fifo_cap => enable_c105_fifo_cap,
+        if_empty_n => enable_c105_empty_n,
         if_read => top_cnr_i_U0_enable_read);
 
     strm_csc_out_y_U : component cisp_lite_fifo_w16_d2_S
@@ -6172,9 +6232,9 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i18_din,
+        if_din => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i19_din,
         if_full_n => strm_csc_out_y_full_n,
-        if_write => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i18_write,
+        if_write => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_y_i19_write,
         if_dout => strm_csc_out_y_dout,
         if_num_data_valid => strm_csc_out_y_num_data_valid,
         if_fifo_cap => strm_csc_out_y_fifo_cap,
@@ -6187,9 +6247,9 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i19_din,
+        if_din => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i20_din,
         if_full_n => strm_csc_out_u_full_n,
-        if_write => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i19_write,
+        if_write => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_u_i20_write,
         if_dout => strm_csc_out_u_dout,
         if_num_data_valid => strm_csc_out_u_num_data_valid,
         if_fifo_cap => strm_csc_out_u_fifo_cap,
@@ -6202,73 +6262,73 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i20_din,
+        if_din => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i21_din,
         if_full_n => strm_csc_out_v_full_n,
-        if_write => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i20_write,
+        if_write => top_strm_chn_split3_8_1_4096_4096_U0_strm_csc_out_v_i21_write,
         if_dout => strm_csc_out_v_dout,
         if_num_data_valid => strm_csc_out_v_num_data_valid,
         if_fifo_cap => strm_csc_out_v_fifo_cap,
         if_empty_n => strm_csc_out_v_empty_n,
         if_read => top_cnr_i_1_U0_strm_csc_out_v_read);
 
-    width_c78_U : component cisp_lite_fifo_w14_d2_S
+    width_c80_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_split3_8_1_4096_4096_U0_width_c78_din,
-        if_full_n => width_c78_full_n,
-        if_write => top_strm_chn_split3_8_1_4096_4096_U0_width_c78_write,
-        if_dout => width_c78_dout,
-        if_num_data_valid => width_c78_num_data_valid,
-        if_fifo_cap => width_c78_fifo_cap,
-        if_empty_n => width_c78_empty_n,
+        if_din => top_strm_chn_split3_8_1_4096_4096_U0_width_c80_din,
+        if_full_n => width_c80_full_n,
+        if_write => top_strm_chn_split3_8_1_4096_4096_U0_width_c80_write,
+        if_dout => width_c80_dout,
+        if_num_data_valid => width_c80_num_data_valid,
+        if_fifo_cap => width_c80_fifo_cap,
+        if_empty_n => width_c80_empty_n,
         if_read => top_cnr_i_1_U0_width_read);
 
-    width_c79_U : component cisp_lite_fifo_w14_d2_S
+    width_c81_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_split3_8_1_4096_4096_U0_width_c79_din,
-        if_full_n => width_c79_full_n,
-        if_write => top_strm_chn_split3_8_1_4096_4096_U0_width_c79_write,
-        if_dout => width_c79_dout,
-        if_num_data_valid => width_c79_num_data_valid,
-        if_fifo_cap => width_c79_fifo_cap,
-        if_empty_n => width_c79_empty_n,
+        if_din => top_strm_chn_split3_8_1_4096_4096_U0_width_c81_din,
+        if_full_n => width_c81_full_n,
+        if_write => top_strm_chn_split3_8_1_4096_4096_U0_width_c81_write,
+        if_dout => width_c81_dout,
+        if_num_data_valid => width_c81_num_data_valid,
+        if_fifo_cap => width_c81_fifo_cap,
+        if_empty_n => width_c81_empty_n,
         if_read => top_cnr_i_U0_width_read);
 
-    height_c92_U : component cisp_lite_fifo_w14_d2_S
+    height_c94_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_split3_8_1_4096_4096_U0_height_c92_din,
-        if_full_n => height_c92_full_n,
-        if_write => top_strm_chn_split3_8_1_4096_4096_U0_height_c92_write,
-        if_dout => height_c92_dout,
-        if_num_data_valid => height_c92_num_data_valid,
-        if_fifo_cap => height_c92_fifo_cap,
-        if_empty_n => height_c92_empty_n,
+        if_din => top_strm_chn_split3_8_1_4096_4096_U0_height_c94_din,
+        if_full_n => height_c94_full_n,
+        if_write => top_strm_chn_split3_8_1_4096_4096_U0_height_c94_write,
+        if_dout => height_c94_dout,
+        if_num_data_valid => height_c94_num_data_valid,
+        if_fifo_cap => height_c94_fifo_cap,
+        if_empty_n => height_c94_empty_n,
         if_read => top_cnr_i_1_U0_height_read);
 
-    height_c93_U : component cisp_lite_fifo_w14_d2_S
+    height_c95_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_split3_8_1_4096_4096_U0_height_c93_din,
-        if_full_n => height_c93_full_n,
-        if_write => top_strm_chn_split3_8_1_4096_4096_U0_height_c93_write,
-        if_dout => height_c93_dout,
-        if_num_data_valid => height_c93_num_data_valid,
-        if_fifo_cap => height_c93_fifo_cap,
-        if_empty_n => height_c93_empty_n,
+        if_din => top_strm_chn_split3_8_1_4096_4096_U0_height_c95_din,
+        if_full_n => height_c95_full_n,
+        if_write => top_strm_chn_split3_8_1_4096_4096_U0_height_c95_write,
+        if_dout => height_c95_dout,
+        if_num_data_valid => height_c95_num_data_valid,
+        if_fifo_cap => height_c95_fifo_cap,
+        if_empty_n => height_c95_empty_n,
         if_read => top_cnr_i_U0_height_read);
 
     strm_ynr_out_y_U : component cisp_lite_fifo_w16_d2_S
@@ -6284,39 +6344,39 @@ begin
         if_num_data_valid => strm_ynr_out_y_num_data_valid,
         if_fifo_cap => strm_ynr_out_y_fifo_cap,
         if_empty_n => strm_ynr_out_y_empty_n,
-        if_read => top_strm_chn_merge3_8_1_4096_4096_U0_strm_ynr_out_y_i21_read);
+        if_read => top_strm_chn_merge3_8_1_4096_4096_U0_strm_ynr_out_y_i22_read);
 
-    width_c77_U : component cisp_lite_fifo_w14_d2_S
+    width_c79_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_ynr_i_U0_width_c77_din,
-        if_full_n => width_c77_full_n,
-        if_write => top_ynr_i_U0_width_c77_write,
-        if_dout => width_c77_dout,
-        if_num_data_valid => width_c77_num_data_valid,
-        if_fifo_cap => width_c77_fifo_cap,
-        if_empty_n => width_c77_empty_n,
+        if_din => top_ynr_i_U0_width_c79_din,
+        if_full_n => width_c79_full_n,
+        if_write => top_ynr_i_U0_width_c79_write,
+        if_dout => width_c79_dout,
+        if_num_data_valid => width_c79_num_data_valid,
+        if_fifo_cap => width_c79_fifo_cap,
+        if_empty_n => width_c79_empty_n,
         if_read => top_strm_chn_merge3_8_1_4096_4096_U0_width_read);
 
-    height_c91_U : component cisp_lite_fifo_w14_d2_S
+    height_c93_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_ynr_i_U0_height_c91_din,
-        if_full_n => height_c91_full_n,
-        if_write => top_ynr_i_U0_height_c91_write,
-        if_dout => height_c91_dout,
-        if_num_data_valid => height_c91_num_data_valid,
-        if_fifo_cap => height_c91_fifo_cap,
-        if_empty_n => height_c91_empty_n,
+        if_din => top_ynr_i_U0_height_c93_din,
+        if_full_n => height_c93_full_n,
+        if_write => top_ynr_i_U0_height_c93_write,
+        if_dout => height_c93_dout,
+        if_num_data_valid => height_c93_num_data_valid,
+        if_fifo_cap => height_c93_fifo_cap,
+        if_empty_n => height_c93_empty_n,
         if_read => top_strm_chn_merge3_8_1_4096_4096_U0_height_read);
 
-    enable_c_U : component cisp_lite_fifo_w11_d3_S
+    enable_c_U : component cisp_lite_fifo_w12_d3_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -6344,7 +6404,7 @@ begin
         if_num_data_valid => strm_cnr_out_u_num_data_valid,
         if_fifo_cap => strm_cnr_out_u_fifo_cap,
         if_empty_n => strm_cnr_out_u_empty_n,
-        if_read => top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_u_i22_read);
+        if_read => top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_u_i23_read);
 
     strm_cnr_out_v_U : component cisp_lite_fifo_w16_d3072_A
     port map (
@@ -6359,7 +6419,7 @@ begin
         if_num_data_valid => strm_cnr_out_v_num_data_valid,
         if_fifo_cap => strm_cnr_out_v_fifo_cap,
         if_empty_n => strm_cnr_out_v_empty_n,
-        if_read => top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_v_i23_read);
+        if_read => top_strm_chn_merge3_8_1_4096_4096_U0_strm_cnr_out_v_i24_read);
 
     strm_yuv_merge_out_U : component cisp_lite_fifo_w48_d2_S
     port map (
@@ -6367,43 +6427,43 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i24_din,
+        if_din => top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i25_din,
         if_full_n => strm_yuv_merge_out_full_n,
-        if_write => top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i24_write,
+        if_write => top_strm_chn_merge3_8_1_4096_4096_U0_strm_yuv_merge_out_i25_write,
         if_dout => strm_yuv_merge_out_dout,
         if_num_data_valid => strm_yuv_merge_out_num_data_valid,
         if_fifo_cap => strm_yuv_merge_out_fifo_cap,
         if_empty_n => strm_yuv_merge_out_empty_n,
         if_read => top_ee_i_U0_strm_yuv_merge_out_read);
 
-    width_c76_U : component cisp_lite_fifo_w14_d2_S
+    width_c78_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_merge3_8_1_4096_4096_U0_width_c76_din,
-        if_full_n => width_c76_full_n,
-        if_write => top_strm_chn_merge3_8_1_4096_4096_U0_width_c76_write,
-        if_dout => width_c76_dout,
-        if_num_data_valid => width_c76_num_data_valid,
-        if_fifo_cap => width_c76_fifo_cap,
-        if_empty_n => width_c76_empty_n,
+        if_din => top_strm_chn_merge3_8_1_4096_4096_U0_width_c78_din,
+        if_full_n => width_c78_full_n,
+        if_write => top_strm_chn_merge3_8_1_4096_4096_U0_width_c78_write,
+        if_dout => width_c78_dout,
+        if_num_data_valid => width_c78_num_data_valid,
+        if_fifo_cap => width_c78_fifo_cap,
+        if_empty_n => width_c78_empty_n,
         if_read => top_ee_i_U0_width_read);
 
-    height_c90_U : component cisp_lite_fifo_w14_d2_S
+    height_c92_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_merge3_8_1_4096_4096_U0_height_c90_din,
-        if_full_n => height_c90_full_n,
-        if_write => top_strm_chn_merge3_8_1_4096_4096_U0_height_c90_write,
-        if_dout => height_c90_dout,
-        if_num_data_valid => height_c90_num_data_valid,
-        if_fifo_cap => height_c90_fifo_cap,
-        if_empty_n => height_c90_empty_n,
+        if_din => top_strm_chn_merge3_8_1_4096_4096_U0_height_c92_din,
+        if_full_n => height_c92_full_n,
+        if_write => top_strm_chn_merge3_8_1_4096_4096_U0_height_c92_write,
+        if_dout => height_c92_dout,
+        if_num_data_valid => height_c92_num_data_valid,
+        if_fifo_cap => height_c92_fifo_cap,
+        if_empty_n => height_c92_empty_n,
         if_read => top_ee_i_U0_height_read);
 
     strm_isp_out_U : component cisp_lite_fifo_w48_d2_S
@@ -6419,36 +6479,36 @@ begin
         if_num_data_valid => strm_isp_out_num_data_valid,
         if_fifo_cap => strm_isp_out_fifo_cap,
         if_empty_n => strm_isp_out_empty_n,
-        if_read => top_strm_copy2_24_1_4096_4096_U0_strm_isp_out29_read);
+        if_read => top_strm_copy2_24_1_4096_4096_U0_strm_isp_out30_read);
 
-    width_c75_U : component cisp_lite_fifo_w14_d2_S
+    width_c77_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_ee_i_U0_width_c75_din,
-        if_full_n => width_c75_full_n,
-        if_write => top_ee_i_U0_width_c75_write,
-        if_dout => width_c75_dout,
-        if_num_data_valid => width_c75_num_data_valid,
-        if_fifo_cap => width_c75_fifo_cap,
-        if_empty_n => width_c75_empty_n,
+        if_din => top_ee_i_U0_width_c77_din,
+        if_full_n => width_c77_full_n,
+        if_write => top_ee_i_U0_width_c77_write,
+        if_dout => width_c77_dout,
+        if_num_data_valid => width_c77_num_data_valid,
+        if_fifo_cap => width_c77_fifo_cap,
+        if_empty_n => width_c77_empty_n,
         if_read => top_strm_copy2_24_1_4096_4096_U0_width_read);
 
-    height_c89_U : component cisp_lite_fifo_w14_d2_S
+    height_c91_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_ee_i_U0_height_c89_din,
-        if_full_n => height_c89_full_n,
-        if_write => top_ee_i_U0_height_c89_write,
-        if_dout => height_c89_dout,
-        if_num_data_valid => height_c89_num_data_valid,
-        if_fifo_cap => height_c89_fifo_cap,
-        if_empty_n => height_c89_empty_n,
+        if_din => top_ee_i_U0_height_c91_din,
+        if_full_n => height_c91_full_n,
+        if_write => top_ee_i_U0_height_c91_write,
+        if_dout => height_c91_dout,
+        if_num_data_valid => height_c91_num_data_valid,
+        if_fifo_cap => height_c91_fifo_cap,
+        if_empty_n => height_c91_empty_n,
         if_read => top_strm_copy2_24_1_4096_4096_U0_height_read);
 
     strm_vip_in_U : component cisp_lite_fifo_w48_d2_S
@@ -6457,9 +6517,9 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in30_din,
+        if_din => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in31_din,
         if_full_n => strm_vip_in_full_n,
-        if_write => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in30_write,
+        if_write => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in31_write,
         if_dout => strm_vip_in_dout,
         if_num_data_valid => strm_vip_in_num_data_valid,
         if_fifo_cap => strm_vip_in_fifo_cap,
@@ -6472,9 +6532,9 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_131_din,
+        if_din => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_132_din,
         if_full_n => strm_vip_in_1_full_n,
-        if_write => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_131_write,
+        if_write => top_strm_copy2_24_1_4096_4096_U0_strm_vip_in_132_write,
         if_dout => strm_vip_in_1_dout,
         if_num_data_valid => strm_vip_in_1_num_data_valid,
         if_fifo_cap => strm_vip_in_1_fifo_cap,
@@ -6496,19 +6556,19 @@ begin
         if_empty_n => width_c_empty_n,
         if_read => top_yuv2rgb_i_2_U0_width_read);
 
-    width_c74_U : component cisp_lite_fifo_w14_d2_S
+    width_c76_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_copy2_24_1_4096_4096_U0_width_c74_din,
-        if_full_n => width_c74_full_n,
-        if_write => top_strm_copy2_24_1_4096_4096_U0_width_c74_write,
-        if_dout => width_c74_dout,
-        if_num_data_valid => width_c74_num_data_valid,
-        if_fifo_cap => width_c74_fifo_cap,
-        if_empty_n => width_c74_empty_n,
+        if_din => top_strm_copy2_24_1_4096_4096_U0_width_c76_din,
+        if_full_n => width_c76_full_n,
+        if_write => top_strm_copy2_24_1_4096_4096_U0_width_c76_write,
+        if_dout => width_c76_dout,
+        if_num_data_valid => width_c76_num_data_valid,
+        if_fifo_cap => width_c76_fifo_cap,
+        if_empty_n => width_c76_empty_n,
         if_read => top_yuv2rgb_i_U0_width_read);
 
     height_c_U : component cisp_lite_fifo_w14_d2_S
@@ -6526,19 +6586,19 @@ begin
         if_empty_n => height_c_empty_n,
         if_read => top_yuv2rgb_i_2_U0_height_read);
 
-    height_c88_U : component cisp_lite_fifo_w14_d2_S
+    height_c90_U : component cisp_lite_fifo_w14_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_copy2_24_1_4096_4096_U0_height_c88_din,
-        if_full_n => height_c88_full_n,
-        if_write => top_strm_copy2_24_1_4096_4096_U0_height_c88_write,
-        if_dout => height_c88_dout,
-        if_num_data_valid => height_c88_num_data_valid,
-        if_fifo_cap => height_c88_fifo_cap,
-        if_empty_n => height_c88_empty_n,
+        if_din => top_strm_copy2_24_1_4096_4096_U0_height_c90_din,
+        if_full_n => height_c90_full_n,
+        if_write => top_strm_copy2_24_1_4096_4096_U0_height_c90_write,
+        if_dout => height_c90_dout,
+        if_num_data_valid => height_c90_num_data_valid,
+        if_fifo_cap => height_c90_fifo_cap,
+        if_empty_n => height_c90_empty_n,
         if_read => top_yuv2rgb_i_U0_height_read);
 
     strm_yuv2rgb_out_U : component cisp_lite_fifo_w48_d2_S
@@ -6571,19 +6631,19 @@ begin
         if_empty_n => strm_crop_out_empty_n,
         if_read => top_dscale_i_U0_strm_crop_out_read);
 
-    vip_enable_c109_U : component cisp_lite_fifo_w4_d2_S
+    vip_enable_c111_U : component cisp_lite_fifo_w4_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_crop_i_U0_vip_enable_c109_din,
-        if_full_n => vip_enable_c109_full_n,
-        if_write => top_crop_i_U0_vip_enable_c109_write,
-        if_dout => vip_enable_c109_dout,
-        if_num_data_valid => vip_enable_c109_num_data_valid,
-        if_fifo_cap => vip_enable_c109_fifo_cap,
-        if_empty_n => vip_enable_c109_empty_n,
+        if_din => top_crop_i_U0_vip_enable_c111_din,
+        if_full_n => vip_enable_c111_full_n,
+        if_write => top_crop_i_U0_vip_enable_c111_write,
+        if_dout => vip_enable_c111_dout,
+        if_num_data_valid => vip_enable_c111_num_data_valid,
+        if_fifo_cap => vip_enable_c111_fifo_cap,
+        if_empty_n => vip_enable_c111_empty_n,
         if_read => top_dscale_i_U0_vip_enable_read);
 
     strm_dscale_out_U : component cisp_lite_fifo_w48_d2_S
@@ -6629,7 +6689,7 @@ begin
         if_num_data_valid => strm_vip_out_num_data_valid,
         if_fifo_cap => strm_vip_out_fifo_cap,
         if_empty_n => strm_vip_out_empty_n,
-        if_read => top_strm_to_axis_video_8_1_4096_4096_U0_strm_vip_out32_read);
+        if_read => top_strm_to_axis_video_8_1_4096_4096_U0_strm_vip_out33_read);
 
     dscale_width_c_U : component cisp_lite_fifo_w14_d2_S
     port map (
@@ -6691,19 +6751,19 @@ begin
         if_empty_n => strm_crop_out_1_empty_n,
         if_read => top_dscale_i_4_U0_strm_crop_out_1_read);
 
-    vip_enable_1_c113_U : component cisp_lite_fifo_w4_d2_S
+    vip_enable_1_c115_U : component cisp_lite_fifo_w4_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_crop_i_3_U0_vip_enable_1_c113_din,
-        if_full_n => vip_enable_1_c113_full_n,
-        if_write => top_crop_i_3_U0_vip_enable_1_c113_write,
-        if_dout => vip_enable_1_c113_dout,
-        if_num_data_valid => vip_enable_1_c113_num_data_valid,
-        if_fifo_cap => vip_enable_1_c113_fifo_cap,
-        if_empty_n => vip_enable_1_c113_empty_n,
+        if_din => top_crop_i_3_U0_vip_enable_1_c115_din,
+        if_full_n => vip_enable_1_c115_full_n,
+        if_write => top_crop_i_3_U0_vip_enable_1_c115_write,
+        if_dout => vip_enable_1_c115_dout,
+        if_num_data_valid => vip_enable_1_c115_num_data_valid,
+        if_fifo_cap => vip_enable_1_c115_fifo_cap,
+        if_empty_n => vip_enable_1_c115_empty_n,
         if_read => top_dscale_i_4_U0_vip_enable_1_read);
 
     strm_dscale_out_1_U : component cisp_lite_fifo_w48_d2_S
@@ -6749,7 +6809,7 @@ begin
         if_num_data_valid => strm_vip_out_1_num_data_valid,
         if_fifo_cap => strm_vip_out_1_fifo_cap,
         if_empty_n => strm_vip_out_1_empty_n,
-        if_read => top_strm_to_axis_video_8_1_4096_4096_6_U0_strm_vip_out_133_read);
+        if_read => top_strm_to_axis_video_8_1_4096_4096_6_U0_strm_vip_out_134_read);
 
     dscale_width_1_c_U : component cisp_lite_fifo_w14_d2_S
     port map (
@@ -6924,19 +6984,6 @@ begin
         if_empty_n => start_for_top_yuv444to422_i_5_U0_empty_n,
         if_read => top_yuv444to422_i_5_U0_ap_ready);
 
-    start_for_top_demosaic_i_U0_U : component cisp_lite_start_for_top_demosaic_i_U0
-    port map (
-        clk => ap_clk,
-        reset => ap_rst,
-        if_read_ce => ap_const_logic_1,
-        if_write_ce => ap_const_logic_1,
-        if_din => start_for_top_demosaic_i_U0_din,
-        if_full_n => start_for_top_demosaic_i_U0_full_n,
-        if_write => top_bnr_i_U0_start_write,
-        if_dout => start_for_top_demosaic_i_U0_dout,
-        if_empty_n => start_for_top_demosaic_i_U0_empty_n,
-        if_read => top_demosaic_i_U0_ap_ready);
-
     start_for_top_strm_copy2_12_1_4096_4096_U0_U : component cisp_lite_start_for_top_strm_copy2_12_1_4096_4096_U0
     port map (
         clk => ap_clk,
@@ -6945,10 +6992,23 @@ begin
         if_write_ce => ap_const_logic_1,
         if_din => start_for_top_strm_copy2_12_1_4096_4096_U0_din,
         if_full_n => start_for_top_strm_copy2_12_1_4096_4096_U0_full_n,
-        if_write => top_dgain_i_U0_start_write,
+        if_write => top_lsc_i_U0_start_write,
         if_dout => start_for_top_strm_copy2_12_1_4096_4096_U0_dout,
         if_empty_n => start_for_top_strm_copy2_12_1_4096_4096_U0_empty_n,
         if_read => top_strm_copy2_12_1_4096_4096_U0_ap_ready);
+
+    start_for_top_demosaic_i_U0_U : component cisp_lite_start_for_top_demosaic_i_U0
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => start_for_top_demosaic_i_U0_din,
+        if_full_n => start_for_top_demosaic_i_U0_full_n,
+        if_write => top_lsc_i_U0_start_write,
+        if_dout => start_for_top_demosaic_i_U0_dout,
+        if_empty_n => start_for_top_demosaic_i_U0_empty_n,
+        if_read => top_demosaic_i_U0_ap_ready);
 
     start_for_top_strm_copy2_36_1_4096_4096_U0_U : component cisp_lite_start_for_top_strm_copy2_36_1_4096_4096_U0
     port map (
@@ -7186,6 +7246,22 @@ begin
     end process;
 
 
+    ap_sync_reg_top_lsc_i_U0_ap_ready_assign_proc : process(ap_clk)
+    begin
+        if (ap_clk'event and ap_clk =  '1') then
+            if (ap_rst = '1') then
+                ap_sync_reg_top_lsc_i_U0_ap_ready <= ap_const_logic_0;
+            else
+                if (((ap_sync_ready and ap_start) = ap_const_logic_1)) then 
+                    ap_sync_reg_top_lsc_i_U0_ap_ready <= ap_const_logic_0;
+                else 
+                    ap_sync_reg_top_lsc_i_U0_ap_ready <= ap_sync_top_lsc_i_U0_ap_ready;
+                end if; 
+            end if;
+        end if;
+    end process;
+
+
     ap_sync_reg_top_stat_ae_i_U0_ap_ready_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
@@ -7250,12 +7326,12 @@ begin
     end process;
 
     ap_done <= ap_sync_done;
-    ap_idle <= (top_yuv444to422_i_U0_ap_idle and top_yuv444to422_i_5_U0_ap_idle and top_yuv2rgb_i_U0_ap_idle and top_yuv2rgb_i_2_U0_ap_idle and top_ynr_i_U0_ap_idle and top_wb_i_U0_ap_idle and top_strm_to_axis_video_8_1_4096_4096_U0_ap_idle and top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_idle and top_strm_copy2_36_1_4096_4096_U0_ap_idle and top_strm_copy2_24_1_4096_4096_U0_ap_idle and top_strm_copy2_12_1_4096_4096_U0_ap_idle and top_strm_chn_split3_8_1_4096_4096_U0_ap_idle and top_strm_chn_merge3_8_1_4096_4096_U0_ap_idle and top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle and top_stat_awb_i_U0_ap_idle and top_stat_ae_i_U0_ap_idle and top_gamma_i_U0_ap_idle and top_ee_i_U0_ap_idle and top_dscale_i_U0_ap_idle and top_dscale_i_4_U0_ap_idle and top_dpc_i_U0_ap_idle and top_dgain_i_U0_ap_idle and top_demosaic_i_U0_ap_idle and top_csc_i_U0_ap_idle and top_crop_i_U0_ap_idle and top_crop_i_3_U0_ap_idle and top_cnr_i_U0_ap_idle and top_cnr_i_1_U0_ap_idle and top_ccm_i_U0_ap_idle and top_bnr_i_U0_ap_idle and top_blc_i_U0_ap_idle and top_axis_video_to_stream_12_1_4096_4096_U0_ap_idle and entry_proc_U0_ap_idle);
+    ap_idle <= (top_yuv444to422_i_U0_ap_idle and top_yuv444to422_i_5_U0_ap_idle and top_yuv2rgb_i_U0_ap_idle and top_yuv2rgb_i_2_U0_ap_idle and top_ynr_i_U0_ap_idle and top_wb_i_U0_ap_idle and top_strm_to_axis_video_8_1_4096_4096_U0_ap_idle and top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_idle and top_strm_copy2_36_1_4096_4096_U0_ap_idle and top_strm_copy2_24_1_4096_4096_U0_ap_idle and top_strm_copy2_12_1_4096_4096_U0_ap_idle and top_strm_chn_split3_8_1_4096_4096_U0_ap_idle and top_strm_chn_merge3_8_1_4096_4096_U0_ap_idle and top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle and top_stat_awb_i_U0_ap_idle and top_stat_ae_i_U0_ap_idle and top_lsc_i_U0_ap_idle and top_gamma_i_U0_ap_idle and top_ee_i_U0_ap_idle and top_dscale_i_U0_ap_idle and top_dscale_i_4_U0_ap_idle and top_dpc_i_U0_ap_idle and top_dgain_i_U0_ap_idle and top_demosaic_i_U0_ap_idle and top_csc_i_U0_ap_idle and top_crop_i_U0_ap_idle and top_crop_i_3_U0_ap_idle and top_cnr_i_U0_ap_idle and top_cnr_i_1_U0_ap_idle and top_ccm_i_U0_ap_idle and top_bnr_i_U0_ap_idle and top_blc_i_U0_ap_idle and top_axis_video_to_stream_12_1_4096_4096_U0_ap_idle and entry_proc_U0_ap_idle);
     ap_ready <= ap_sync_ready;
     ap_sync_continue <= (ap_sync_done and ap_continue);
     ap_sync_done <= (top_strm_to_axis_video_8_1_4096_4096_U0_ap_done and top_strm_to_axis_video_8_1_4096_4096_6_U0_ap_done and top_stat_awb_i_U0_ap_done and top_stat_ae_i_U0_ap_done);
     ap_sync_entry_proc_U0_ap_ready <= (entry_proc_U0_ap_ready or ap_sync_reg_entry_proc_U0_ap_ready);
-    ap_sync_ready <= (ap_sync_top_ynr_i_U0_ap_ready and ap_sync_top_wb_i_U0_ap_ready and ap_sync_top_stat_awb_i_U0_ap_ready and ap_sync_top_stat_ae_i_U0_ap_ready and ap_sync_top_gamma_i_U0_ap_ready and ap_sync_top_crop_i_U0_ap_ready and ap_sync_top_crop_i_3_U0_ap_ready and ap_sync_top_ccm_i_U0_ap_ready and ap_sync_top_bnr_i_U0_ap_ready and ap_sync_top_blc_i_U0_ap_ready and ap_sync_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready and ap_sync_entry_proc_U0_ap_ready);
+    ap_sync_ready <= (ap_sync_top_ynr_i_U0_ap_ready and ap_sync_top_wb_i_U0_ap_ready and ap_sync_top_stat_awb_i_U0_ap_ready and ap_sync_top_stat_ae_i_U0_ap_ready and ap_sync_top_lsc_i_U0_ap_ready and ap_sync_top_gamma_i_U0_ap_ready and ap_sync_top_crop_i_U0_ap_ready and ap_sync_top_crop_i_3_U0_ap_ready and ap_sync_top_ccm_i_U0_ap_ready and ap_sync_top_bnr_i_U0_ap_ready and ap_sync_top_blc_i_U0_ap_ready and ap_sync_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready and ap_sync_entry_proc_U0_ap_ready);
     ap_sync_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready <= (top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready or ap_sync_reg_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready);
     ap_sync_top_blc_i_U0_ap_ready <= (top_blc_i_U0_ap_ready or ap_sync_reg_top_blc_i_U0_ap_ready);
     ap_sync_top_bnr_i_U0_ap_ready <= (top_bnr_i_U0_ap_ready or ap_sync_reg_top_bnr_i_U0_ap_ready);
@@ -7263,6 +7339,7 @@ begin
     ap_sync_top_crop_i_3_U0_ap_ready <= (top_crop_i_3_U0_ap_ready or ap_sync_reg_top_crop_i_3_U0_ap_ready);
     ap_sync_top_crop_i_U0_ap_ready <= (top_crop_i_U0_ap_ready or ap_sync_reg_top_crop_i_U0_ap_ready);
     ap_sync_top_gamma_i_U0_ap_ready <= (top_gamma_i_U0_ap_ready or ap_sync_reg_top_gamma_i_U0_ap_ready);
+    ap_sync_top_lsc_i_U0_ap_ready <= (top_lsc_i_U0_ap_ready or ap_sync_reg_top_lsc_i_U0_ap_ready);
     ap_sync_top_stat_ae_i_U0_ap_ready <= (top_stat_ae_i_U0_ap_ready or ap_sync_reg_top_stat_ae_i_U0_ap_ready);
     ap_sync_top_stat_awb_i_U0_ap_ready <= (top_stat_awb_i_U0_ap_ready or ap_sync_reg_top_stat_awb_i_U0_ap_ready);
     ap_sync_top_wb_i_U0_ap_ready <= (top_wb_i_U0_ap_ready or ap_sync_reg_top_wb_i_U0_ap_ready);
@@ -7311,24 +7388,24 @@ begin
     entry_proc_U0_ap_start <= ((ap_sync_reg_entry_proc_U0_ap_ready xor ap_const_logic_1) and ap_start);
     
     entry_proc_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(14 - 1 downto 0);
     variable entry_proc_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv13_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv14_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv13_1(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv14_1(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_1(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_0(4-1 downto 0)));
-            for entry_proc_U0_enable_i in 0 to 13-1 loop
-                v0_cpy(entry_proc_U0_enable_i) := enable(13-1-entry_proc_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_1(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_0(4-1 downto 0)));
+            for entry_proc_U0_enable_i in 0 to 14-1 loop
+                v0_cpy(entry_proc_U0_enable_i) := enable(14-1-entry_proc_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -7336,8 +7413,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(13-1 downto 0)))));
-        res_mask := res_mask(13-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(14-1 downto 0)))));
+        res_mask := res_mask(14-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         entry_proc_U0_enable <= resvalue(1-1 downto 0);
     end process;
@@ -7413,6 +7490,10 @@ begin
     gamma_lut_table_ce0 <= top_gamma_i_U0_gamma_lut_table_ce0;
     gamma_lut_table_d0 <= ap_const_lv8_0;
     gamma_lut_table_we0 <= ap_const_logic_0;
+    lsc_grid_gain_table_address0 <= top_lsc_i_U0_lsc_grid_gain_table_address0;
+    lsc_grid_gain_table_ce0 <= top_lsc_i_U0_lsc_grid_gain_table_ce0;
+    lsc_grid_gain_table_d0 <= ap_const_lv12_0;
+    lsc_grid_gain_table_we0 <= ap_const_logic_0;
     m_axis_video_1_TDATA <= top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TDATA;
     m_axis_video_1_TDEST <= top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TDEST;
     m_axis_video_1_TID <= top_strm_to_axis_video_8_1_4096_4096_6_U0_m_axis_video_1_TID;
@@ -7493,24 +7574,24 @@ begin
     top_blc_i_U0_ap_start <= ((ap_sync_reg_top_blc_i_U0_ap_ready xor ap_const_logic_1) and ap_start);
     
     top_blc_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(14 - 1 downto 0);
     variable top_blc_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv13_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv14_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv13_2(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv14_2(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_2(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_0(4-1 downto 0)));
-            for top_blc_i_U0_enable_i in 0 to 13-1 loop
-                v0_cpy(top_blc_i_U0_enable_i) := enable(13-1-top_blc_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_2(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_0(4-1 downto 0)));
+            for top_blc_i_U0_enable_i in 0 to 14-1 loop
+                v0_cpy(top_blc_i_U0_enable_i) := enable(14-1-top_blc_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -7518,8 +7599,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(13-1 downto 0)))));
-        res_mask := res_mask(13-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(14-1 downto 0)))));
+        res_mask := res_mask(14-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_blc_i_U0_enable <= resvalue(2-1 downto 0);
     end process;
@@ -7528,24 +7609,24 @@ begin
     top_bnr_i_U0_ap_start <= ((ap_sync_reg_top_bnr_i_U0_ap_ready xor ap_const_logic_1) and ap_start);
     
     top_bnr_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(14 - 1 downto 0);
     variable top_bnr_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv13_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv14_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv13_5(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv14_4(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_5(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_0(4-1 downto 0)));
-            for top_bnr_i_U0_enable_i in 0 to 13-1 loop
-                v0_cpy(top_bnr_i_U0_enable_i) := enable(13-1-top_bnr_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_4(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_0(4-1 downto 0)));
+            for top_bnr_i_U0_enable_i in 0 to 14-1 loop
+                v0_cpy(top_bnr_i_U0_enable_i) := enable(14-1-top_bnr_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -7553,34 +7634,34 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(13-1 downto 0)))));
-        res_mask := res_mask(13-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(14-1 downto 0)))));
+        res_mask := res_mask(14-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
-        top_bnr_i_U0_enable <= resvalue(5-1 downto 0);
+        top_bnr_i_U0_enable <= resvalue(4-1 downto 0);
     end process;
 
     top_ccm_i_U0_ap_continue <= ap_const_logic_1;
     top_ccm_i_U0_ap_start <= ((ap_sync_reg_top_ccm_i_U0_ap_ready xor ap_const_logic_1) and ap_start);
     
     top_ccm_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(14 - 1 downto 0);
     variable top_ccm_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv13_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv14_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv13_7(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv14_8(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_7(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_0(4-1 downto 0)));
-            for top_ccm_i_U0_enable_i in 0 to 13-1 loop
-                v0_cpy(top_ccm_i_U0_enable_i) := enable(13-1-top_ccm_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_8(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_0(4-1 downto 0)));
+            for top_ccm_i_U0_enable_i in 0 to 14-1 loop
+                v0_cpy(top_ccm_i_U0_enable_i) := enable(14-1-top_ccm_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -7588,10 +7669,10 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(13-1 downto 0)))));
-        res_mask := res_mask(13-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(14-1 downto 0)))));
+        res_mask := res_mask(14-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
-        top_ccm_i_U0_enable <= resvalue(7-1 downto 0);
+        top_ccm_i_U0_enable <= resvalue(8-1 downto 0);
     end process;
 
     top_cnr_i_1_U0_ap_continue <= ap_const_logic_1;
@@ -7620,24 +7701,24 @@ begin
     top_gamma_i_U0_ap_start <= ((ap_sync_reg_top_gamma_i_U0_ap_ready xor ap_const_logic_1) and ap_start);
     
     top_gamma_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(14 - 1 downto 0);
     variable top_gamma_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv13_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv14_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv13_A(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv14_B(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_A(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_0(4-1 downto 0)));
-            for top_gamma_i_U0_enable_i in 0 to 13-1 loop
-                v0_cpy(top_gamma_i_U0_enable_i) := enable(13-1-top_gamma_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_B(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_0(4-1 downto 0)));
+            for top_gamma_i_U0_enable_i in 0 to 14-1 loop
+                v0_cpy(top_gamma_i_U0_enable_i) := enable(14-1-top_gamma_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -7645,35 +7726,71 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(13-1 downto 0)))));
-        res_mask := res_mask(13-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(14-1 downto 0)))));
+        res_mask := res_mask(14-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
-        top_gamma_i_U0_enable <= resvalue(10-1 downto 0);
+        top_gamma_i_U0_enable <= resvalue(11-1 downto 0);
     end process;
 
     top_gamma_i_U0_start_full_n <= (start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_full_n and start_for_top_csc_i_U0_full_n);
+    top_lsc_i_U0_ap_continue <= ap_const_logic_1;
+    top_lsc_i_U0_ap_start <= ((ap_sync_reg_top_lsc_i_U0_ap_ready xor ap_const_logic_1) and ap_start);
+    
+    top_lsc_i_U0_enable_proc : process(enable)
+    variable vlo_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable top_lsc_i_U0_enable_i : integer;
+    variable section : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    begin
+        vlo_cpy := (others => '0');
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv14_0(4 - 1 downto 0);
+        vhi_cpy := (others => '0');
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv14_6(4 - 1 downto 0);
+        v0_cpy := enable;
+        if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
+            vhi_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_6(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_0(4-1 downto 0)));
+            for top_lsc_i_U0_enable_i in 0 to 14-1 loop
+                v0_cpy(top_lsc_i_U0_enable_i) := enable(14-1-top_lsc_i_U0_enable_i);
+            end loop;
+        end if;
+        res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
+
+        section := (others=>'0');
+        section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
+        tmp_mask := (others => '1');
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(14-1 downto 0)))));
+        res_mask := res_mask(14-2 downto 0) & '0';
+        resvalue := res_value and not res_mask;
+        top_lsc_i_U0_enable <= resvalue(6-1 downto 0);
+    end process;
+
+    top_lsc_i_U0_start_full_n <= (start_for_top_strm_copy2_12_1_4096_4096_U0_full_n and start_for_top_demosaic_i_U0_full_n);
     top_stat_ae_i_U0_ap_continue <= ap_sync_continue;
     top_stat_ae_i_U0_ap_start <= ((ap_sync_reg_top_stat_ae_i_U0_ap_ready xor ap_const_logic_1) and ap_start);
     
     top_stat_ae_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(14 - 1 downto 0);
     variable top_stat_ae_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv13_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv14_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv13_C(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv14_D(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_C(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_0(4-1 downto 0)));
-            for top_stat_ae_i_U0_enable_i in 0 to 13-1 loop
-                v0_cpy(top_stat_ae_i_U0_enable_i) := enable(13-1-top_stat_ae_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_D(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_0(4-1 downto 0)));
+            for top_stat_ae_i_U0_enable_i in 0 to 14-1 loop
+                v0_cpy(top_stat_ae_i_U0_enable_i) := enable(14-1-top_stat_ae_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -7681,10 +7798,10 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(13-1 downto 0)))));
-        res_mask := res_mask(13-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(14-1 downto 0)))));
+        res_mask := res_mask(14-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
-        top_stat_ae_i_U0_enable <= resvalue(12-1 downto 0);
+        top_stat_ae_i_U0_enable <= resvalue(13-1 downto 0);
     end process;
 
     top_stat_awb_i_U0_ap_continue <= ap_sync_continue;
@@ -7709,24 +7826,24 @@ begin
     top_wb_i_U0_ap_start <= ((ap_sync_reg_top_wb_i_U0_ap_ready xor ap_const_logic_1) and ap_start);
     
     top_wb_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(14 - 1 downto 0);
     variable top_wb_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv13_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv14_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv13_6(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv14_7(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_6(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_0(4-1 downto 0)));
-            for top_wb_i_U0_enable_i in 0 to 13-1 loop
-                v0_cpy(top_wb_i_U0_enable_i) := enable(13-1-top_wb_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_7(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_0(4-1 downto 0)));
+            for top_wb_i_U0_enable_i in 0 to 14-1 loop
+                v0_cpy(top_wb_i_U0_enable_i) := enable(14-1-top_wb_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -7734,34 +7851,34 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(13-1 downto 0)))));
-        res_mask := res_mask(13-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(14-1 downto 0)))));
+        res_mask := res_mask(14-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
-        top_wb_i_U0_enable <= resvalue(6-1 downto 0);
+        top_wb_i_U0_enable <= resvalue(7-1 downto 0);
     end process;
 
     top_ynr_i_U0_ap_continue <= ap_const_logic_1;
     top_ynr_i_U0_ap_start <= ((ap_sync_reg_top_ynr_i_U0_ap_ready xor ap_const_logic_1) and ap_start);
     
     top_ynr_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(13+13 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(14+14 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(14 - 1 downto 0);
     variable top_ynr_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(13 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(14 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv13_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv14_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv13_B(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv14_C(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_B(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(13-1-unsigned(ap_const_lv13_0(4-1 downto 0)));
-            for top_ynr_i_U0_enable_i in 0 to 13-1 loop
-                v0_cpy(top_ynr_i_U0_enable_i) := enable(13-1-top_ynr_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_C(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(14-1-unsigned(ap_const_lv14_0(4-1 downto 0)));
+            for top_ynr_i_U0_enable_i in 0 to 14-1 loop
+                v0_cpy(top_ynr_i_U0_enable_i) := enable(14-1-top_ynr_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -7769,10 +7886,10 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(13-1 downto 0)))));
-        res_mask := res_mask(13-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(14-1 downto 0)))));
+        res_mask := res_mask(14-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
-        top_ynr_i_U0_enable <= resvalue(11-1 downto 0);
+        top_ynr_i_U0_enable <= resvalue(12-1 downto 0);
     end process;
 
     top_yuv2rgb_i_2_U0_ap_continue <= ap_const_logic_1;

@@ -15,11 +15,11 @@ module cisp_lite_top_strm_to_axis_video_8_1_4096_4096_6 (
         ap_continue,
         ap_idle,
         ap_ready,
-        strm_vip_out_133_dout,
-        strm_vip_out_133_num_data_valid,
-        strm_vip_out_133_fifo_cap,
-        strm_vip_out_133_empty_n,
-        strm_vip_out_133_read,
+        strm_vip_out_134_dout,
+        strm_vip_out_134_num_data_valid,
+        strm_vip_out_134_fifo_cap,
+        strm_vip_out_134_empty_n,
+        strm_vip_out_134_read,
         m_axis_video_1_TDATA,
         m_axis_video_1_TVALID,
         m_axis_video_1_TREADY,
@@ -52,11 +52,11 @@ output   ap_done;
 input   ap_continue;
 output   ap_idle;
 output   ap_ready;
-input  [47:0] strm_vip_out_133_dout;
-input  [1:0] strm_vip_out_133_num_data_valid;
-input  [1:0] strm_vip_out_133_fifo_cap;
-input   strm_vip_out_133_empty_n;
-output   strm_vip_out_133_read;
+input  [47:0] strm_vip_out_134_dout;
+input  [1:0] strm_vip_out_134_num_data_valid;
+input  [1:0] strm_vip_out_134_fifo_cap;
+input   strm_vip_out_134_empty_n;
+output   strm_vip_out_134_read;
 output  [47:0] m_axis_video_1_TDATA;
 output   m_axis_video_1_TVALID;
 input   m_axis_video_1_TREADY;
@@ -80,7 +80,7 @@ output   height_read;
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg strm_vip_out_133_read;
+reg strm_vip_out_134_read;
 reg width_read;
 reg height_read;
 
@@ -97,7 +97,7 @@ wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_s
 wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_done;
 wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_idle;
 wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_ready;
-wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_strm_vip_out_133_read;
+wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_strm_vip_out_134_read;
 wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TREADY;
 wire   [47:0] grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TDATA;
 wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TVALID;
@@ -135,11 +135,11 @@ cisp_lite_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop grp_top_strm
     .ap_done(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_done),
     .ap_idle(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_idle),
     .ap_ready(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_ready),
-    .strm_vip_out_133_dout(strm_vip_out_133_dout),
-    .strm_vip_out_133_num_data_valid(2'd0),
-    .strm_vip_out_133_fifo_cap(2'd0),
-    .strm_vip_out_133_empty_n(strm_vip_out_133_empty_n),
-    .strm_vip_out_133_read(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_strm_vip_out_133_read),
+    .strm_vip_out_134_dout(strm_vip_out_134_dout),
+    .strm_vip_out_134_num_data_valid(2'd0),
+    .strm_vip_out_134_fifo_cap(2'd0),
+    .strm_vip_out_134_empty_n(strm_vip_out_134_empty_n),
+    .strm_vip_out_134_read(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_strm_vip_out_134_read),
     .m_axis_video_1_TREADY(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TREADY),
     .col_loop_cnt(col_loop_cnt_reg_169),
     .i(i_1_reg_174),
@@ -266,9 +266,9 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        strm_vip_out_133_read = grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_strm_vip_out_133_read;
+        strm_vip_out_134_read = grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_strm_vip_out_134_read;
     end else begin
-        strm_vip_out_133_read = 1'b0;
+        strm_vip_out_134_read = 1'b0;
     end
 end
 

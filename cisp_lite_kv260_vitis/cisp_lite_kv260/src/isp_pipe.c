@@ -262,6 +262,27 @@ static unsigned short stat_awb_rect[4] = {0,0,0,0};
 static unsigned short stat_awb_min_val[3] = {0, 0, 0};
 static unsigned short stat_awb_max_val[3] = {4095,4095,4095};
 
+#include <math.h>
+static float get_best_mul_rshift(float radio, int max_rshift, int *mul, int *rshift)
+{
+    int best_rshift = 1;
+    int best_mul = radio * (1 << best_rshift) + 0.5;
+    float min_diff = fabs((float)best_mul / (1 << best_rshift) - radio);
+    for (int i = 2; i <= max_rshift; i++) {
+        int tmp_rshift = i;
+        int tmp_mul = radio * (1 << tmp_rshift) + 0.5;
+        float diff = fabs((float)tmp_mul / (1 << tmp_rshift) - radio);
+        if (diff < min_diff) {
+            min_diff = diff;
+            best_rshift = tmp_rshift;
+            best_mul = tmp_mul;
+        }
+    }
+    *mul = best_mul;
+    *rshift = best_rshift;
+    return min_diff;
+}
+
 static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, unsigned out_width, unsigned out_height)
 {
 	XCisp_lite_Config *cisp_cfg = XCisp_lite_LookupConfig(0);
@@ -271,19 +292,24 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 #define ISP_EN_BIT_BLC         1
 #define ISP_EN_BIT_BNR         2
 #define ISP_EN_BIT_DGAIN       3
-#define ISP_EN_BIT_DEMOSAIC    4
-#define ISP_EN_BIT_WB          5
-#define ISP_EN_BIT_CCM         6
-#define ISP_EN_BIT_GAMMA       7
-#define ISP_EN_BIT_CSC         8
-#define ISP_EN_BIT_YUVNR       9
-#define ISP_EN_BIT_EE          10
-#define ISP_EN_BIT_STAT_AE     11
-#define ISP_EN_BIT_STAT_AWB    12
+#define ISP_EN_BIT_LSC         4
+#define ISP_EN_BIT_DEMOSAIC    5
+#define ISP_EN_BIT_WB          6
+#define ISP_EN_BIT_CCM         7
+#define ISP_EN_BIT_GAMMA       8
+#define ISP_EN_BIT_CSC         9
+#define ISP_EN_BIT_YUVNR       10
+#define ISP_EN_BIT_EE          11
+#define ISP_EN_BIT_STAT_AE     12
+#define ISP_EN_BIT_STAT_AWB    13
 #define VIP_EN_BIT_YUV2RGB     0
 #define VIP_EN_BIT_CROP        1
 #define VIP_EN_BIT_DSCALE      2
 #define VIP_EN_BIT_YUV444TO422 3
+
+#define TOP_LSC_GRID_M 16
+#define TOP_LSC_GRID_N 12
+
 
 	u32 isp_enable = 0;
 	u32 vip_enable = 0;
@@ -291,6 +317,7 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	isp_enable |= 1 << ISP_EN_BIT_BLC     ;
 	isp_enable |= 1 << ISP_EN_BIT_BNR     ;
 	isp_enable |= 1 << ISP_EN_BIT_DGAIN   ;
+	isp_enable |= 1 << ISP_EN_BIT_LSC     ;
 	isp_enable |= 1 << ISP_EN_BIT_DEMOSAIC;
 	isp_enable |= 1 << ISP_EN_BIT_WB      ;
 	isp_enable |= 1 << ISP_EN_BIT_CCM     ;
@@ -305,7 +332,36 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	vip_enable |= 1 << VIP_EN_BIT_CROP       ;
 	// vip_enable |= 1 << VIP_EN_BIT_DSCALE     ;
 	// vip_enable |= 1 << VIP_EN_BIT_YUV444TO422;
-	
+
+    unsigned short grid_width = width / TOP_LSC_GRID_M;
+    unsigned short grid_height = height / TOP_LSC_GRID_N;
+    int best_mul, best_rshift;
+    float diff = get_best_mul_rshift(1.0/grid_width, 16, &best_mul, &best_rshift);
+    printf("best mul %u rshift %u diff %f\n", best_mul, best_rshift, diff);
+    unsigned short grid_width_mul = best_mul;
+    unsigned char grid_width_rshift = best_rshift - 1;
+    diff = get_best_mul_rshift(1.0/grid_height, 16, &best_mul, &best_rshift);
+    printf("best mul %u rshift %u diff %f\n", best_mul, best_rshift, diff);
+    unsigned short grid_height_mul = best_mul;
+    unsigned char grid_height_rshift = best_rshift - 1;
+    unsigned short grid_gain_table[TOP_LSC_GRID_M * TOP_LSC_GRID_N * 4];
+    printf("\n");
+    for (int i = 0; i < TOP_LSC_GRID_N; i++) {
+        for (int j = 0; j < TOP_LSC_GRID_M; j++) {
+            float center_j = (TOP_LSC_GRID_M - 1) / 2.0;
+            float center_i = (TOP_LSC_GRID_N - 1) / 2.0;
+            float distanc_j = fabs(j - center_j) / center_j;
+            float distanc_i = fabs(i - center_i) / center_i;
+            unsigned short gain = (distanc_i + distanc_j) * 128 + 256;
+            grid_gain_table[0 * TOP_LSC_GRID_M * TOP_LSC_GRID_N + i * TOP_LSC_GRID_M + j] = gain;
+            grid_gain_table[1 * TOP_LSC_GRID_M * TOP_LSC_GRID_N + i * TOP_LSC_GRID_M + j] = gain;
+            grid_gain_table[2 * TOP_LSC_GRID_M * TOP_LSC_GRID_N + i * TOP_LSC_GRID_M + j] = gain;
+            grid_gain_table[3 * TOP_LSC_GRID_M * TOP_LSC_GRID_N + i * TOP_LSC_GRID_M + j] = gain;
+            printf("%u ", gain);
+        }
+        printf("\n");
+    }
+
 	stat_ae_rect[2] = width;
 	stat_ae_rect[3] = height;
 	stat_awb_rect[2] = width;
@@ -337,6 +393,13 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	XCisp_lite_Write_bnr_color_curve_x_Bytes(&cisp_inst, 0, bnr_color_curve_x, sizeof(bnr_color_curve_x));
 	XCisp_lite_Write_bnr_color_curve_y_Bytes(&cisp_inst, 0, bnr_color_curve_y, sizeof(bnr_color_curve_y));
 	XCisp_lite_Set_dgain_gain(&cisp_inst, dgain_gain);
+	XCisp_lite_Set_lsc_grid_width(&cisp_inst, grid_width);
+	XCisp_lite_Set_lsc_grid_height(&cisp_inst, grid_height);
+	XCisp_lite_Set_lsc_grid_width_mul(&cisp_inst, grid_width_mul);
+	XCisp_lite_Set_lsc_grid_width_rshift(&cisp_inst, grid_width_rshift);
+	XCisp_lite_Set_lsc_grid_height_mul(&cisp_inst, grid_height_mul);
+	XCisp_lite_Set_lsc_grid_height_rshift(&cisp_inst, grid_height_rshift);
+	XCisp_lite_Write_lsc_grid_gain_table_Bytes(&cisp_inst, 0, grid_gain_table, sizeof(grid_gain_table));
 	XCisp_lite_Write_wb_gain_Bytes(&cisp_inst, 0, wb_gain, sizeof(wb_gain));
 	XCisp_lite_Write_ccm_matrix_Bytes(&cisp_inst, 0, ccm_matrix, sizeof(ccm_matrix));
 	XCisp_lite_Write_ccm_offset_Bytes(&cisp_inst, 0, ccm_offset, sizeof(ccm_offset));

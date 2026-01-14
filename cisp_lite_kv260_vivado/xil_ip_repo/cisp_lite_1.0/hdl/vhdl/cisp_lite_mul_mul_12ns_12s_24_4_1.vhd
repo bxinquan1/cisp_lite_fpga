@@ -3,7 +3,7 @@ library IEEE;
 use IEEE.std_logic_1164.all;
 use IEEE.numeric_std.all;
 
-entity cisp_lite_mul_mul_12ns_12s_24_4_1_DSP48_5 is
+entity cisp_lite_mul_mul_12ns_12s_24_4_1_DSP48_8 is
 port (
     clk: in std_logic;
     rst: in std_logic;
@@ -14,7 +14,7 @@ port (
 
 end entity;
 
-architecture behav of cisp_lite_mul_mul_12ns_12s_24_4_1_DSP48_5 is
+architecture behav of cisp_lite_mul_mul_12ns_12s_24_4_1_DSP48_8 is
     signal a_cvt: unsigned(12 - 1 downto 0);
     signal b_cvt: signed(12 - 1 downto 0);
     signal p_cvt: signed(24 - 1 downto 0);
@@ -65,7 +65,7 @@ entity cisp_lite_mul_mul_12ns_12s_24_4_1 is
 end entity;
 
 architecture arch of cisp_lite_mul_mul_12ns_12s_24_4_1 is
-    component cisp_lite_mul_mul_12ns_12s_24_4_1_DSP48_5 is
+    component cisp_lite_mul_mul_12ns_12s_24_4_1_DSP48_8 is
         port (
             clk : IN STD_LOGIC;
             rst : IN STD_LOGIC;
@@ -78,7 +78,7 @@ architecture arch of cisp_lite_mul_mul_12ns_12s_24_4_1 is
 
 
 begin
-    cisp_lite_mul_mul_12ns_12s_24_4_1_DSP48_5_U :  component cisp_lite_mul_mul_12ns_12s_24_4_1_DSP48_5
+    cisp_lite_mul_mul_12ns_12s_24_4_1_DSP48_8_U :  component cisp_lite_mul_mul_12ns_12s_24_4_1_DSP48_8
     port map (
         clk => clk,
         rst => reset,
