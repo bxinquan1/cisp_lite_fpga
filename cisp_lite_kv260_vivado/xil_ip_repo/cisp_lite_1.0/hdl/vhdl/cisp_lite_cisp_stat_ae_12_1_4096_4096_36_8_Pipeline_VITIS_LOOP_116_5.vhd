@@ -83,8 +83,8 @@ attribute shreg_extract : string;
     signal ap_condition_exit_pp0_iter0_stage0 : STD_LOGIC;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
-    signal i_24_cast_fu_354_p1 : STD_LOGIC_VECTOR (63 downto 0);
-    signal i_20_fu_112 : STD_LOGIC_VECTOR (2 downto 0);
+    signal i_26_cast_fu_354_p1 : STD_LOGIC_VECTOR (63 downto 0);
+    signal i_21_fu_112 : STD_LOGIC_VECTOR (2 downto 0);
     signal add_ln116_fu_348_p2 : STD_LOGIC_VECTOR (2 downto 0);
     signal ap_loop_init : STD_LOGIC;
     signal ap_sig_allocacmp_i : STD_LOGIC_VECTOR (2 downto 0);
@@ -147,7 +147,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mux_43_36_1_1_U631 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U623 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -165,7 +165,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_fu_360_p6);
 
-    mux_43_36_1_1_U632 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U624 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -183,7 +183,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_s_fu_374_p6);
 
-    mux_43_36_1_1_U633 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U625 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -201,7 +201,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_12_fu_388_p6);
 
-    mux_43_36_1_1_U634 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U626 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -219,7 +219,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_13_fu_402_p6);
 
-    mux_43_36_1_1_U635 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U627 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -237,7 +237,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_14_fu_416_p6);
 
-    mux_43_36_1_1_U636 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U628 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -255,7 +255,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_15_fu_430_p6);
 
-    mux_43_36_1_1_U637 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U629 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -273,7 +273,7 @@ begin
         din4 => ap_sig_allocacmp_i,
         dout => tmp_16_fu_463_p6);
 
-    mux_43_36_1_1_U638 : component cisp_lite_mux_43_36_1_1
+    mux_43_36_1_1_U630 : component cisp_lite_mux_43_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -338,14 +338,14 @@ begin
     end process;
 
 
-    i_20_fu_112_assign_proc : process (ap_clk)
+    i_21_fu_112_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_start_int = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
                 if ((icmp_ln116_fu_342_p2 = ap_const_lv1_0)) then 
-                    i_20_fu_112 <= add_ln116_fu_348_p2;
+                    i_21_fu_112 <= add_ln116_fu_348_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    i_20_fu_112 <= ap_const_lv3_0;
+                    i_21_fu_112 <= ap_const_lv3_0;
                 end if;
             end if; 
         end if;
@@ -424,18 +424,18 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_i_assign_proc : process(ap_CS_fsm_state1, i_20_fu_112, ap_loop_init)
+    ap_sig_allocacmp_i_assign_proc : process(ap_CS_fsm_state1, i_21_fu_112, ap_loop_init)
     begin
         if (((ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ap_sig_allocacmp_i <= ap_const_lv3_0;
         else 
-            ap_sig_allocacmp_i <= i_20_fu_112;
+            ap_sig_allocacmp_i <= i_21_fu_112;
         end if; 
     end process;
 
-    i_24_cast_fu_354_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(ap_sig_allocacmp_i),64));
+    i_26_cast_fu_354_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(ap_sig_allocacmp_i),64));
     icmp_ln116_fu_342_p2 <= "1" when (ap_sig_allocacmp_i = ap_const_lv3_4) else "0";
-    stat_ae_out_cnt_address0 <= i_24_cast_fu_354_p1(2 - 1 downto 0);
+    stat_ae_out_cnt_address0 <= i_26_cast_fu_354_p1(2 - 1 downto 0);
 
     stat_ae_out_cnt_ce0_assign_proc : process(ap_CS_fsm_state1, ap_start_int)
     begin
@@ -457,7 +457,7 @@ begin
         end if; 
     end process;
 
-    stat_ae_out_sum_address0 <= i_24_cast_fu_354_p1(2 - 1 downto 0);
+    stat_ae_out_sum_address0 <= i_26_cast_fu_354_p1(2 - 1 downto 0);
 
     stat_ae_out_sum_ce0_assign_proc : process(ap_CS_fsm_state1, ap_start_int)
     begin

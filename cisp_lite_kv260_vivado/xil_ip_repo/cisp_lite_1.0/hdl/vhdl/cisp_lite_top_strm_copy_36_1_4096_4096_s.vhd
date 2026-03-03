@@ -17,16 +17,16 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    strm_ccm_out_i152_dout : IN STD_LOGIC_VECTOR (71 downto 0);
-    strm_ccm_out_i152_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_ccm_out_i152_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_ccm_out_i152_empty_n : IN STD_LOGIC;
-    strm_ccm_out_i152_read : OUT STD_LOGIC;
-    strm_gamma_out_i16_din : OUT STD_LOGIC_VECTOR (71 downto 0);
-    strm_gamma_out_i16_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_gamma_out_i16_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_gamma_out_i16_full_n : IN STD_LOGIC;
-    strm_gamma_out_i16_write : OUT STD_LOGIC;
+    strm_ccm_out_i162_dout : IN STD_LOGIC_VECTOR (71 downto 0);
+    strm_ccm_out_i162_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_ccm_out_i162_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_ccm_out_i162_empty_n : IN STD_LOGIC;
+    strm_ccm_out_i162_read : OUT STD_LOGIC;
+    strm_gamma_out_i17_din : OUT STD_LOGIC_VECTOR (71 downto 0);
+    strm_gamma_out_i17_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_gamma_out_i17_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_gamma_out_i17_full_n : IN STD_LOGIC;
+    strm_gamma_out_i17_write : OUT STD_LOGIC;
     width : IN STD_LOGIC_VECTOR (13 downto 0);
     height : IN STD_LOGIC_VECTOR (13 downto 0) );
 end;
@@ -61,9 +61,9 @@ attribute shreg_extract : string;
     signal grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_done : STD_LOGIC;
     signal grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_idle : STD_LOGIC;
     signal grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_ready : STD_LOGIC;
-    signal grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i152_read : STD_LOGIC;
-    signal grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i16_din : STD_LOGIC_VECTOR (71 downto 0);
-    signal grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i16_write : STD_LOGIC;
+    signal grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i162_read : STD_LOGIC;
+    signal grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i17_din : STD_LOGIC_VECTOR (71 downto 0);
+    signal grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i17_write : STD_LOGIC;
     signal grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
@@ -88,16 +88,16 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_ccm_out_i152_dout : IN STD_LOGIC_VECTOR (71 downto 0);
-        strm_ccm_out_i152_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ccm_out_i152_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ccm_out_i152_empty_n : IN STD_LOGIC;
-        strm_ccm_out_i152_read : OUT STD_LOGIC;
-        strm_gamma_out_i16_din : OUT STD_LOGIC_VECTOR (71 downto 0);
-        strm_gamma_out_i16_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_gamma_out_i16_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_gamma_out_i16_full_n : IN STD_LOGIC;
-        strm_gamma_out_i16_write : OUT STD_LOGIC;
+        strm_ccm_out_i162_dout : IN STD_LOGIC_VECTOR (71 downto 0);
+        strm_ccm_out_i162_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ccm_out_i162_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ccm_out_i162_empty_n : IN STD_LOGIC;
+        strm_ccm_out_i162_read : OUT STD_LOGIC;
+        strm_gamma_out_i17_din : OUT STD_LOGIC_VECTOR (71 downto 0);
+        strm_gamma_out_i17_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_gamma_out_i17_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_gamma_out_i17_full_n : IN STD_LOGIC;
+        strm_gamma_out_i17_write : OUT STD_LOGIC;
         lshr_ln103_cast : IN STD_LOGIC_VECTOR (13 downto 0) );
     end component;
 
@@ -112,16 +112,16 @@ begin
         ap_done => grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_done,
         ap_idle => grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_idle,
         ap_ready => grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_ap_ready,
-        strm_ccm_out_i152_dout => strm_ccm_out_i152_dout,
-        strm_ccm_out_i152_num_data_valid => ap_const_lv2_0,
-        strm_ccm_out_i152_fifo_cap => ap_const_lv2_0,
-        strm_ccm_out_i152_empty_n => strm_ccm_out_i152_empty_n,
-        strm_ccm_out_i152_read => grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i152_read,
-        strm_gamma_out_i16_din => grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i16_din,
-        strm_gamma_out_i16_num_data_valid => ap_const_lv2_0,
-        strm_gamma_out_i16_fifo_cap => ap_const_lv2_0,
-        strm_gamma_out_i16_full_n => strm_gamma_out_i16_full_n,
-        strm_gamma_out_i16_write => grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i16_write,
+        strm_ccm_out_i162_dout => strm_ccm_out_i162_dout,
+        strm_ccm_out_i162_num_data_valid => ap_const_lv2_0,
+        strm_ccm_out_i162_fifo_cap => ap_const_lv2_0,
+        strm_ccm_out_i162_empty_n => strm_ccm_out_i162_empty_n,
+        strm_ccm_out_i162_read => grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i162_read,
+        strm_gamma_out_i17_din => grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i17_din,
+        strm_gamma_out_i17_num_data_valid => ap_const_lv2_0,
+        strm_gamma_out_i17_fifo_cap => ap_const_lv2_0,
+        strm_gamma_out_i17_full_n => strm_gamma_out_i17_full_n,
+        strm_gamma_out_i17_write => grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i17_write,
         lshr_ln103_cast => lshr_ln103_cast_reg_129);
 
 
@@ -259,23 +259,23 @@ begin
     i_9_fu_106_p2 <= std_logic_vector(unsigned(i_05_fu_48) + unsigned(ap_const_lv14_1));
     icmp_ln1073_fu_101_p2 <= "1" when (i_05_fu_48 = height) else "0";
 
-    strm_ccm_out_i152_read_assign_proc : process(grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i152_read, ap_CS_fsm_state3)
+    strm_ccm_out_i162_read_assign_proc : process(grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i162_read, ap_CS_fsm_state3)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_ccm_out_i152_read <= grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i152_read;
+            strm_ccm_out_i162_read <= grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_ccm_out_i162_read;
         else 
-            strm_ccm_out_i152_read <= ap_const_logic_0;
+            strm_ccm_out_i162_read <= ap_const_logic_0;
         end if; 
     end process;
 
-    strm_gamma_out_i16_din <= grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i16_din;
+    strm_gamma_out_i17_din <= grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i17_din;
 
-    strm_gamma_out_i16_write_assign_proc : process(grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i16_write, ap_CS_fsm_state3)
+    strm_gamma_out_i17_write_assign_proc : process(grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i17_write, ap_CS_fsm_state3)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_gamma_out_i16_write <= grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i16_write;
+            strm_gamma_out_i17_write <= grp_top_strm_copy_36_1_4096_4096_Pipeline_cols_loop_fu_64_strm_gamma_out_i17_write;
         else 
-            strm_gamma_out_i16_write <= ap_const_logic_0;
+            strm_gamma_out_i17_write <= ap_const_logic_0;
         end if; 
     end process;
 

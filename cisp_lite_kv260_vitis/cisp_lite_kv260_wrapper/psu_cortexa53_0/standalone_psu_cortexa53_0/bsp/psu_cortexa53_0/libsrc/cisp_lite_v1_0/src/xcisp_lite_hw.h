@@ -89,25 +89,49 @@
 //          bit 1~0 - dscale_v[1:0] (Read/Write)
 //          others  - reserved
 // 0x0224 : reserved
-// 0x0228 : Data signal of yuv444to422_mode
-//          bit 1~0 - yuv444to422_mode[1:0] (Read/Write)
-//          others  - reserved
-// 0x022c : reserved
-// 0x0230 : Data signal of vip_enable_1
-//          bit 31~0 - vip_enable_1[31:0] (Read/Write)
+// 0x0230 : Data signal of osd_color_fg
+//          bit 23~0 - osd_color_fg[23:0] (Read/Write)
+//          others   - reserved
 // 0x0234 : reserved
-// 0x0240 : Data signal of dscale_h_1
-//          bit 1~0 - dscale_h_1[1:0] (Read/Write)
+// 0x0238 : Data signal of osd_color_bg
+//          bit 23~0 - osd_color_bg[23:0] (Read/Write)
+//          others   - reserved
+// 0x023c : reserved
+// 0x0240 : Data signal of osd_blend
+//          bit 7~0 - osd_blend[7:0] (Read/Write)
 //          others  - reserved
 // 0x0244 : reserved
-// 0x0248 : Data signal of dscale_v_1
-//          bit 1~0 - dscale_v_1[1:0] (Read/Write)
+// 0x0248 : Data signal of yuv444to422_mode
+//          bit 1~0 - yuv444to422_mode[1:0] (Read/Write)
 //          others  - reserved
 // 0x024c : reserved
-// 0x0250 : Data signal of yuv444to422_mode_1
+// 0x0250 : Data signal of vip_enable_1
+//          bit 31~0 - vip_enable_1[31:0] (Read/Write)
+// 0x0254 : reserved
+// 0x0260 : Data signal of dscale_h_1
+//          bit 1~0 - dscale_h_1[1:0] (Read/Write)
+//          others  - reserved
+// 0x0264 : reserved
+// 0x0268 : Data signal of dscale_v_1
+//          bit 1~0 - dscale_v_1[1:0] (Read/Write)
+//          others  - reserved
+// 0x026c : reserved
+// 0x0278 : Data signal of osd_color_fg_1
+//          bit 23~0 - osd_color_fg_1[23:0] (Read/Write)
+//          others   - reserved
+// 0x027c : reserved
+// 0x0280 : Data signal of osd_color_bg_1
+//          bit 23~0 - osd_color_bg_1[23:0] (Read/Write)
+//          others   - reserved
+// 0x0284 : reserved
+// 0x0288 : Data signal of osd_blend_1
+//          bit 7~0 - osd_blend_1[7:0] (Read/Write)
+//          others  - reserved
+// 0x028c : reserved
+// 0x0290 : Data signal of yuv444to422_mode_1
 //          bit 1~0 - yuv444to422_mode_1[1:0] (Read/Write)
 //          others  - reserved
-// 0x0254 : reserved
+// 0x0294 : reserved
 // 0x0038 ~
 // 0x003f : Memory 'blc_black_val' (4 * 12b)
 //          Word n : bit [11: 0] - blc_black_val[2n]
@@ -224,10 +248,20 @@
 //          Word n : bit [13: 0] - crop_rect[2n]
 //                   bit [29:16] - crop_rect[2n+1]
 //                   others      - reserved
-// 0x0238 ~
-// 0x023f : Memory 'crop_rect_1' (4 * 14b)
+// 0x0228 ~
+// 0x022f : Memory 'osd_rect' (4 * 14b)
+//          Word n : bit [13: 0] - osd_rect[2n]
+//                   bit [29:16] - osd_rect[2n+1]
+//                   others      - reserved
+// 0x0258 ~
+// 0x025f : Memory 'crop_rect_1' (4 * 14b)
 //          Word n : bit [13: 0] - crop_rect_1[2n]
 //                   bit [29:16] - crop_rect_1[2n+1]
+//                   others      - reserved
+// 0x0270 ~
+// 0x0277 : Memory 'osd_rect_1' (4 * 14b)
+//          Word n : bit [13: 0] - osd_rect_1[2n]
+//                   bit [29:16] - osd_rect_1[2n+1]
 //                   others      - reserved
 // 0x0400 ~
 // 0x07ff : Memory 'gamma_lut_table' (768 * 8b)
@@ -240,6 +274,18 @@
 //          Word n : bit [11: 0] - lsc_grid_gain_table[2n]
 //                   bit [27:16] - lsc_grid_gain_table[2n+1]
 //                   others      - reserved
+// 0x1000 ~
+// 0x17ff : Memory 'osd_ram' (2048 * 8b)
+//          Word n : bit [ 7: 0] - osd_ram[4n]
+//                   bit [15: 8] - osd_ram[4n+1]
+//                   bit [23:16] - osd_ram[4n+2]
+//                   bit [31:24] - osd_ram[4n+3]
+// 0x1800 ~
+// 0x1fff : Memory 'osd_ram_1' (2048 * 8b)
+//          Word n : bit [ 7: 0] - osd_ram_1[4n]
+//                   bit [15: 8] - osd_ram_1[4n+1]
+//                   bit [23:16] - osd_ram_1[4n+2]
+//                   bit [31:24] - osd_ram_1[4n+3]
 // 0x2000 ~
 // 0x3fff : Memory 'stat_ae_out_hist' (1024 * 36b)
 //          Word 2n   : bit [31:0] - stat_ae_out_hist[n][31: 0]
@@ -285,15 +331,27 @@
 #define XCISP_LITE_CTRL_BITS_DSCALE_H_DATA               2
 #define XCISP_LITE_CTRL_ADDR_DSCALE_V_DATA               0x0220
 #define XCISP_LITE_CTRL_BITS_DSCALE_V_DATA               2
-#define XCISP_LITE_CTRL_ADDR_YUV444TO422_MODE_DATA       0x0228
+#define XCISP_LITE_CTRL_ADDR_OSD_COLOR_FG_DATA           0x0230
+#define XCISP_LITE_CTRL_BITS_OSD_COLOR_FG_DATA           24
+#define XCISP_LITE_CTRL_ADDR_OSD_COLOR_BG_DATA           0x0238
+#define XCISP_LITE_CTRL_BITS_OSD_COLOR_BG_DATA           24
+#define XCISP_LITE_CTRL_ADDR_OSD_BLEND_DATA              0x0240
+#define XCISP_LITE_CTRL_BITS_OSD_BLEND_DATA              8
+#define XCISP_LITE_CTRL_ADDR_YUV444TO422_MODE_DATA       0x0248
 #define XCISP_LITE_CTRL_BITS_YUV444TO422_MODE_DATA       2
-#define XCISP_LITE_CTRL_ADDR_VIP_ENABLE_1_DATA           0x0230
+#define XCISP_LITE_CTRL_ADDR_VIP_ENABLE_1_DATA           0x0250
 #define XCISP_LITE_CTRL_BITS_VIP_ENABLE_1_DATA           32
-#define XCISP_LITE_CTRL_ADDR_DSCALE_H_1_DATA             0x0240
+#define XCISP_LITE_CTRL_ADDR_DSCALE_H_1_DATA             0x0260
 #define XCISP_LITE_CTRL_BITS_DSCALE_H_1_DATA             2
-#define XCISP_LITE_CTRL_ADDR_DSCALE_V_1_DATA             0x0248
+#define XCISP_LITE_CTRL_ADDR_DSCALE_V_1_DATA             0x0268
 #define XCISP_LITE_CTRL_BITS_DSCALE_V_1_DATA             2
-#define XCISP_LITE_CTRL_ADDR_YUV444TO422_MODE_1_DATA     0x0250
+#define XCISP_LITE_CTRL_ADDR_OSD_COLOR_FG_1_DATA         0x0278
+#define XCISP_LITE_CTRL_BITS_OSD_COLOR_FG_1_DATA         24
+#define XCISP_LITE_CTRL_ADDR_OSD_COLOR_BG_1_DATA         0x0280
+#define XCISP_LITE_CTRL_BITS_OSD_COLOR_BG_1_DATA         24
+#define XCISP_LITE_CTRL_ADDR_OSD_BLEND_1_DATA            0x0288
+#define XCISP_LITE_CTRL_BITS_OSD_BLEND_1_DATA            8
+#define XCISP_LITE_CTRL_ADDR_YUV444TO422_MODE_1_DATA     0x0290
 #define XCISP_LITE_CTRL_BITS_YUV444TO422_MODE_1_DATA     2
 #define XCISP_LITE_CTRL_ADDR_BLC_BLACK_VAL_BASE          0x0038
 #define XCISP_LITE_CTRL_ADDR_BLC_BLACK_VAL_HIGH          0x003f
@@ -379,10 +437,18 @@
 #define XCISP_LITE_CTRL_ADDR_CROP_RECT_HIGH              0x0217
 #define XCISP_LITE_CTRL_WIDTH_CROP_RECT                  14
 #define XCISP_LITE_CTRL_DEPTH_CROP_RECT                  4
-#define XCISP_LITE_CTRL_ADDR_CROP_RECT_1_BASE            0x0238
-#define XCISP_LITE_CTRL_ADDR_CROP_RECT_1_HIGH            0x023f
+#define XCISP_LITE_CTRL_ADDR_OSD_RECT_BASE               0x0228
+#define XCISP_LITE_CTRL_ADDR_OSD_RECT_HIGH               0x022f
+#define XCISP_LITE_CTRL_WIDTH_OSD_RECT                   14
+#define XCISP_LITE_CTRL_DEPTH_OSD_RECT                   4
+#define XCISP_LITE_CTRL_ADDR_CROP_RECT_1_BASE            0x0258
+#define XCISP_LITE_CTRL_ADDR_CROP_RECT_1_HIGH            0x025f
 #define XCISP_LITE_CTRL_WIDTH_CROP_RECT_1                14
 #define XCISP_LITE_CTRL_DEPTH_CROP_RECT_1                4
+#define XCISP_LITE_CTRL_ADDR_OSD_RECT_1_BASE             0x0270
+#define XCISP_LITE_CTRL_ADDR_OSD_RECT_1_HIGH             0x0277
+#define XCISP_LITE_CTRL_WIDTH_OSD_RECT_1                 14
+#define XCISP_LITE_CTRL_DEPTH_OSD_RECT_1                 4
 #define XCISP_LITE_CTRL_ADDR_GAMMA_LUT_TABLE_BASE        0x0400
 #define XCISP_LITE_CTRL_ADDR_GAMMA_LUT_TABLE_HIGH        0x07ff
 #define XCISP_LITE_CTRL_WIDTH_GAMMA_LUT_TABLE            8
@@ -391,6 +457,14 @@
 #define XCISP_LITE_CTRL_ADDR_LSC_GRID_GAIN_TABLE_HIGH    0x0fff
 #define XCISP_LITE_CTRL_WIDTH_LSC_GRID_GAIN_TABLE        12
 #define XCISP_LITE_CTRL_DEPTH_LSC_GRID_GAIN_TABLE        768
+#define XCISP_LITE_CTRL_ADDR_OSD_RAM_BASE                0x1000
+#define XCISP_LITE_CTRL_ADDR_OSD_RAM_HIGH                0x17ff
+#define XCISP_LITE_CTRL_WIDTH_OSD_RAM                    8
+#define XCISP_LITE_CTRL_DEPTH_OSD_RAM                    2048
+#define XCISP_LITE_CTRL_ADDR_OSD_RAM_1_BASE              0x1800
+#define XCISP_LITE_CTRL_ADDR_OSD_RAM_1_HIGH              0x1fff
+#define XCISP_LITE_CTRL_WIDTH_OSD_RAM_1                  8
+#define XCISP_LITE_CTRL_DEPTH_OSD_RAM_1                  2048
 #define XCISP_LITE_CTRL_ADDR_STAT_AE_OUT_HIST_BASE       0x2000
 #define XCISP_LITE_CTRL_ADDR_STAT_AE_OUT_HIST_HIGH       0x3fff
 #define XCISP_LITE_CTRL_WIDTH_STAT_AE_OUT_HIST           36

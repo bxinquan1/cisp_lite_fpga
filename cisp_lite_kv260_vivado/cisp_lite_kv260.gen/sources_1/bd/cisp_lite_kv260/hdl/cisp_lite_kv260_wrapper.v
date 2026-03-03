@@ -1,7 +1,7 @@
 //Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2022.1 (win64) Build 3526262 Mon Apr 18 15:48:16 MDT 2022
-//Date        : Tue Jan 13 22:22:22 2026
+//Date        : Mon Mar  2 22:18:51 2026
 //Host        : LEGION-BIANXINQUAN running 64-bit major release  (build 9200)
 //Command     : generate_target cisp_lite_kv260_wrapper.bd
 //Design      : cisp_lite_kv260_wrapper
@@ -16,7 +16,11 @@ module cisp_lite_kv260_wrapper
     mipi_rx_ias1_clk_n,
     mipi_rx_ias1_clk_p,
     mipi_rx_ias1_data_n,
-    mipi_rx_ias1_data_p);
+    mipi_rx_ias1_data_p,
+    mipi_rx_rpi_clk_n,
+    mipi_rx_rpi_clk_p,
+    mipi_rx_rpi_data_n,
+    mipi_rx_rpi_data_p);
   output [2:0]gpio;
   inout iic_scl_io;
   inout iic_sda_io;
@@ -24,6 +28,10 @@ module cisp_lite_kv260_wrapper
   input mipi_rx_ias1_clk_p;
   input [3:0]mipi_rx_ias1_data_n;
   input [3:0]mipi_rx_ias1_data_p;
+  input mipi_rx_rpi_clk_n;
+  input mipi_rx_rpi_clk_p;
+  input [1:0]mipi_rx_rpi_data_n;
+  input [1:0]mipi_rx_rpi_data_p;
 
   wire [2:0]gpio;
   wire iic_scl_i;
@@ -38,6 +46,10 @@ module cisp_lite_kv260_wrapper
   wire mipi_rx_ias1_clk_p;
   wire [3:0]mipi_rx_ias1_data_n;
   wire [3:0]mipi_rx_ias1_data_p;
+  wire mipi_rx_rpi_clk_n;
+  wire mipi_rx_rpi_clk_p;
+  wire [1:0]mipi_rx_rpi_data_n;
+  wire [1:0]mipi_rx_rpi_data_p;
 
   cisp_lite_kv260 cisp_lite_kv260_i
        (.gpio(gpio),
@@ -50,7 +62,11 @@ module cisp_lite_kv260_wrapper
         .mipi_rx_ias1_clk_n(mipi_rx_ias1_clk_n),
         .mipi_rx_ias1_clk_p(mipi_rx_ias1_clk_p),
         .mipi_rx_ias1_data_n(mipi_rx_ias1_data_n),
-        .mipi_rx_ias1_data_p(mipi_rx_ias1_data_p));
+        .mipi_rx_ias1_data_p(mipi_rx_ias1_data_p),
+        .mipi_rx_rpi_clk_n(mipi_rx_rpi_clk_n),
+        .mipi_rx_rpi_clk_p(mipi_rx_rpi_clk_p),
+        .mipi_rx_rpi_data_n(mipi_rx_rpi_data_n),
+        .mipi_rx_rpi_data_p(mipi_rx_rpi_data_p));
   IOBUF iic_scl_iobuf
        (.I(iic_scl_o),
         .IO(iic_scl_io),

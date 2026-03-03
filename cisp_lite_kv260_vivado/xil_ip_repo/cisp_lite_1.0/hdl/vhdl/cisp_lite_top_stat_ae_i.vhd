@@ -72,12 +72,12 @@ attribute shreg_extract : string;
     signal grp_top_strm_null_12_1_4096_4096_s_fu_78_ap_done : STD_LOGIC;
     signal grp_top_strm_null_12_1_4096_4096_s_fu_78_ap_idle : STD_LOGIC;
     signal grp_top_strm_null_12_1_4096_4096_s_fu_78_ap_ready : STD_LOGIC;
-    signal grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i10_read : STD_LOGIC;
+    signal grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i11_read : STD_LOGIC;
     signal grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_start : STD_LOGIC;
     signal grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_done : STD_LOGIC;
     signal grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_idle : STD_LOGIC;
     signal grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_ready : STD_LOGIC;
-    signal grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i10_read : STD_LOGIC;
+    signal grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i11_read : STD_LOGIC;
     signal grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_stat_ae_rect_address0 : STD_LOGIC_VECTOR (1 downto 0);
     signal grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_stat_ae_rect_ce0 : STD_LOGIC;
     signal grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_stat_ae_out_cnt_address0 : STD_LOGIC_VECTOR (1 downto 0);
@@ -112,11 +112,11 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_stat_ae_in_i10_dout : IN STD_LOGIC_VECTOR (23 downto 0);
-        strm_stat_ae_in_i10_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_ae_in_i10_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_ae_in_i10_empty_n : IN STD_LOGIC;
-        strm_stat_ae_in_i10_read : OUT STD_LOGIC;
+        strm_stat_ae_in_i11_dout : IN STD_LOGIC_VECTOR (23 downto 0);
+        strm_stat_ae_in_i11_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_ae_in_i11_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_ae_in_i11_empty_n : IN STD_LOGIC;
+        strm_stat_ae_in_i11_read : OUT STD_LOGIC;
         width : IN STD_LOGIC_VECTOR (13 downto 0);
         height : IN STD_LOGIC_VECTOR (13 downto 0) );
     end component;
@@ -130,11 +130,11 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_stat_ae_in_i10_dout : IN STD_LOGIC_VECTOR (23 downto 0);
-        strm_stat_ae_in_i10_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_ae_in_i10_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_ae_in_i10_empty_n : IN STD_LOGIC;
-        strm_stat_ae_in_i10_read : OUT STD_LOGIC;
+        strm_stat_ae_in_i11_dout : IN STD_LOGIC_VECTOR (23 downto 0);
+        strm_stat_ae_in_i11_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_ae_in_i11_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_ae_in_i11_empty_n : IN STD_LOGIC;
+        strm_stat_ae_in_i11_read : OUT STD_LOGIC;
         bayer : IN STD_LOGIC_VECTOR (1 downto 0);
         cols : IN STD_LOGIC_VECTOR (13 downto 0);
         rows : IN STD_LOGIC_VECTOR (13 downto 0);
@@ -166,11 +166,11 @@ begin
         ap_done => grp_top_strm_null_12_1_4096_4096_s_fu_78_ap_done,
         ap_idle => grp_top_strm_null_12_1_4096_4096_s_fu_78_ap_idle,
         ap_ready => grp_top_strm_null_12_1_4096_4096_s_fu_78_ap_ready,
-        strm_stat_ae_in_i10_dout => strm_stat_ae_in_dout,
-        strm_stat_ae_in_i10_num_data_valid => ap_const_lv2_0,
-        strm_stat_ae_in_i10_fifo_cap => ap_const_lv2_0,
-        strm_stat_ae_in_i10_empty_n => strm_stat_ae_in_empty_n,
-        strm_stat_ae_in_i10_read => grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i10_read,
+        strm_stat_ae_in_i11_dout => strm_stat_ae_in_dout,
+        strm_stat_ae_in_i11_num_data_valid => ap_const_lv2_0,
+        strm_stat_ae_in_i11_fifo_cap => ap_const_lv2_0,
+        strm_stat_ae_in_i11_empty_n => strm_stat_ae_in_empty_n,
+        strm_stat_ae_in_i11_read => grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i11_read,
         width => width,
         height => height);
 
@@ -182,11 +182,11 @@ begin
         ap_done => grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_done,
         ap_idle => grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_idle,
         ap_ready => grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_ap_ready,
-        strm_stat_ae_in_i10_dout => strm_stat_ae_in_dout,
-        strm_stat_ae_in_i10_num_data_valid => ap_const_lv2_0,
-        strm_stat_ae_in_i10_fifo_cap => ap_const_lv2_0,
-        strm_stat_ae_in_i10_empty_n => strm_stat_ae_in_empty_n,
-        strm_stat_ae_in_i10_read => grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i10_read,
+        strm_stat_ae_in_i11_dout => strm_stat_ae_in_dout,
+        strm_stat_ae_in_i11_num_data_valid => ap_const_lv2_0,
+        strm_stat_ae_in_i11_fifo_cap => ap_const_lv2_0,
+        strm_stat_ae_in_i11_empty_n => strm_stat_ae_in_empty_n,
+        strm_stat_ae_in_i11_read => grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i11_read,
         bayer => bayer,
         cols => width,
         rows => height,
@@ -384,13 +384,13 @@ begin
     stat_ae_rect_address0 <= grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_stat_ae_rect_address0;
     stat_ae_rect_ce0 <= grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_stat_ae_rect_ce0;
 
-    strm_stat_ae_in_read_assign_proc : process(tmp_reg_133, grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i10_read, grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i10_read, ap_CS_fsm_state2)
+    strm_stat_ae_in_read_assign_proc : process(tmp_reg_133, grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i11_read, grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i11_read, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then
             if ((tmp_reg_133 = ap_const_lv1_1)) then 
-                strm_stat_ae_in_read <= grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i10_read;
+                strm_stat_ae_in_read <= grp_cisp_stat_ae_12_1_4096_4096_36_8_s_fu_88_strm_stat_ae_in_i11_read;
             elsif ((tmp_reg_133 = ap_const_lv1_0)) then 
-                strm_stat_ae_in_read <= grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i10_read;
+                strm_stat_ae_in_read <= grp_top_strm_null_12_1_4096_4096_s_fu_78_strm_stat_ae_in_i11_read;
             else 
                 strm_stat_ae_in_read <= ap_const_logic_0;
             end if;

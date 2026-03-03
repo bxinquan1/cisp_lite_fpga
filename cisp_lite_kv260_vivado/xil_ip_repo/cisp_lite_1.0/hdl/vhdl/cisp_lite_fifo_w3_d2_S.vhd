@@ -8,9 +8,9 @@ library IEEE;
 use IEEE.std_logic_1164.all;
 use IEEE.std_logic_unsigned.all;
 
-entity cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_6_U0_shiftReg is
+entity cisp_lite_fifo_w3_d2_S_shiftReg is
     generic (
-        DATA_WIDTH : integer := 1;
+        DATA_WIDTH : integer := 3;
         ADDR_WIDTH : integer := 1;
         DEPTH : integer := 2);
     port (
@@ -19,9 +19,9 @@ entity cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_6_U0_shiftReg is
         ce : in std_logic;
         a : in std_logic_vector(ADDR_WIDTH-1 downto 0);
         q : out std_logic_vector(DATA_WIDTH-1 downto 0));
-end cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_6_U0_shiftReg;
+end cisp_lite_fifo_w3_d2_S_shiftReg;
 
-architecture rtl of cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_6_U0_shiftReg is
+architecture rtl of cisp_lite_fifo_w3_d2_S_shiftReg is
 type SRL_ARRAY is array (0 to DEPTH-1) of std_logic_vector(DATA_WIDTH-1 downto 0);
 signal SRL_SIG : SRL_ARRAY;
 
@@ -44,15 +44,17 @@ use ieee.std_logic_1164.all;
 use ieee.std_logic_unsigned.all;
 use ieee.std_logic_arith.all;
 
-entity cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_6_U0 is 
+entity cisp_lite_fifo_w3_d2_S is 
     generic (
         MEM_STYLE  : string := "shiftreg"; 
-        DATA_WIDTH : integer := 1;
+        DATA_WIDTH : integer := 3;
         ADDR_WIDTH : integer := 1;
         DEPTH : integer := 2);
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
+        if_num_data_valid : OUT STD_LOGIC_VECTOR(ADDR_WIDTH downto 0);
+        if_fifo_cap : out std_logic_vector(ADDR_WIDTH downto 0);
         if_empty_n : OUT STD_LOGIC;
         if_read_ce : IN STD_LOGIC;
         if_read : IN STD_LOGIC;
@@ -63,11 +65,11 @@ entity cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_6_U0 is
         if_din : IN STD_LOGIC_VECTOR(DATA_WIDTH - 1 downto 0));
 end entity;
 
-architecture rtl of cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_6_U0 is
+architecture rtl of cisp_lite_fifo_w3_d2_S is
 
-    component cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_6_U0_shiftReg is
+    component cisp_lite_fifo_w3_d2_S_shiftReg is
     generic (
-        DATA_WIDTH : integer := 1;
+        DATA_WIDTH : integer := 3;
         ADDR_WIDTH : integer := 1;
         DEPTH : integer := 2);
     port (
@@ -121,7 +123,13 @@ begin
     shiftReg_addr <= (others => '0') when mOutPtr(ADDR_WIDTH) = '1' else mOutPtr(ADDR_WIDTH-1 downto 0);
     shiftReg_ce <= (if_write and if_write_ce) and internal_full_n;
 
-    U_cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_6_U0_shiftReg : cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_6_U0_shiftReg
+    -- if_num_data_valid and fifo capacity
+    if_fifo_cap <= conv_std_logic_vector(DEPTH, ADDR_WIDTH + 1);
+    process (mOutPtr ) begin
+        if_num_data_valid <= mOutPtr + 1;
+    end process;
+
+    U_cisp_lite_fifo_w3_d2_S_shiftReg : cisp_lite_fifo_w3_d2_S_shiftReg
     generic map (
         DATA_WIDTH => DATA_WIDTH,
         ADDR_WIDTH => ADDR_WIDTH,

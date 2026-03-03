@@ -14,11 +14,12 @@
 
 static XGpio axi_gpio;
 #define GPIO_CAMIF_IAS1_WR_RSTN	(0)
-#define GPIO_ISP_PIPE_RD_RSTN	(1)
-#define GPIO_ISP_PIPE_WR_RSTN	(2)
+#define GPIO_CAMIF_RPI_WR_RSTN	(1)
+#define GPIO_ISP_PIPE_RD_RSTN	(2)
 #define GPIO_ISP_PIPE_PPL_RSTN	(3)
-#define GPIO_ISP_PIPE_WR1_RSTN	(4)
-#define GPIO_VCU_RSTN           (5)
+#define GPIO_ISP_PIPE_WR_RSTN	(4)
+#define GPIO_ISP_PIPE_WR1_RSTN	(5)
+#define GPIO_VCU_RSTN           (6)
 #define GPIO_SENSOR_IAS1_RSTN	(8)
 #define GPIO_SENSOR_RPI_RSTN	(9)
 #define GPIO_SENSOR_RPI_LED	    (10)
@@ -27,18 +28,21 @@ static void gpio_init()
 {
 	XGpio_Initialize(&axi_gpio, XPAR_GPIO_SLICE_AXI_GPIO_DEVICE_ID);
 	XGpio_SetDataDirection(&axi_gpio, 1, 0);
+	XGpio_DiscreteWrite(&axi_gpio, 1, 0);
+	usleep(50000);
 	XGpio_DiscreteWrite(&axi_gpio, 1,
+			(1<<GPIO_CAMIF_IAS1_WR_RSTN) |
+			(1<<GPIO_CAMIF_RPI_WR_RSTN) |
 			(1<<GPIO_ISP_PIPE_RD_RSTN) |
+			(1<<GPIO_ISP_PIPE_PPL_RSTN) |
 			(1<<GPIO_ISP_PIPE_WR_RSTN) |
 			(1<<GPIO_ISP_PIPE_WR1_RSTN) |
-			(1<<GPIO_ISP_PIPE_PPL_RSTN) |
 			(1<<GPIO_VCU_RSTN) |
-			(1<<GPIO_CAMIF_IAS1_WR_RSTN) |
 			(1<<GPIO_SENSOR_IAS1_RSTN) |
 			(1<<GPIO_SENSOR_RPI_RSTN) |
 			(1<<GPIO_SENSOR_RPI_LED)
 		);
-	usleep(5000);
+	usleep(50000);
 }
 
 static int raw_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x4000000;

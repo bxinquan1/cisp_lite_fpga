@@ -1,299 +1,369 @@
-2026-01-14T09:19:09.540016100255-09:19:09 **** Incremental Build of configuration Debug for project cisp_lite_kv260 ****
+2026-03-03T23:21:31.807572600255-23:21:31 **** Incremental Build of configuration Debug for project cisp_lite_kv260 ****
 000-make all 
+000-'Building file: ../src/camif.c'
+000-'Invoking: ARM v8 gcc compiler'
+000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/camif.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/camif.d" -MT"src/camif.o" -o "src/camif.o" "../src/camif.c"
+000-'Finished building: ../src/camif.c'
+000-' '
 000-'Building file: ../src/isp_pipe.c'
 000-'Invoking: ARM v8 gcc compiler'
 000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/isp_pipe.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/isp_pipe.d" -MT"src/isp_pipe.o" -o "src/isp_pipe.o" "../src/isp_pipe.c"
 000-../src/isp_pipe.c: In function 'isp_isr':
-000/cisp_lite_kv260/src/isp_pipe.c237-1-1passing argument 1 of 'XCisp_lite_InterruptGetStatus' makes pointer from integer without a cast [-Wint-conversion]1-../src/isp_pipe.c:237:39: warning: passing argument 1 of 'XCisp_lite_InterruptGetStatus' makes pointer from integer without a cast [-Wint-conversion]
-000-  237 |         XCisp_lite_InterruptGetStatus(isr_context); //clear on read
+000/cisp_lite_kv260/src/isp_pipe.c238-1-1passing argument 1 of 'XCisp_lite_InterruptGetStatus' makes pointer from integer without a cast [-Wint-conversion]1-../src/isp_pipe.c:238:39: warning: passing argument 1 of 'XCisp_lite_InterruptGetStatus' makes pointer from integer without a cast [-Wint-conversion]
+000-  238 |         XCisp_lite_InterruptGetStatus(isr_context); //clear on read
 000-      |                                       ^~~~~~~~~~~
 000-      |                                       |
 000-      |                                       UINTPTR {aka long unsigned int}
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h367-1-1expected 'XCisp_lite *' but argument is of type 'UINTPTR' {aka 'long unsigned int'}0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:367:47: note: expected 'XCisp_lite *' but argument is of type 'UINTPTR' {aka 'long unsigned int'}
-000-  367 | u32 XCisp_lite_InterruptGetStatus(XCisp_lite *InstancePtr);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h415-1-1expected 'XCisp_lite *' but argument is of type 'UINTPTR' {aka 'long unsigned int'}0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:415:47: note: expected 'XCisp_lite *' but argument is of type 'UINTPTR' {aka 'long unsigned int'}
+000-  415 | u32 XCisp_lite_InterruptGetStatus(XCisp_lite *InstancePtr);
 000-      |                                   ~~~~~~~~~~~~^~~~~~~~~~~
 000-../src/isp_pipe.c: In function 'cisp_ppl_init_hw':
-000/cisp_lite_kv260/src/isp_pipe.c389-1-1passing argument 3 of 'XCisp_lite_Write_blc_black_val_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:389:61: warning: passing argument 3 of 'XCisp_lite_Write_blc_black_val_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  389 |         XCisp_lite_Write_blc_black_val_Bytes(&cisp_inst, 0, blc_black_val, sizeof(blc_black_val));
+000/cisp_lite_kv260/src/isp_pipe.c434-1-1passing argument 3 of 'XCisp_lite_Write_blc_black_val_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:434:61: warning: passing argument 3 of 'XCisp_lite_Write_blc_black_val_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  434 |         XCisp_lite_Write_blc_black_val_Bytes(&cisp_inst, 0, blc_black_val, sizeof(blc_black_val));
 000-      |                                                             ^~~~~~~~~~~~~
 000-      |                                                             |
 000-      |                                                             short unsigned int *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h142-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:142:85: note: expected 'char *' but argument is of type 'short unsigned int *'
-000-  142 | u32 XCisp_lite_Write_blc_black_val_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h154-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:154:85: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  154 | u32 XCisp_lite_Write_blc_black_val_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                               ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c390-1-1passing argument 3 of 'XCisp_lite_Write_blc_mul_coeff_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:390:61: warning: passing argument 3 of 'XCisp_lite_Write_blc_mul_coeff_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  390 |         XCisp_lite_Write_blc_mul_coeff_Bytes(&cisp_inst, 0, blc_mul_coeff, sizeof(blc_mul_coeff));
+000/cisp_lite_kv260/src/isp_pipe.c435-1-1passing argument 3 of 'XCisp_lite_Write_blc_mul_coeff_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:435:61: warning: passing argument 3 of 'XCisp_lite_Write_blc_mul_coeff_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  435 |         XCisp_lite_Write_blc_mul_coeff_Bytes(&cisp_inst, 0, blc_mul_coeff, sizeof(blc_mul_coeff));
 000-      |                                                             ^~~~~~~~~~~~~
 000-      |                                                             |
 000-      |                                                             short unsigned int *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h151-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:151:85: note: expected 'char *' but argument is of type 'short unsigned int *'
-000-  151 | u32 XCisp_lite_Write_blc_mul_coeff_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h163-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:163:85: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  163 | u32 XCisp_lite_Write_blc_mul_coeff_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                               ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c391-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_bnr_space_kernel_1_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:391:66: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_bnr_space_kernel_1_Bytes' differ in signedness [-Wpointer-sign]
-000-  391 |         XCisp_lite_Write_bnr_space_kernel_1_Bytes(&cisp_inst, 0, bnr_space_kernel_1, sizeof(bnr_space_kernel_1));
+000/cisp_lite_kv260/src/isp_pipe.c436-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_bnr_space_kernel_1_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:436:66: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_bnr_space_kernel_1_Bytes' differ in signedness [-Wpointer-sign]
+000-  436 |         XCisp_lite_Write_bnr_space_kernel_1_Bytes(&cisp_inst, 0, bnr_space_kernel_1, sizeof(bnr_space_kernel_1));
 000-      |                                                                  ^~~~~~~~~~~~~~~~~~
 000-      |                                                                  |
 000-      |                                                                  unsigned char *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h169-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:169:90: note: expected 'char *' but argument is of type 'unsigned char *'
-000-  169 | u32 XCisp_lite_Write_bnr_space_kernel_1_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h181-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:181:90: note: expected 'char *' but argument is of type 'unsigned char *'
+000-  181 | u32 XCisp_lite_Write_bnr_space_kernel_1_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                    ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c392-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_bnr_space_kernel_2_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:392:66: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_bnr_space_kernel_2_Bytes' differ in signedness [-Wpointer-sign]
-000-  392 |         XCisp_lite_Write_bnr_space_kernel_2_Bytes(&cisp_inst, 0, bnr_space_kernel_2, sizeof(bnr_space_kernel_2));
+000/cisp_lite_kv260/src/isp_pipe.c437-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_bnr_space_kernel_2_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:437:66: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_bnr_space_kernel_2_Bytes' differ in signedness [-Wpointer-sign]
+000-  437 |         XCisp_lite_Write_bnr_space_kernel_2_Bytes(&cisp_inst, 0, bnr_space_kernel_2, sizeof(bnr_space_kernel_2));
 000-      |                                                                  ^~~~~~~~~~~~~~~~~~
 000-      |                                                                  |
 000-      |                                                                  unsigned char *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h160-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:160:90: note: expected 'char *' but argument is of type 'unsigned char *'
-000-  160 | u32 XCisp_lite_Write_bnr_space_kernel_2_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h172-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:172:90: note: expected 'char *' but argument is of type 'unsigned char *'
+000-  172 | u32 XCisp_lite_Write_bnr_space_kernel_2_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                    ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c393-1-1passing argument 3 of 'XCisp_lite_Write_bnr_color_curve_x_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:393:65: warning: passing argument 3 of 'XCisp_lite_Write_bnr_color_curve_x_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  393 |         XCisp_lite_Write_bnr_color_curve_x_Bytes(&cisp_inst, 0, bnr_color_curve_x, sizeof(bnr_color_curve_x));
+000/cisp_lite_kv260/src/isp_pipe.c438-1-1passing argument 3 of 'XCisp_lite_Write_bnr_color_curve_x_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:438:65: warning: passing argument 3 of 'XCisp_lite_Write_bnr_color_curve_x_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  438 |         XCisp_lite_Write_bnr_color_curve_x_Bytes(&cisp_inst, 0, bnr_color_curve_x, sizeof(bnr_color_curve_x));
 000-      |                                                                 ^~~~~~~~~~~~~~~~~
 000-      |                                                                 |
 000-      |                                                                 short unsigned int *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h178-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:178:89: note: expected 'char *' but argument is of type 'short unsigned int *'
-000-  178 | u32 XCisp_lite_Write_bnr_color_curve_x_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h190-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:190:89: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  190 | u32 XCisp_lite_Write_bnr_color_curve_x_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                   ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c394-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_bnr_color_curve_y_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:394:65: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_bnr_color_curve_y_Bytes' differ in signedness [-Wpointer-sign]
-000-  394 |         XCisp_lite_Write_bnr_color_curve_y_Bytes(&cisp_inst, 0, bnr_color_curve_y, sizeof(bnr_color_curve_y));
+000/cisp_lite_kv260/src/isp_pipe.c439-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_bnr_color_curve_y_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:439:65: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_bnr_color_curve_y_Bytes' differ in signedness [-Wpointer-sign]
+000-  439 |         XCisp_lite_Write_bnr_color_curve_y_Bytes(&cisp_inst, 0, bnr_color_curve_y, sizeof(bnr_color_curve_y));
 000-      |                                                                 ^~~~~~~~~~~~~~~~~
 000-      |                                                                 |
 000-      |                                                                 unsigned char *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h187-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:187:89: note: expected 'char *' but argument is of type 'unsigned char *'
-000-  187 | u32 XCisp_lite_Write_bnr_color_curve_y_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h199-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:199:89: note: expected 'char *' but argument is of type 'unsigned char *'
+000-  199 | u32 XCisp_lite_Write_bnr_color_curve_y_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                   ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c402-1-1passing argument 3 of 'XCisp_lite_Write_lsc_grid_gain_table_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:402:67: warning: passing argument 3 of 'XCisp_lite_Write_lsc_grid_gain_table_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  402 |         XCisp_lite_Write_lsc_grid_gain_table_Bytes(&cisp_inst, 0, grid_gain_table, sizeof(grid_gain_table));
+000/cisp_lite_kv260/src/isp_pipe.c447-1-1passing argument 3 of 'XCisp_lite_Write_lsc_grid_gain_table_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:447:67: warning: passing argument 3 of 'XCisp_lite_Write_lsc_grid_gain_table_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  447 |         XCisp_lite_Write_lsc_grid_gain_table_Bytes(&cisp_inst, 0, grid_gain_table, sizeof(grid_gain_table));
 000-      |                                                                   ^~~~~~~~~~~~~~~
 000-      |                                                                   |
 000-      |                                                                   short unsigned int *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h349-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:349:91: note: expected 'char *' but argument is of type 'short unsigned int *'
-000-  349 | u32 XCisp_lite_Write_lsc_grid_gain_table_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h379-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:379:91: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  379 | u32 XCisp_lite_Write_lsc_grid_gain_table_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                     ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c403-1-1passing argument 3 of 'XCisp_lite_Write_wb_gain_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:403:55: warning: passing argument 3 of 'XCisp_lite_Write_wb_gain_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  403 |         XCisp_lite_Write_wb_gain_Bytes(&cisp_inst, 0, wb_gain, sizeof(wb_gain));
+000/cisp_lite_kv260/src/isp_pipe.c448-1-1passing argument 3 of 'XCisp_lite_Write_wb_gain_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:448:55: warning: passing argument 3 of 'XCisp_lite_Write_wb_gain_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  448 |         XCisp_lite_Write_wb_gain_Bytes(&cisp_inst, 0, wb_gain, sizeof(wb_gain));
 000-      |                                                       ^~~~~~~
 000-      |                                                       |
 000-      |                                                       short unsigned int *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h250-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:250:79: note: expected 'char *' but argument is of type 'short unsigned int *'
-000-  250 | u32 XCisp_lite_Write_wb_gain_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h262-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:262:79: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  262 | u32 XCisp_lite_Write_wb_gain_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                         ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c404-1-1passing argument 3 of 'XCisp_lite_Write_ccm_matrix_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:404:58: warning: passing argument 3 of 'XCisp_lite_Write_ccm_matrix_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  404 |         XCisp_lite_Write_ccm_matrix_Bytes(&cisp_inst, 0, ccm_matrix, sizeof(ccm_matrix));
+000/cisp_lite_kv260/src/isp_pipe.c449-1-1passing argument 3 of 'XCisp_lite_Write_ccm_matrix_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:449:58: warning: passing argument 3 of 'XCisp_lite_Write_ccm_matrix_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  449 |         XCisp_lite_Write_ccm_matrix_Bytes(&cisp_inst, 0, ccm_matrix, sizeof(ccm_matrix));
 000-      |                                                          ^~~~~~~~~~
 000-      |                                                          |
 000-      |                                                          short unsigned int *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h286-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:286:82: note: expected 'char *' but argument is of type 'short unsigned int *'
-000-  286 | u32 XCisp_lite_Write_ccm_matrix_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h298-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:298:82: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  298 | u32 XCisp_lite_Write_ccm_matrix_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                            ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c405-1-1passing argument 3 of 'XCisp_lite_Write_ccm_offset_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:405:58: warning: passing argument 3 of 'XCisp_lite_Write_ccm_offset_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  405 |         XCisp_lite_Write_ccm_offset_Bytes(&cisp_inst, 0, ccm_offset, sizeof(ccm_offset));
+000/cisp_lite_kv260/src/isp_pipe.c450-1-1passing argument 3 of 'XCisp_lite_Write_ccm_offset_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:450:58: warning: passing argument 3 of 'XCisp_lite_Write_ccm_offset_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  450 |         XCisp_lite_Write_ccm_offset_Bytes(&cisp_inst, 0, ccm_offset, sizeof(ccm_offset));
 000-      |                                                          ^~~~~~~~~~
 000-      |                                                          |
 000-      |                                                          short unsigned int *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h259-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:259:82: note: expected 'char *' but argument is of type 'short unsigned int *'
-000-  259 | u32 XCisp_lite_Write_ccm_offset_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h271-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:271:82: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  271 | u32 XCisp_lite_Write_ccm_offset_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                            ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c406-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_gamma_lut_table_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:406:63: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_gamma_lut_table_Bytes' differ in signedness [-Wpointer-sign]
-000-  406 |         XCisp_lite_Write_gamma_lut_table_Bytes(&cisp_inst, 0, gamma_lut_table, sizeof(gamma_lut_table));
+000/cisp_lite_kv260/src/isp_pipe.c451-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_gamma_lut_table_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:451:63: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_gamma_lut_table_Bytes' differ in signedness [-Wpointer-sign]
+000-  451 |         XCisp_lite_Write_gamma_lut_table_Bytes(&cisp_inst, 0, gamma_lut_table, sizeof(gamma_lut_table));
 000-      |                                                               ^~~~~~~~~~~~~~~
 000-      |                                                               |
 000-      |                                                               unsigned char *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h340-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:340:87: note: expected 'char *' but argument is of type 'unsigned char *'
-000-  340 | u32 XCisp_lite_Write_gamma_lut_table_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h370-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:370:87: note: expected 'char *' but argument is of type 'unsigned char *'
+000-  370 | u32 XCisp_lite_Write_gamma_lut_table_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                 ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c407-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_ynr_space_kernel_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:407:64: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_ynr_space_kernel_Bytes' differ in signedness [-Wpointer-sign]
-000-  407 |         XCisp_lite_Write_ynr_space_kernel_Bytes(&cisp_inst, 0, ynr_space_kernel, sizeof(ynr_space_kernel));
+000/cisp_lite_kv260/src/isp_pipe.c452-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_ynr_space_kernel_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:452:64: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_ynr_space_kernel_Bytes' differ in signedness [-Wpointer-sign]
+000-  452 |         XCisp_lite_Write_ynr_space_kernel_Bytes(&cisp_inst, 0, ynr_space_kernel, sizeof(ynr_space_kernel));
 000-      |                                                                ^~~~~~~~~~~~~~~~
 000-      |                                                                |
 000-      |                                                                unsigned char *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h313-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:313:88: note: expected 'char *' but argument is of type 'unsigned char *'
-000-  313 | u32 XCisp_lite_Write_ynr_space_kernel_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h325-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:325:88: note: expected 'char *' but argument is of type 'unsigned char *'
+000-  325 | u32 XCisp_lite_Write_ynr_space_kernel_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                  ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c408-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_ynr_color_curve_x_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:408:65: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_ynr_color_curve_x_Bytes' differ in signedness [-Wpointer-sign]
-000-  408 |         XCisp_lite_Write_ynr_color_curve_x_Bytes(&cisp_inst, 0, ynr_color_curve_x, sizeof(ynr_color_curve_x));
+000/cisp_lite_kv260/src/isp_pipe.c453-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_ynr_color_curve_x_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:453:65: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_ynr_color_curve_x_Bytes' differ in signedness [-Wpointer-sign]
+000-  453 |         XCisp_lite_Write_ynr_color_curve_x_Bytes(&cisp_inst, 0, ynr_color_curve_x, sizeof(ynr_color_curve_x));
 000-      |                                                                 ^~~~~~~~~~~~~~~~~
 000-      |                                                                 |
 000-      |                                                                 unsigned char *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h295-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:295:89: note: expected 'char *' but argument is of type 'unsigned char *'
-000-  295 | u32 XCisp_lite_Write_ynr_color_curve_x_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h307-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:307:89: note: expected 'char *' but argument is of type 'unsigned char *'
+000-  307 | u32 XCisp_lite_Write_ynr_color_curve_x_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                   ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c409-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_ynr_color_curve_y_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:409:65: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_ynr_color_curve_y_Bytes' differ in signedness [-Wpointer-sign]
-000-  409 |         XCisp_lite_Write_ynr_color_curve_y_Bytes(&cisp_inst, 0, ynr_color_curve_y, sizeof(ynr_color_curve_y));
+000/cisp_lite_kv260/src/isp_pipe.c454-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_ynr_color_curve_y_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:454:65: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_ynr_color_curve_y_Bytes' differ in signedness [-Wpointer-sign]
+000-  454 |         XCisp_lite_Write_ynr_color_curve_y_Bytes(&cisp_inst, 0, ynr_color_curve_y, sizeof(ynr_color_curve_y));
 000-      |                                                                 ^~~~~~~~~~~~~~~~~
 000-      |                                                                 |
 000-      |                                                                 unsigned char *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h304-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:304:89: note: expected 'char *' but argument is of type 'unsigned char *'
-000-  304 | u32 XCisp_lite_Write_ynr_color_curve_y_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h316-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:316:89: note: expected 'char *' but argument is of type 'unsigned char *'
+000-  316 | u32 XCisp_lite_Write_ynr_color_curve_y_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                   ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c412-1-1passing argument 3 of 'XCisp_lite_Write_stat_ae_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:412:60: warning: passing argument 3 of 'XCisp_lite_Write_stat_ae_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  412 |         XCisp_lite_Write_stat_ae_rect_Bytes(&cisp_inst, 0, stat_ae_rect, sizeof(stat_ae_rect));
+000/cisp_lite_kv260/src/isp_pipe.c457-1-1passing argument 3 of 'XCisp_lite_Write_stat_ae_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:457:60: warning: passing argument 3 of 'XCisp_lite_Write_stat_ae_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  457 |         XCisp_lite_Write_stat_ae_rect_Bytes(&cisp_inst, 0, stat_ae_rect, sizeof(stat_ae_rect));
 000-      |                                                            ^~~~~~~~~~~~
 000-      |                                                            |
 000-      |                                                            short unsigned int *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h196-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:196:84: note: expected 'char *' but argument is of type 'short unsigned int *'
-000-  196 | u32 XCisp_lite_Write_stat_ae_rect_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h208-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:208:84: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  208 | u32 XCisp_lite_Write_stat_ae_rect_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                              ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c413-1-1passing argument 3 of 'XCisp_lite_Write_stat_awb_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:413:61: warning: passing argument 3 of 'XCisp_lite_Write_stat_awb_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  413 |         XCisp_lite_Write_stat_awb_rect_Bytes(&cisp_inst, 0, stat_awb_rect, sizeof(stat_awb_rect));
+000/cisp_lite_kv260/src/isp_pipe.c458-1-1passing argument 3 of 'XCisp_lite_Write_stat_awb_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:458:61: warning: passing argument 3 of 'XCisp_lite_Write_stat_awb_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  458 |         XCisp_lite_Write_stat_awb_rect_Bytes(&cisp_inst, 0, stat_awb_rect, sizeof(stat_awb_rect));
 000-      |                                                             ^~~~~~~~~~~~~
 000-      |                                                             |
 000-      |                                                             short unsigned int *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h205-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:205:85: note: expected 'char *' but argument is of type 'short unsigned int *'
-000-  205 | u32 XCisp_lite_Write_stat_awb_rect_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h217-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:217:85: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  217 | u32 XCisp_lite_Write_stat_awb_rect_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                               ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c414-1-1passing argument 3 of 'XCisp_lite_Write_stat_awb_min_val_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:414:64: warning: passing argument 3 of 'XCisp_lite_Write_stat_awb_min_val_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  414 |         XCisp_lite_Write_stat_awb_min_val_Bytes(&cisp_inst, 0, stat_awb_min_val, sizeof(stat_awb_min_val));
+000/cisp_lite_kv260/src/isp_pipe.c459-1-1passing argument 3 of 'XCisp_lite_Write_stat_awb_min_val_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:459:64: warning: passing argument 3 of 'XCisp_lite_Write_stat_awb_min_val_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  459 |         XCisp_lite_Write_stat_awb_min_val_Bytes(&cisp_inst, 0, stat_awb_min_val, sizeof(stat_awb_min_val));
 000-      |                                                                ^~~~~~~~~~~~~~~~
 000-      |                                                                |
 000-      |                                                                short unsigned int *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h214-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:214:88: note: expected 'char *' but argument is of type 'short unsigned int *'
-000-  214 | u32 XCisp_lite_Write_stat_awb_min_val_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h226-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:226:88: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  226 | u32 XCisp_lite_Write_stat_awb_min_val_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                  ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c415-1-1passing argument 3 of 'XCisp_lite_Write_stat_awb_max_val_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:415:64: warning: passing argument 3 of 'XCisp_lite_Write_stat_awb_max_val_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  415 |         XCisp_lite_Write_stat_awb_max_val_Bytes(&cisp_inst, 0, stat_awb_max_val, sizeof(stat_awb_max_val));
+000/cisp_lite_kv260/src/isp_pipe.c460-1-1passing argument 3 of 'XCisp_lite_Write_stat_awb_max_val_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:460:64: warning: passing argument 3 of 'XCisp_lite_Write_stat_awb_max_val_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  460 |         XCisp_lite_Write_stat_awb_max_val_Bytes(&cisp_inst, 0, stat_awb_max_val, sizeof(stat_awb_max_val));
 000-      |                                                                ^~~~~~~~~~~~~~~~
 000-      |                                                                |
 000-      |                                                                short unsigned int *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h241-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:241:88: note: expected 'char *' but argument is of type 'short unsigned int *'
-000-  241 | u32 XCisp_lite_Write_stat_awb_max_val_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h253-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:253:88: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  253 | u32 XCisp_lite_Write_stat_awb_max_val_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                  ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c418-1-1passing argument 3 of 'XCisp_lite_Write_crop_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:418:57: warning: passing argument 3 of 'XCisp_lite_Write_crop_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  418 |         XCisp_lite_Write_crop_rect_Bytes(&cisp_inst, 0, crop_rect, sizeof(crop_rect));
+000/cisp_lite_kv260/src/isp_pipe.c463-1-1passing argument 3 of 'XCisp_lite_Write_crop_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:463:57: warning: passing argument 3 of 'XCisp_lite_Write_crop_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  463 |         XCisp_lite_Write_crop_rect_Bytes(&cisp_inst, 0, crop_rect, sizeof(crop_rect));
 000-      |                                                         ^~~~~~~~~
 000-      |                                                         |
 000-      |                                                         short unsigned int *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h322-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:322:81: note: expected 'char *' but argument is of type 'short unsigned int *'
-000-  322 | u32 XCisp_lite_Write_crop_rect_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h334-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:334:81: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  334 | u32 XCisp_lite_Write_crop_rect_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                           ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c426-1-1passing argument 3 of 'XCisp_lite_Write_crop_rect_1_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:426:59: warning: passing argument 3 of 'XCisp_lite_Write_crop_rect_1_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  426 |         XCisp_lite_Write_crop_rect_1_Bytes(&cisp_inst, 0, crop_rect_1, sizeof(crop_rect_1));
+000/cisp_lite_kv260/src/isp_pipe.c466-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_osd_ram_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:466:55: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_osd_ram_Bytes' differ in signedness [-Wpointer-sign]
+000-  466 |         XCisp_lite_Write_osd_ram_Bytes(&cisp_inst, 0, osd_bitmap, sizeof(osd_bitmap));
+000-      |                                                       ^~~~~~~~~~
+000-      |                                                       |
+000-      |                                                       unsigned char *
+000-In file included from ../src/isp_pipe.c:9:
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h388-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:388:79: note: expected 'char *' but argument is of type 'unsigned char *'
+000-  388 | u32 XCisp_lite_Write_osd_ram_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000-      |                                                                         ~~~~~~^~~~
+000/cisp_lite_kv260/src/isp_pipe.c467-1-1passing argument 3 of 'XCisp_lite_Write_osd_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:467:56: warning: passing argument 3 of 'XCisp_lite_Write_osd_rect_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  467 |         XCisp_lite_Write_osd_rect_Bytes(&cisp_inst, 0, osd_rect, sizeof(osd_rect));
+000-      |                                                        ^~~~~~~~
+000-      |                                                        |
+000-      |                                                        short unsigned int *
+000-In file included from ../src/isp_pipe.c:9:
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h343-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:343:80: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  343 | u32 XCisp_lite_Write_osd_rect_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000-      |                                                                          ~~~~~~^~~~
+000/cisp_lite_kv260/src/isp_pipe.c476-1-1passing argument 3 of 'XCisp_lite_Write_crop_rect_1_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:476:59: warning: passing argument 3 of 'XCisp_lite_Write_crop_rect_1_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  476 |         XCisp_lite_Write_crop_rect_1_Bytes(&cisp_inst, 0, crop_rect_1, sizeof(crop_rect_1));
 000-      |                                                           ^~~~~~~~~~~
 000-      |                                                           |
 000-      |                                                           short unsigned int *
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h331-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:331:83: note: expected 'char *' but argument is of type 'short unsigned int *'
-000-  331 | u32 XCisp_lite_Write_crop_rect_1_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h352-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:352:83: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  352 | u32 XCisp_lite_Write_crop_rect_1_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                             ~~~~~~^~~~
+000/cisp_lite_kv260/src/isp_pipe.c479-1-1pointer targets in passing argument 3 of 'XCisp_lite_Write_osd_ram_1_Bytes' differ in signedness [-Wpointer-sign]1-../src/isp_pipe.c:479:57: warning: pointer targets in passing argument 3 of 'XCisp_lite_Write_osd_ram_1_Bytes' differ in signedness [-Wpointer-sign]
+000-  479 |         XCisp_lite_Write_osd_ram_1_Bytes(&cisp_inst, 0, osd_bitmap, sizeof(osd_bitmap));
+000-      |                                                         ^~~~~~~~~~
+000-      |                                                         |
+000-      |                                                         unsigned char *
+000-In file included from ../src/isp_pipe.c:9:
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h397-1-1expected 'char *' but argument is of type 'unsigned char *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:397:81: note: expected 'char *' but argument is of type 'unsigned char *'
+000-  397 | u32 XCisp_lite_Write_osd_ram_1_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000-      |                                                                           ~~~~~~^~~~
+000/cisp_lite_kv260/src/isp_pipe.c480-1-1passing argument 3 of 'XCisp_lite_Write_osd_rect_1_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:480:58: warning: passing argument 3 of 'XCisp_lite_Write_osd_rect_1_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  480 |         XCisp_lite_Write_osd_rect_1_Bytes(&cisp_inst, 0, osd_rect, sizeof(osd_rect));
+000-      |                                                          ^~~~~~~~
+000-      |                                                          |
+000-      |                                                          short unsigned int *
+000-In file included from ../src/isp_pipe.c:9:
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h361-1-1expected 'char *' but argument is of type 'short unsigned int *'0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:361:82: note: expected 'char *' but argument is of type 'short unsigned int *'
+000-  361 | u32 XCisp_lite_Write_osd_rect_1_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000-      |                                                                            ~~~~~~^~~~
 000-../src/isp_pipe.c: In function 'isp_ae_handler':
-000/cisp_lite_kv260/src/isp_pipe.c497-1-1passing argument 3 of 'XCisp_lite_Read_stat_ae_out_cnt_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:497:57: warning: passing argument 3 of 'XCisp_lite_Read_stat_ae_out_cnt_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  497 |         XCisp_lite_Read_stat_ae_out_cnt_Bytes(pinst, 0, stat_ae_cnt, sizeof(stat_ae_cnt));
+000/cisp_lite_kv260/src/isp_pipe.c552-1-1passing argument 3 of 'XCisp_lite_Read_stat_ae_out_cnt_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:552:57: warning: passing argument 3 of 'XCisp_lite_Read_stat_ae_out_cnt_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  552 |         XCisp_lite_Read_stat_ae_out_cnt_Bytes(pinst, 0, stat_ae_cnt, sizeof(stat_ae_cnt));
 000-      |                                                         ^~~~~~~~~~~
 000-      |                                                         |
 000-      |                                                         u64 * {aka long unsigned int *}
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h224-1-1expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:224:86: note: expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}
-000-  224 | u32 XCisp_lite_Read_stat_ae_out_cnt_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h236-1-1expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:236:86: note: expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}
+000-  236 | u32 XCisp_lite_Read_stat_ae_out_cnt_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c498-1-1passing argument 3 of 'XCisp_lite_Read_stat_ae_out_sum_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:498:57: warning: passing argument 3 of 'XCisp_lite_Read_stat_ae_out_sum_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  498 |         XCisp_lite_Read_stat_ae_out_sum_Bytes(pinst, 0, stat_ae_sum, sizeof(stat_ae_sum));
+000/cisp_lite_kv260/src/isp_pipe.c553-1-1passing argument 3 of 'XCisp_lite_Read_stat_ae_out_sum_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:553:57: warning: passing argument 3 of 'XCisp_lite_Read_stat_ae_out_sum_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  553 |         XCisp_lite_Read_stat_ae_out_sum_Bytes(pinst, 0, stat_ae_sum, sizeof(stat_ae_sum));
 000-      |                                                         ^~~~~~~~~~~
 000-      |                                                         |
 000-      |                                                         u64 * {aka long unsigned int *}
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h233-1-1expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:233:86: note: expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}
-000-  233 | u32 XCisp_lite_Read_stat_ae_out_sum_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h245-1-1expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:245:86: note: expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}
+000-  245 | u32 XCisp_lite_Read_stat_ae_out_sum_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c499-1-1variable 'ae_avg_luma' set but not used [-Wunused-but-set-variable]1-../src/isp_pipe.c:499:13: warning: variable 'ae_avg_luma' set but not used [-Wunused-but-set-variable]
-000-  499 |         u32 ae_avg_luma[4] = {0};
+000/cisp_lite_kv260/src/isp_pipe.c554-1-1variable 'ae_avg_luma' set but not used [-Wunused-but-set-variable]1-../src/isp_pipe.c:554:13: warning: variable 'ae_avg_luma' set but not used [-Wunused-but-set-variable]
+000-  554 |         u32 ae_avg_luma[4] = {0};
 000-      |             ^~~~~~~~~~~
 000-../src/isp_pipe.c: In function 'isp_awb_handler':
-000/cisp_lite_kv260/src/isp_pipe.c593-1-1passing argument 3 of 'XCisp_lite_Read_stat_awb_out_cnt_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:593:58: warning: passing argument 3 of 'XCisp_lite_Read_stat_awb_out_cnt_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  593 |         XCisp_lite_Read_stat_awb_out_cnt_Bytes(pinst, 0, stat_awb_cnt, sizeof(stat_awb_cnt));
+000/cisp_lite_kv260/src/isp_pipe.c648-1-1passing argument 3 of 'XCisp_lite_Read_stat_awb_out_cnt_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:648:58: warning: passing argument 3 of 'XCisp_lite_Read_stat_awb_out_cnt_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  648 |         XCisp_lite_Read_stat_awb_out_cnt_Bytes(pinst, 0, stat_awb_cnt, sizeof(stat_awb_cnt));
 000-      |                                                          ^~~~~~~~~~~~
 000-      |                                                          |
 000-      |                                                          u64 * {aka long unsigned int *}
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h269-1-1expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:269:87: note: expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}
-000-  269 | u32 XCisp_lite_Read_stat_awb_out_cnt_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h281-1-1expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:281:87: note: expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}
+000-  281 | u32 XCisp_lite_Read_stat_awb_out_cnt_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                 ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c594-1-1passing argument 3 of 'XCisp_lite_Read_stat_awb_out_sum_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:594:58: warning: passing argument 3 of 'XCisp_lite_Read_stat_awb_out_sum_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  594 |         XCisp_lite_Read_stat_awb_out_sum_Bytes(pinst, 0, stat_awb_sum, sizeof(stat_awb_sum));
+000/cisp_lite_kv260/src/isp_pipe.c649-1-1passing argument 3 of 'XCisp_lite_Read_stat_awb_out_sum_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:649:58: warning: passing argument 3 of 'XCisp_lite_Read_stat_awb_out_sum_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  649 |         XCisp_lite_Read_stat_awb_out_sum_Bytes(pinst, 0, stat_awb_sum, sizeof(stat_awb_sum));
 000-      |                                                          ^~~~~~~~~~~~
 000-      |                                                          |
 000-      |                                                          u64 * {aka long unsigned int *}
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h278-1-1expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:278:87: note: expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}
-000-  278 | u32 XCisp_lite_Read_stat_awb_out_sum_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h290-1-1expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:290:87: note: expected 'char *' but argument is of type 'u64 *' {aka 'long unsigned int *'}
+000-  290 | u32 XCisp_lite_Read_stat_awb_out_sum_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                                 ~~~~~~^~~~
-000/cisp_lite_kv260/src/isp_pipe.c622-1-1implicit declaration of function 'abs' [-Wimplicit-function-declaration]1-../src/isp_pipe.c:622:13: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
-000-  622 |         if (abs((int)cur_rgain - (int)tar_rgain) > 0x1 || abs((int)cur_bgain - (int)tar_bgain) > 0x1) {
+000/cisp_lite_kv260/src/isp_pipe.c677-1-1implicit declaration of function 'abs' [-Wimplicit-function-declaration]1-../src/isp_pipe.c:677:13: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
+000-  677 |         if (abs((int)cur_rgain - (int)tar_rgain) > 0x1 || abs((int)cur_bgain - (int)tar_bgain) > 0x1) {
 000-      |             ^~~
-000/cisp_lite_kv260/src/isp_pipe.c266-1-1include '<stdlib.h>' or provide a declaration of 'abs'0-../src/isp_pipe.c:266:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
-000-  265 | #include <math.h>
+000/cisp_lite_kv260/src/isp_pipe.c302-1-1include '<stdlib.h>' or provide a declaration of 'abs'0-../src/isp_pipe.c:302:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
+000-  301 | #include <math.h>
 000-  +++ |+#include <stdlib.h>
-000-  266 | static float get_best_mul_rshift(float radio, int max_rshift, int *mul, int *rshift)
-000/cisp_lite_kv260/src/isp_pipe.c623-1-1format '%llu' expects argument of type 'long long unsigned int', but argument 4 has type 'u32' {aka 'unsigned int'} [-Wformat=]1-../src/isp_pipe.c:623:71: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 4 has type 'u32' {aka 'unsigned int'} [-Wformat=]
-000-  623 |                 printf("ALG_AWB RGain:0x%03X BGain:0x%03X (avg_rgb:%llu,%llu,%llu)\n",
+000-  302 | static float get_best_mul_rshift(float radio, int max_rshift, int *mul, int *rshift)
+000/cisp_lite_kv260/src/isp_pipe.c678-1-1format '%llu' expects argument of type 'long long unsigned int', but argument 4 has type 'u32' {aka 'unsigned int'} [-Wformat=]1-../src/isp_pipe.c:678:71: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 4 has type 'u32' {aka 'unsigned int'} [-Wformat=]
+000-  678 |                 printf("ALG_AWB RGain:0x%03X BGain:0x%03X (avg_rgb:%llu,%llu,%llu)\n",
 000-      |                                                                    ~~~^
 000-      |                                                                       |
 000-      |                                                                       long long unsigned int
 000-      |                                                                    %u
-000-  624 |                                 tar_rgain, tar_bgain, awb_avg_luma[0], awb_avg_luma[1], awb_avg_luma[2]);
+000-  679 |                                 tar_rgain, tar_bgain, awb_avg_luma[0], awb_avg_luma[1], awb_avg_luma[2]);
 000-      |                                                       ~~~~~~~~~~~~~~~  
 000-      |                                                                   |
 000-      |                                                                   u32 {aka unsigned int}
-000/cisp_lite_kv260/src/isp_pipe.c623-1-1format '%llu' expects argument of type 'long long unsigned int', but argument 5 has type 'u32' {aka 'unsigned int'} [-Wformat=]1-../src/isp_pipe.c:623:76: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 5 has type 'u32' {aka 'unsigned int'} [-Wformat=]
-000-  623 |                 printf("ALG_AWB RGain:0x%03X BGain:0x%03X (avg_rgb:%llu,%llu,%llu)\n",
+000/cisp_lite_kv260/src/isp_pipe.c678-1-1format '%llu' expects argument of type 'long long unsigned int', but argument 5 has type 'u32' {aka 'unsigned int'} [-Wformat=]1-../src/isp_pipe.c:678:76: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 5 has type 'u32' {aka 'unsigned int'} [-Wformat=]
+000-  678 |                 printf("ALG_AWB RGain:0x%03X BGain:0x%03X (avg_rgb:%llu,%llu,%llu)\n",
 000-      |                                                                         ~~~^
 000-      |                                                                            |
 000-      |                                                                            long long unsigned int
 000-      |                                                                         %u
-000-  624 |                                 tar_rgain, tar_bgain, awb_avg_luma[0], awb_avg_luma[1], awb_avg_luma[2]);
+000-  679 |                                 tar_rgain, tar_bgain, awb_avg_luma[0], awb_avg_luma[1], awb_avg_luma[2]);
 000-      |                                                                        ~~~~~~~~~~~~~~~
 000-      |                                                                                    |
 000-      |                                                                                    u32 {aka unsigned int}
-000/cisp_lite_kv260/src/isp_pipe.c623-1-1format '%llu' expects argument of type 'long long unsigned int', but argument 6 has type 'u32' {aka 'unsigned int'} [-Wformat=]1-../src/isp_pipe.c:623:81: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 6 has type 'u32' {aka 'unsigned int'} [-Wformat=]
-000-  623 |                 printf("ALG_AWB RGain:0x%03X BGain:0x%03X (avg_rgb:%llu,%llu,%llu)\n",
+000/cisp_lite_kv260/src/isp_pipe.c678-1-1format '%llu' expects argument of type 'long long unsigned int', but argument 6 has type 'u32' {aka 'unsigned int'} [-Wformat=]1-../src/isp_pipe.c:678:81: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 6 has type 'u32' {aka 'unsigned int'} [-Wformat=]
+000-  678 |                 printf("ALG_AWB RGain:0x%03X BGain:0x%03X (avg_rgb:%llu,%llu,%llu)\n",
 000-      |                                                                              ~~~^
 000-      |                                                                                 |
 000-      |                                                                                 long long unsigned int
 000-      |                                                                              %u
-000-  624 |                                 tar_rgain, tar_bgain, awb_avg_luma[0], awb_avg_luma[1], awb_avg_luma[2]);
+000-  679 |                                 tar_rgain, tar_bgain, awb_avg_luma[0], awb_avg_luma[1], awb_avg_luma[2]);
 000-      |                                                                                         ~~~~~~~~~~~~~~~
 000-      |                                                                                                     |
 000-      |                                                                                                     u32 {aka unsigned int}
-000/cisp_lite_kv260/src/isp_pipe.c626-1-1passing argument 3 of 'XCisp_lite_Write_wb_gain_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:626:58: warning: passing argument 3 of 'XCisp_lite_Write_wb_gain_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
-000-  626 |                 XCisp_lite_Write_wb_gain_Bytes(pinst, 0, wb_gain, sizeof(wb_gain));
+000/cisp_lite_kv260/src/isp_pipe.c681-1-1passing argument 3 of 'XCisp_lite_Write_wb_gain_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]1-../src/isp_pipe.c:681:58: warning: passing argument 3 of 'XCisp_lite_Write_wb_gain_Bytes' from incompatible pointer type [-Wincompatible-pointer-types]
+000-  681 |                 XCisp_lite_Write_wb_gain_Bytes(pinst, 0, wb_gain, sizeof(wb_gain));
 000-      |                                                          ^~~~~~~
 000-      |                                                          |
 000-      |                                                          u16 * {aka short unsigned int *}
 000-In file included from ../src/isp_pipe.c:9:
-000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h250-1-1expected 'char *' but argument is of type 'u16 *' {aka 'short unsigned int *'}0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:250:79: note: expected 'char *' but argument is of type 'u16 *' {aka 'short unsigned int *'}
-000-  250 | u32 XCisp_lite_Write_wb_gain_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+000/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h262-1-1expected 'char *' but argument is of type 'u16 *' {aka 'short unsigned int *'}0-D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include/xcisp_lite.h:262:79: note: expected 'char *' but argument is of type 'u16 *' {aka 'short unsigned int *'}
+000-  262 | u32 XCisp_lite_Write_wb_gain_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 000-      |                                                                         ~~~~~~^~~~
 000-'Finished building: ../src/isp_pipe.c'
 000-' '
+000-'Building file: ../src/main.c'
+000-'Invoking: ARM v8 gcc compiler'
+000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
+000-../src/main.c: In function 'sd_write_data':
+000/cisp_lite_kv260/src/main.c97-1-1cast to pointer from integer of different size [-Wint-to-pointer-cast]1-../src/main.c:97:18: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+000-   97 |     f_write(&fil,(void*) src_addr,byte_len,&bw);
+000-      |                  ^
+000-../src/main.c: In function 'main':
+000/cisp_lite_kv260/src/main.c115-1-1implicit declaration of function 'Xil_DCacheDisable' [-Wimplicit-function-declaration]1-../src/main.c:115:9: warning: implicit declaration of function 'Xil_DCacheDisable' [-Wimplicit-function-declaration]
+000-  115 |         Xil_DCacheDisable();
+000-      |         ^~~~~~~~~~~~~~~~~
+000/cisp_lite_kv260/src/main.c116-1-1implicit declaration of function 'Xil_ICacheDisable' [-Wimplicit-function-declaration]1-../src/main.c:116:9: warning: implicit declaration of function 'Xil_ICacheDisable' [-Wimplicit-function-declaration]
+000-  116 |         Xil_ICacheDisable();
+000-      |         ^~~~~~~~~~~~~~~~~
+000/cisp_lite_kv260/src/main.c162-1-1implicit declaration of function 'Xil_DCacheInvalidateRange' [-Wimplicit-function-declaration]1-../src/main.c:162:25: warning: implicit declaration of function 'Xil_DCacheInvalidateRange' [-Wimplicit-function-declaration]
+000-  162 |                         Xil_DCacheInvalidateRange(raw_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
+000-      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~
+000-In file included from ../src/main.c:6:
+000-../src/main.c: At top level:
+000/cisp_lite_kv260/src/xdpdma_video_example.h80-1-1'GraphicsOverlay' declared 'static' but never defined [-Wunused-function]1-../src/xdpdma_video_example.h:80:12: warning: 'GraphicsOverlay' declared 'static' but never defined [-Wunused-function]
+000-   80 | static u8* GraphicsOverlay(u8* Frame, Run_Config *RunCfgPtr);
+000-      |            ^~~~~~~~~~~~~~~
+000-'Finished building: ../src/main.c'
+000-' '
+000-'Building file: ../src/xdpdma_video_example.c'
+000-'Invoking: ARM v8 gcc compiler'
+000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/xdpdma_video_example.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/xdpdma_video_example.d" -MT"src/xdpdma_video_example.o" -o "src/xdpdma_video_example.o" "../src/xdpdma_video_example.c"
+000-'Finished building: ../src/xdpdma_video_example.c'
+000-' '
 000-'Building target: cisp_lite_kv260.elf'
 000-'Invoking: ARM v8 gcc linker'
-000-aarch64-none-elf-gcc -Wl,-T -Wl,../src/lscript.ld -LD:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bsplib/lib -o "cisp_lite_kv260.elf"  ./src/ar1335.o ./src/camif.o ./src/isp_pipe.o ./src/main.o ./src/ov5647.o ./src/sys_intc.o ./src/xdpdma_video_example.o ./src/xdppsu_interrupt.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxilffs,-lxil,-lgcc,-lc,--end-group
+000-aarch64-none-elf-gcc -Wl,-T -Wl,../src/lscript.ld -LD:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bsplib/lib -o "cisp_lite_kv260.elf"  ./src/ar1335.o ./src/camif.o ./src/imx219.o ./src/isp_pipe.o ./src/main.o ./src/ov5647.o ./src/sys_intc.o ./src/xdpdma_video_example.o ./src/xdppsu_interrupt.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxilffs,-lxil,-lgcc,-lc,--end-group
 000-'Finished building target: cisp_lite_kv260.elf'
 000-' '
 000-'Invoking: ARM v8 Print Size'
 000-aarch64-none-elf-size cisp_lite_kv260.elf  |tee "cisp_lite_kv260.elf.size"
 000-   text	   data	    bss	    dec	    hex	filename
-000- 372524	   9420	6255136	6637080	 654618	cisp_lite_kv260.elf
+000- 384844	  10692	6255368	6650904	 657c18	cisp_lite_kv260.elf
 000-'Finished building: cisp_lite_kv260.elf.size'
 000-' '
 00255-
-09:19:10 Build Finished (took 1s.31ms)
+23:21:34 Build Finished (took 2s.447ms)
 

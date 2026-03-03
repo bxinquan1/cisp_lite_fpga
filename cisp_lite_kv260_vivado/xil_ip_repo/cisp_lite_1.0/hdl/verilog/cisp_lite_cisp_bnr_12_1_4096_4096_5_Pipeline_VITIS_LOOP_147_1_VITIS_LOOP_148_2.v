@@ -103,7 +103,7 @@ wire   [1:0] add_ln148_fu_319_p2;
 wire    ap_loop_init;
 reg   [1:0] ap_sig_allocacmp_j_load;
 reg   [1:0] i_fu_76;
-reg   [1:0] ap_sig_allocacmp_i_54;
+reg   [1:0] ap_sig_allocacmp_i_56;
 reg   [3:0] indvar_flatten_fu_80;
 wire   [3:0] add_ln147_1_fu_241_p2;
 reg   [3:0] ap_sig_allocacmp_indvar_flatten_load;
@@ -323,9 +323,9 @@ end
 
 always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        ap_sig_allocacmp_i_54 = 2'd0;
+        ap_sig_allocacmp_i_56 = 2'd0;
     end else begin
-        ap_sig_allocacmp_i_54 = i_fu_76;
+        ap_sig_allocacmp_i_56 = i_fu_76;
     end
 end
 
@@ -438,7 +438,7 @@ end
 
 assign add_ln147_1_fu_241_p2 = (ap_sig_allocacmp_indvar_flatten_load + 4'd1);
 
-assign add_ln147_fu_250_p2 = (ap_sig_allocacmp_i_54 + 2'd1);
+assign add_ln147_fu_250_p2 = (ap_sig_allocacmp_i_56 + 2'd1);
 
 assign add_ln148_fu_319_p2 = (select_ln149_fu_262_p3 + 2'd1);
 
@@ -494,11 +494,11 @@ assign p_0_0_0291400_out = p_0_0_0291400_fu_116;
 
 assign p_mid1_fu_282_p2 = (p_shl_mid1_fu_274_p3 - zext_ln149_2_fu_270_p1);
 
-assign p_shl_fu_221_p3 = {{ap_sig_allocacmp_i_54}, {2'd0}};
+assign p_shl_fu_221_p3 = {{ap_sig_allocacmp_i_56}, {2'd0}};
 
 assign p_shl_mid1_fu_274_p3 = {{add_ln147_fu_250_p2}, {2'd0}};
 
-assign select_ln147_fu_296_p3 = ((icmp_ln148_fu_256_p2[0:0] == 1'b1) ? add_ln147_fu_250_p2 : ap_sig_allocacmp_i_54);
+assign select_ln147_fu_296_p3 = ((icmp_ln148_fu_256_p2[0:0] == 1'b1) ? add_ln147_fu_250_p2 : ap_sig_allocacmp_i_56);
 
 assign select_ln149_1_fu_288_p3 = ((icmp_ln148_fu_256_p2[0:0] == 1'b1) ? p_mid1_fu_282_p2 : empty_fu_229_p2);
 
@@ -508,6 +508,6 @@ assign zext_ln149_1_fu_314_p1 = add_ln149_fu_308_p2;
 
 assign zext_ln149_2_fu_270_p1 = add_ln147_fu_250_p2;
 
-assign zext_ln149_fu_217_p1 = ap_sig_allocacmp_i_54;
+assign zext_ln149_fu_217_p1 = ap_sig_allocacmp_i_56;
 
 endmodule //cisp_lite_cisp_bnr_12_1_4096_4096_5_Pipeline_VITIS_LOOP_147_1_VITIS_LOOP_148_2

@@ -14,11 +14,11 @@ module cisp_lite_cisp_stat_awb_12_1_4096_4096_36_s (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_stat_awb_in_i13_dout,
-        strm_stat_awb_in_i13_num_data_valid,
-        strm_stat_awb_in_i13_fifo_cap,
-        strm_stat_awb_in_i13_empty_n,
-        strm_stat_awb_in_i13_read,
+        strm_stat_awb_in_i14_dout,
+        strm_stat_awb_in_i14_num_data_valid,
+        strm_stat_awb_in_i14_fifo_cap,
+        strm_stat_awb_in_i14_empty_n,
+        strm_stat_awb_in_i14_read,
         cols,
         rows,
         stat_awb_rect_address0,
@@ -55,11 +55,11 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [71:0] strm_stat_awb_in_i13_dout;
-input  [1:0] strm_stat_awb_in_i13_num_data_valid;
-input  [1:0] strm_stat_awb_in_i13_fifo_cap;
-input   strm_stat_awb_in_i13_empty_n;
-output   strm_stat_awb_in_i13_read;
+input  [71:0] strm_stat_awb_in_i14_dout;
+input  [1:0] strm_stat_awb_in_i14_num_data_valid;
+input  [1:0] strm_stat_awb_in_i14_fifo_cap;
+input   strm_stat_awb_in_i14_empty_n;
+output   strm_stat_awb_in_i14_read;
 input  [13:0] cols;
 input  [13:0] rows;
 output  [1:0] stat_awb_rect_address0;
@@ -83,7 +83,7 @@ output  [35:0] stat_awb_out_sum_d0;
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg strm_stat_awb_in_i13_read;
+reg strm_stat_awb_in_i14_read;
 reg[1:0] stat_awb_rect_address0;
 reg stat_awb_rect_ce0;
 reg[1:0] stat_awb_min_val_address0;
@@ -147,7 +147,7 @@ wire    grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_start;
 wire    grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_done;
 wire    grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_idle;
 wire    grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_ready;
-wire    grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i13_read;
+wire    grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i14_read;
 wire   [35:0] grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_add_i20_167_out_o;
 wire    grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_add_i20_167_out_o_ap_vld;
 wire   [35:0] grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_add_i_i_164_out_o;
@@ -201,8 +201,8 @@ reg    grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_start_re
 wire    ap_CS_fsm_state7;
 reg    grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_VITIS_LOOP_91_4_fu_289_ap_start_reg;
 wire    ap_CS_fsm_state8;
-reg   [13:0] i_15_fu_76;
-wire   [13:0] i_32_fu_351_p2;
+reg   [13:0] i_16_fu_76;
+wire   [13:0] i_34_fu_351_p2;
 wire   [14:0] zext_ln58_fu_323_p1;
 wire   [14:0] add_ln58_fu_327_p2;
 wire   [0:0] ult_fu_357_p2;
@@ -267,11 +267,11 @@ cisp_lite_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop grp_cisp_stat_awb_1
     .ap_done(grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_done),
     .ap_idle(grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_idle),
     .ap_ready(grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_ready),
-    .strm_stat_awb_in_i13_dout(strm_stat_awb_in_i13_dout),
-    .strm_stat_awb_in_i13_num_data_valid(2'd0),
-    .strm_stat_awb_in_i13_fifo_cap(2'd0),
-    .strm_stat_awb_in_i13_empty_n(strm_stat_awb_in_i13_empty_n),
-    .strm_stat_awb_in_i13_read(grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i13_read),
+    .strm_stat_awb_in_i14_dout(strm_stat_awb_in_i14_dout),
+    .strm_stat_awb_in_i14_num_data_valid(2'd0),
+    .strm_stat_awb_in_i14_fifo_cap(2'd0),
+    .strm_stat_awb_in_i14_empty_n(strm_stat_awb_in_i14_empty_n),
+    .strm_stat_awb_in_i14_read(grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i14_read),
     .lshr_ln58_cast(lshr_ln58_cast_reg_636),
     .rect_x_V_cast25(rect_x_V_reg_529),
     .zext_ln58_1(rect_x_end_V_reg_616),
@@ -395,9 +395,9 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        i_15_fu_76 <= 14'd0;
+        i_16_fu_76 <= 14'd0;
     end else if (((1'b1 == ap_CS_fsm_state6) & (icmp_ln1073_fu_346_p2 == 1'd0))) begin
-        i_15_fu_76 <= i_32_fu_351_p2;
+        i_16_fu_76 <= i_34_fu_351_p2;
     end
 end
 
@@ -663,9 +663,9 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state7)) begin
-        strm_stat_awb_in_i13_read = grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i13_read;
+        strm_stat_awb_in_i14_read = grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_strm_stat_awb_in_i14_read;
     end else begin
-        strm_stat_awb_in_i13_read = 1'b0;
+        strm_stat_awb_in_i14_read = 1'b0;
     end
 end
 
@@ -747,11 +747,11 @@ assign grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_VITIS_LOOP_91_4_fu_289_ap_st
 
 assign grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_start = grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop_fu_261_ap_start_reg;
 
-assign i_32_fu_351_p2 = (i_15_fu_76 + 14'd1);
+assign i_34_fu_351_p2 = (i_16_fu_76 + 14'd1);
 
-assign icmp_ln1073_fu_346_p2 = ((i_15_fu_76 == rows) ? 1'b1 : 1'b0);
+assign icmp_ln1073_fu_346_p2 = ((i_16_fu_76 == rows) ? 1'b1 : 1'b0);
 
-assign notrhs_fu_368_p2 = ((i_15_fu_76 < rect_y_end_V_reg_621) ? 1'b1 : 1'b0);
+assign notrhs_fu_368_p2 = ((i_16_fu_76 < rect_y_end_V_reg_621) ? 1'b1 : 1'b0);
 
 assign rect_x_end_V_fu_314_p2 = (stat_awb_rect_load_reg_581 + rect_x_V_reg_529);
 
@@ -775,7 +775,7 @@ assign stat_awb_out_sum_d0 = grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_VITIS_
 
 assign stat_awb_out_sum_we0 = grp_cisp_stat_awb_12_1_4096_4096_36_Pipeline_VITIS_LOOP_91_4_fu_289_stat_awb_out_sum_we0;
 
-assign ult_fu_357_p2 = ((i_15_fu_76 < rect_y_V_reg_550) ? 1'b1 : 1'b0);
+assign ult_fu_357_p2 = ((i_16_fu_76 < rect_y_V_reg_550) ? 1'b1 : 1'b0);
 
 assign zext_ln58_fu_323_p1 = cols;
 

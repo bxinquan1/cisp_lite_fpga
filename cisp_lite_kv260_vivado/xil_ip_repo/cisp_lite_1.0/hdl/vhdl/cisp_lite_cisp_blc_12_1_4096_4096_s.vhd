@@ -17,16 +17,16 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    strm_dpc_out_i4_dout : IN STD_LOGIC_VECTOR (23 downto 0);
-    strm_dpc_out_i4_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_dpc_out_i4_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_dpc_out_i4_empty_n : IN STD_LOGIC;
-    strm_dpc_out_i4_read : OUT STD_LOGIC;
-    strm_blc_out_i5_din : OUT STD_LOGIC_VECTOR (23 downto 0);
-    strm_blc_out_i5_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_blc_out_i5_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_blc_out_i5_full_n : IN STD_LOGIC;
-    strm_blc_out_i5_write : OUT STD_LOGIC;
+    strm_dpc_out_i5_dout : IN STD_LOGIC_VECTOR (23 downto 0);
+    strm_dpc_out_i5_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_dpc_out_i5_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_dpc_out_i5_empty_n : IN STD_LOGIC;
+    strm_dpc_out_i5_read : OUT STD_LOGIC;
+    strm_blc_out_i6_din : OUT STD_LOGIC_VECTOR (23 downto 0);
+    strm_blc_out_i6_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_blc_out_i6_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_blc_out_i6_full_n : IN STD_LOGIC;
+    strm_blc_out_i6_write : OUT STD_LOGIC;
     bayer : IN STD_LOGIC_VECTOR (1 downto 0);
     cols : IN STD_LOGIC_VECTOR (13 downto 0);
     rows : IN STD_LOGIC_VECTOR (13 downto 0);
@@ -110,23 +110,23 @@ attribute shreg_extract : string;
     signal grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_done : STD_LOGIC;
     signal grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_idle : STD_LOGIC;
     signal grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_ready : STD_LOGIC;
-    signal grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_dpc_out_i4_read : STD_LOGIC;
-    signal grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i5_din : STD_LOGIC_VECTOR (23 downto 0);
-    signal grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i5_write : STD_LOGIC;
+    signal grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_dpc_out_i5_read : STD_LOGIC;
+    signal grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i6_din : STD_LOGIC_VECTOR (23 downto 0);
+    signal grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i6_write : STD_LOGIC;
     signal grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
     signal grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state5 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state5 : signal is "none";
-    signal i_43_fu_76 : STD_LOGIC_VECTOR (13 downto 0);
-    signal i_58_fu_216_p2 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_44_fu_76 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_60_fu_216_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal zext_ln45_fu_188_p1 : STD_LOGIC_VECTOR (14 downto 0);
     signal add_ln45_fu_192_p2 : STD_LOGIC_VECTOR (14 downto 0);
     signal empty_fu_222_p1 : STD_LOGIC_VECTOR (0 downto 0);
     signal tmp_s_fu_226_p3 : STD_LOGIC_VECTOR (1 downto 0);
     signal bformat_V_fu_234_p2 : STD_LOGIC_VECTOR (1 downto 0);
-    signal empty_319_fu_261_p2 : STD_LOGIC_VECTOR (1 downto 0);
+    signal empty_333_fu_261_p2 : STD_LOGIC_VECTOR (1 downto 0);
     signal bformat_V_4_fu_267_p2 : STD_LOGIC_VECTOR (1 downto 0);
     signal ap_NS_fsm : STD_LOGIC_VECTOR (4 downto 0);
     signal ap_ST_fsm_state1_blk : STD_LOGIC;
@@ -177,16 +177,16 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_dpc_out_i4_dout : IN STD_LOGIC_VECTOR (23 downto 0);
-        strm_dpc_out_i4_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dpc_out_i4_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dpc_out_i4_empty_n : IN STD_LOGIC;
-        strm_dpc_out_i4_read : OUT STD_LOGIC;
-        strm_blc_out_i5_din : OUT STD_LOGIC_VECTOR (23 downto 0);
-        strm_blc_out_i5_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_blc_out_i5_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_blc_out_i5_full_n : IN STD_LOGIC;
-        strm_blc_out_i5_write : OUT STD_LOGIC;
+        strm_dpc_out_i5_dout : IN STD_LOGIC_VECTOR (23 downto 0);
+        strm_dpc_out_i5_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_dpc_out_i5_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_dpc_out_i5_empty_n : IN STD_LOGIC;
+        strm_dpc_out_i5_read : OUT STD_LOGIC;
+        strm_blc_out_i6_din : OUT STD_LOGIC_VECTOR (23 downto 0);
+        strm_blc_out_i6_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_blc_out_i6_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_blc_out_i6_full_n : IN STD_LOGIC;
+        strm_blc_out_i6_write : OUT STD_LOGIC;
         lshr_ln45_cast : IN STD_LOGIC_VECTOR (13 downto 0);
         tmp_black_V : IN STD_LOGIC_VECTOR (11 downto 0);
         rhs_V : IN STD_LOGIC_VECTOR (11 downto 0);
@@ -256,23 +256,23 @@ begin
         ap_done => grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_done,
         ap_idle => grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_idle,
         ap_ready => grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_ready,
-        strm_dpc_out_i4_dout => strm_dpc_out_i4_dout,
-        strm_dpc_out_i4_num_data_valid => ap_const_lv2_0,
-        strm_dpc_out_i4_fifo_cap => ap_const_lv2_0,
-        strm_dpc_out_i4_empty_n => strm_dpc_out_i4_empty_n,
-        strm_dpc_out_i4_read => grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_dpc_out_i4_read,
-        strm_blc_out_i5_din => grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i5_din,
-        strm_blc_out_i5_num_data_valid => ap_const_lv2_0,
-        strm_blc_out_i5_fifo_cap => ap_const_lv2_0,
-        strm_blc_out_i5_full_n => strm_blc_out_i5_full_n,
-        strm_blc_out_i5_write => grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i5_write,
+        strm_dpc_out_i5_dout => strm_dpc_out_i5_dout,
+        strm_dpc_out_i5_num_data_valid => ap_const_lv2_0,
+        strm_dpc_out_i5_fifo_cap => ap_const_lv2_0,
+        strm_dpc_out_i5_empty_n => strm_dpc_out_i5_empty_n,
+        strm_dpc_out_i5_read => grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_dpc_out_i5_read,
+        strm_blc_out_i6_din => grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i6_din,
+        strm_blc_out_i6_num_data_valid => ap_const_lv2_0,
+        strm_blc_out_i6_fifo_cap => ap_const_lv2_0,
+        strm_blc_out_i6_full_n => strm_blc_out_i6_full_n,
+        strm_blc_out_i6_write => grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i6_write,
         lshr_ln45_cast => lshr_ln45_cast_reg_389,
         tmp_black_V => tmp_black_V_reg_397,
         rhs_V => tmp_mul_V_reg_402,
         tmp_black_V_1 => tmp_black_V_1_reg_407,
         rhs_V_60 => tmp_mul_V_1_reg_412);
 
-    mux_42_12_1_1_U168 : component cisp_lite_mux_42_12_1_1
+    mux_42_12_1_1_U160 : component cisp_lite_mux_42_12_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -290,7 +290,7 @@ begin
         din4 => bformat_V_fu_234_p2,
         dout => tmp_black_V_fu_239_p6);
 
-    mux_42_12_1_1_U169 : component cisp_lite_mux_42_12_1_1
+    mux_42_12_1_1_U161 : component cisp_lite_mux_42_12_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -308,7 +308,7 @@ begin
         din4 => bformat_V_fu_234_p2,
         dout => tmp_mul_V_fu_250_p6);
 
-    mux_42_12_1_1_U170 : component cisp_lite_mux_42_12_1_1
+    mux_42_12_1_1_U162 : component cisp_lite_mux_42_12_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -326,7 +326,7 @@ begin
         din4 => bformat_V_4_fu_267_p2,
         dout => tmp_black_V_1_fu_272_p6);
 
-    mux_42_12_1_1_U171 : component cisp_lite_mux_42_12_1_1
+    mux_42_12_1_1_U163 : component cisp_lite_mux_42_12_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -392,13 +392,13 @@ begin
     end process;
 
 
-    i_43_fu_76_assign_proc : process (ap_clk)
+    i_44_fu_76_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_logic_1 = ap_CS_fsm_state1) and (ap_start = ap_const_logic_1))) then 
-                i_43_fu_76 <= ap_const_lv14_0;
+                i_44_fu_76 <= ap_const_lv14_0;
             elsif (((icmp_ln1073_fu_211_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state4))) then 
-                i_43_fu_76 <= i_58_fu_216_p2;
+                i_44_fu_76 <= i_60_fu_216_p2;
             end if; 
         end if;
     end process;
@@ -523,36 +523,36 @@ begin
         end if; 
     end process;
 
-    bformat_V_4_fu_267_p2 <= (empty_319_fu_261_p2 xor bayer);
+    bformat_V_4_fu_267_p2 <= (empty_333_fu_261_p2 xor bayer);
     bformat_V_fu_234_p2 <= (tmp_s_fu_226_p3 xor bayer);
     blc_black_val_address0 <= grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_blc_black_val_address0;
     blc_black_val_ce0 <= grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_blc_black_val_ce0;
     blc_mul_coeff_address0 <= grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_blc_mul_coeff_address0;
     blc_mul_coeff_ce0 <= grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_blc_mul_coeff_ce0;
-    empty_319_fu_261_p2 <= (tmp_s_fu_226_p3 or ap_const_lv2_1);
-    empty_fu_222_p1 <= i_43_fu_76(1 - 1 downto 0);
+    empty_333_fu_261_p2 <= (tmp_s_fu_226_p3 or ap_const_lv2_1);
+    empty_fu_222_p1 <= i_44_fu_76(1 - 1 downto 0);
     grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_ap_start <= grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_ap_start_reg;
     grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_start <= grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_start_reg;
-    i_58_fu_216_p2 <= std_logic_vector(unsigned(i_43_fu_76) + unsigned(ap_const_lv14_1));
-    icmp_ln1073_fu_211_p2 <= "1" when (i_43_fu_76 = rows) else "0";
-    strm_blc_out_i5_din <= grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i5_din;
+    i_60_fu_216_p2 <= std_logic_vector(unsigned(i_44_fu_76) + unsigned(ap_const_lv14_1));
+    icmp_ln1073_fu_211_p2 <= "1" when (i_44_fu_76 = rows) else "0";
+    strm_blc_out_i6_din <= grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i6_din;
 
-    strm_blc_out_i5_write_assign_proc : process(grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i5_write, ap_CS_fsm_state5)
+    strm_blc_out_i6_write_assign_proc : process(grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i6_write, ap_CS_fsm_state5)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state5)) then 
-            strm_blc_out_i5_write <= grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i5_write;
+            strm_blc_out_i6_write <= grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_blc_out_i6_write;
         else 
-            strm_blc_out_i5_write <= ap_const_logic_0;
+            strm_blc_out_i6_write <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    strm_dpc_out_i4_read_assign_proc : process(grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_dpc_out_i4_read, ap_CS_fsm_state5)
+    strm_dpc_out_i5_read_assign_proc : process(grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_dpc_out_i5_read, ap_CS_fsm_state5)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state5)) then 
-            strm_dpc_out_i4_read <= grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_dpc_out_i4_read;
+            strm_dpc_out_i5_read <= grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_strm_dpc_out_i5_read;
         else 
-            strm_dpc_out_i4_read <= ap_const_logic_0;
+            strm_dpc_out_i5_read <= ap_const_logic_0;
         end if; 
     end process;
 

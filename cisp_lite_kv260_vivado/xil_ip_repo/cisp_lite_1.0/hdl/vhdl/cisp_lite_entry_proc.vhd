@@ -22,17 +22,17 @@ port (
     start_out : OUT STD_LOGIC;
     start_write : OUT STD_LOGIC;
     bayer : IN STD_LOGIC_VECTOR (1 downto 0);
-    bayer_c75_din : OUT STD_LOGIC_VECTOR (1 downto 0);
-    bayer_c75_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-    bayer_c75_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-    bayer_c75_full_n : IN STD_LOGIC;
-    bayer_c75_write : OUT STD_LOGIC;
+    bayer_c79_din : OUT STD_LOGIC_VECTOR (1 downto 0);
+    bayer_c79_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+    bayer_c79_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+    bayer_c79_full_n : IN STD_LOGIC;
+    bayer_c79_write : OUT STD_LOGIC;
     enable : IN STD_LOGIC_VECTOR (0 downto 0);
-    enable_c109_din : OUT STD_LOGIC_VECTOR (0 downto 0);
-    enable_c109_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-    enable_c109_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-    enable_c109_full_n : IN STD_LOGIC;
-    enable_c109_write : OUT STD_LOGIC;
+    enable_c113_din : OUT STD_LOGIC_VECTOR (0 downto 0);
+    enable_c113_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
+    enable_c113_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+    enable_c113_full_n : IN STD_LOGIC;
+    enable_c113_write : OUT STD_LOGIC;
     dpc_threshold : IN STD_LOGIC_VECTOR (11 downto 0);
     dpc_threshold_c_din : OUT STD_LOGIC_VECTOR (11 downto 0);
     dpc_threshold_c_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
@@ -51,11 +51,11 @@ port (
     ynr_cnr_level_c_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
     ynr_cnr_level_c_full_n : IN STD_LOGIC;
     ynr_cnr_level_c_write : OUT STD_LOGIC;
-    ynr_cnr_level_c110_din : OUT STD_LOGIC_VECTOR (3 downto 0);
-    ynr_cnr_level_c110_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
-    ynr_cnr_level_c110_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-    ynr_cnr_level_c110_full_n : IN STD_LOGIC;
-    ynr_cnr_level_c110_write : OUT STD_LOGIC;
+    ynr_cnr_level_c114_din : OUT STD_LOGIC_VECTOR (3 downto 0);
+    ynr_cnr_level_c114_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
+    ynr_cnr_level_c114_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
+    ynr_cnr_level_c114_full_n : IN STD_LOGIC;
+    ynr_cnr_level_c114_write : OUT STD_LOGIC;
     ee_strength : IN STD_LOGIC_VECTOR (7 downto 0);
     ee_strength_c_din : OUT STD_LOGIC_VECTOR (7 downto 0);
     ee_strength_c_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
@@ -63,11 +63,11 @@ port (
     ee_strength_c_full_n : IN STD_LOGIC;
     ee_strength_c_write : OUT STD_LOGIC;
     vip_enable : IN STD_LOGIC_VECTOR (0 downto 0);
-    vip_enable_c112_din : OUT STD_LOGIC_VECTOR (0 downto 0);
-    vip_enable_c112_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
-    vip_enable_c112_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-    vip_enable_c112_full_n : IN STD_LOGIC;
-    vip_enable_c112_write : OUT STD_LOGIC;
+    vip_enable_c116_din : OUT STD_LOGIC_VECTOR (0 downto 0);
+    vip_enable_c116_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
+    vip_enable_c116_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
+    vip_enable_c116_full_n : IN STD_LOGIC;
+    vip_enable_c116_write : OUT STD_LOGIC;
     crop_width : IN STD_LOGIC_VECTOR (13 downto 0);
     crop_width_c_din : OUT STD_LOGIC_VECTOR (13 downto 0);
     crop_width_c_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
@@ -92,18 +92,6 @@ port (
     dscale_v_c_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
     dscale_v_c_full_n : IN STD_LOGIC;
     dscale_v_c_write : OUT STD_LOGIC;
-    dscale_width : IN STD_LOGIC_VECTOR (13 downto 0);
-    dscale_width_c113_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-    dscale_width_c113_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
-    dscale_width_c113_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-    dscale_width_c113_full_n : IN STD_LOGIC;
-    dscale_width_c113_write : OUT STD_LOGIC;
-    dscale_height : IN STD_LOGIC_VECTOR (13 downto 0);
-    dscale_height_c114_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-    dscale_height_c114_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
-    dscale_height_c114_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-    dscale_height_c114_full_n : IN STD_LOGIC;
-    dscale_height_c114_write : OUT STD_LOGIC;
     yuv444to422_mode : IN STD_LOGIC_VECTOR (1 downto 0);
     yuv444to422_mode_c_din : OUT STD_LOGIC_VECTOR (1 downto 0);
     yuv444to422_mode_c_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
@@ -111,11 +99,11 @@ port (
     yuv444to422_mode_c_full_n : IN STD_LOGIC;
     yuv444to422_mode_c_write : OUT STD_LOGIC;
     vip_enable_1 : IN STD_LOGIC_VECTOR (0 downto 0);
-    vip_enable_1_c116_din : OUT STD_LOGIC_VECTOR (0 downto 0);
-    vip_enable_1_c116_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
-    vip_enable_1_c116_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-    vip_enable_1_c116_full_n : IN STD_LOGIC;
-    vip_enable_1_c116_write : OUT STD_LOGIC;
+    vip_enable_1_c120_din : OUT STD_LOGIC_VECTOR (0 downto 0);
+    vip_enable_1_c120_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
+    vip_enable_1_c120_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
+    vip_enable_1_c120_full_n : IN STD_LOGIC;
+    vip_enable_1_c120_write : OUT STD_LOGIC;
     crop_width_1 : IN STD_LOGIC_VECTOR (13 downto 0);
     crop_width_1_c_din : OUT STD_LOGIC_VECTOR (13 downto 0);
     crop_width_1_c_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
@@ -140,18 +128,6 @@ port (
     dscale_v_1_c_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
     dscale_v_1_c_full_n : IN STD_LOGIC;
     dscale_v_1_c_write : OUT STD_LOGIC;
-    dscale_width_1 : IN STD_LOGIC_VECTOR (13 downto 0);
-    dscale_width_1_c117_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-    dscale_width_1_c117_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
-    dscale_width_1_c117_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-    dscale_width_1_c117_full_n : IN STD_LOGIC;
-    dscale_width_1_c117_write : OUT STD_LOGIC;
-    dscale_height_1 : IN STD_LOGIC_VECTOR (13 downto 0);
-    dscale_height_1_c118_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-    dscale_height_1_c118_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
-    dscale_height_1_c118_fifo_cap : IN STD_LOGIC_VECTOR (5 downto 0);
-    dscale_height_1_c118_full_n : IN STD_LOGIC;
-    dscale_height_1_c118_write : OUT STD_LOGIC;
     yuv444to422_mode_1 : IN STD_LOGIC_VECTOR (1 downto 0);
     yuv444to422_mode_1_c_din : OUT STD_LOGIC_VECTOR (1 downto 0);
     yuv444to422_mode_1_c_num_data_valid : IN STD_LOGIC_VECTOR (5 downto 0);
@@ -178,28 +154,24 @@ attribute shreg_extract : string;
     signal ap_CS_fsm_state1 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state1 : signal is "none";
     signal internal_ap_ready : STD_LOGIC;
-    signal bayer_c75_blk_n : STD_LOGIC;
-    signal enable_c109_blk_n : STD_LOGIC;
+    signal bayer_c79_blk_n : STD_LOGIC;
+    signal enable_c113_blk_n : STD_LOGIC;
     signal dpc_threshold_c_blk_n : STD_LOGIC;
     signal dgain_gain_c_blk_n : STD_LOGIC;
     signal ynr_cnr_level_c_blk_n : STD_LOGIC;
-    signal ynr_cnr_level_c110_blk_n : STD_LOGIC;
+    signal ynr_cnr_level_c114_blk_n : STD_LOGIC;
     signal ee_strength_c_blk_n : STD_LOGIC;
-    signal vip_enable_c112_blk_n : STD_LOGIC;
+    signal vip_enable_c116_blk_n : STD_LOGIC;
     signal crop_width_c_blk_n : STD_LOGIC;
     signal crop_height_c_blk_n : STD_LOGIC;
     signal dscale_h_c_blk_n : STD_LOGIC;
     signal dscale_v_c_blk_n : STD_LOGIC;
-    signal dscale_width_c113_blk_n : STD_LOGIC;
-    signal dscale_height_c114_blk_n : STD_LOGIC;
     signal yuv444to422_mode_c_blk_n : STD_LOGIC;
-    signal vip_enable_1_c116_blk_n : STD_LOGIC;
+    signal vip_enable_1_c120_blk_n : STD_LOGIC;
     signal crop_width_1_c_blk_n : STD_LOGIC;
     signal crop_height_1_c_blk_n : STD_LOGIC;
     signal dscale_h_1_c_blk_n : STD_LOGIC;
     signal dscale_v_1_c_blk_n : STD_LOGIC;
-    signal dscale_width_1_c117_blk_n : STD_LOGIC;
-    signal dscale_height_1_c118_blk_n : STD_LOGIC;
     signal yuv444to422_mode_1_c_blk_n : STD_LOGIC;
     signal ap_block_state1 : BOOLEAN;
     signal ap_NS_fsm : STD_LOGIC_VECTOR (0 downto 0);
@@ -232,7 +204,7 @@ begin
             else
                 if ((ap_continue = ap_const_logic_1)) then 
                     ap_done_reg <= ap_const_logic_0;
-                elsif ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+                elsif ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
                     ap_done_reg <= ap_const_logic_1;
                 end if; 
             end if;
@@ -256,7 +228,7 @@ begin
     end process;
 
 
-    ap_NS_fsm_assign_proc : process (real_start, ap_done_reg, ap_CS_fsm, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    ap_NS_fsm_assign_proc : process (real_start, ap_done_reg, ap_CS_fsm, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
         case ap_CS_fsm is
             when ap_ST_fsm_state1 => 
@@ -267,9 +239,9 @@ begin
     end process;
     ap_CS_fsm_state1 <= ap_CS_fsm(0);
 
-    ap_ST_fsm_state1_blk_assign_proc : process(real_start, ap_done_reg, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    ap_ST_fsm_state1_blk_assign_proc : process(real_start, ap_done_reg, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if (((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) then 
+        if (((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) then 
             ap_ST_fsm_state1_blk <= ap_const_logic_1;
         else 
             ap_ST_fsm_state1_blk <= ap_const_logic_0;
@@ -277,15 +249,15 @@ begin
     end process;
 
 
-    ap_block_state1_assign_proc : process(real_start, ap_done_reg, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    ap_block_state1_assign_proc : process(real_start, ap_done_reg, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-                ap_block_state1 <= ((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0));
+                ap_block_state1 <= ((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0));
     end process;
 
 
-    ap_done_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    ap_done_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ap_done <= ap_const_logic_1;
         else 
             ap_done <= ap_done_reg;
@@ -304,23 +276,23 @@ begin
 
     ap_ready <= internal_ap_ready;
 
-    bayer_c75_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n)
+    bayer_c79_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n)
     begin
         if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            bayer_c75_blk_n <= bayer_c75_full_n;
+            bayer_c79_blk_n <= bayer_c79_full_n;
         else 
-            bayer_c75_blk_n <= ap_const_logic_1;
+            bayer_c79_blk_n <= ap_const_logic_1;
         end if; 
     end process;
 
-    bayer_c75_din <= bayer;
+    bayer_c79_din <= bayer;
 
-    bayer_c75_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    bayer_c79_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            bayer_c75_write <= ap_const_logic_1;
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            bayer_c79_write <= ap_const_logic_1;
         else 
-            bayer_c75_write <= ap_const_logic_0;
+            bayer_c79_write <= ap_const_logic_0;
         end if; 
     end process;
 
@@ -336,9 +308,9 @@ begin
 
     crop_height_1_c_din <= crop_height_1;
 
-    crop_height_1_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    crop_height_1_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             crop_height_1_c_write <= ap_const_logic_1;
         else 
             crop_height_1_c_write <= ap_const_logic_0;
@@ -357,9 +329,9 @@ begin
 
     crop_height_c_din <= crop_height;
 
-    crop_height_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    crop_height_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             crop_height_c_write <= ap_const_logic_1;
         else 
             crop_height_c_write <= ap_const_logic_0;
@@ -378,9 +350,9 @@ begin
 
     crop_width_1_c_din <= crop_width_1;
 
-    crop_width_1_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    crop_width_1_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             crop_width_1_c_write <= ap_const_logic_1;
         else 
             crop_width_1_c_write <= ap_const_logic_0;
@@ -399,9 +371,9 @@ begin
 
     crop_width_c_din <= crop_width;
 
-    crop_width_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    crop_width_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             crop_width_c_write <= ap_const_logic_1;
         else 
             crop_width_c_write <= ap_const_logic_0;
@@ -420,9 +392,9 @@ begin
 
     dgain_gain_c_din <= dgain_gain;
 
-    dgain_gain_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    dgain_gain_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             dgain_gain_c_write <= ap_const_logic_1;
         else 
             dgain_gain_c_write <= ap_const_logic_0;
@@ -441,9 +413,9 @@ begin
 
     dpc_threshold_c_din <= dpc_threshold;
 
-    dpc_threshold_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    dpc_threshold_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             dpc_threshold_c_write <= ap_const_logic_1;
         else 
             dpc_threshold_c_write <= ap_const_logic_0;
@@ -462,9 +434,9 @@ begin
 
     dscale_h_1_c_din <= dscale_h_1;
 
-    dscale_h_1_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    dscale_h_1_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             dscale_h_1_c_write <= ap_const_logic_1;
         else 
             dscale_h_1_c_write <= ap_const_logic_0;
@@ -483,54 +455,12 @@ begin
 
     dscale_h_c_din <= dscale_h;
 
-    dscale_h_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    dscale_h_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             dscale_h_c_write <= ap_const_logic_1;
         else 
             dscale_h_c_write <= ap_const_logic_0;
-        end if; 
-    end process;
-
-
-    dscale_height_1_c118_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, dscale_height_1_c118_full_n)
-    begin
-        if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            dscale_height_1_c118_blk_n <= dscale_height_1_c118_full_n;
-        else 
-            dscale_height_1_c118_blk_n <= ap_const_logic_1;
-        end if; 
-    end process;
-
-    dscale_height_1_c118_din <= dscale_height_1;
-
-    dscale_height_1_c118_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
-    begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            dscale_height_1_c118_write <= ap_const_logic_1;
-        else 
-            dscale_height_1_c118_write <= ap_const_logic_0;
-        end if; 
-    end process;
-
-
-    dscale_height_c114_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, dscale_height_c114_full_n)
-    begin
-        if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            dscale_height_c114_blk_n <= dscale_height_c114_full_n;
-        else 
-            dscale_height_c114_blk_n <= ap_const_logic_1;
-        end if; 
-    end process;
-
-    dscale_height_c114_din <= dscale_height;
-
-    dscale_height_c114_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
-    begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            dscale_height_c114_write <= ap_const_logic_1;
-        else 
-            dscale_height_c114_write <= ap_const_logic_0;
         end if; 
     end process;
 
@@ -546,9 +476,9 @@ begin
 
     dscale_v_1_c_din <= dscale_v_1;
 
-    dscale_v_1_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    dscale_v_1_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             dscale_v_1_c_write <= ap_const_logic_1;
         else 
             dscale_v_1_c_write <= ap_const_logic_0;
@@ -567,54 +497,12 @@ begin
 
     dscale_v_c_din <= dscale_v;
 
-    dscale_v_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    dscale_v_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             dscale_v_c_write <= ap_const_logic_1;
         else 
             dscale_v_c_write <= ap_const_logic_0;
-        end if; 
-    end process;
-
-
-    dscale_width_1_c117_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, dscale_width_1_c117_full_n)
-    begin
-        if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            dscale_width_1_c117_blk_n <= dscale_width_1_c117_full_n;
-        else 
-            dscale_width_1_c117_blk_n <= ap_const_logic_1;
-        end if; 
-    end process;
-
-    dscale_width_1_c117_din <= dscale_width_1;
-
-    dscale_width_1_c117_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
-    begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            dscale_width_1_c117_write <= ap_const_logic_1;
-        else 
-            dscale_width_1_c117_write <= ap_const_logic_0;
-        end if; 
-    end process;
-
-
-    dscale_width_c113_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, dscale_width_c113_full_n)
-    begin
-        if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            dscale_width_c113_blk_n <= dscale_width_c113_full_n;
-        else 
-            dscale_width_c113_blk_n <= ap_const_logic_1;
-        end if; 
-    end process;
-
-    dscale_width_c113_din <= dscale_width;
-
-    dscale_width_c113_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
-    begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            dscale_width_c113_write <= ap_const_logic_1;
-        else 
-            dscale_width_c113_write <= ap_const_logic_0;
         end if; 
     end process;
 
@@ -630,9 +518,9 @@ begin
 
     ee_strength_c_din <= ee_strength;
 
-    ee_strength_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    ee_strength_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ee_strength_c_write <= ap_const_logic_1;
         else 
             ee_strength_c_write <= ap_const_logic_0;
@@ -640,30 +528,30 @@ begin
     end process;
 
 
-    enable_c109_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, enable_c109_full_n)
+    enable_c113_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, enable_c113_full_n)
     begin
         if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            enable_c109_blk_n <= enable_c109_full_n;
+            enable_c113_blk_n <= enable_c113_full_n;
         else 
-            enable_c109_blk_n <= ap_const_logic_1;
+            enable_c113_blk_n <= ap_const_logic_1;
         end if; 
     end process;
 
-    enable_c109_din <= enable;
+    enable_c113_din <= enable;
 
-    enable_c109_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    enable_c113_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            enable_c109_write <= ap_const_logic_1;
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            enable_c113_write <= ap_const_logic_1;
         else 
-            enable_c109_write <= ap_const_logic_0;
+            enable_c113_write <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    internal_ap_ready_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    internal_ap_ready_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             internal_ap_ready <= ap_const_logic_1;
         else 
             internal_ap_ready <= ap_const_logic_0;
@@ -692,65 +580,65 @@ begin
     end process;
 
 
-    vip_enable_1_c116_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, vip_enable_1_c116_full_n)
+    vip_enable_1_c120_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, vip_enable_1_c120_full_n)
     begin
         if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            vip_enable_1_c116_blk_n <= vip_enable_1_c116_full_n;
+            vip_enable_1_c120_blk_n <= vip_enable_1_c120_full_n;
         else 
-            vip_enable_1_c116_blk_n <= ap_const_logic_1;
+            vip_enable_1_c120_blk_n <= ap_const_logic_1;
         end if; 
     end process;
 
-    vip_enable_1_c116_din <= vip_enable_1;
+    vip_enable_1_c120_din <= vip_enable_1;
 
-    vip_enable_1_c116_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    vip_enable_1_c120_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            vip_enable_1_c116_write <= ap_const_logic_1;
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            vip_enable_1_c120_write <= ap_const_logic_1;
         else 
-            vip_enable_1_c116_write <= ap_const_logic_0;
+            vip_enable_1_c120_write <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    vip_enable_c112_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, vip_enable_c112_full_n)
-    begin
-        if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            vip_enable_c112_blk_n <= vip_enable_c112_full_n;
-        else 
-            vip_enable_c112_blk_n <= ap_const_logic_1;
-        end if; 
-    end process;
-
-    vip_enable_c112_din <= vip_enable;
-
-    vip_enable_c112_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
-    begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            vip_enable_c112_write <= ap_const_logic_1;
-        else 
-            vip_enable_c112_write <= ap_const_logic_0;
-        end if; 
-    end process;
-
-
-    ynr_cnr_level_c110_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, ynr_cnr_level_c110_full_n)
+    vip_enable_c116_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, vip_enable_c116_full_n)
     begin
         if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            ynr_cnr_level_c110_blk_n <= ynr_cnr_level_c110_full_n;
+            vip_enable_c116_blk_n <= vip_enable_c116_full_n;
         else 
-            ynr_cnr_level_c110_blk_n <= ap_const_logic_1;
+            vip_enable_c116_blk_n <= ap_const_logic_1;
         end if; 
     end process;
 
-    ynr_cnr_level_c110_din <= ynr_cnr_level;
+    vip_enable_c116_din <= vip_enable;
 
-    ynr_cnr_level_c110_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    vip_enable_c116_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            ynr_cnr_level_c110_write <= ap_const_logic_1;
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            vip_enable_c116_write <= ap_const_logic_1;
         else 
-            ynr_cnr_level_c110_write <= ap_const_logic_0;
+            vip_enable_c116_write <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    ynr_cnr_level_c114_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, ynr_cnr_level_c114_full_n)
+    begin
+        if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            ynr_cnr_level_c114_blk_n <= ynr_cnr_level_c114_full_n;
+        else 
+            ynr_cnr_level_c114_blk_n <= ap_const_logic_1;
+        end if; 
+    end process;
+
+    ynr_cnr_level_c114_din <= ynr_cnr_level;
+
+    ynr_cnr_level_c114_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
+    begin
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            ynr_cnr_level_c114_write <= ap_const_logic_1;
+        else 
+            ynr_cnr_level_c114_write <= ap_const_logic_0;
         end if; 
     end process;
 
@@ -766,9 +654,9 @@ begin
 
     ynr_cnr_level_c_din <= ynr_cnr_level;
 
-    ynr_cnr_level_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    ynr_cnr_level_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ynr_cnr_level_c_write <= ap_const_logic_1;
         else 
             ynr_cnr_level_c_write <= ap_const_logic_0;
@@ -787,9 +675,9 @@ begin
 
     yuv444to422_mode_1_c_din <= yuv444to422_mode_1;
 
-    yuv444to422_mode_1_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    yuv444to422_mode_1_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             yuv444to422_mode_1_c_write <= ap_const_logic_1;
         else 
             yuv444to422_mode_1_c_write <= ap_const_logic_0;
@@ -808,9 +696,9 @@ begin
 
     yuv444to422_mode_c_din <= yuv444to422_mode;
 
-    yuv444to422_mode_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c75_full_n, enable_c109_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c110_full_n, ee_strength_c_full_n, vip_enable_c112_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, dscale_width_c113_full_n, dscale_height_c114_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c116_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, dscale_width_1_c117_full_n, dscale_height_1_c118_full_n, yuv444to422_mode_1_c_full_n)
+    yuv444to422_mode_c_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, bayer_c79_full_n, enable_c113_full_n, dpc_threshold_c_full_n, dgain_gain_c_full_n, ynr_cnr_level_c_full_n, ynr_cnr_level_c114_full_n, ee_strength_c_full_n, vip_enable_c116_full_n, crop_width_c_full_n, crop_height_c_full_n, dscale_h_c_full_n, dscale_v_c_full_n, yuv444to422_mode_c_full_n, vip_enable_1_c120_full_n, crop_width_1_c_full_n, crop_height_1_c_full_n, dscale_h_1_c_full_n, dscale_v_1_c_full_n, yuv444to422_mode_1_c_full_n)
     begin
-        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c112_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c110_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c109_full_n = ap_const_logic_0) or (bayer_c75_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_height_1_c118_full_n = ap_const_logic_0) or (dscale_width_1_c117_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c116_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_height_c114_full_n = ap_const_logic_0) or (dscale_width_c113_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if ((not(((crop_width_c_full_n = ap_const_logic_0) or (vip_enable_c116_full_n = ap_const_logic_0) or (ee_strength_c_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (ynr_cnr_level_c114_full_n = ap_const_logic_0) or (ynr_cnr_level_c_full_n = ap_const_logic_0) or (dgain_gain_c_full_n = ap_const_logic_0) or (dpc_threshold_c_full_n = ap_const_logic_0) or (enable_c113_full_n = ap_const_logic_0) or (bayer_c79_full_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1) or (yuv444to422_mode_1_c_full_n = ap_const_logic_0) or (dscale_v_1_c_full_n = ap_const_logic_0) or (dscale_h_1_c_full_n = ap_const_logic_0) or (crop_height_1_c_full_n = ap_const_logic_0) or (crop_width_1_c_full_n = ap_const_logic_0) or (vip_enable_1_c120_full_n = ap_const_logic_0) or (yuv444to422_mode_c_full_n = ap_const_logic_0) or (dscale_v_c_full_n = ap_const_logic_0) or (dscale_h_c_full_n = ap_const_logic_0) or (crop_height_c_full_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             yuv444to422_mode_c_write <= ap_const_logic_1;
         else 
             yuv444to422_mode_c_write <= ap_const_logic_0;

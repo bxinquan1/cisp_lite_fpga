@@ -9,7 +9,7 @@ library IEEE;
 use IEEE.std_logic_1164.all;
 use IEEE.numeric_std.all;
 
-entity cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_175_316 is
+entity cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_175_320 is
 port (
     ap_clk : IN STD_LOGIC;
     ap_rst : IN STD_LOGIC;
@@ -17,10 +17,10 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    kernwindow_V_108_0 : IN STD_LOGIC_VECTOR (11 downto 0);
-    kernwindow_V_107_0 : IN STD_LOGIC_VECTOR (11 downto 0);
-    kernwindow_V_106_0 : IN STD_LOGIC_VECTOR (11 downto 0);
-    kernwindow_V_105_0 : IN STD_LOGIC_VECTOR (11 downto 0);
+    kernwindow_V_116_0 : IN STD_LOGIC_VECTOR (11 downto 0);
+    kernwindow_V_115_0 : IN STD_LOGIC_VECTOR (11 downto 0);
+    kernwindow_V_114_0 : IN STD_LOGIC_VECTOR (11 downto 0);
+    kernwindow_V_113_0 : IN STD_LOGIC_VECTOR (11 downto 0);
     linebuffer_V_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
     linebuffer_V_ce0 : OUT STD_LOGIC;
     linebuffer_V_q0 : IN STD_LOGIC_VECTOR (23 downto 0);
@@ -40,18 +40,18 @@ port (
     linebuffer_V_16_ce0 : OUT STD_LOGIC;
     linebuffer_V_16_q0 : IN STD_LOGIC_VECTOR (23 downto 0);
     empty : IN STD_LOGIC_VECTOR (31 downto 0);
-    kernwindow_V_108_2_out : OUT STD_LOGIC_VECTOR (11 downto 0);
-    kernwindow_V_108_2_out_ap_vld : OUT STD_LOGIC;
-    kernwindow_V_107_2_out : OUT STD_LOGIC_VECTOR (11 downto 0);
-    kernwindow_V_107_2_out_ap_vld : OUT STD_LOGIC;
-    kernwindow_V_106_2_out : OUT STD_LOGIC_VECTOR (11 downto 0);
-    kernwindow_V_106_2_out_ap_vld : OUT STD_LOGIC;
-    kernwindow_V_105_2_out : OUT STD_LOGIC_VECTOR (11 downto 0);
-    kernwindow_V_105_2_out_ap_vld : OUT STD_LOGIC );
+    kernwindow_V_116_2_out : OUT STD_LOGIC_VECTOR (11 downto 0);
+    kernwindow_V_116_2_out_ap_vld : OUT STD_LOGIC;
+    kernwindow_V_115_2_out : OUT STD_LOGIC_VECTOR (11 downto 0);
+    kernwindow_V_115_2_out_ap_vld : OUT STD_LOGIC;
+    kernwindow_V_114_2_out : OUT STD_LOGIC_VECTOR (11 downto 0);
+    kernwindow_V_114_2_out_ap_vld : OUT STD_LOGIC;
+    kernwindow_V_113_2_out : OUT STD_LOGIC_VECTOR (11 downto 0);
+    kernwindow_V_113_2_out_ap_vld : OUT STD_LOGIC );
 end;
 
 
-architecture behav of cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_175_316 is 
+architecture behav of cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_175_320 is 
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_logic_0 : STD_LOGIC := '0';
     constant ap_ST_fsm_pp0_stage0 : STD_LOGIC_VECTOR (0 downto 0) := "1";
@@ -83,25 +83,25 @@ attribute shreg_extract : string;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
     signal ap_block_pp0_stage0_11001 : BOOLEAN;
-    signal empty_295_fu_282_p1 : STD_LOGIC_VECTOR (0 downto 0);
-    signal empty_295_reg_475 : STD_LOGIC_VECTOR (0 downto 0);
+    signal empty_307_fu_282_p1 : STD_LOGIC_VECTOR (0 downto 0);
+    signal empty_307_reg_475 : STD_LOGIC_VECTOR (0 downto 0);
     signal zext_ln175_fu_272_p1 : STD_LOGIC_VECTOR (63 downto 0);
     signal ap_block_pp0_stage0 : BOOLEAN;
-    signal j_26_fu_76 : STD_LOGIC_VECTOR (1 downto 0);
+    signal j_29_fu_76 : STD_LOGIC_VECTOR (1 downto 0);
     signal add_ln175_fu_266_p2 : STD_LOGIC_VECTOR (1 downto 0);
     signal ap_loop_init : STD_LOGIC;
     signal ap_sig_allocacmp_j : STD_LOGIC_VECTOR (1 downto 0);
-    signal kernwindow_V_105_2_fu_80 : STD_LOGIC_VECTOR (11 downto 0);
-    signal select_ln179_10_fu_355_p3 : STD_LOGIC_VECTOR (11 downto 0);
-    signal kernwindow_V_106_2_fu_84 : STD_LOGIC_VECTOR (11 downto 0);
-    signal select_ln179_fu_348_p3 : STD_LOGIC_VECTOR (11 downto 0);
-    signal kernwindow_V_107_2_fu_88 : STD_LOGIC_VECTOR (11 downto 0);
-    signal select_ln179_9_fu_341_p3 : STD_LOGIC_VECTOR (11 downto 0);
-    signal kernwindow_V_108_2_fu_92 : STD_LOGIC_VECTOR (11 downto 0);
-    signal select_ln179_8_fu_334_p3 : STD_LOGIC_VECTOR (11 downto 0);
+    signal kernwindow_V_113_2_fu_80 : STD_LOGIC_VECTOR (11 downto 0);
+    signal select_ln179_6_fu_355_p3 : STD_LOGIC_VECTOR (11 downto 0);
+    signal kernwindow_V_114_2_fu_84 : STD_LOGIC_VECTOR (11 downto 0);
+    signal select_ln179_5_fu_348_p3 : STD_LOGIC_VECTOR (11 downto 0);
+    signal kernwindow_V_115_2_fu_88 : STD_LOGIC_VECTOR (11 downto 0);
+    signal select_ln179_4_fu_341_p3 : STD_LOGIC_VECTOR (11 downto 0);
+    signal kernwindow_V_116_2_fu_92 : STD_LOGIC_VECTOR (11 downto 0);
+    signal select_ln179_fu_334_p3 : STD_LOGIC_VECTOR (11 downto 0);
     signal ap_block_pp0_stage0_01001 : BOOLEAN;
     signal p_Val2_s_fu_303_p8 : STD_LOGIC_VECTOR (23 downto 0);
-    signal kernwindow_V_66_fu_324_p4 : STD_LOGIC_VECTOR (11 downto 0);
+    signal kernwindow_V_64_fu_324_p4 : STD_LOGIC_VECTOR (11 downto 0);
     signal kernwindow_V_fu_320_p1 : STD_LOGIC_VECTOR (11 downto 0);
     signal ap_done_reg : STD_LOGIC := '0';
     signal ap_continue_int : STD_LOGIC;
@@ -154,7 +154,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mux_632_24_1_1_U746 : component cisp_lite_mux_632_24_1_1
+    mux_632_24_1_1_U770 : component cisp_lite_mux_632_24_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -239,66 +239,66 @@ begin
     end process;
 
 
-    j_26_fu_76_assign_proc : process (ap_clk)
+    j_29_fu_76_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
                 if (((icmp_ln175_fu_260_p2 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1))) then 
-                    j_26_fu_76 <= add_ln175_fu_266_p2;
+                    j_29_fu_76 <= add_ln175_fu_266_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    j_26_fu_76 <= ap_const_lv2_0;
+                    j_29_fu_76 <= ap_const_lv2_0;
                 end if;
             end if; 
         end if;
     end process;
 
-    kernwindow_V_105_2_fu_80_assign_proc : process (ap_clk)
+    kernwindow_V_113_2_fu_80_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
                 if ((ap_loop_init = ap_const_logic_1)) then 
-                    kernwindow_V_105_2_fu_80 <= kernwindow_V_105_0;
+                    kernwindow_V_113_2_fu_80 <= kernwindow_V_113_0;
                 elsif ((ap_enable_reg_pp0_iter1 = ap_const_logic_1)) then 
-                    kernwindow_V_105_2_fu_80 <= select_ln179_10_fu_355_p3;
+                    kernwindow_V_113_2_fu_80 <= select_ln179_6_fu_355_p3;
                 end if;
             end if; 
         end if;
     end process;
 
-    kernwindow_V_106_2_fu_84_assign_proc : process (ap_clk)
+    kernwindow_V_114_2_fu_84_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
                 if ((ap_loop_init = ap_const_logic_1)) then 
-                    kernwindow_V_106_2_fu_84 <= kernwindow_V_106_0;
+                    kernwindow_V_114_2_fu_84 <= kernwindow_V_114_0;
                 elsif ((ap_enable_reg_pp0_iter1 = ap_const_logic_1)) then 
-                    kernwindow_V_106_2_fu_84 <= select_ln179_fu_348_p3;
+                    kernwindow_V_114_2_fu_84 <= select_ln179_5_fu_348_p3;
                 end if;
             end if; 
         end if;
     end process;
 
-    kernwindow_V_107_2_fu_88_assign_proc : process (ap_clk)
+    kernwindow_V_115_2_fu_88_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
                 if ((ap_loop_init = ap_const_logic_1)) then 
-                    kernwindow_V_107_2_fu_88 <= kernwindow_V_107_0;
+                    kernwindow_V_115_2_fu_88 <= kernwindow_V_115_0;
                 elsif ((ap_enable_reg_pp0_iter1 = ap_const_logic_1)) then 
-                    kernwindow_V_107_2_fu_88 <= select_ln179_9_fu_341_p3;
+                    kernwindow_V_115_2_fu_88 <= select_ln179_4_fu_341_p3;
                 end if;
             end if; 
         end if;
     end process;
 
-    kernwindow_V_108_2_fu_92_assign_proc : process (ap_clk)
+    kernwindow_V_116_2_fu_92_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
                 if ((ap_loop_init = ap_const_logic_1)) then 
-                    kernwindow_V_108_2_fu_92 <= kernwindow_V_108_0;
+                    kernwindow_V_116_2_fu_92 <= kernwindow_V_116_0;
                 elsif ((ap_enable_reg_pp0_iter1 = ap_const_logic_1)) then 
-                    kernwindow_V_108_2_fu_92 <= select_ln179_8_fu_334_p3;
+                    kernwindow_V_116_2_fu_92 <= select_ln179_fu_334_p3;
                 end if;
             end if; 
         end if;
@@ -307,7 +307,7 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((icmp_ln175_fu_260_p2 = ap_const_lv1_0) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                empty_295_reg_475 <= empty_295_fu_282_p1;
+                empty_307_reg_475 <= empty_307_fu_282_p1;
             end if;
         end if;
     end process;
@@ -383,62 +383,62 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_j_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, j_26_fu_76, ap_loop_init)
+    ap_sig_allocacmp_j_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, j_29_fu_76, ap_loop_init)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_loop_init = ap_const_logic_1))) then 
             ap_sig_allocacmp_j <= ap_const_lv2_0;
         else 
-            ap_sig_allocacmp_j <= j_26_fu_76;
+            ap_sig_allocacmp_j <= j_29_fu_76;
         end if; 
     end process;
 
-    empty_295_fu_282_p1 <= ap_sig_allocacmp_j(1 - 1 downto 0);
+    empty_307_fu_282_p1 <= ap_sig_allocacmp_j(1 - 1 downto 0);
     icmp_ln175_fu_260_p2 <= "1" when (ap_sig_allocacmp_j = ap_const_lv2_2) else "0";
-    kernwindow_V_105_2_out <= kernwindow_V_105_2_fu_80;
+    kernwindow_V_113_2_out <= kernwindow_V_113_2_fu_80;
 
-    kernwindow_V_105_2_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln175_fu_260_p2, ap_block_pp0_stage0_11001)
+    kernwindow_V_113_2_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln175_fu_260_p2, ap_block_pp0_stage0_11001)
     begin
         if (((icmp_ln175_fu_260_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            kernwindow_V_105_2_out_ap_vld <= ap_const_logic_1;
+            kernwindow_V_113_2_out_ap_vld <= ap_const_logic_1;
         else 
-            kernwindow_V_105_2_out_ap_vld <= ap_const_logic_0;
+            kernwindow_V_113_2_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    kernwindow_V_106_2_out <= kernwindow_V_106_2_fu_84;
+    kernwindow_V_114_2_out <= kernwindow_V_114_2_fu_84;
 
-    kernwindow_V_106_2_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln175_fu_260_p2, ap_block_pp0_stage0_11001)
+    kernwindow_V_114_2_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln175_fu_260_p2, ap_block_pp0_stage0_11001)
     begin
         if (((icmp_ln175_fu_260_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            kernwindow_V_106_2_out_ap_vld <= ap_const_logic_1;
+            kernwindow_V_114_2_out_ap_vld <= ap_const_logic_1;
         else 
-            kernwindow_V_106_2_out_ap_vld <= ap_const_logic_0;
+            kernwindow_V_114_2_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    kernwindow_V_107_2_out <= kernwindow_V_107_2_fu_88;
+    kernwindow_V_115_2_out <= kernwindow_V_115_2_fu_88;
 
-    kernwindow_V_107_2_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln175_fu_260_p2, ap_block_pp0_stage0_11001)
+    kernwindow_V_115_2_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln175_fu_260_p2, ap_block_pp0_stage0_11001)
     begin
         if (((icmp_ln175_fu_260_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            kernwindow_V_107_2_out_ap_vld <= ap_const_logic_1;
+            kernwindow_V_115_2_out_ap_vld <= ap_const_logic_1;
         else 
-            kernwindow_V_107_2_out_ap_vld <= ap_const_logic_0;
+            kernwindow_V_115_2_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    kernwindow_V_108_2_out <= kernwindow_V_108_2_fu_92;
+    kernwindow_V_116_2_out <= kernwindow_V_116_2_fu_92;
 
-    kernwindow_V_108_2_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln175_fu_260_p2, ap_block_pp0_stage0_11001)
+    kernwindow_V_116_2_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln175_fu_260_p2, ap_block_pp0_stage0_11001)
     begin
         if (((icmp_ln175_fu_260_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            kernwindow_V_108_2_out_ap_vld <= ap_const_logic_1;
+            kernwindow_V_116_2_out_ap_vld <= ap_const_logic_1;
         else 
-            kernwindow_V_108_2_out_ap_vld <= ap_const_logic_0;
+            kernwindow_V_116_2_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    kernwindow_V_66_fu_324_p4 <= p_Val2_s_fu_303_p8(23 downto 12);
+    kernwindow_V_64_fu_324_p4 <= p_Val2_s_fu_303_p8(23 downto 12);
     kernwindow_V_fu_320_p1 <= p_Val2_s_fu_303_p8(12 - 1 downto 0);
     linebuffer_V_12_address0 <= zext_ln175_fu_272_p1(11 - 1 downto 0);
 
@@ -506,17 +506,17 @@ begin
         end if; 
     end process;
 
-    select_ln179_10_fu_355_p3 <= 
-        kernwindow_V_105_2_fu_80 when (empty_295_reg_475(0) = '1') else 
+    select_ln179_4_fu_341_p3 <= 
+        kernwindow_V_fu_320_p1 when (empty_307_reg_475(0) = '1') else 
+        kernwindow_V_115_2_fu_88;
+    select_ln179_5_fu_348_p3 <= 
+        kernwindow_V_114_2_fu_84 when (empty_307_reg_475(0) = '1') else 
+        kernwindow_V_64_fu_324_p4;
+    select_ln179_6_fu_355_p3 <= 
+        kernwindow_V_113_2_fu_80 when (empty_307_reg_475(0) = '1') else 
         kernwindow_V_fu_320_p1;
-    select_ln179_8_fu_334_p3 <= 
-        kernwindow_V_66_fu_324_p4 when (empty_295_reg_475(0) = '1') else 
-        kernwindow_V_108_2_fu_92;
-    select_ln179_9_fu_341_p3 <= 
-        kernwindow_V_fu_320_p1 when (empty_295_reg_475(0) = '1') else 
-        kernwindow_V_107_2_fu_88;
-    select_ln179_fu_348_p3 <= 
-        kernwindow_V_106_2_fu_84 when (empty_295_reg_475(0) = '1') else 
-        kernwindow_V_66_fu_324_p4;
+    select_ln179_fu_334_p3 <= 
+        kernwindow_V_64_fu_324_p4 when (empty_307_reg_475(0) = '1') else 
+        kernwindow_V_116_2_fu_92;
     zext_ln175_fu_272_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(ap_sig_allocacmp_j),64));
 end behav;

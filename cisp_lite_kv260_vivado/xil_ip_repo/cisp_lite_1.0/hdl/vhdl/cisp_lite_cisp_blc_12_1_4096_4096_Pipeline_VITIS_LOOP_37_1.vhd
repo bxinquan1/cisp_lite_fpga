@@ -83,7 +83,7 @@ attribute shreg_extract : string;
     signal i_fu_68 : STD_LOGIC_VECTOR (2 downto 0);
     signal add_ln37_fu_200_p2 : STD_LOGIC_VECTOR (2 downto 0);
     signal ap_loop_init : STD_LOGIC;
-    signal ap_sig_allocacmp_i_57 : STD_LOGIC_VECTOR (2 downto 0);
+    signal ap_sig_allocacmp_i_59 : STD_LOGIC_VECTOR (2 downto 0);
     signal p_black_val_V_fu_72 : STD_LOGIC_VECTOR (11 downto 0);
     signal p_black_val_V_1_fu_76 : STD_LOGIC_VECTOR (11 downto 0);
     signal p_black_val_V_2_fu_80 : STD_LOGIC_VECTOR (11 downto 0);
@@ -249,7 +249,7 @@ begin
                 ap_NS_fsm <= "X";
         end case;
     end process;
-    add_ln37_fu_200_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_i_57) + unsigned(ap_const_lv3_1));
+    add_ln37_fu_200_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_i_59) + unsigned(ap_const_lv3_1));
     ap_CS_fsm_pp0_stage0 <= ap_CS_fsm(0);
         ap_block_pp0_stage0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
         ap_block_pp0_stage0_01001 <= not((ap_const_boolean_1 = ap_const_boolean_1));
@@ -311,12 +311,12 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_i_57_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, i_fu_68, ap_loop_init)
+    ap_sig_allocacmp_i_59_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, i_fu_68, ap_loop_init)
     begin
         if (((ap_loop_init = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            ap_sig_allocacmp_i_57 <= ap_const_lv3_0;
+            ap_sig_allocacmp_i_59 <= ap_const_lv3_0;
         else 
-            ap_sig_allocacmp_i_57 <= i_fu_68;
+            ap_sig_allocacmp_i_59 <= i_fu_68;
         end if; 
     end process;
 
@@ -342,8 +342,8 @@ begin
         end if; 
     end process;
 
-    i_cast_fu_206_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(ap_sig_allocacmp_i_57),64));
-    icmp_ln37_fu_194_p2 <= "1" when (ap_sig_allocacmp_i_57 = ap_const_lv3_4) else "0";
+    i_cast_fu_206_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(ap_sig_allocacmp_i_59),64));
+    icmp_ln37_fu_194_p2 <= "1" when (ap_sig_allocacmp_i_59 = ap_const_lv3_4) else "0";
     p_black_val_V_1_out <= p_black_val_V_1_fu_76;
 
     p_black_val_V_1_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln37_fu_194_p2, ap_block_pp0_stage0_11001)
@@ -432,5 +432,5 @@ begin
         end if; 
     end process;
 
-    trunc_ln38_fu_212_p1 <= ap_sig_allocacmp_i_57(2 - 1 downto 0);
+    trunc_ln38_fu_212_p1 <= ap_sig_allocacmp_i_59(2 - 1 downto 0);
 end behav;

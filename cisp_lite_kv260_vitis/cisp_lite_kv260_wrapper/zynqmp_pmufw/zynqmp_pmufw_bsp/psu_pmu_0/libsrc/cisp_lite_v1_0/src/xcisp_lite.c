@@ -363,6 +363,57 @@ u32 XCisp_lite_Get_dscale_v(XCisp_lite *InstancePtr) {
     return Data;
 }
 
+void XCisp_lite_Set_osd_color_fg(XCisp_lite *InstancePtr, u32 Data) {
+    Xil_AssertVoid(InstancePtr != NULL);
+    Xil_AssertVoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    XCisp_lite_WriteReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_OSD_COLOR_FG_DATA, Data);
+}
+
+u32 XCisp_lite_Get_osd_color_fg(XCisp_lite *InstancePtr) {
+    u32 Data;
+
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    Data = XCisp_lite_ReadReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_OSD_COLOR_FG_DATA);
+    return Data;
+}
+
+void XCisp_lite_Set_osd_color_bg(XCisp_lite *InstancePtr, u32 Data) {
+    Xil_AssertVoid(InstancePtr != NULL);
+    Xil_AssertVoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    XCisp_lite_WriteReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_OSD_COLOR_BG_DATA, Data);
+}
+
+u32 XCisp_lite_Get_osd_color_bg(XCisp_lite *InstancePtr) {
+    u32 Data;
+
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    Data = XCisp_lite_ReadReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_OSD_COLOR_BG_DATA);
+    return Data;
+}
+
+void XCisp_lite_Set_osd_blend(XCisp_lite *InstancePtr, u32 Data) {
+    Xil_AssertVoid(InstancePtr != NULL);
+    Xil_AssertVoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    XCisp_lite_WriteReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_OSD_BLEND_DATA, Data);
+}
+
+u32 XCisp_lite_Get_osd_blend(XCisp_lite *InstancePtr) {
+    u32 Data;
+
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    Data = XCisp_lite_ReadReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_OSD_BLEND_DATA);
+    return Data;
+}
+
 void XCisp_lite_Set_yuv444to422_mode(XCisp_lite *InstancePtr, u32 Data) {
     Xil_AssertVoid(InstancePtr != NULL);
     Xil_AssertVoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
@@ -428,6 +479,57 @@ u32 XCisp_lite_Get_dscale_v_1(XCisp_lite *InstancePtr) {
     Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
 
     Data = XCisp_lite_ReadReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_DSCALE_V_1_DATA);
+    return Data;
+}
+
+void XCisp_lite_Set_osd_color_fg_1(XCisp_lite *InstancePtr, u32 Data) {
+    Xil_AssertVoid(InstancePtr != NULL);
+    Xil_AssertVoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    XCisp_lite_WriteReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_OSD_COLOR_FG_1_DATA, Data);
+}
+
+u32 XCisp_lite_Get_osd_color_fg_1(XCisp_lite *InstancePtr) {
+    u32 Data;
+
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    Data = XCisp_lite_ReadReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_OSD_COLOR_FG_1_DATA);
+    return Data;
+}
+
+void XCisp_lite_Set_osd_color_bg_1(XCisp_lite *InstancePtr, u32 Data) {
+    Xil_AssertVoid(InstancePtr != NULL);
+    Xil_AssertVoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    XCisp_lite_WriteReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_OSD_COLOR_BG_1_DATA, Data);
+}
+
+u32 XCisp_lite_Get_osd_color_bg_1(XCisp_lite *InstancePtr) {
+    u32 Data;
+
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    Data = XCisp_lite_ReadReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_OSD_COLOR_BG_1_DATA);
+    return Data;
+}
+
+void XCisp_lite_Set_osd_blend_1(XCisp_lite *InstancePtr, u32 Data) {
+    Xil_AssertVoid(InstancePtr != NULL);
+    Xil_AssertVoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    XCisp_lite_WriteReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_OSD_BLEND_1_DATA, Data);
+}
+
+u32 XCisp_lite_Get_osd_blend_1(XCisp_lite *InstancePtr) {
+    u32 Data;
+
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    Data = XCisp_lite_ReadReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_OSD_BLEND_1_DATA);
     return Data;
 }
 
@@ -2443,6 +2545,101 @@ u32 XCisp_lite_Read_crop_rect_Bytes(XCisp_lite *InstancePtr, int offset, char *d
     return length;
 }
 
+u32 XCisp_lite_Get_osd_rect_BaseAddress(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RECT_BASE);
+}
+
+u32 XCisp_lite_Get_osd_rect_HighAddress(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RECT_HIGH);
+}
+
+u32 XCisp_lite_Get_osd_rect_TotalBytes(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (XCISP_LITE_CTRL_ADDR_OSD_RECT_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RECT_BASE + 1);
+}
+
+u32 XCisp_lite_Get_osd_rect_BitWidth(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return XCISP_LITE_CTRL_WIDTH_OSD_RECT;
+}
+
+u32 XCisp_lite_Get_osd_rect_Depth(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return XCISP_LITE_CTRL_DEPTH_OSD_RECT;
+}
+
+u32 XCisp_lite_Write_osd_rect_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_OSD_RECT_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RECT_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RECT_BASE + (offset + i)*4) = *(data + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Read_osd_rect_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_OSD_RECT_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RECT_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(data + i) = *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RECT_BASE + (offset + i)*4);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Write_osd_rect_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_OSD_RECT_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RECT_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RECT_BASE + offset + i) = *(data + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Read_osd_rect_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_OSD_RECT_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RECT_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(data + i) = *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RECT_BASE + offset + i);
+    }
+    return length;
+}
+
 u32 XCisp_lite_Get_crop_rect_1_BaseAddress(XCisp_lite *InstancePtr) {
     Xil_AssertNonvoid(InstancePtr != NULL);
     Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
@@ -2534,6 +2731,101 @@ u32 XCisp_lite_Read_crop_rect_1_Bytes(XCisp_lite *InstancePtr, int offset, char 
 
     for (i = 0; i < length; i++) {
         *(data + i) = *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_CROP_RECT_1_BASE + offset + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Get_osd_rect_1_BaseAddress(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RECT_1_BASE);
+}
+
+u32 XCisp_lite_Get_osd_rect_1_HighAddress(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RECT_1_HIGH);
+}
+
+u32 XCisp_lite_Get_osd_rect_1_TotalBytes(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (XCISP_LITE_CTRL_ADDR_OSD_RECT_1_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RECT_1_BASE + 1);
+}
+
+u32 XCisp_lite_Get_osd_rect_1_BitWidth(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return XCISP_LITE_CTRL_WIDTH_OSD_RECT_1;
+}
+
+u32 XCisp_lite_Get_osd_rect_1_Depth(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return XCISP_LITE_CTRL_DEPTH_OSD_RECT_1;
+}
+
+u32 XCisp_lite_Write_osd_rect_1_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_OSD_RECT_1_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RECT_1_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RECT_1_BASE + (offset + i)*4) = *(data + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Read_osd_rect_1_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_OSD_RECT_1_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RECT_1_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(data + i) = *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RECT_1_BASE + (offset + i)*4);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Write_osd_rect_1_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_OSD_RECT_1_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RECT_1_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RECT_1_BASE + offset + i) = *(data + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Read_osd_rect_1_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_OSD_RECT_1_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RECT_1_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(data + i) = *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RECT_1_BASE + offset + i);
     }
     return length;
 }
@@ -2724,6 +3016,196 @@ u32 XCisp_lite_Read_lsc_grid_gain_table_Bytes(XCisp_lite *InstancePtr, int offse
 
     for (i = 0; i < length; i++) {
         *(data + i) = *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_LSC_GRID_GAIN_TABLE_BASE + offset + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Get_osd_ram_BaseAddress(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RAM_BASE);
+}
+
+u32 XCisp_lite_Get_osd_ram_HighAddress(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RAM_HIGH);
+}
+
+u32 XCisp_lite_Get_osd_ram_TotalBytes(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (XCISP_LITE_CTRL_ADDR_OSD_RAM_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RAM_BASE + 1);
+}
+
+u32 XCisp_lite_Get_osd_ram_BitWidth(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return XCISP_LITE_CTRL_WIDTH_OSD_RAM;
+}
+
+u32 XCisp_lite_Get_osd_ram_Depth(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return XCISP_LITE_CTRL_DEPTH_OSD_RAM;
+}
+
+u32 XCisp_lite_Write_osd_ram_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_OSD_RAM_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RAM_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RAM_BASE + (offset + i)*4) = *(data + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Read_osd_ram_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_OSD_RAM_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RAM_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(data + i) = *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RAM_BASE + (offset + i)*4);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Write_osd_ram_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_OSD_RAM_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RAM_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RAM_BASE + offset + i) = *(data + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Read_osd_ram_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_OSD_RAM_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RAM_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(data + i) = *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RAM_BASE + offset + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Get_osd_ram_1_BaseAddress(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RAM_1_BASE);
+}
+
+u32 XCisp_lite_Get_osd_ram_1_HighAddress(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RAM_1_HIGH);
+}
+
+u32 XCisp_lite_Get_osd_ram_1_TotalBytes(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (XCISP_LITE_CTRL_ADDR_OSD_RAM_1_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RAM_1_BASE + 1);
+}
+
+u32 XCisp_lite_Get_osd_ram_1_BitWidth(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return XCISP_LITE_CTRL_WIDTH_OSD_RAM_1;
+}
+
+u32 XCisp_lite_Get_osd_ram_1_Depth(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return XCISP_LITE_CTRL_DEPTH_OSD_RAM_1;
+}
+
+u32 XCisp_lite_Write_osd_ram_1_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_OSD_RAM_1_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RAM_1_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RAM_1_BASE + (offset + i)*4) = *(data + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Read_osd_ram_1_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_OSD_RAM_1_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RAM_1_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(data + i) = *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RAM_1_BASE + (offset + i)*4);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Write_osd_ram_1_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_OSD_RAM_1_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RAM_1_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RAM_1_BASE + offset + i) = *(data + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Read_osd_ram_1_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_OSD_RAM_1_HIGH - XCISP_LITE_CTRL_ADDR_OSD_RAM_1_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(data + i) = *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_OSD_RAM_1_BASE + offset + i);
     }
     return length;
 }

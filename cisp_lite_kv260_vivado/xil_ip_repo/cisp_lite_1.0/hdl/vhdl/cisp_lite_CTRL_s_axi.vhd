@@ -117,6 +117,12 @@ port (
     crop_rect_q0          :out  STD_LOGIC_VECTOR(13 downto 0);
     dscale_h              :out  STD_LOGIC_VECTOR(1 downto 0);
     dscale_v              :out  STD_LOGIC_VECTOR(1 downto 0);
+    osd_rect_address0     :in   STD_LOGIC_VECTOR(1 downto 0);
+    osd_rect_ce0          :in   STD_LOGIC;
+    osd_rect_q0           :out  STD_LOGIC_VECTOR(13 downto 0);
+    osd_color_fg          :out  STD_LOGIC_VECTOR(23 downto 0);
+    osd_color_bg          :out  STD_LOGIC_VECTOR(23 downto 0);
+    osd_blend             :out  STD_LOGIC_VECTOR(7 downto 0);
     yuv444to422_mode      :out  STD_LOGIC_VECTOR(1 downto 0);
     vip_enable_1          :out  STD_LOGIC_VECTOR(31 downto 0);
     crop_rect_1_address0  :in   STD_LOGIC_VECTOR(1 downto 0);
@@ -124,6 +130,12 @@ port (
     crop_rect_1_q0        :out  STD_LOGIC_VECTOR(13 downto 0);
     dscale_h_1            :out  STD_LOGIC_VECTOR(1 downto 0);
     dscale_v_1            :out  STD_LOGIC_VECTOR(1 downto 0);
+    osd_rect_1_address0   :in   STD_LOGIC_VECTOR(1 downto 0);
+    osd_rect_1_ce0        :in   STD_LOGIC;
+    osd_rect_1_q0         :out  STD_LOGIC_VECTOR(13 downto 0);
+    osd_color_fg_1        :out  STD_LOGIC_VECTOR(23 downto 0);
+    osd_color_bg_1        :out  STD_LOGIC_VECTOR(23 downto 0);
+    osd_blend_1           :out  STD_LOGIC_VECTOR(7 downto 0);
     yuv444to422_mode_1    :out  STD_LOGIC_VECTOR(1 downto 0);
     gamma_lut_table_address0 :in   STD_LOGIC_VECTOR(9 downto 0);
     gamma_lut_table_ce0   :in   STD_LOGIC;
@@ -131,6 +143,12 @@ port (
     lsc_grid_gain_table_address0 :in   STD_LOGIC_VECTOR(9 downto 0);
     lsc_grid_gain_table_ce0 :in   STD_LOGIC;
     lsc_grid_gain_table_q0 :out  STD_LOGIC_VECTOR(11 downto 0);
+    osd_ram_address0      :in   STD_LOGIC_VECTOR(10 downto 0);
+    osd_ram_ce0           :in   STD_LOGIC;
+    osd_ram_q0            :out  STD_LOGIC_VECTOR(7 downto 0);
+    osd_ram_1_address0    :in   STD_LOGIC_VECTOR(10 downto 0);
+    osd_ram_1_ce0         :in   STD_LOGIC;
+    osd_ram_1_q0          :out  STD_LOGIC_VECTOR(7 downto 0);
     stat_ae_out_hist_address0 :in   STD_LOGIC_VECTOR(9 downto 0);
     stat_ae_out_hist_ce0  :in   STD_LOGIC;
     stat_ae_out_hist_we0  :in   STD_LOGIC;
@@ -228,25 +246,49 @@ end entity cisp_lite_CTRL_s_axi;
 --          bit 1~0 - dscale_v[1:0] (Read/Write)
 --          others  - reserved
 -- 0x0224 : reserved
--- 0x0228 : Data signal of yuv444to422_mode
---          bit 1~0 - yuv444to422_mode[1:0] (Read/Write)
---          others  - reserved
--- 0x022c : reserved
--- 0x0230 : Data signal of vip_enable_1
---          bit 31~0 - vip_enable_1[31:0] (Read/Write)
+-- 0x0230 : Data signal of osd_color_fg
+--          bit 23~0 - osd_color_fg[23:0] (Read/Write)
+--          others   - reserved
 -- 0x0234 : reserved
--- 0x0240 : Data signal of dscale_h_1
---          bit 1~0 - dscale_h_1[1:0] (Read/Write)
+-- 0x0238 : Data signal of osd_color_bg
+--          bit 23~0 - osd_color_bg[23:0] (Read/Write)
+--          others   - reserved
+-- 0x023c : reserved
+-- 0x0240 : Data signal of osd_blend
+--          bit 7~0 - osd_blend[7:0] (Read/Write)
 --          others  - reserved
 -- 0x0244 : reserved
--- 0x0248 : Data signal of dscale_v_1
---          bit 1~0 - dscale_v_1[1:0] (Read/Write)
+-- 0x0248 : Data signal of yuv444to422_mode
+--          bit 1~0 - yuv444to422_mode[1:0] (Read/Write)
 --          others  - reserved
 -- 0x024c : reserved
--- 0x0250 : Data signal of yuv444to422_mode_1
+-- 0x0250 : Data signal of vip_enable_1
+--          bit 31~0 - vip_enable_1[31:0] (Read/Write)
+-- 0x0254 : reserved
+-- 0x0260 : Data signal of dscale_h_1
+--          bit 1~0 - dscale_h_1[1:0] (Read/Write)
+--          others  - reserved
+-- 0x0264 : reserved
+-- 0x0268 : Data signal of dscale_v_1
+--          bit 1~0 - dscale_v_1[1:0] (Read/Write)
+--          others  - reserved
+-- 0x026c : reserved
+-- 0x0278 : Data signal of osd_color_fg_1
+--          bit 23~0 - osd_color_fg_1[23:0] (Read/Write)
+--          others   - reserved
+-- 0x027c : reserved
+-- 0x0280 : Data signal of osd_color_bg_1
+--          bit 23~0 - osd_color_bg_1[23:0] (Read/Write)
+--          others   - reserved
+-- 0x0284 : reserved
+-- 0x0288 : Data signal of osd_blend_1
+--          bit 7~0 - osd_blend_1[7:0] (Read/Write)
+--          others  - reserved
+-- 0x028c : reserved
+-- 0x0290 : Data signal of yuv444to422_mode_1
 --          bit 1~0 - yuv444to422_mode_1[1:0] (Read/Write)
 --          others  - reserved
--- 0x0254 : reserved
+-- 0x0294 : reserved
 -- 0x0038 ~
 -- 0x003f : Memory 'blc_black_val' (4 * 12b)
 --          Word n : bit [11: 0] - blc_black_val[2n]
@@ -363,10 +405,20 @@ end entity cisp_lite_CTRL_s_axi;
 --          Word n : bit [13: 0] - crop_rect[2n]
 --                   bit [29:16] - crop_rect[2n+1]
 --                   others      - reserved
--- 0x0238 ~
--- 0x023f : Memory 'crop_rect_1' (4 * 14b)
+-- 0x0228 ~
+-- 0x022f : Memory 'osd_rect' (4 * 14b)
+--          Word n : bit [13: 0] - osd_rect[2n]
+--                   bit [29:16] - osd_rect[2n+1]
+--                   others      - reserved
+-- 0x0258 ~
+-- 0x025f : Memory 'crop_rect_1' (4 * 14b)
 --          Word n : bit [13: 0] - crop_rect_1[2n]
 --                   bit [29:16] - crop_rect_1[2n+1]
+--                   others      - reserved
+-- 0x0270 ~
+-- 0x0277 : Memory 'osd_rect_1' (4 * 14b)
+--          Word n : bit [13: 0] - osd_rect_1[2n]
+--                   bit [29:16] - osd_rect_1[2n+1]
 --                   others      - reserved
 -- 0x0400 ~
 -- 0x07ff : Memory 'gamma_lut_table' (768 * 8b)
@@ -379,6 +431,18 @@ end entity cisp_lite_CTRL_s_axi;
 --          Word n : bit [11: 0] - lsc_grid_gain_table[2n]
 --                   bit [27:16] - lsc_grid_gain_table[2n+1]
 --                   others      - reserved
+-- 0x1000 ~
+-- 0x17ff : Memory 'osd_ram' (2048 * 8b)
+--          Word n : bit [ 7: 0] - osd_ram[4n]
+--                   bit [15: 8] - osd_ram[4n+1]
+--                   bit [23:16] - osd_ram[4n+2]
+--                   bit [31:24] - osd_ram[4n+3]
+-- 0x1800 ~
+-- 0x1fff : Memory 'osd_ram_1' (2048 * 8b)
+--          Word n : bit [ 7: 0] - osd_ram_1[4n]
+--                   bit [15: 8] - osd_ram_1[4n+1]
+--                   bit [23:16] - osd_ram_1[4n+2]
+--                   bit [31:24] - osd_ram_1[4n+3]
 -- 0x2000 ~
 -- 0x3fff : Memory 'stat_ae_out_hist' (1024 * 36b)
 --          Word 2n   : bit [31:0] - stat_ae_out_hist[n][31: 0]
@@ -429,16 +493,28 @@ architecture behave of cisp_lite_CTRL_s_axi is
     constant ADDR_DSCALE_H_CTRL                 : INTEGER := 16#021c#;
     constant ADDR_DSCALE_V_DATA_0               : INTEGER := 16#0220#;
     constant ADDR_DSCALE_V_CTRL                 : INTEGER := 16#0224#;
-    constant ADDR_YUV444TO422_MODE_DATA_0       : INTEGER := 16#0228#;
-    constant ADDR_YUV444TO422_MODE_CTRL         : INTEGER := 16#022c#;
-    constant ADDR_VIP_ENABLE_1_DATA_0           : INTEGER := 16#0230#;
-    constant ADDR_VIP_ENABLE_1_CTRL             : INTEGER := 16#0234#;
-    constant ADDR_DSCALE_H_1_DATA_0             : INTEGER := 16#0240#;
-    constant ADDR_DSCALE_H_1_CTRL               : INTEGER := 16#0244#;
-    constant ADDR_DSCALE_V_1_DATA_0             : INTEGER := 16#0248#;
-    constant ADDR_DSCALE_V_1_CTRL               : INTEGER := 16#024c#;
-    constant ADDR_YUV444TO422_MODE_1_DATA_0     : INTEGER := 16#0250#;
-    constant ADDR_YUV444TO422_MODE_1_CTRL       : INTEGER := 16#0254#;
+    constant ADDR_OSD_COLOR_FG_DATA_0           : INTEGER := 16#0230#;
+    constant ADDR_OSD_COLOR_FG_CTRL             : INTEGER := 16#0234#;
+    constant ADDR_OSD_COLOR_BG_DATA_0           : INTEGER := 16#0238#;
+    constant ADDR_OSD_COLOR_BG_CTRL             : INTEGER := 16#023c#;
+    constant ADDR_OSD_BLEND_DATA_0              : INTEGER := 16#0240#;
+    constant ADDR_OSD_BLEND_CTRL                : INTEGER := 16#0244#;
+    constant ADDR_YUV444TO422_MODE_DATA_0       : INTEGER := 16#0248#;
+    constant ADDR_YUV444TO422_MODE_CTRL         : INTEGER := 16#024c#;
+    constant ADDR_VIP_ENABLE_1_DATA_0           : INTEGER := 16#0250#;
+    constant ADDR_VIP_ENABLE_1_CTRL             : INTEGER := 16#0254#;
+    constant ADDR_DSCALE_H_1_DATA_0             : INTEGER := 16#0260#;
+    constant ADDR_DSCALE_H_1_CTRL               : INTEGER := 16#0264#;
+    constant ADDR_DSCALE_V_1_DATA_0             : INTEGER := 16#0268#;
+    constant ADDR_DSCALE_V_1_CTRL               : INTEGER := 16#026c#;
+    constant ADDR_OSD_COLOR_FG_1_DATA_0         : INTEGER := 16#0278#;
+    constant ADDR_OSD_COLOR_FG_1_CTRL           : INTEGER := 16#027c#;
+    constant ADDR_OSD_COLOR_BG_1_DATA_0         : INTEGER := 16#0280#;
+    constant ADDR_OSD_COLOR_BG_1_CTRL           : INTEGER := 16#0284#;
+    constant ADDR_OSD_BLEND_1_DATA_0            : INTEGER := 16#0288#;
+    constant ADDR_OSD_BLEND_1_CTRL              : INTEGER := 16#028c#;
+    constant ADDR_YUV444TO422_MODE_1_DATA_0     : INTEGER := 16#0290#;
+    constant ADDR_YUV444TO422_MODE_1_CTRL       : INTEGER := 16#0294#;
     constant ADDR_BLC_BLACK_VAL_BASE            : INTEGER := 16#0038#;
     constant ADDR_BLC_BLACK_VAL_HIGH            : INTEGER := 16#003f#;
     constant ADDR_BLC_MUL_COEFF_BASE            : INTEGER := 16#0040#;
@@ -481,12 +557,20 @@ architecture behave of cisp_lite_CTRL_s_axi is
     constant ADDR_YNR_SPACE_KERNEL_HIGH         : INTEGER := 16#01ff#;
     constant ADDR_CROP_RECT_BASE                : INTEGER := 16#0210#;
     constant ADDR_CROP_RECT_HIGH                : INTEGER := 16#0217#;
-    constant ADDR_CROP_RECT_1_BASE              : INTEGER := 16#0238#;
-    constant ADDR_CROP_RECT_1_HIGH              : INTEGER := 16#023f#;
+    constant ADDR_OSD_RECT_BASE                 : INTEGER := 16#0228#;
+    constant ADDR_OSD_RECT_HIGH                 : INTEGER := 16#022f#;
+    constant ADDR_CROP_RECT_1_BASE              : INTEGER := 16#0258#;
+    constant ADDR_CROP_RECT_1_HIGH              : INTEGER := 16#025f#;
+    constant ADDR_OSD_RECT_1_BASE               : INTEGER := 16#0270#;
+    constant ADDR_OSD_RECT_1_HIGH               : INTEGER := 16#0277#;
     constant ADDR_GAMMA_LUT_TABLE_BASE          : INTEGER := 16#0400#;
     constant ADDR_GAMMA_LUT_TABLE_HIGH          : INTEGER := 16#07ff#;
     constant ADDR_LSC_GRID_GAIN_TABLE_BASE      : INTEGER := 16#0800#;
     constant ADDR_LSC_GRID_GAIN_TABLE_HIGH      : INTEGER := 16#0fff#;
+    constant ADDR_OSD_RAM_BASE                  : INTEGER := 16#1000#;
+    constant ADDR_OSD_RAM_HIGH                  : INTEGER := 16#17ff#;
+    constant ADDR_OSD_RAM_1_BASE                : INTEGER := 16#1800#;
+    constant ADDR_OSD_RAM_1_HIGH                : INTEGER := 16#1fff#;
     constant ADDR_STAT_AE_OUT_HIST_BASE         : INTEGER := 16#2000#;
     constant ADDR_STAT_AE_OUT_HIST_HIGH         : INTEGER := 16#3fff#;
     constant ADDR_BITS         : INTEGER := 14;
@@ -534,10 +618,16 @@ architecture behave of cisp_lite_CTRL_s_axi is
     signal int_vip_enable      : UNSIGNED(31 downto 0) := (others => '0');
     signal int_dscale_h        : UNSIGNED(1 downto 0) := (others => '0');
     signal int_dscale_v        : UNSIGNED(1 downto 0) := (others => '0');
+    signal int_osd_color_fg    : UNSIGNED(23 downto 0) := (others => '0');
+    signal int_osd_color_bg    : UNSIGNED(23 downto 0) := (others => '0');
+    signal int_osd_blend       : UNSIGNED(7 downto 0) := (others => '0');
     signal int_yuv444to422_mode : UNSIGNED(1 downto 0) := (others => '0');
     signal int_vip_enable_1    : UNSIGNED(31 downto 0) := (others => '0');
     signal int_dscale_h_1      : UNSIGNED(1 downto 0) := (others => '0');
     signal int_dscale_v_1      : UNSIGNED(1 downto 0) := (others => '0');
+    signal int_osd_color_fg_1  : UNSIGNED(23 downto 0) := (others => '0');
+    signal int_osd_color_bg_1  : UNSIGNED(23 downto 0) := (others => '0');
+    signal int_osd_blend_1     : UNSIGNED(7 downto 0) := (others => '0');
     signal int_yuv444to422_mode_1 : UNSIGNED(1 downto 0) := (others => '0');
     -- memory signals
     signal int_blc_black_val_address0 : UNSIGNED(0 downto 0);
@@ -784,6 +874,18 @@ architecture behave of cisp_lite_CTRL_s_axi is
     signal int_crop_rect_read  : STD_LOGIC;
     signal int_crop_rect_write : STD_LOGIC;
     signal int_crop_rect_shift0 : UNSIGNED(0 downto 0);
+    signal int_osd_rect_address0 : UNSIGNED(0 downto 0);
+    signal int_osd_rect_ce0    : STD_LOGIC;
+    signal int_osd_rect_q0     : UNSIGNED(31 downto 0);
+    signal int_osd_rect_address1 : UNSIGNED(0 downto 0);
+    signal int_osd_rect_ce1    : STD_LOGIC;
+    signal int_osd_rect_we1    : STD_LOGIC;
+    signal int_osd_rect_be1    : UNSIGNED(3 downto 0);
+    signal int_osd_rect_d1     : UNSIGNED(31 downto 0);
+    signal int_osd_rect_q1     : UNSIGNED(31 downto 0);
+    signal int_osd_rect_read   : STD_LOGIC;
+    signal int_osd_rect_write  : STD_LOGIC;
+    signal int_osd_rect_shift0 : UNSIGNED(0 downto 0);
     signal int_crop_rect_1_address0 : UNSIGNED(0 downto 0);
     signal int_crop_rect_1_ce0 : STD_LOGIC;
     signal int_crop_rect_1_q0  : UNSIGNED(31 downto 0);
@@ -796,6 +898,18 @@ architecture behave of cisp_lite_CTRL_s_axi is
     signal int_crop_rect_1_read : STD_LOGIC;
     signal int_crop_rect_1_write : STD_LOGIC;
     signal int_crop_rect_1_shift0 : UNSIGNED(0 downto 0);
+    signal int_osd_rect_1_address0 : UNSIGNED(0 downto 0);
+    signal int_osd_rect_1_ce0  : STD_LOGIC;
+    signal int_osd_rect_1_q0   : UNSIGNED(31 downto 0);
+    signal int_osd_rect_1_address1 : UNSIGNED(0 downto 0);
+    signal int_osd_rect_1_ce1  : STD_LOGIC;
+    signal int_osd_rect_1_we1  : STD_LOGIC;
+    signal int_osd_rect_1_be1  : UNSIGNED(3 downto 0);
+    signal int_osd_rect_1_d1   : UNSIGNED(31 downto 0);
+    signal int_osd_rect_1_q1   : UNSIGNED(31 downto 0);
+    signal int_osd_rect_1_read : STD_LOGIC;
+    signal int_osd_rect_1_write : STD_LOGIC;
+    signal int_osd_rect_1_shift0 : UNSIGNED(0 downto 0);
     signal int_gamma_lut_table_address0 : UNSIGNED(7 downto 0);
     signal int_gamma_lut_table_ce0 : STD_LOGIC;
     signal int_gamma_lut_table_q0 : UNSIGNED(31 downto 0);
@@ -820,6 +934,30 @@ architecture behave of cisp_lite_CTRL_s_axi is
     signal int_lsc_grid_gain_table_read : STD_LOGIC;
     signal int_lsc_grid_gain_table_write : STD_LOGIC;
     signal int_lsc_grid_gain_table_shift0 : UNSIGNED(0 downto 0);
+    signal int_osd_ram_address0 : UNSIGNED(8 downto 0);
+    signal int_osd_ram_ce0     : STD_LOGIC;
+    signal int_osd_ram_q0      : UNSIGNED(31 downto 0);
+    signal int_osd_ram_address1 : UNSIGNED(8 downto 0);
+    signal int_osd_ram_ce1     : STD_LOGIC;
+    signal int_osd_ram_we1     : STD_LOGIC;
+    signal int_osd_ram_be1     : UNSIGNED(3 downto 0);
+    signal int_osd_ram_d1      : UNSIGNED(31 downto 0);
+    signal int_osd_ram_q1      : UNSIGNED(31 downto 0);
+    signal int_osd_ram_read    : STD_LOGIC;
+    signal int_osd_ram_write   : STD_LOGIC;
+    signal int_osd_ram_shift0  : UNSIGNED(1 downto 0);
+    signal int_osd_ram_1_address0 : UNSIGNED(8 downto 0);
+    signal int_osd_ram_1_ce0   : STD_LOGIC;
+    signal int_osd_ram_1_q0    : UNSIGNED(31 downto 0);
+    signal int_osd_ram_1_address1 : UNSIGNED(8 downto 0);
+    signal int_osd_ram_1_ce1   : STD_LOGIC;
+    signal int_osd_ram_1_we1   : STD_LOGIC;
+    signal int_osd_ram_1_be1   : UNSIGNED(3 downto 0);
+    signal int_osd_ram_1_d1    : UNSIGNED(31 downto 0);
+    signal int_osd_ram_1_q1    : UNSIGNED(31 downto 0);
+    signal int_osd_ram_1_read  : STD_LOGIC;
+    signal int_osd_ram_1_write : STD_LOGIC;
+    signal int_osd_ram_1_shift0 : UNSIGNED(1 downto 0);
     signal int_stat_ae_out_hist_address0 : UNSIGNED(9 downto 0);
     signal int_stat_ae_out_hist_ce0 : STD_LOGIC;
     signal int_stat_ae_out_hist_be0 : UNSIGNED(4 downto 0);
@@ -1308,6 +1446,27 @@ port map (
      we1       => int_crop_rect_be1,
      d1        => int_crop_rect_d1,
      q1        => int_crop_rect_q1);
+-- int_osd_rect
+int_osd_rect : cisp_lite_CTRL_s_axi_ram
+generic map (
+     MEM_STYLE => "auto",
+     MEM_TYPE  => "2P",
+     BYTES     => 4,
+     DEPTH     => 2,
+     AWIDTH    => log2(2))
+port map (
+     clk0      => ACLK,
+     address0  => int_osd_rect_address0,
+     ce0       => int_osd_rect_ce0,
+     we0       => (others=>'0'),
+     d0        => (others=>'0'),
+     q0        => int_osd_rect_q0,
+     clk1      => ACLK,
+     address1  => int_osd_rect_address1,
+     ce1       => int_osd_rect_ce1,
+     we1       => int_osd_rect_be1,
+     d1        => int_osd_rect_d1,
+     q1        => int_osd_rect_q1);
 -- int_crop_rect_1
 int_crop_rect_1 : cisp_lite_CTRL_s_axi_ram
 generic map (
@@ -1329,6 +1488,27 @@ port map (
      we1       => int_crop_rect_1_be1,
      d1        => int_crop_rect_1_d1,
      q1        => int_crop_rect_1_q1);
+-- int_osd_rect_1
+int_osd_rect_1 : cisp_lite_CTRL_s_axi_ram
+generic map (
+     MEM_STYLE => "auto",
+     MEM_TYPE  => "2P",
+     BYTES     => 4,
+     DEPTH     => 2,
+     AWIDTH    => log2(2))
+port map (
+     clk0      => ACLK,
+     address0  => int_osd_rect_1_address0,
+     ce0       => int_osd_rect_1_ce0,
+     we0       => (others=>'0'),
+     d0        => (others=>'0'),
+     q0        => int_osd_rect_1_q0,
+     clk1      => ACLK,
+     address1  => int_osd_rect_1_address1,
+     ce1       => int_osd_rect_1_ce1,
+     we1       => int_osd_rect_1_be1,
+     d1        => int_osd_rect_1_d1,
+     q1        => int_osd_rect_1_q1);
 -- int_gamma_lut_table
 int_gamma_lut_table : cisp_lite_CTRL_s_axi_ram
 generic map (
@@ -1371,6 +1551,48 @@ port map (
      we1       => int_lsc_grid_gain_table_be1,
      d1        => int_lsc_grid_gain_table_d1,
      q1        => int_lsc_grid_gain_table_q1);
+-- int_osd_ram
+int_osd_ram : cisp_lite_CTRL_s_axi_ram
+generic map (
+     MEM_STYLE => "auto",
+     MEM_TYPE  => "2P",
+     BYTES     => 4,
+     DEPTH     => 512,
+     AWIDTH    => log2(512))
+port map (
+     clk0      => ACLK,
+     address0  => int_osd_ram_address0,
+     ce0       => int_osd_ram_ce0,
+     we0       => (others=>'0'),
+     d0        => (others=>'0'),
+     q0        => int_osd_ram_q0,
+     clk1      => ACLK,
+     address1  => int_osd_ram_address1,
+     ce1       => int_osd_ram_ce1,
+     we1       => int_osd_ram_be1,
+     d1        => int_osd_ram_d1,
+     q1        => int_osd_ram_q1);
+-- int_osd_ram_1
+int_osd_ram_1 : cisp_lite_CTRL_s_axi_ram
+generic map (
+     MEM_STYLE => "auto",
+     MEM_TYPE  => "2P",
+     BYTES     => 4,
+     DEPTH     => 512,
+     AWIDTH    => log2(512))
+port map (
+     clk0      => ACLK,
+     address0  => int_osd_ram_1_address0,
+     ce0       => int_osd_ram_1_ce0,
+     we0       => (others=>'0'),
+     d0        => (others=>'0'),
+     q0        => int_osd_ram_1_q0,
+     clk1      => ACLK,
+     address1  => int_osd_ram_1_address1,
+     ce1       => int_osd_ram_1_ce1,
+     we1       => int_osd_ram_1_be1,
+     d1        => int_osd_ram_1_d1,
+     q1        => int_osd_ram_1_q1);
 -- int_stat_ae_out_hist
 int_stat_ae_out_hist : cisp_lite_CTRL_s_axi_ram
 generic map (
@@ -1459,7 +1681,7 @@ port map (
     ARREADY <= ARREADY_t;
     RDATA   <= STD_LOGIC_VECTOR(rdata_data);
     RRESP   <= "00";  -- OKAY
-    RVALID_t  <= '1' when (rstate = rddata) and (int_blc_black_val_read = '0') and (int_blc_mul_coeff_read = '0') and (int_bnr_space_kernel_2_read = '0') and (int_bnr_space_kernel_1_read = '0') and (int_bnr_color_curve_x_read = '0') and (int_bnr_color_curve_y_read = '0') and (int_stat_ae_rect_read = '0') and (int_stat_awb_rect_read = '0') and (int_stat_awb_min_val_read = '0') and (int_stat_ae_out_cnt_read = '0') and (int_stat_ae_out_sum_read = '0') and (int_stat_awb_max_val_read = '0') and (int_wb_gain_read = '0') and (int_ccm_offset_read = '0') and (int_stat_awb_out_cnt_read = '0') and (int_stat_awb_out_sum_read = '0') and (int_ccm_matrix_read = '0') and (int_ynr_color_curve_x_read = '0') and (int_ynr_color_curve_y_read = '0') and (int_ynr_space_kernel_read = '0') and (int_crop_rect_read = '0') and (int_crop_rect_1_read = '0') and (int_gamma_lut_table_read = '0') and (int_lsc_grid_gain_table_read = '0') and (int_stat_ae_out_hist_read = '0') else '0';
+    RVALID_t  <= '1' when (rstate = rddata) and (int_blc_black_val_read = '0') and (int_blc_mul_coeff_read = '0') and (int_bnr_space_kernel_2_read = '0') and (int_bnr_space_kernel_1_read = '0') and (int_bnr_color_curve_x_read = '0') and (int_bnr_color_curve_y_read = '0') and (int_stat_ae_rect_read = '0') and (int_stat_awb_rect_read = '0') and (int_stat_awb_min_val_read = '0') and (int_stat_ae_out_cnt_read = '0') and (int_stat_ae_out_sum_read = '0') and (int_stat_awb_max_val_read = '0') and (int_wb_gain_read = '0') and (int_ccm_offset_read = '0') and (int_stat_awb_out_cnt_read = '0') and (int_stat_awb_out_sum_read = '0') and (int_ccm_matrix_read = '0') and (int_ynr_color_curve_x_read = '0') and (int_ynr_color_curve_y_read = '0') and (int_ynr_space_kernel_read = '0') and (int_crop_rect_read = '0') and (int_osd_rect_read = '0') and (int_crop_rect_1_read = '0') and (int_osd_rect_1_read = '0') and (int_gamma_lut_table_read = '0') and (int_lsc_grid_gain_table_read = '0') and (int_osd_ram_read = '0') and (int_osd_ram_1_read = '0') and (int_stat_ae_out_hist_read = '0') else '0';
     RVALID    <= RVALID_t;
     ar_hs   <= ARVALID and ARREADY_t;
     raddr   <= UNSIGNED(ARADDR(ADDR_BITS-1 downto 0));
@@ -1550,6 +1772,12 @@ port map (
                         rdata_data <= RESIZE(int_dscale_h(1 downto 0), 32);
                     when ADDR_DSCALE_V_DATA_0 =>
                         rdata_data <= RESIZE(int_dscale_v(1 downto 0), 32);
+                    when ADDR_OSD_COLOR_FG_DATA_0 =>
+                        rdata_data <= RESIZE(int_osd_color_fg(23 downto 0), 32);
+                    when ADDR_OSD_COLOR_BG_DATA_0 =>
+                        rdata_data <= RESIZE(int_osd_color_bg(23 downto 0), 32);
+                    when ADDR_OSD_BLEND_DATA_0 =>
+                        rdata_data <= RESIZE(int_osd_blend(7 downto 0), 32);
                     when ADDR_YUV444TO422_MODE_DATA_0 =>
                         rdata_data <= RESIZE(int_yuv444to422_mode(1 downto 0), 32);
                     when ADDR_VIP_ENABLE_1_DATA_0 =>
@@ -1558,6 +1786,12 @@ port map (
                         rdata_data <= RESIZE(int_dscale_h_1(1 downto 0), 32);
                     when ADDR_DSCALE_V_1_DATA_0 =>
                         rdata_data <= RESIZE(int_dscale_v_1(1 downto 0), 32);
+                    when ADDR_OSD_COLOR_FG_1_DATA_0 =>
+                        rdata_data <= RESIZE(int_osd_color_fg_1(23 downto 0), 32);
+                    when ADDR_OSD_COLOR_BG_1_DATA_0 =>
+                        rdata_data <= RESIZE(int_osd_color_bg_1(23 downto 0), 32);
+                    when ADDR_OSD_BLEND_1_DATA_0 =>
+                        rdata_data <= RESIZE(int_osd_blend_1(7 downto 0), 32);
                     when ADDR_YUV444TO422_MODE_1_DATA_0 =>
                         rdata_data <= RESIZE(int_yuv444to422_mode_1(1 downto 0), 32);
                     when others =>
@@ -1605,12 +1839,20 @@ port map (
                     rdata_data <= int_ynr_space_kernel_q1;
                 elsif (int_crop_rect_read = '1') then
                     rdata_data <= int_crop_rect_q1;
+                elsif (int_osd_rect_read = '1') then
+                    rdata_data <= int_osd_rect_q1;
                 elsif (int_crop_rect_1_read = '1') then
                     rdata_data <= int_crop_rect_1_q1;
+                elsif (int_osd_rect_1_read = '1') then
+                    rdata_data <= int_osd_rect_1_q1;
                 elsif (int_gamma_lut_table_read = '1') then
                     rdata_data <= int_gamma_lut_table_q1;
                 elsif (int_lsc_grid_gain_table_read = '1') then
                     rdata_data <= int_lsc_grid_gain_table_q1;
+                elsif (int_osd_ram_read = '1') then
+                    rdata_data <= int_osd_ram_q1;
+                elsif (int_osd_ram_1_read = '1') then
+                    rdata_data <= int_osd_ram_1_q1;
                 elsif (int_stat_ae_out_hist_read = '1') then
                     rdata_data <= RESIZE(SHIFT_RIGHT(int_stat_ae_out_hist_q1, TO_INTEGER(int_stat_ae_out_hist_shift1)*32), 32);
                 end if;
@@ -1641,10 +1883,16 @@ port map (
     vip_enable           <= STD_LOGIC_VECTOR(int_vip_enable);
     dscale_h             <= STD_LOGIC_VECTOR(int_dscale_h);
     dscale_v             <= STD_LOGIC_VECTOR(int_dscale_v);
+    osd_color_fg         <= STD_LOGIC_VECTOR(int_osd_color_fg);
+    osd_color_bg         <= STD_LOGIC_VECTOR(int_osd_color_bg);
+    osd_blend            <= STD_LOGIC_VECTOR(int_osd_blend);
     yuv444to422_mode     <= STD_LOGIC_VECTOR(int_yuv444to422_mode);
     vip_enable_1         <= STD_LOGIC_VECTOR(int_vip_enable_1);
     dscale_h_1           <= STD_LOGIC_VECTOR(int_dscale_h_1);
     dscale_v_1           <= STD_LOGIC_VECTOR(int_dscale_v_1);
+    osd_color_fg_1       <= STD_LOGIC_VECTOR(int_osd_color_fg_1);
+    osd_color_bg_1       <= STD_LOGIC_VECTOR(int_osd_color_bg_1);
+    osd_blend_1          <= STD_LOGIC_VECTOR(int_osd_blend_1);
     yuv444to422_mode_1   <= STD_LOGIC_VECTOR(int_yuv444to422_mode_1);
 
     process (ACLK)
@@ -2008,6 +2256,39 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ACLK_EN = '1') then
+                if (w_hs = '1' and waddr = ADDR_OSD_COLOR_FG_DATA_0) then
+                    int_osd_color_fg(23 downto 0) <= (UNSIGNED(WDATA(23 downto 0)) and wmask(23 downto 0)) or ((not wmask(23 downto 0)) and int_osd_color_fg(23 downto 0));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ACLK_EN = '1') then
+                if (w_hs = '1' and waddr = ADDR_OSD_COLOR_BG_DATA_0) then
+                    int_osd_color_bg(23 downto 0) <= (UNSIGNED(WDATA(23 downto 0)) and wmask(23 downto 0)) or ((not wmask(23 downto 0)) and int_osd_color_bg(23 downto 0));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ACLK_EN = '1') then
+                if (w_hs = '1' and waddr = ADDR_OSD_BLEND_DATA_0) then
+                    int_osd_blend(7 downto 0) <= (UNSIGNED(WDATA(7 downto 0)) and wmask(7 downto 0)) or ((not wmask(7 downto 0)) and int_osd_blend(7 downto 0));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ACLK_EN = '1') then
                 if (w_hs = '1' and waddr = ADDR_YUV444TO422_MODE_DATA_0) then
                     int_yuv444to422_mode(1 downto 0) <= (UNSIGNED(WDATA(1 downto 0)) and wmask(1 downto 0)) or ((not wmask(1 downto 0)) and int_yuv444to422_mode(1 downto 0));
                 end if;
@@ -2043,6 +2324,39 @@ port map (
             if (ACLK_EN = '1') then
                 if (w_hs = '1' and waddr = ADDR_DSCALE_V_1_DATA_0) then
                     int_dscale_v_1(1 downto 0) <= (UNSIGNED(WDATA(1 downto 0)) and wmask(1 downto 0)) or ((not wmask(1 downto 0)) and int_dscale_v_1(1 downto 0));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ACLK_EN = '1') then
+                if (w_hs = '1' and waddr = ADDR_OSD_COLOR_FG_1_DATA_0) then
+                    int_osd_color_fg_1(23 downto 0) <= (UNSIGNED(WDATA(23 downto 0)) and wmask(23 downto 0)) or ((not wmask(23 downto 0)) and int_osd_color_fg_1(23 downto 0));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ACLK_EN = '1') then
+                if (w_hs = '1' and waddr = ADDR_OSD_COLOR_BG_1_DATA_0) then
+                    int_osd_color_bg_1(23 downto 0) <= (UNSIGNED(WDATA(23 downto 0)) and wmask(23 downto 0)) or ((not wmask(23 downto 0)) and int_osd_color_bg_1(23 downto 0));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ACLK_EN = '1') then
+                if (w_hs = '1' and waddr = ADDR_OSD_BLEND_1_DATA_0) then
+                    int_osd_blend_1(7 downto 0) <= (UNSIGNED(WDATA(7 downto 0)) and wmask(7 downto 0)) or ((not wmask(7 downto 0)) and int_osd_blend_1(7 downto 0));
                 end if;
             end if;
         end if;
@@ -2242,6 +2556,15 @@ port map (
     int_crop_rect_we1    <= '1' when int_crop_rect_write = '1' and w_hs = '1' else '0';
     int_crop_rect_be1    <= UNSIGNED(WSTRB) when int_crop_rect_we1 = '1' else (others=>'0');
     int_crop_rect_d1     <= UNSIGNED(WDATA);
+    -- osd_rect
+    int_osd_rect_address0 <= SHIFT_RIGHT(UNSIGNED(osd_rect_address0), 1)(0 downto 0);
+    int_osd_rect_ce0     <= osd_rect_ce0;
+    osd_rect_q0          <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_osd_rect_q0, TO_INTEGER(int_osd_rect_shift0) * 16)(13 downto 0));
+    int_osd_rect_address1 <= raddr(2 downto 2) when ar_hs = '1' else waddr(2 downto 2);
+    int_osd_rect_ce1     <= '1' when ar_hs = '1' or (int_osd_rect_write = '1' and WVALID  = '1') else '0';
+    int_osd_rect_we1     <= '1' when int_osd_rect_write = '1' and w_hs = '1' else '0';
+    int_osd_rect_be1     <= UNSIGNED(WSTRB) when int_osd_rect_we1 = '1' else (others=>'0');
+    int_osd_rect_d1      <= UNSIGNED(WDATA);
     -- crop_rect_1
     int_crop_rect_1_address0 <= SHIFT_RIGHT(UNSIGNED(crop_rect_1_address0), 1)(0 downto 0);
     int_crop_rect_1_ce0  <= crop_rect_1_ce0;
@@ -2251,6 +2574,15 @@ port map (
     int_crop_rect_1_we1  <= '1' when int_crop_rect_1_write = '1' and w_hs = '1' else '0';
     int_crop_rect_1_be1  <= UNSIGNED(WSTRB) when int_crop_rect_1_we1 = '1' else (others=>'0');
     int_crop_rect_1_d1   <= UNSIGNED(WDATA);
+    -- osd_rect_1
+    int_osd_rect_1_address0 <= SHIFT_RIGHT(UNSIGNED(osd_rect_1_address0), 1)(0 downto 0);
+    int_osd_rect_1_ce0   <= osd_rect_1_ce0;
+    osd_rect_1_q0        <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_osd_rect_1_q0, TO_INTEGER(int_osd_rect_1_shift0) * 16)(13 downto 0));
+    int_osd_rect_1_address1 <= raddr(2 downto 2) when ar_hs = '1' else waddr(2 downto 2);
+    int_osd_rect_1_ce1   <= '1' when ar_hs = '1' or (int_osd_rect_1_write = '1' and WVALID  = '1') else '0';
+    int_osd_rect_1_we1   <= '1' when int_osd_rect_1_write = '1' and w_hs = '1' else '0';
+    int_osd_rect_1_be1   <= UNSIGNED(WSTRB) when int_osd_rect_1_we1 = '1' else (others=>'0');
+    int_osd_rect_1_d1    <= UNSIGNED(WDATA);
     -- gamma_lut_table
     int_gamma_lut_table_address0 <= SHIFT_RIGHT(UNSIGNED(gamma_lut_table_address0), 2)(7 downto 0);
     int_gamma_lut_table_ce0 <= gamma_lut_table_ce0;
@@ -2269,6 +2601,24 @@ port map (
     int_lsc_grid_gain_table_we1 <= '1' when int_lsc_grid_gain_table_write = '1' and w_hs = '1' else '0';
     int_lsc_grid_gain_table_be1 <= UNSIGNED(WSTRB) when int_lsc_grid_gain_table_we1 = '1' else (others=>'0');
     int_lsc_grid_gain_table_d1 <= UNSIGNED(WDATA);
+    -- osd_ram
+    int_osd_ram_address0 <= SHIFT_RIGHT(UNSIGNED(osd_ram_address0), 2)(8 downto 0);
+    int_osd_ram_ce0      <= osd_ram_ce0;
+    osd_ram_q0           <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_osd_ram_q0, TO_INTEGER(int_osd_ram_shift0) * 8)(7 downto 0));
+    int_osd_ram_address1 <= raddr(10 downto 2) when ar_hs = '1' else waddr(10 downto 2);
+    int_osd_ram_ce1      <= '1' when ar_hs = '1' or (int_osd_ram_write = '1' and WVALID  = '1') else '0';
+    int_osd_ram_we1      <= '1' when int_osd_ram_write = '1' and w_hs = '1' else '0';
+    int_osd_ram_be1      <= UNSIGNED(WSTRB) when int_osd_ram_we1 = '1' else (others=>'0');
+    int_osd_ram_d1       <= UNSIGNED(WDATA);
+    -- osd_ram_1
+    int_osd_ram_1_address0 <= SHIFT_RIGHT(UNSIGNED(osd_ram_1_address0), 2)(8 downto 0);
+    int_osd_ram_1_ce0    <= osd_ram_1_ce0;
+    osd_ram_1_q0         <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_osd_ram_1_q0, TO_INTEGER(int_osd_ram_1_shift0) * 8)(7 downto 0));
+    int_osd_ram_1_address1 <= raddr(10 downto 2) when ar_hs = '1' else waddr(10 downto 2);
+    int_osd_ram_1_ce1    <= '1' when ar_hs = '1' or (int_osd_ram_1_write = '1' and WVALID  = '1') else '0';
+    int_osd_ram_1_we1    <= '1' when int_osd_ram_1_write = '1' and w_hs = '1' else '0';
+    int_osd_ram_1_be1    <= UNSIGNED(WSTRB) when int_osd_ram_1_we1 = '1' else (others=>'0');
+    int_osd_ram_1_d1     <= UNSIGNED(WDATA);
     -- stat_ae_out_hist
     int_stat_ae_out_hist_address0 <= UNSIGNED(stat_ae_out_hist_address0);
     int_stat_ae_out_hist_ce0 <= stat_ae_out_hist_ce0;
@@ -3124,6 +3474,49 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
+                int_osd_rect_read <= '0';
+            elsif (ACLK_EN = '1') then
+                if (ar_hs = '1' and raddr >= ADDR_OSD_RECT_BASE and raddr <= ADDR_OSD_RECT_HIGH) then
+                    int_osd_rect_read <= '1';
+                else
+                    int_osd_rect_read <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_osd_rect_write <= '0';
+            elsif (ACLK_EN = '1') then
+                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_OSD_RECT_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_OSD_RECT_HIGH) then
+                    int_osd_rect_write <= '1';
+                elsif (w_hs = '1') then
+                    int_osd_rect_write <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_osd_rect_shift0 <= (others=>'0');
+            elsif (ACLK_EN = '1') then
+                if (osd_rect_ce0 = '1') then
+                    int_osd_rect_shift0 <= UNSIGNED(osd_rect_address0(0 downto 0));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
                 int_crop_rect_1_read <= '0';
             elsif (ACLK_EN = '1') then
                 if (ar_hs = '1' and raddr >= ADDR_CROP_RECT_1_BASE and raddr <= ADDR_CROP_RECT_1_HIGH) then
@@ -3158,6 +3551,49 @@ port map (
             elsif (ACLK_EN = '1') then
                 if (crop_rect_1_ce0 = '1') then
                     int_crop_rect_1_shift0 <= UNSIGNED(crop_rect_1_address0(0 downto 0));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_osd_rect_1_read <= '0';
+            elsif (ACLK_EN = '1') then
+                if (ar_hs = '1' and raddr >= ADDR_OSD_RECT_1_BASE and raddr <= ADDR_OSD_RECT_1_HIGH) then
+                    int_osd_rect_1_read <= '1';
+                else
+                    int_osd_rect_1_read <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_osd_rect_1_write <= '0';
+            elsif (ACLK_EN = '1') then
+                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_OSD_RECT_1_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_OSD_RECT_1_HIGH) then
+                    int_osd_rect_1_write <= '1';
+                elsif (w_hs = '1') then
+                    int_osd_rect_1_write <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_osd_rect_1_shift0 <= (others=>'0');
+            elsif (ACLK_EN = '1') then
+                if (osd_rect_1_ce0 = '1') then
+                    int_osd_rect_1_shift0 <= UNSIGNED(osd_rect_1_address0(0 downto 0));
                 end if;
             end if;
         end if;
@@ -3244,6 +3680,92 @@ port map (
             elsif (ACLK_EN = '1') then
                 if (lsc_grid_gain_table_ce0 = '1') then
                     int_lsc_grid_gain_table_shift0 <= UNSIGNED(lsc_grid_gain_table_address0(0 downto 0));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_osd_ram_read <= '0';
+            elsif (ACLK_EN = '1') then
+                if (ar_hs = '1' and raddr >= ADDR_OSD_RAM_BASE and raddr <= ADDR_OSD_RAM_HIGH) then
+                    int_osd_ram_read <= '1';
+                else
+                    int_osd_ram_read <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_osd_ram_write <= '0';
+            elsif (ACLK_EN = '1') then
+                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_OSD_RAM_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_OSD_RAM_HIGH) then
+                    int_osd_ram_write <= '1';
+                elsif (w_hs = '1') then
+                    int_osd_ram_write <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_osd_ram_shift0 <= (others=>'0');
+            elsif (ACLK_EN = '1') then
+                if (osd_ram_ce0 = '1') then
+                    int_osd_ram_shift0 <= UNSIGNED(osd_ram_address0(1 downto 0));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_osd_ram_1_read <= '0';
+            elsif (ACLK_EN = '1') then
+                if (ar_hs = '1' and raddr >= ADDR_OSD_RAM_1_BASE and raddr <= ADDR_OSD_RAM_1_HIGH) then
+                    int_osd_ram_1_read <= '1';
+                else
+                    int_osd_ram_1_read <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_osd_ram_1_write <= '0';
+            elsif (ACLK_EN = '1') then
+                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_OSD_RAM_1_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_OSD_RAM_1_HIGH) then
+                    int_osd_ram_1_write <= '1';
+                elsif (w_hs = '1') then
+                    int_osd_ram_1_write <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_osd_ram_1_shift0 <= (others=>'0');
+            elsif (ACLK_EN = '1') then
+                if (osd_ram_1_ce0 = '1') then
+                    int_osd_ram_1_shift0 <= UNSIGNED(osd_ram_1_address0(1 downto 0));
                 end if;
             end if;
         end if;

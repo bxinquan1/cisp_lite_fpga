@@ -67,6 +67,14 @@ XIntc_Config XIntc_ConfigTable[] =
 			{
 				XNullHandler,
 				(void *) XNULL
+			},
+			{
+				XNullHandler,
+				(void *) XNULL
+			},
+			{
+				XNullHandler,
+				(void *) XNULL
 			}
 		},
 		XPAR_AXI_INTC_NUM_SW_INTR

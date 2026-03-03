@@ -5,9 +5,11 @@
 
 #define SNS_TYPE_AR1335 1
 #define SNS_TYPE_OV5647 2
+#define SNS_TYPE_IMX219 3
 
 #define SNS_TYPE        SNS_TYPE_AR1335
-//#define SNS_TYPE        SNS_TYPE_OV5647
+// #define SNS_TYPE        SNS_TYPE_IMX219
+// #define SNS_TYPE        SNS_TYPE_OV5647
 
 #if SNS_TYPE == SNS_TYPE_AR1335
   #define SNS_BAYER         1
@@ -15,6 +17,13 @@
   #define SNS_HEIGHT 		2160
   #define SNS_BITS          10
   #define SNS_LANES         4
+#endif
+#if SNS_TYPE == SNS_TYPE_IMX219
+  #define SNS_BAYER         0
+  #define SNS_WIDTH 		3280
+  #define SNS_HEIGHT 		2464
+  #define SNS_BITS          10
+  #define SNS_LANES         2
 #endif
 #if SNS_TYPE == SNS_TYPE_OV5647
   #define SNS_BAYER         1

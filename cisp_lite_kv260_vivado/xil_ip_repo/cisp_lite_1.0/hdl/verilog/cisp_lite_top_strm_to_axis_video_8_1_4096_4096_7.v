@@ -7,7 +7,7 @@
 
 `timescale 1 ns / 1 ps 
 
-module cisp_lite_top_strm_to_axis_video_8_1_4096_4096_6 (
+module cisp_lite_top_strm_to_axis_video_8_1_4096_4096_7 (
         ap_clk,
         ap_rst,
         ap_start,
@@ -15,11 +15,11 @@ module cisp_lite_top_strm_to_axis_video_8_1_4096_4096_6 (
         ap_continue,
         ap_idle,
         ap_ready,
-        strm_vip_out_134_dout,
-        strm_vip_out_134_num_data_valid,
-        strm_vip_out_134_fifo_cap,
-        strm_vip_out_134_empty_n,
-        strm_vip_out_134_read,
+        strm_vip_out_136_dout,
+        strm_vip_out_136_num_data_valid,
+        strm_vip_out_136_fifo_cap,
+        strm_vip_out_136_empty_n,
+        strm_vip_out_136_read,
         m_axis_video_1_TDATA,
         m_axis_video_1_TVALID,
         m_axis_video_1_TREADY,
@@ -52,11 +52,11 @@ output   ap_done;
 input   ap_continue;
 output   ap_idle;
 output   ap_ready;
-input  [47:0] strm_vip_out_134_dout;
-input  [1:0] strm_vip_out_134_num_data_valid;
-input  [1:0] strm_vip_out_134_fifo_cap;
-input   strm_vip_out_134_empty_n;
-output   strm_vip_out_134_read;
+input  [47:0] strm_vip_out_136_dout;
+input  [1:0] strm_vip_out_136_num_data_valid;
+input  [1:0] strm_vip_out_136_fifo_cap;
+input   strm_vip_out_136_empty_n;
+output   strm_vip_out_136_read;
 output  [47:0] m_axis_video_1_TDATA;
 output   m_axis_video_1_TVALID;
 input   m_axis_video_1_TREADY;
@@ -80,7 +80,7 @@ output   height_read;
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg strm_vip_out_134_read;
+reg strm_vip_out_136_read;
 reg width_read;
 reg height_read;
 
@@ -93,21 +93,21 @@ reg   [13:0] height_read_reg_164;
 reg   [13:0] col_loop_cnt_reg_169;
 reg   [13:0] i_1_reg_174;
 wire    ap_CS_fsm_state2;
-wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_start;
-wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_done;
-wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_idle;
-wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_ready;
-wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_strm_vip_out_134_read;
-wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TREADY;
-wire   [47:0] grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TDATA;
-wire    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TVALID;
-wire   [5:0] grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TKEEP;
-wire   [5:0] grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TSTRB;
-wire   [0:0] grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TUSER;
-wire   [0:0] grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TLAST;
-wire   [0:0] grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TID;
-wire   [0:0] grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TDEST;
-reg    grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_start_reg;
+wire    grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_start;
+wire    grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_done;
+wire    grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_idle;
+wire    grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_ready;
+wire    grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_strm_vip_out_136_read;
+wire    grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TREADY;
+wire   [47:0] grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TDATA;
+wire    grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TVALID;
+wire   [5:0] grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TKEEP;
+wire   [5:0] grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TSTRB;
+wire   [0:0] grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TUSER;
+wire   [0:0] grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TLAST;
+wire   [0:0] grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TID;
+wire   [0:0] grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TDEST;
+reg    grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_start_reg;
 wire   [0:0] icmp_ln1073_fu_141_p2;
 wire    ap_CS_fsm_state3;
 reg   [13:0] i_fu_74;
@@ -125,32 +125,32 @@ wire    ap_ce_reg;
 initial begin
 #0 ap_done_reg = 1'b0;
 #0 ap_CS_fsm = 3'd1;
-#0 grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_start_reg = 1'b0;
+#0 grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_start_reg = 1'b0;
 end
 
-cisp_lite_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90(
+cisp_lite_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_start),
-    .ap_done(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_done),
-    .ap_idle(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_idle),
-    .ap_ready(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_ready),
-    .strm_vip_out_134_dout(strm_vip_out_134_dout),
-    .strm_vip_out_134_num_data_valid(2'd0),
-    .strm_vip_out_134_fifo_cap(2'd0),
-    .strm_vip_out_134_empty_n(strm_vip_out_134_empty_n),
-    .strm_vip_out_134_read(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_strm_vip_out_134_read),
-    .m_axis_video_1_TREADY(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TREADY),
+    .ap_start(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_start),
+    .ap_done(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_done),
+    .ap_idle(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_idle),
+    .ap_ready(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_ready),
+    .strm_vip_out_136_dout(strm_vip_out_136_dout),
+    .strm_vip_out_136_num_data_valid(2'd0),
+    .strm_vip_out_136_fifo_cap(2'd0),
+    .strm_vip_out_136_empty_n(strm_vip_out_136_empty_n),
+    .strm_vip_out_136_read(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_strm_vip_out_136_read),
+    .m_axis_video_1_TREADY(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TREADY),
     .col_loop_cnt(col_loop_cnt_reg_169),
     .i(i_1_reg_174),
-    .m_axis_video_1_TDATA(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TDATA),
-    .m_axis_video_1_TVALID(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TVALID),
-    .m_axis_video_1_TKEEP(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TKEEP),
-    .m_axis_video_1_TSTRB(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TSTRB),
-    .m_axis_video_1_TUSER(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TUSER),
-    .m_axis_video_1_TLAST(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TLAST),
-    .m_axis_video_1_TID(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TID),
-    .m_axis_video_1_TDEST(grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TDEST)
+    .m_axis_video_1_TDATA(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TDATA),
+    .m_axis_video_1_TVALID(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TVALID),
+    .m_axis_video_1_TKEEP(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TKEEP),
+    .m_axis_video_1_TSTRB(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TSTRB),
+    .m_axis_video_1_TUSER(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TUSER),
+    .m_axis_video_1_TLAST(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TLAST),
+    .m_axis_video_1_TID(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TID),
+    .m_axis_video_1_TDEST(grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TDEST)
 );
 
 always @ (posedge ap_clk) begin
@@ -175,12 +175,12 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_start_reg <= 1'b0;
+        grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_start_reg <= 1'b0;
     end else begin
         if (((icmp_ln1073_fu_141_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2))) begin
-            grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_start_reg <= 1'b1;
-        end else if ((grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_ready == 1'b1)) begin
-            grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_start_reg <= 1'b0;
+            grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_start_reg <= 1'b1;
+        end else if ((grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_ready == 1'b1)) begin
+            grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_start_reg <= 1'b0;
         end
     end
 end
@@ -217,7 +217,7 @@ end
 assign ap_ST_fsm_state2_blk = 1'b0;
 
 always @ (*) begin
-    if ((grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_done == 1'b0)) begin
+    if ((grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_done == 1'b0)) begin
         ap_ST_fsm_state3_blk = 1'b1;
     end else begin
         ap_ST_fsm_state3_blk = 1'b0;
@@ -266,9 +266,9 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        strm_vip_out_134_read = grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_strm_vip_out_134_read;
+        strm_vip_out_136_read = grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_strm_vip_out_136_read;
     end else begin
-        strm_vip_out_134_read = 1'b0;
+        strm_vip_out_136_read = 1'b0;
     end
 end
 
@@ -305,7 +305,7 @@ always @ (*) begin
             end
         end
         ap_ST_fsm_state3 : begin
-            if (((grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+            if (((grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
                 ap_NS_fsm = ap_ST_fsm_state2;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state3;
@@ -327,32 +327,32 @@ always @ (*) begin
     ap_block_state1 = ((ap_start == 1'b0) | (height_empty_n == 1'b0) | (width_empty_n == 1'b0) | (ap_done_reg == 1'b1));
 end
 
-assign grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_start = grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_ap_start_reg;
+assign grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_start = grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_ap_start_reg;
 
-assign grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TREADY = (m_axis_video_1_TREADY & ap_CS_fsm_state3);
+assign grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TREADY = (m_axis_video_1_TREADY & ap_CS_fsm_state3);
 
 assign i_2_fu_146_p2 = (i_fu_74 + 14'd1);
 
 assign icmp_ln1073_fu_141_p2 = ((i_fu_74 == height_read_reg_164) ? 1'b1 : 1'b0);
 
-assign m_axis_video_1_TDATA = grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TDATA;
+assign m_axis_video_1_TDATA = grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TDATA;
 
-assign m_axis_video_1_TDEST = grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TDEST;
+assign m_axis_video_1_TDEST = grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TDEST;
 
-assign m_axis_video_1_TID = grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TID;
+assign m_axis_video_1_TID = grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TID;
 
-assign m_axis_video_1_TKEEP = grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TKEEP;
+assign m_axis_video_1_TKEEP = grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TKEEP;
 
-assign m_axis_video_1_TLAST = grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TLAST;
+assign m_axis_video_1_TLAST = grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TLAST;
 
-assign m_axis_video_1_TSTRB = grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TSTRB;
+assign m_axis_video_1_TSTRB = grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TSTRB;
 
-assign m_axis_video_1_TUSER = grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TUSER;
+assign m_axis_video_1_TUSER = grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TUSER;
 
-assign m_axis_video_1_TVALID = grp_top_strm_to_axis_video_8_1_4096_4096_6_Pipeline_cols_loop_fu_90_m_axis_video_1_TVALID;
+assign m_axis_video_1_TVALID = grp_top_strm_to_axis_video_8_1_4096_4096_7_Pipeline_cols_loop_fu_90_m_axis_video_1_TVALID;
 
 assign ret_V_fu_116_p2 = (zext_ln1541_fu_112_p1 + 15'd1);
 
 assign zext_ln1541_fu_112_p1 = width_dout;
 
-endmodule //cisp_lite_top_strm_to_axis_video_8_1_4096_4096_6
+endmodule //cisp_lite_top_strm_to_axis_video_8_1_4096_4096_7

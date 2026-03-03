@@ -9,6 +9,7 @@ LD_SRCS += \
 C_SRCS += \
 ../src/ar1335.c \
 ../src/camif.c \
+../src/imx219.c \
 ../src/isp_pipe.c \
 ../src/main.c \
 ../src/ov5647.c \
@@ -19,6 +20,7 @@ C_SRCS += \
 OBJS += \
 ./src/ar1335.o \
 ./src/camif.o \
+./src/imx219.o \
 ./src/isp_pipe.o \
 ./src/main.o \
 ./src/ov5647.o \
@@ -29,6 +31,7 @@ OBJS += \
 C_DEPS += \
 ./src/ar1335.d \
 ./src/camif.d \
+./src/imx219.d \
 ./src/isp_pipe.d \
 ./src/main.d \
 ./src/ov5647.d \

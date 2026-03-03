@@ -14,11 +14,11 @@ module cisp_lite_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_stat_awb_in_i13_dout,
-        strm_stat_awb_in_i13_num_data_valid,
-        strm_stat_awb_in_i13_fifo_cap,
-        strm_stat_awb_in_i13_empty_n,
-        strm_stat_awb_in_i13_read,
+        strm_stat_awb_in_i14_dout,
+        strm_stat_awb_in_i14_num_data_valid,
+        strm_stat_awb_in_i14_fifo_cap,
+        strm_stat_awb_in_i14_empty_n,
+        strm_stat_awb_in_i14_read,
         lshr_ln58_cast,
         rect_x_V_cast25,
         zext_ln58_1,
@@ -75,11 +75,11 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [71:0] strm_stat_awb_in_i13_dout;
-input  [1:0] strm_stat_awb_in_i13_num_data_valid;
-input  [1:0] strm_stat_awb_in_i13_fifo_cap;
-input   strm_stat_awb_in_i13_empty_n;
-output   strm_stat_awb_in_i13_read;
+input  [71:0] strm_stat_awb_in_i14_dout;
+input  [1:0] strm_stat_awb_in_i14_num_data_valid;
+input  [1:0] strm_stat_awb_in_i14_fifo_cap;
+input   strm_stat_awb_in_i14_empty_n;
+output   strm_stat_awb_in_i14_read;
 input  [13:0] lshr_ln58_cast;
 input  [13:0] rect_x_V_cast25;
 input  [13:0] zext_ln58_1;
@@ -128,7 +128,7 @@ output  [35:0] add_i_i6434_out_o;
 output   add_i_i6434_out_o_ap_vld;
 
 reg ap_idle;
-reg strm_stat_awb_in_i13_read;
+reg strm_stat_awb_in_i14_read;
 reg[35:0] add_i20_167_out_o;
 reg add_i20_167_out_o_ap_vld;
 reg[35:0] add_i_i_164_out_o;
@@ -166,7 +166,7 @@ wire   [0:0] icmp_ln62_fu_202_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-reg    strm_stat_awb_in_i13_blk_n;
+reg    strm_stat_awb_in_i14_blk_n;
 wire    ap_block_pp0_stage0;
 reg    ap_block_pp0_stage0_11001;
 wire   [0:0] and_ln72_1_fu_246_p2;
@@ -186,7 +186,7 @@ wire   [35:0] select_ln72_1_fu_557_p3;
 wire   [35:0] select_ln72_2_fu_564_p3;
 wire   [35:0] select_ln72_3_fu_571_p3;
 reg   [13:0] j_015_fu_116;
-wire   [13:0] j_28_fu_208_p2;
+wire   [13:0] j_30_fu_208_p2;
 wire    ap_loop_init;
 reg   [13:0] ap_sig_allocacmp_j;
 wire   [14:0] pix_idx_fu_214_p3;
@@ -198,7 +198,7 @@ wire   [0:0] and_ln72_fu_240_p2;
 wire   [0:0] xor_ln1077_fu_228_p2;
 wire   [14:0] pix_idx_1_fu_252_p2;
 wire   [0:0] icmp_ln1077_4_fu_258_p2;
-wire   [0:0] icmp_ln1073_7_fu_270_p2;
+wire   [0:0] icmp_ln1073_13_fu_270_p2;
 wire   [0:0] and_ln72_2_fu_276_p2;
 wire   [0:0] xor_ln1077_4_fu_264_p2;
 wire   [11:0] in_r_V_fu_355_p4;
@@ -330,7 +330,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln62_fu_202_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_015_fu_116 <= j_28_fu_208_p2;
+            j_015_fu_116 <= j_30_fu_208_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_015_fu_116 <= 14'd0;
         end
@@ -586,17 +586,17 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_stat_awb_in_i13_blk_n = strm_stat_awb_in_i13_empty_n;
+        strm_stat_awb_in_i14_blk_n = strm_stat_awb_in_i14_empty_n;
     end else begin
-        strm_stat_awb_in_i13_blk_n = 1'b1;
+        strm_stat_awb_in_i14_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_stat_awb_in_i13_read = 1'b1;
+        strm_stat_awb_in_i14_read = 1'b1;
     end else begin
-        strm_stat_awb_in_i13_read = 1'b0;
+        strm_stat_awb_in_i14_read = 1'b0;
     end
 end
 
@@ -637,7 +637,7 @@ assign add_ln886_fu_393_p2 = (add_i_i6434_out_i + 36'd1);
 
 assign and_ln72_1_fu_246_p2 = (xor_ln1077_fu_228_p2 & and_ln72_fu_240_p2);
 
-assign and_ln72_2_fu_276_p2 = (icmp_ln1073_7_fu_270_p2 & brmerge_not);
+assign and_ln72_2_fu_276_p2 = (icmp_ln1073_13_fu_270_p2 & brmerge_not);
 
 assign and_ln72_3_fu_282_p2 = (xor_ln1077_4_fu_264_p2 & and_ln72_2_fu_276_p2);
 
@@ -664,17 +664,17 @@ assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((strm_stat_awb_in_i13_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_block_pp0_stage0_11001 = ((strm_stat_awb_in_i14_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((strm_stat_awb_in_i13_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_block_pp0_stage0_subdone = ((strm_stat_awb_in_i14_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 assign ap_block_state1_pp0_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1 = (strm_stat_awb_in_i13_empty_n == 1'b0);
+    ap_block_state2_pp0_stage0_iter1 = (strm_stat_awb_in_i14_empty_n == 1'b0);
 end
 
 assign ap_enable_pp0 = (ap_idle_pp0 ^ 1'b1);
@@ -683,7 +683,7 @@ assign ap_enable_reg_pp0_iter0 = ap_start_int;
 
 assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
-assign icmp_ln1073_7_fu_270_p2 = ((pix_idx_1_fu_252_p2 < zext_ln58_1_cast_fu_186_p1) ? 1'b1 : 1'b0);
+assign icmp_ln1073_13_fu_270_p2 = ((pix_idx_1_fu_252_p2 < zext_ln58_1_cast_fu_186_p1) ? 1'b1 : 1'b0);
 
 assign icmp_ln1073_fu_234_p2 = ((pix_idx_fu_214_p3 < zext_ln58_1_cast_fu_186_p1) ? 1'b1 : 1'b0);
 
@@ -717,19 +717,19 @@ assign icmp_ln1085_fu_376_p2 = ((max_r_V < in_r_V_fu_355_p4) ? 1'b1 : 1'b0);
 
 assign icmp_ln62_fu_202_p2 = ((ap_sig_allocacmp_j == lshr_ln58_cast) ? 1'b1 : 1'b0);
 
-assign in_b_V_2_fu_588_p4 = {{strm_stat_awb_in_i13_dout[59:48]}};
+assign in_b_V_2_fu_588_p4 = {{strm_stat_awb_in_i14_dout[59:48]}};
 
-assign in_b_V_fu_345_p4 = {{strm_stat_awb_in_i13_dout[23:12]}};
+assign in_b_V_fu_345_p4 = {{strm_stat_awb_in_i14_dout[23:12]}};
 
-assign in_g_V_2_fu_578_p4 = {{strm_stat_awb_in_i13_dout[47:36]}};
+assign in_g_V_2_fu_578_p4 = {{strm_stat_awb_in_i14_dout[47:36]}};
 
-assign in_g_V_fu_341_p1 = strm_stat_awb_in_i13_dout[11:0];
+assign in_g_V_fu_341_p1 = strm_stat_awb_in_i14_dout[11:0];
 
-assign in_r_V_2_fu_598_p4 = {{strm_stat_awb_in_i13_dout[71:60]}};
+assign in_r_V_2_fu_598_p4 = {{strm_stat_awb_in_i14_dout[71:60]}};
 
-assign in_r_V_fu_355_p4 = {{strm_stat_awb_in_i13_dout[35:24]}};
+assign in_r_V_fu_355_p4 = {{strm_stat_awb_in_i14_dout[35:24]}};
 
-assign j_28_fu_208_p2 = (ap_sig_allocacmp_j + 14'd1);
+assign j_30_fu_208_p2 = (ap_sig_allocacmp_j + 14'd1);
 
 assign pix_idx_1_fu_252_p2 = (pix_idx_fu_214_p3 | 15'd1);
 

@@ -6,7 +6,7 @@
 
 `timescale 1 ns / 1 ps
 
-module cisp_lite_start_for_top_yuv444to422_i_5_U0_shiftReg (
+module cisp_lite_start_for_top_yuv444to422_i_6_U0_shiftReg (
     clk,
     data,
     ce,
@@ -15,7 +15,7 @@ module cisp_lite_start_for_top_yuv444to422_i_5_U0_shiftReg (
 
 parameter DATA_WIDTH = 32'd1;
 parameter ADDR_WIDTH = 32'd5;
-parameter DEPTH = 6'd23;
+parameter DEPTH = 6'd24;
 
 input clk;
 input [DATA_WIDTH-1:0] data;
@@ -40,7 +40,7 @@ assign q = SRL_SIG[a];
 
 endmodule
 
-module cisp_lite_start_for_top_yuv444to422_i_5_U0 (
+module cisp_lite_start_for_top_yuv444to422_i_6_U0 (
     clk,
     reset,
     if_empty_n,
@@ -55,7 +55,7 @@ module cisp_lite_start_for_top_yuv444to422_i_5_U0 (
 parameter MEM_STYLE   = "shiftreg";
 parameter DATA_WIDTH  = 32'd1;
 parameter ADDR_WIDTH  = 32'd5;
-parameter DEPTH       = 6'd23;
+parameter DEPTH       = 6'd24;
 
 input clk;
 input reset;
@@ -110,12 +110,12 @@ end
 assign shiftReg_addr = mOutPtr[ADDR_WIDTH] == 1'b0 ? mOutPtr[ADDR_WIDTH-1:0]:{ADDR_WIDTH{1'b0}};
 assign shiftReg_ce = (if_write & if_write_ce) & internal_full_n;
 
-cisp_lite_start_for_top_yuv444to422_i_5_U0_shiftReg 
+cisp_lite_start_for_top_yuv444to422_i_6_U0_shiftReg 
 #(
     .DATA_WIDTH(DATA_WIDTH),
     .ADDR_WIDTH(ADDR_WIDTH),
     .DEPTH(DEPTH))
-U_cisp_lite_start_for_top_yuv444to422_i_5_U0_ram (
+U_cisp_lite_start_for_top_yuv444to422_i_6_U0_ram (
     .clk(clk),
     .data(shiftReg_data),
     .ce(shiftReg_ce),

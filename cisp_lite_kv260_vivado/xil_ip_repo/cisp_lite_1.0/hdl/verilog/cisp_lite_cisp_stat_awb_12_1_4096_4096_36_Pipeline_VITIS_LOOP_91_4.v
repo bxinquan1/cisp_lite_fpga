@@ -78,8 +78,8 @@ wire   [0:0] icmp_ln91_fu_182_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-wire   [63:0] i_18_cast_fu_194_p1;
-reg   [1:0] i_16_fu_72;
+wire   [63:0] i_20_cast_fu_194_p1;
+reg   [1:0] i_17_fu_72;
 wire   [1:0] add_ln91_fu_188_p2;
 wire    ap_loop_init;
 reg   [1:0] ap_sig_allocacmp_i;
@@ -109,7 +109,7 @@ cisp_lite_mux_32_36_1_1 #(
     .din2_WIDTH( 36 ),
     .din3_WIDTH( 2 ),
     .dout_WIDTH( 36 ))
-mux_32_36_1_1_U973(
+mux_32_36_1_1_U965(
     .din0(tmp_cnt_V_11),
     .din1(tmp_cnt_V_10),
     .din2(tmp_cnt_V_9),
@@ -125,7 +125,7 @@ cisp_lite_mux_32_36_1_1 #(
     .din2_WIDTH( 36 ),
     .din3_WIDTH( 2 ),
     .dout_WIDTH( 36 ))
-mux_32_36_1_1_U974(
+mux_32_36_1_1_U966(
     .din0(tmp_sum_V_11),
     .din1(tmp_sum_V_10),
     .din2(tmp_sum_V_9),
@@ -141,7 +141,7 @@ cisp_lite_mux_32_36_1_1 #(
     .din2_WIDTH( 36 ),
     .din3_WIDTH( 2 ),
     .dout_WIDTH( 36 ))
-mux_32_36_1_1_U975(
+mux_32_36_1_1_U967(
     .din0(tmp_cnt_V_8),
     .din1(tmp_cnt_V_7),
     .din2(tmp_cnt_V_6),
@@ -157,7 +157,7 @@ cisp_lite_mux_32_36_1_1 #(
     .din2_WIDTH( 36 ),
     .din3_WIDTH( 2 ),
     .dout_WIDTH( 36 ))
-mux_32_36_1_1_U976(
+mux_32_36_1_1_U968(
     .din0(tmp_sum_V_8),
     .din1(tmp_sum_V_7),
     .din2(tmp_sum_V_6),
@@ -203,9 +203,9 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1))) begin
         if ((icmp_ln91_fu_182_p2 == 1'd0)) begin
-            i_16_fu_72 <= add_ln91_fu_188_p2;
+            i_17_fu_72 <= add_ln91_fu_188_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            i_16_fu_72 <= 2'd0;
+            i_17_fu_72 <= 2'd0;
         end
     end
 end
@@ -254,7 +254,7 @@ always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
         ap_sig_allocacmp_i = 2'd0;
     end else begin
-        ap_sig_allocacmp_i = i_16_fu_72;
+        ap_sig_allocacmp_i = i_17_fu_72;
     end
 end
 
@@ -311,15 +311,15 @@ end
 
 assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
-assign i_18_cast_fu_194_p1 = ap_sig_allocacmp_i;
+assign i_20_cast_fu_194_p1 = ap_sig_allocacmp_i;
 
 assign icmp_ln91_fu_182_p2 = ((ap_sig_allocacmp_i == 2'd3) ? 1'b1 : 1'b0);
 
-assign stat_awb_out_cnt_address0 = i_18_cast_fu_194_p1;
+assign stat_awb_out_cnt_address0 = i_20_cast_fu_194_p1;
 
 assign stat_awb_out_cnt_d0 = (tmp_fu_224_p5 + tmp_cnt_all_V_fu_200_p5);
 
-assign stat_awb_out_sum_address0 = i_18_cast_fu_194_p1;
+assign stat_awb_out_sum_address0 = i_20_cast_fu_194_p1;
 
 assign stat_awb_out_sum_d0 = (tmp_s_fu_243_p5 + tmp_sum_all_V_fu_212_p5);
 

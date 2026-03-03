@@ -65,7 +65,7 @@ reg   [1:0] i_reg_182;
 wire    ap_block_pp0_stage0_11001;
 wire   [63:0] trunc_ln44_cast_fu_120_p1;
 wire    ap_block_pp0_stage0;
-reg   [1:0] i_35_fu_50;
+reg   [1:0] i_36_fu_50;
 wire   [1:0] add_ln43_fu_114_p2;
 wire    ap_loop_init;
 reg   [1:0] ap_sig_allocacmp_i;
@@ -138,9 +138,9 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln43_fu_108_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            i_35_fu_50 <= add_ln43_fu_114_p2;
+            i_36_fu_50 <= add_ln43_fu_114_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            i_35_fu_50 <= 2'd0;
+            i_36_fu_50 <= 2'd0;
         end
     end
 end
@@ -213,7 +213,7 @@ always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_sig_allocacmp_i = 2'd0;
     end else begin
-        ap_sig_allocacmp_i = i_35_fu_50;
+        ap_sig_allocacmp_i = i_36_fu_50;
     end
 end
 
