@@ -88,7 +88,7 @@ wire    grp_top_strm_copy_24_1_4096_4096_s_fu_84_ap_start;
 wire    grp_top_strm_copy_24_1_4096_4096_s_fu_84_ap_done;
 wire    grp_top_strm_copy_24_1_4096_4096_s_fu_84_ap_idle;
 wire    grp_top_strm_copy_24_1_4096_4096_s_fu_84_ap_ready;
-wire    grp_top_strm_copy_24_1_4096_4096_s_fu_84_strm_osd_out_i298_read;
+wire    grp_top_strm_copy_24_1_4096_4096_s_fu_84_strm_osd_out_i299_read;
 wire   [47:0] grp_top_strm_copy_24_1_4096_4096_s_fu_84_strm_vip_out_136_din;
 wire    grp_top_strm_copy_24_1_4096_4096_s_fu_84_strm_vip_out_136_write;
 wire    grp_cvip_crop_24_1_4096_4096_s_fu_96_ap_start;
@@ -126,11 +126,11 @@ cisp_lite_top_strm_copy_24_1_4096_4096_s grp_top_strm_copy_24_1_4096_4096_s_fu_8
     .ap_done(grp_top_strm_copy_24_1_4096_4096_s_fu_84_ap_done),
     .ap_idle(grp_top_strm_copy_24_1_4096_4096_s_fu_84_ap_idle),
     .ap_ready(grp_top_strm_copy_24_1_4096_4096_s_fu_84_ap_ready),
-    .strm_osd_out_i298_dout(strm_yuv2rgb_out_1_dout),
-    .strm_osd_out_i298_num_data_valid(2'd0),
-    .strm_osd_out_i298_fifo_cap(2'd0),
-    .strm_osd_out_i298_empty_n(strm_yuv2rgb_out_1_empty_n),
-    .strm_osd_out_i298_read(grp_top_strm_copy_24_1_4096_4096_s_fu_84_strm_osd_out_i298_read),
+    .strm_osd_out_i299_dout(strm_yuv2rgb_out_1_dout),
+    .strm_osd_out_i299_num_data_valid(2'd0),
+    .strm_osd_out_i299_fifo_cap(2'd0),
+    .strm_osd_out_i299_empty_n(strm_yuv2rgb_out_1_empty_n),
+    .strm_osd_out_i299_read(grp_top_strm_copy_24_1_4096_4096_s_fu_84_strm_osd_out_i299_read),
     .strm_vip_out_136_din(grp_top_strm_copy_24_1_4096_4096_s_fu_84_strm_vip_out_136_din),
     .strm_vip_out_136_num_data_valid(2'd0),
     .strm_vip_out_136_fifo_cap(2'd0),
@@ -287,7 +287,7 @@ always @ (*) begin
         if ((tmp_reg_130 == 1'd1)) begin
             strm_yuv2rgb_out_1_read = grp_cvip_crop_24_1_4096_4096_s_fu_96_strm_yuv2rgb_out_i27_read;
         end else if ((tmp_reg_130 == 1'd0)) begin
-            strm_yuv2rgb_out_1_read = grp_top_strm_copy_24_1_4096_4096_s_fu_84_strm_osd_out_i298_read;
+            strm_yuv2rgb_out_1_read = grp_top_strm_copy_24_1_4096_4096_s_fu_84_strm_osd_out_i299_read;
         end else begin
             strm_yuv2rgb_out_1_read = 1'b0;
         end

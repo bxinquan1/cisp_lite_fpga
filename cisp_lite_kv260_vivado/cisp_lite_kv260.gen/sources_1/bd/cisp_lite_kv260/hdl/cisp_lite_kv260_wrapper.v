@@ -1,7 +1,7 @@
 //Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2022.1 (win64) Build 3526262 Mon Apr 18 15:48:16 MDT 2022
-//Date        : Mon Mar  2 22:18:51 2026
+//Date        : Tue Mar 10 21:39:25 2026
 //Host        : LEGION-BIANXINQUAN running 64-bit major release  (build 9200)
 //Command     : generate_target cisp_lite_kv260_wrapper.bd
 //Design      : cisp_lite_kv260_wrapper

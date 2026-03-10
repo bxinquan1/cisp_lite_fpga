@@ -426,7 +426,7 @@ begin
         ap_return => grp_p_ee_process_8_s_fu_457_ap_return,
         ap_ce => grp_p_ee_process_8_s_fu_457_ap_ce);
 
-    mux_432_48_1_1_U1993 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U1986 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -444,7 +444,7 @@ begin
         din4 => row_i0,
         dout => last_word_V_15_fu_632_p6);
 
-    mux_432_48_1_1_U1994 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U1987 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -462,7 +462,7 @@ begin
         din4 => empty_143,
         dout => last_word_V_fu_659_p6);
 
-    mux_432_48_1_1_U1995 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U1988 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -480,7 +480,7 @@ begin
         din4 => empty_144,
         dout => last_word_V_16_fu_686_p6);
 
-    mux_432_48_1_1_U1996 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U1989 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,

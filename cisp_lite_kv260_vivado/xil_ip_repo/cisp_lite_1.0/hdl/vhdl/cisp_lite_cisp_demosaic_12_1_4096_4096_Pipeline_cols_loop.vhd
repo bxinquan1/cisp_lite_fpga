@@ -1567,13 +1567,13 @@ attribute shreg_extract : string;
     signal B33_V_3_fu_8011_p3 : STD_LOGIC_VECTOR (11 downto 0);
     signal B33_V_4_fu_8172_p3 : STD_LOGIC_VECTOR (11 downto 0);
     signal p_Result_s_fu_8198_p5 : STD_LOGIC_VECTOR (36 downto 0);
-    signal p_Result_9_fu_8208_p5 : STD_LOGIC_VECTOR (36 downto 0);
+    signal p_Result_15_fu_8208_p5 : STD_LOGIC_VECTOR (36 downto 0);
     signal out_word_V_3_fu_8218_p3 : STD_LOGIC_VECTOR (36 downto 0);
     signal zext_ln244_fu_8225_p1 : STD_LOGIC_VECTOR (71 downto 0);
     signal tmp_65_fu_8240_p3 : STD_LOGIC_VECTOR (23 downto 0);
     signal tmp_66_fu_8246_p3 : STD_LOGIC_VECTOR (23 downto 0);
     signal empty_305_fu_8252_p3 : STD_LOGIC_VECTOR (23 downto 0);
-    signal p_Result_10_fu_8229_p5 : STD_LOGIC_VECTOR (71 downto 0);
+    signal p_Result_16_fu_8229_p5 : STD_LOGIC_VECTOR (71 downto 0);
     signal tmp_67_fu_8259_p3 : STD_LOGIC_VECTOR (35 downto 0);
     signal ap_done_reg : STD_LOGIC := '0';
     signal ap_continue_int : STD_LOGIC;
@@ -3799,9 +3799,9 @@ begin
     or_ln260_fu_5136_p2 <= (tmp_73_fu_5094_p3 or icmp_ln285_fu_5112_p2);
     out_word_V_3_fu_8218_p3 <= 
         p_Result_s_fu_8198_p5 when (switch108(0) = '1') else 
-        p_Result_9_fu_8208_p5;
-    p_Result_10_fu_8229_p5 <= (zext_ln244_fu_8225_p1(71 downto 12) & G33_V_1_reg_9356_pp0_iter4_reg);
-    p_Result_9_fu_8208_p5 <= (((ap_const_lv1_0 & B33_V_2_reg_9425) & R33_V_2_reg_9350_pp0_iter4_reg) & ap_const_lv12_0);
+        p_Result_15_fu_8208_p5;
+    p_Result_15_fu_8208_p5 <= (((ap_const_lv1_0 & B33_V_2_reg_9425) & R33_V_2_reg_9350_pp0_iter4_reg) & ap_const_lv12_0);
+    p_Result_16_fu_8229_p5 <= (zext_ln244_fu_8225_p1(71 downto 12) & G33_V_1_reg_9356_pp0_iter4_reg);
     p_Result_s_fu_8198_p5 <= (((ap_const_lv1_0 & R33_V_2_reg_9350_pp0_iter4_reg) & B33_V_2_reg_9425) & ap_const_lv12_0);
     select_ln106_1_fu_6899_p3 <= 
         sub_ln106_3_fu_6893_p2 when (tmp_128_fu_6885_p3(0) = '1') else 
@@ -4421,7 +4421,7 @@ begin
         end if; 
     end process;
 
-    strm_demosaic_out_i12_din <= (tmp_67_fu_8259_p3 & p_Result_10_fu_8229_p5(35 downto 0));
+    strm_demosaic_out_i12_din <= (tmp_67_fu_8259_p3 & p_Result_16_fu_8229_p5(35 downto 0));
 
     strm_demosaic_out_i12_write_assign_proc : process(ap_enable_reg_pp0_iter5, ap_block_pp0_stage0_11001)
     begin

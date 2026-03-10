@@ -417,7 +417,7 @@ cisp_lite_mux_432_48_1_1 #(
     .din3_WIDTH( 48 ),
     .din4_WIDTH( 32 ),
     .dout_WIDTH( 48 ))
-mux_432_48_1_1_U2022(
+mux_432_48_1_1_U2015(
     .din0(p_Val2_s_fu_124),
     .din1(p_Val2_37_fu_128),
     .din2(p_Val2_38_fu_132),
@@ -435,7 +435,7 @@ cisp_lite_mux_432_48_1_1 #(
     .din3_WIDTH( 48 ),
     .din4_WIDTH( 32 ),
     .dout_WIDTH( 48 ))
-mux_432_48_1_1_U2023(
+mux_432_48_1_1_U2016(
     .din0(p_Val2_s_fu_124),
     .din1(p_Val2_37_fu_128),
     .din2(p_Val2_38_fu_132),
@@ -453,7 +453,7 @@ cisp_lite_mux_432_48_1_1 #(
     .din3_WIDTH( 48 ),
     .din4_WIDTH( 32 ),
     .dout_WIDTH( 48 ))
-mux_432_48_1_1_U2024(
+mux_432_48_1_1_U2017(
     .din0(p_Val2_s_fu_124),
     .din1(p_Val2_37_fu_128),
     .din2(p_Val2_38_fu_132),
@@ -471,7 +471,7 @@ cisp_lite_mux_432_48_1_1 #(
     .din3_WIDTH( 48 ),
     .din4_WIDTH( 32 ),
     .dout_WIDTH( 48 ))
-mux_432_48_1_1_U2025(
+mux_432_48_1_1_U2018(
     .din0(p_Val2_s_fu_124),
     .din1(p_Val2_37_fu_128),
     .din2(p_Val2_38_fu_132),

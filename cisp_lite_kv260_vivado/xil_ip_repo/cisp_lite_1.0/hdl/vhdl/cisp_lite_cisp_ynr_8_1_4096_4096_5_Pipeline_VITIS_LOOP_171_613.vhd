@@ -154,7 +154,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mux_632_16_1_1_U1321 : component cisp_lite_mux_632_16_1_1
+    mux_632_16_1_1_U1314 : component cisp_lite_mux_632_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,

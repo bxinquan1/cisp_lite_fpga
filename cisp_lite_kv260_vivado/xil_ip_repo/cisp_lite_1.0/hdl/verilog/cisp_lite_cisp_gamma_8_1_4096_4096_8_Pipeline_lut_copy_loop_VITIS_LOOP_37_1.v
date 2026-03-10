@@ -7,7 +7,7 @@
 
 `timescale 1 ns / 1 ps 
 
-module cisp_lite_cisp_gamma_12_1_4096_4096_8_Pipeline_lut_copy_loop_VITIS_LOOP_37_1 (
+module cisp_lite_cisp_gamma_8_1_4096_4096_8_Pipeline_lut_copy_loop_VITIS_LOOP_37_1 (
         ap_clk,
         ap_rst,
         ap_start,
@@ -474,4 +474,4 @@ assign zext_ln37_fu_285_p1 = select_ln36_reg_318;
 
 assign zext_ln41_fu_259_p1 = add_ln39_fu_253_p2;
 
-endmodule //cisp_lite_cisp_gamma_12_1_4096_4096_8_Pipeline_lut_copy_loop_VITIS_LOOP_37_1
+endmodule //cisp_lite_cisp_gamma_8_1_4096_4096_8_Pipeline_lut_copy_loop_VITIS_LOOP_37_1

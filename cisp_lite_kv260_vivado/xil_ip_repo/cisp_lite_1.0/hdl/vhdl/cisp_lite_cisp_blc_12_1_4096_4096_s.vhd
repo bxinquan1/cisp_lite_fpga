@@ -191,7 +191,7 @@ attribute shreg_extract : string;
         tmp_black_V : IN STD_LOGIC_VECTOR (11 downto 0);
         rhs_V : IN STD_LOGIC_VECTOR (11 downto 0);
         tmp_black_V_1 : IN STD_LOGIC_VECTOR (11 downto 0);
-        rhs_V_60 : IN STD_LOGIC_VECTOR (11 downto 0) );
+        rhs_V_55 : IN STD_LOGIC_VECTOR (11 downto 0) );
     end component;
 
 
@@ -270,7 +270,7 @@ begin
         tmp_black_V => tmp_black_V_reg_397,
         rhs_V => tmp_mul_V_reg_402,
         tmp_black_V_1 => tmp_black_V_1_reg_407,
-        rhs_V_60 => tmp_mul_V_1_reg_412);
+        rhs_V_55 => tmp_mul_V_1_reg_412);
 
     mux_42_12_1_1_U160 : component cisp_lite_mux_42_12_1_1
     generic map (

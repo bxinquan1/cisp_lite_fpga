@@ -1,6 +1,6 @@
 Nothing to build in platform 'cisp_lite_kv260_wrapper'
 
-23:21:31 **** Incremental Build of configuration Debug for project cisp_lite_kv260 ****
+22:30:07 **** Incremental Build of configuration Debug for project cisp_lite_kv260 ****
 make all 
 'Building file: ../src/camif.c'
 'Invoking: ARM v8 gcc compiler'

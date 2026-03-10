@@ -9,7 +9,7 @@ library IEEE;
 use IEEE.std_logic_1164.all;
 use IEEE.numeric_std.all;
 
-entity cisp_lite_cisp_gamma_12_1_4096_4096_8_Pipeline_lut_copy_loop_VITIS_LOOP_37_1 is
+entity cisp_lite_cisp_gamma_8_1_4096_4096_8_Pipeline_lut_copy_loop_VITIS_LOOP_37_1 is
 port (
     ap_clk : IN STD_LOGIC;
     ap_rst : IN STD_LOGIC;
@@ -47,7 +47,7 @@ port (
 end;
 
 
-architecture behav of cisp_lite_cisp_gamma_12_1_4096_4096_8_Pipeline_lut_copy_loop_VITIS_LOOP_37_1 is 
+architecture behav of cisp_lite_cisp_gamma_8_1_4096_4096_8_Pipeline_lut_copy_loop_VITIS_LOOP_37_1 is 
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_logic_0 : STD_LOGIC := '0';
     constant ap_ST_fsm_pp0_stage0 : STD_LOGIC_VECTOR (0 downto 0) := "1";

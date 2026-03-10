@@ -2227,7 +2227,7 @@ begin
         ap_return => grp_p_ynr_bilateral_filter_8_5_s_fu_1647_ap_return,
         ap_ce => grp_p_ynr_bilateral_filter_8_5_s_fu_1647_ap_ce);
 
-    mux_632_16_1_1_U1625 : component cisp_lite_mux_632_16_1_1
+    mux_632_16_1_1_U1618 : component cisp_lite_mux_632_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -2249,7 +2249,7 @@ begin
         din6 => row_i0,
         dout => last_word_V_7_fu_2178_p8);
 
-    mux_632_16_1_1_U1626 : component cisp_lite_mux_632_16_1_1
+    mux_632_16_1_1_U1619 : component cisp_lite_mux_632_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -2271,7 +2271,7 @@ begin
         din6 => empty_139,
         dout => last_word_V_fu_2209_p8);
 
-    mux_632_16_1_1_U1627 : component cisp_lite_mux_632_16_1_1
+    mux_632_16_1_1_U1620 : component cisp_lite_mux_632_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -2293,7 +2293,7 @@ begin
         din6 => empty_140,
         dout => last_word_V_8_fu_2240_p8);
 
-    mux_632_16_1_1_U1628 : component cisp_lite_mux_632_16_1_1
+    mux_632_16_1_1_U1621 : component cisp_lite_mux_632_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -2315,7 +2315,7 @@ begin
         din6 => empty_141,
         dout => last_word_V_2_fu_2271_p8);
 
-    mux_632_16_1_1_U1629 : component cisp_lite_mux_632_16_1_1
+    mux_632_16_1_1_U1622 : component cisp_lite_mux_632_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -2337,7 +2337,7 @@ begin
         din6 => empty_142,
         dout => last_word_V_9_fu_2302_p8);
 
-    mux_632_16_1_1_U1630 : component cisp_lite_mux_632_16_1_1
+    mux_632_16_1_1_U1623 : component cisp_lite_mux_632_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,

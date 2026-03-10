@@ -2361,7 +2361,7 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U1625(
+mux_632_16_1_1_U1618(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_1_q1),
     .din2(linebuffer_V_2_q1),
@@ -2383,7 +2383,7 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U1626(
+mux_632_16_1_1_U1619(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_1_q1),
     .din2(linebuffer_V_2_q1),
@@ -2405,7 +2405,7 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U1627(
+mux_632_16_1_1_U1620(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_1_q1),
     .din2(linebuffer_V_2_q1),
@@ -2427,7 +2427,7 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U1628(
+mux_632_16_1_1_U1621(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_1_q1),
     .din2(linebuffer_V_2_q1),
@@ -2449,7 +2449,7 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U1629(
+mux_632_16_1_1_U1622(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_1_q1),
     .din2(linebuffer_V_2_q1),
@@ -2471,7 +2471,7 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U1630(
+mux_632_16_1_1_U1623(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_1_q1),
     .din2(linebuffer_V_2_q1),

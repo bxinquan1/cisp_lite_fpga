@@ -299,7 +299,7 @@ cisp_lite_mul_8ns_8ns_16_1_1 #(
     .din0_WIDTH( 8 ),
     .din1_WIDTH( 8 ),
     .dout_WIDTH( 16 ))
-mul_8ns_8ns_16_1_1_U2113(
+mul_8ns_8ns_16_1_1_U2106(
     .din0(ret_V_17_fu_402_p0),
     .din1(ret_V_17_fu_402_p1),
     .dout(ret_V_17_fu_402_p2)
@@ -311,7 +311,7 @@ cisp_lite_mul_8ns_8ns_16_1_1 #(
     .din0_WIDTH( 8 ),
     .din1_WIDTH( 8 ),
     .dout_WIDTH( 16 ))
-mul_8ns_8ns_16_1_1_U2114(
+mul_8ns_8ns_16_1_1_U2107(
     .din0(ret_V_28_fu_416_p0),
     .din1(ret_V_28_fu_416_p1),
     .dout(ret_V_28_fu_416_p2)
@@ -324,7 +324,7 @@ cisp_lite_mac_muladd_8ns_8ns_8ns_16_4_1 #(
     .din1_WIDTH( 8 ),
     .din2_WIDTH( 8 ),
     .dout_WIDTH( 16 ))
-mac_muladd_8ns_8ns_8ns_16_4_1_U2115(
+mac_muladd_8ns_8ns_8ns_16_4_1_U2108(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_905_p0),
@@ -341,7 +341,7 @@ cisp_lite_mac_muladd_8ns_8ns_8ns_16_4_1 #(
     .din1_WIDTH( 8 ),
     .din2_WIDTH( 8 ),
     .dout_WIDTH( 16 ))
-mac_muladd_8ns_8ns_8ns_16_4_1_U2116(
+mac_muladd_8ns_8ns_8ns_16_4_1_U2109(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_914_p0),
@@ -358,7 +358,7 @@ cisp_lite_mac_muladd_8ns_8ns_8ns_16_4_1 #(
     .din1_WIDTH( 8 ),
     .din2_WIDTH( 8 ),
     .dout_WIDTH( 16 ))
-mac_muladd_8ns_8ns_8ns_16_4_1_U2117(
+mac_muladd_8ns_8ns_8ns_16_4_1_U2110(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_923_p0),
@@ -375,7 +375,7 @@ cisp_lite_mac_muladd_8ns_8ns_8ns_16_4_1 #(
     .din1_WIDTH( 8 ),
     .din2_WIDTH( 8 ),
     .dout_WIDTH( 16 ))
-mac_muladd_8ns_8ns_8ns_16_4_1_U2118(
+mac_muladd_8ns_8ns_8ns_16_4_1_U2111(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_932_p0),

@@ -534,6 +534,8 @@ attribute shreg_extract : string;
     signal top_ccm_i_U0_ap_continue : STD_LOGIC;
     signal top_ccm_i_U0_ap_idle : STD_LOGIC;
     signal top_ccm_i_U0_ap_ready : STD_LOGIC;
+    signal top_ccm_i_U0_start_out : STD_LOGIC;
+    signal top_ccm_i_U0_start_write : STD_LOGIC;
     signal top_ccm_i_U0_enable : STD_LOGIC_VECTOR (7 downto 0);
     signal top_ccm_i_U0_strm_wb_out_read : STD_LOGIC;
     signal top_ccm_i_U0_strm_ccm_out_din : STD_LOGIC_VECTOR (71 downto 0);
@@ -542,8 +544,21 @@ attribute shreg_extract : string;
     signal top_ccm_i_U0_ccm_matrix_ce0 : STD_LOGIC;
     signal top_ccm_i_U0_ccm_offset_address0 : STD_LOGIC_VECTOR (1 downto 0);
     signal top_ccm_i_U0_ccm_offset_ce0 : STD_LOGIC;
+    signal top_ccm_i_U0_width_c88_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_ccm_i_U0_width_c88_write : STD_LOGIC;
+    signal top_ccm_i_U0_height_c102_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_ccm_i_U0_height_c102_write : STD_LOGIC;
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_start : STD_LOGIC;
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_done : STD_LOGIC;
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_continue : STD_LOGIC;
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle : STD_LOGIC;
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_ready : STD_LOGIC;
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ccm_out_i16_read : STD_LOGIC;
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_din : STD_LOGIC_VECTOR (47 downto 0);
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_write : STD_LOGIC;
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_read : STD_LOGIC;
+    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_read : STD_LOGIC;
     signal top_gamma_i_U0_ap_start : STD_LOGIC;
-    signal top_gamma_i_U0_start_full_n : STD_LOGIC;
     signal top_gamma_i_U0_ap_done : STD_LOGIC;
     signal top_gamma_i_U0_ap_continue : STD_LOGIC;
     signal top_gamma_i_U0_ap_idle : STD_LOGIC;
@@ -551,31 +566,17 @@ attribute shreg_extract : string;
     signal top_gamma_i_U0_start_out : STD_LOGIC;
     signal top_gamma_i_U0_start_write : STD_LOGIC;
     signal top_gamma_i_U0_enable : STD_LOGIC_VECTOR (10 downto 0);
-    signal top_gamma_i_U0_strm_ccm_out_read : STD_LOGIC;
-    signal top_gamma_i_U0_strm_gamma_out_din : STD_LOGIC_VECTOR (71 downto 0);
+    signal top_gamma_i_U0_strm_ltm_out_read : STD_LOGIC;
+    signal top_gamma_i_U0_strm_gamma_out_din : STD_LOGIC_VECTOR (47 downto 0);
     signal top_gamma_i_U0_strm_gamma_out_write : STD_LOGIC;
     signal top_gamma_i_U0_gamma_lut_table_address0 : STD_LOGIC_VECTOR (9 downto 0);
     signal top_gamma_i_U0_gamma_lut_table_ce0 : STD_LOGIC;
-    signal top_gamma_i_U0_width_c88_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_gamma_i_U0_width_c88_write : STD_LOGIC;
-    signal top_gamma_i_U0_height_c102_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_gamma_i_U0_height_c102_write : STD_LOGIC;
+    signal top_gamma_i_U0_width_c87_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_gamma_i_U0_width_c87_write : STD_LOGIC;
+    signal top_gamma_i_U0_height_c101_din : STD_LOGIC_VECTOR (13 downto 0);
+    signal top_gamma_i_U0_height_c101_write : STD_LOGIC;
     signal top_gamma_i_U0_enable_c110_din : STD_LOGIC_VECTOR (10 downto 0);
     signal top_gamma_i_U0_enable_c110_write : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_start : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_done : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_continue : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_ready : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i17_read : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i18_din : STD_LOGIC_VECTOR (47 downto 0);
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i18_write : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_read : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_read : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c87_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c87_write : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c101_din : STD_LOGIC_VECTOR (13 downto 0);
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c101_write : STD_LOGIC;
     signal top_csc_i_U0_ap_start : STD_LOGIC;
     signal top_csc_i_U0_ap_done : STD_LOGIC;
     signal top_csc_i_U0_ap_continue : STD_LOGIC;
@@ -584,7 +585,7 @@ attribute shreg_extract : string;
     signal top_csc_i_U0_start_out : STD_LOGIC;
     signal top_csc_i_U0_start_write : STD_LOGIC;
     signal top_csc_i_U0_enable_read : STD_LOGIC;
-    signal top_csc_i_U0_strm_ltm_out_read : STD_LOGIC;
+    signal top_csc_i_U0_strm_gamma_out_read : STD_LOGIC;
     signal top_csc_i_U0_strm_csc_out_din : STD_LOGIC_VECTOR (47 downto 0);
     signal top_csc_i_U0_strm_csc_out_write : STD_LOGIC;
     signal top_csc_i_U0_width_read : STD_LOGIC;
@@ -1123,11 +1124,6 @@ attribute shreg_extract : string;
     signal strm_ccm_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_ccm_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_ccm_out_empty_n : STD_LOGIC;
-    signal strm_gamma_out_full_n : STD_LOGIC;
-    signal strm_gamma_out_dout : STD_LOGIC_VECTOR (71 downto 0);
-    signal strm_gamma_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_gamma_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
-    signal strm_gamma_out_empty_n : STD_LOGIC;
     signal width_c88_full_n : STD_LOGIC;
     signal width_c88_dout : STD_LOGIC_VECTOR (13 downto 0);
     signal width_c88_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
@@ -1138,16 +1134,16 @@ attribute shreg_extract : string;
     signal height_c102_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal height_c102_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal height_c102_empty_n : STD_LOGIC;
-    signal enable_c110_full_n : STD_LOGIC;
-    signal enable_c110_dout : STD_LOGIC_VECTOR (10 downto 0);
-    signal enable_c110_num_data_valid : STD_LOGIC_VECTOR (2 downto 0);
-    signal enable_c110_fifo_cap : STD_LOGIC_VECTOR (2 downto 0);
-    signal enable_c110_empty_n : STD_LOGIC;
     signal strm_ltm_out_full_n : STD_LOGIC;
     signal strm_ltm_out_dout : STD_LOGIC_VECTOR (47 downto 0);
     signal strm_ltm_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_ltm_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal strm_ltm_out_empty_n : STD_LOGIC;
+    signal strm_gamma_out_full_n : STD_LOGIC;
+    signal strm_gamma_out_dout : STD_LOGIC_VECTOR (47 downto 0);
+    signal strm_gamma_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_gamma_out_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal strm_gamma_out_empty_n : STD_LOGIC;
     signal width_c87_full_n : STD_LOGIC;
     signal width_c87_dout : STD_LOGIC_VECTOR (13 downto 0);
     signal width_c87_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
@@ -1158,6 +1154,11 @@ attribute shreg_extract : string;
     signal height_c101_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
     signal height_c101_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
     signal height_c101_empty_n : STD_LOGIC;
+    signal enable_c110_full_n : STD_LOGIC;
+    signal enable_c110_dout : STD_LOGIC_VECTOR (10 downto 0);
+    signal enable_c110_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
+    signal enable_c110_fifo_cap : STD_LOGIC_VECTOR (1 downto 0);
+    signal enable_c110_empty_n : STD_LOGIC;
     signal strm_csc_out_full_n : STD_LOGIC;
     signal strm_csc_out_dout : STD_LOGIC_VECTOR (47 downto 0);
     signal strm_csc_out_num_data_valid : STD_LOGIC_VECTOR (1 downto 0);
@@ -2179,10 +2180,13 @@ attribute shreg_extract : string;
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
         ap_start : IN STD_LOGIC;
+        start_full_n : IN STD_LOGIC;
         ap_done : OUT STD_LOGIC;
         ap_continue : IN STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
+        start_out : OUT STD_LOGIC;
+        start_write : OUT STD_LOGIC;
         enable : IN STD_LOGIC_VECTOR (7 downto 0);
         strm_wb_out_dout : IN STD_LOGIC_VECTOR (71 downto 0);
         strm_wb_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -2201,7 +2205,49 @@ attribute shreg_extract : string;
         ccm_matrix_q0 : IN STD_LOGIC_VECTOR (11 downto 0);
         ccm_offset_address0 : OUT STD_LOGIC_VECTOR (1 downto 0);
         ccm_offset_ce0 : OUT STD_LOGIC;
-        ccm_offset_q0 : IN STD_LOGIC_VECTOR (11 downto 0) );
+        ccm_offset_q0 : IN STD_LOGIC_VECTOR (11 downto 0);
+        width_c88_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        width_c88_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c88_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_c88_full_n : IN STD_LOGIC;
+        width_c88_write : OUT STD_LOGIC;
+        height_c102_din : OUT STD_LOGIC_VECTOR (13 downto 0);
+        height_c102_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c102_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_c102_full_n : IN STD_LOGIC;
+        height_c102_write : OUT STD_LOGIC );
+    end component;
+
+
+    component cisp_lite_top_strm_chn_bits_cut_12_8_1_4096_4096_s IS
+    port (
+        ap_clk : IN STD_LOGIC;
+        ap_rst : IN STD_LOGIC;
+        ap_start : IN STD_LOGIC;
+        ap_done : OUT STD_LOGIC;
+        ap_continue : IN STD_LOGIC;
+        ap_idle : OUT STD_LOGIC;
+        ap_ready : OUT STD_LOGIC;
+        strm_ccm_out_i16_dout : IN STD_LOGIC_VECTOR (71 downto 0);
+        strm_ccm_out_i16_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ccm_out_i16_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ccm_out_i16_empty_n : IN STD_LOGIC;
+        strm_ccm_out_i16_read : OUT STD_LOGIC;
+        strm_ltm_out_i17_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+        strm_ltm_out_i17_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ltm_out_i17_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ltm_out_i17_full_n : IN STD_LOGIC;
+        strm_ltm_out_i17_write : OUT STD_LOGIC;
+        width_dout : IN STD_LOGIC_VECTOR (13 downto 0);
+        width_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        width_empty_n : IN STD_LOGIC;
+        width_read : OUT STD_LOGIC;
+        height_dout : IN STD_LOGIC_VECTOR (13 downto 0);
+        height_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        height_empty_n : IN STD_LOGIC;
+        height_read : OUT STD_LOGIC );
     end component;
 
 
@@ -2218,12 +2264,12 @@ attribute shreg_extract : string;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
         enable : IN STD_LOGIC_VECTOR (10 downto 0);
-        strm_ccm_out_dout : IN STD_LOGIC_VECTOR (71 downto 0);
-        strm_ccm_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ccm_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ccm_out_empty_n : IN STD_LOGIC;
-        strm_ccm_out_read : OUT STD_LOGIC;
-        strm_gamma_out_din : OUT STD_LOGIC_VECTOR (71 downto 0);
+        strm_ltm_out_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+        strm_ltm_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ltm_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ltm_out_empty_n : IN STD_LOGIC;
+        strm_ltm_out_read : OUT STD_LOGIC;
+        strm_gamma_out_din : OUT STD_LOGIC_VECTOR (47 downto 0);
         strm_gamma_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_gamma_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_gamma_out_full_n : IN STD_LOGIC;
@@ -2233,53 +2279,6 @@ attribute shreg_extract : string;
         gamma_lut_table_address0 : OUT STD_LOGIC_VECTOR (9 downto 0);
         gamma_lut_table_ce0 : OUT STD_LOGIC;
         gamma_lut_table_q0 : IN STD_LOGIC_VECTOR (7 downto 0);
-        width_c88_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        width_c88_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c88_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_c88_full_n : IN STD_LOGIC;
-        width_c88_write : OUT STD_LOGIC;
-        height_c102_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-        height_c102_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c102_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_c102_full_n : IN STD_LOGIC;
-        height_c102_write : OUT STD_LOGIC;
-        enable_c110_din : OUT STD_LOGIC_VECTOR (10 downto 0);
-        enable_c110_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-        enable_c110_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-        enable_c110_full_n : IN STD_LOGIC;
-        enable_c110_write : OUT STD_LOGIC );
-    end component;
-
-
-    component cisp_lite_top_strm_chn_bits_cut_12_8_1_4096_4096_s IS
-    port (
-        ap_clk : IN STD_LOGIC;
-        ap_rst : IN STD_LOGIC;
-        ap_start : IN STD_LOGIC;
-        ap_done : OUT STD_LOGIC;
-        ap_continue : IN STD_LOGIC;
-        ap_idle : OUT STD_LOGIC;
-        ap_ready : OUT STD_LOGIC;
-        strm_gamma_out_i17_dout : IN STD_LOGIC_VECTOR (71 downto 0);
-        strm_gamma_out_i17_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_gamma_out_i17_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_gamma_out_i17_empty_n : IN STD_LOGIC;
-        strm_gamma_out_i17_read : OUT STD_LOGIC;
-        strm_ltm_out_i18_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-        strm_ltm_out_i18_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ltm_out_i18_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ltm_out_i18_full_n : IN STD_LOGIC;
-        strm_ltm_out_i18_write : OUT STD_LOGIC;
-        width_dout : IN STD_LOGIC_VECTOR (13 downto 0);
-        width_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        width_empty_n : IN STD_LOGIC;
-        width_read : OUT STD_LOGIC;
-        height_dout : IN STD_LOGIC_VECTOR (13 downto 0);
-        height_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        height_empty_n : IN STD_LOGIC;
-        height_read : OUT STD_LOGIC;
         width_c87_din : OUT STD_LOGIC_VECTOR (13 downto 0);
         width_c87_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         width_c87_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -2289,7 +2288,12 @@ attribute shreg_extract : string;
         height_c101_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         height_c101_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         height_c101_full_n : IN STD_LOGIC;
-        height_c101_write : OUT STD_LOGIC );
+        height_c101_write : OUT STD_LOGIC;
+        enable_c110_din : OUT STD_LOGIC_VECTOR (10 downto 0);
+        enable_c110_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        enable_c110_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        enable_c110_full_n : IN STD_LOGIC;
+        enable_c110_write : OUT STD_LOGIC );
     end component;
 
 
@@ -2306,15 +2310,15 @@ attribute shreg_extract : string;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
         enable_dout : IN STD_LOGIC_VECTOR (10 downto 0);
-        enable_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-        enable_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
+        enable_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        enable_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         enable_empty_n : IN STD_LOGIC;
         enable_read : OUT STD_LOGIC;
-        strm_ltm_out_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-        strm_ltm_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ltm_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ltm_out_empty_n : IN STD_LOGIC;
-        strm_ltm_out_read : OUT STD_LOGIC;
+        strm_gamma_out_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+        strm_gamma_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_gamma_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_gamma_out_empty_n : IN STD_LOGIC;
+        strm_gamma_out_read : OUT STD_LOGIC;
         strm_csc_out_din : OUT STD_LOGIC_VECTOR (47 downto 0);
         strm_csc_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_csc_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -3484,23 +3488,6 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_fifo_w11_d3_S IS
-    port (
-        clk : IN STD_LOGIC;
-        reset : IN STD_LOGIC;
-        if_read_ce : IN STD_LOGIC;
-        if_write_ce : IN STD_LOGIC;
-        if_din : IN STD_LOGIC_VECTOR (10 downto 0);
-        if_full_n : OUT STD_LOGIC;
-        if_write : IN STD_LOGIC;
-        if_dout : OUT STD_LOGIC_VECTOR (10 downto 0);
-        if_num_data_valid : OUT STD_LOGIC_VECTOR (2 downto 0);
-        if_fifo_cap : OUT STD_LOGIC_VECTOR (2 downto 0);
-        if_empty_n : OUT STD_LOGIC;
-        if_read : IN STD_LOGIC );
-    end component;
-
-
     component cisp_lite_fifo_w48_d2_S IS
     port (
         clk : IN STD_LOGIC;
@@ -3513,6 +3500,40 @@ attribute shreg_extract : string;
         if_dout : OUT STD_LOGIC_VECTOR (47 downto 0);
         if_num_data_valid : OUT STD_LOGIC_VECTOR (1 downto 0);
         if_fifo_cap : OUT STD_LOGIC_VECTOR (1 downto 0);
+        if_empty_n : OUT STD_LOGIC;
+        if_read : IN STD_LOGIC );
+    end component;
+
+
+    component cisp_lite_fifo_w11_d2_S IS
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        if_read_ce : IN STD_LOGIC;
+        if_write_ce : IN STD_LOGIC;
+        if_din : IN STD_LOGIC_VECTOR (10 downto 0);
+        if_full_n : OUT STD_LOGIC;
+        if_write : IN STD_LOGIC;
+        if_dout : OUT STD_LOGIC_VECTOR (10 downto 0);
+        if_num_data_valid : OUT STD_LOGIC_VECTOR (1 downto 0);
+        if_fifo_cap : OUT STD_LOGIC_VECTOR (1 downto 0);
+        if_empty_n : OUT STD_LOGIC;
+        if_read : IN STD_LOGIC );
+    end component;
+
+
+    component cisp_lite_fifo_w11_d3_S IS
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        if_read_ce : IN STD_LOGIC;
+        if_write_ce : IN STD_LOGIC;
+        if_din : IN STD_LOGIC_VECTOR (10 downto 0);
+        if_full_n : OUT STD_LOGIC;
+        if_write : IN STD_LOGIC;
+        if_dout : OUT STD_LOGIC_VECTOR (10 downto 0);
+        if_num_data_valid : OUT STD_LOGIC_VECTOR (2 downto 0);
+        if_fifo_cap : OUT STD_LOGIC_VECTOR (2 downto 0);
         if_empty_n : OUT STD_LOGIC;
         if_read : IN STD_LOGIC );
     end component;
@@ -4520,10 +4541,13 @@ begin
         ap_clk => ap_clk,
         ap_rst => ap_rst,
         ap_start => top_ccm_i_U0_ap_start,
+        start_full_n => start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_full_n,
         ap_done => top_ccm_i_U0_ap_done,
         ap_continue => top_ccm_i_U0_ap_continue,
         ap_idle => top_ccm_i_U0_ap_idle,
         ap_ready => top_ccm_i_U0_ap_ready,
+        start_out => top_ccm_i_U0_start_out,
+        start_write => top_ccm_i_U0_start_write,
         enable => top_ccm_i_U0_enable,
         strm_wb_out_dout => strm_wb_out_dout,
         strm_wb_out_num_data_valid => strm_wb_out_num_data_valid,
@@ -4542,51 +4566,17 @@ begin
         ccm_matrix_q0 => ccm_matrix_q0,
         ccm_offset_address0 => top_ccm_i_U0_ccm_offset_address0,
         ccm_offset_ce0 => top_ccm_i_U0_ccm_offset_ce0,
-        ccm_offset_q0 => ccm_offset_q0);
-
-    top_gamma_i_U0 : component cisp_lite_top_gamma_i
-    port map (
-        ap_clk => ap_clk,
-        ap_rst => ap_rst,
-        ap_start => top_gamma_i_U0_ap_start,
-        start_full_n => top_gamma_i_U0_start_full_n,
-        ap_done => top_gamma_i_U0_ap_done,
-        ap_continue => top_gamma_i_U0_ap_continue,
-        ap_idle => top_gamma_i_U0_ap_idle,
-        ap_ready => top_gamma_i_U0_ap_ready,
-        start_out => top_gamma_i_U0_start_out,
-        start_write => top_gamma_i_U0_start_write,
-        enable => top_gamma_i_U0_enable,
-        strm_ccm_out_dout => strm_ccm_out_dout,
-        strm_ccm_out_num_data_valid => strm_ccm_out_num_data_valid,
-        strm_ccm_out_fifo_cap => strm_ccm_out_fifo_cap,
-        strm_ccm_out_empty_n => strm_ccm_out_empty_n,
-        strm_ccm_out_read => top_gamma_i_U0_strm_ccm_out_read,
-        strm_gamma_out_din => top_gamma_i_U0_strm_gamma_out_din,
-        strm_gamma_out_num_data_valid => strm_gamma_out_num_data_valid,
-        strm_gamma_out_fifo_cap => strm_gamma_out_fifo_cap,
-        strm_gamma_out_full_n => strm_gamma_out_full_n,
-        strm_gamma_out_write => top_gamma_i_U0_strm_gamma_out_write,
-        width => width,
-        height => height,
-        gamma_lut_table_address0 => top_gamma_i_U0_gamma_lut_table_address0,
-        gamma_lut_table_ce0 => top_gamma_i_U0_gamma_lut_table_ce0,
-        gamma_lut_table_q0 => gamma_lut_table_q0,
-        width_c88_din => top_gamma_i_U0_width_c88_din,
+        ccm_offset_q0 => ccm_offset_q0,
+        width_c88_din => top_ccm_i_U0_width_c88_din,
         width_c88_num_data_valid => width_c88_num_data_valid,
         width_c88_fifo_cap => width_c88_fifo_cap,
         width_c88_full_n => width_c88_full_n,
-        width_c88_write => top_gamma_i_U0_width_c88_write,
-        height_c102_din => top_gamma_i_U0_height_c102_din,
+        width_c88_write => top_ccm_i_U0_width_c88_write,
+        height_c102_din => top_ccm_i_U0_height_c102_din,
         height_c102_num_data_valid => height_c102_num_data_valid,
         height_c102_fifo_cap => height_c102_fifo_cap,
         height_c102_full_n => height_c102_full_n,
-        height_c102_write => top_gamma_i_U0_height_c102_write,
-        enable_c110_din => top_gamma_i_U0_enable_c110_din,
-        enable_c110_num_data_valid => enable_c110_num_data_valid,
-        enable_c110_fifo_cap => enable_c110_fifo_cap,
-        enable_c110_full_n => enable_c110_full_n,
-        enable_c110_write => top_gamma_i_U0_enable_c110_write);
+        height_c102_write => top_ccm_i_U0_height_c102_write);
 
     top_strm_chn_bits_cut_12_8_1_4096_4096_U0 : component cisp_lite_top_strm_chn_bits_cut_12_8_1_4096_4096_s
     port map (
@@ -4597,16 +4587,16 @@ begin
         ap_continue => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_continue,
         ap_idle => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle,
         ap_ready => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_ready,
-        strm_gamma_out_i17_dout => strm_gamma_out_dout,
-        strm_gamma_out_i17_num_data_valid => strm_gamma_out_num_data_valid,
-        strm_gamma_out_i17_fifo_cap => strm_gamma_out_fifo_cap,
-        strm_gamma_out_i17_empty_n => strm_gamma_out_empty_n,
-        strm_gamma_out_i17_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i17_read,
-        strm_ltm_out_i18_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i18_din,
-        strm_ltm_out_i18_num_data_valid => strm_ltm_out_num_data_valid,
-        strm_ltm_out_i18_fifo_cap => strm_ltm_out_fifo_cap,
-        strm_ltm_out_i18_full_n => strm_ltm_out_full_n,
-        strm_ltm_out_i18_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i18_write,
+        strm_ccm_out_i16_dout => strm_ccm_out_dout,
+        strm_ccm_out_i16_num_data_valid => strm_ccm_out_num_data_valid,
+        strm_ccm_out_i16_fifo_cap => strm_ccm_out_fifo_cap,
+        strm_ccm_out_i16_empty_n => strm_ccm_out_empty_n,
+        strm_ccm_out_i16_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ccm_out_i16_read,
+        strm_ltm_out_i17_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_din,
+        strm_ltm_out_i17_num_data_valid => strm_ltm_out_num_data_valid,
+        strm_ltm_out_i17_fifo_cap => strm_ltm_out_fifo_cap,
+        strm_ltm_out_i17_full_n => strm_ltm_out_full_n,
+        strm_ltm_out_i17_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_write,
         width_dout => width_c88_dout,
         width_num_data_valid => width_c88_num_data_valid,
         width_fifo_cap => width_c88_fifo_cap,
@@ -4616,17 +4606,51 @@ begin
         height_num_data_valid => height_c102_num_data_valid,
         height_fifo_cap => height_c102_fifo_cap,
         height_empty_n => height_c102_empty_n,
-        height_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_read,
-        width_c87_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c87_din,
+        height_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_read);
+
+    top_gamma_i_U0 : component cisp_lite_top_gamma_i
+    port map (
+        ap_clk => ap_clk,
+        ap_rst => ap_rst,
+        ap_start => top_gamma_i_U0_ap_start,
+        start_full_n => start_for_top_csc_i_U0_full_n,
+        ap_done => top_gamma_i_U0_ap_done,
+        ap_continue => top_gamma_i_U0_ap_continue,
+        ap_idle => top_gamma_i_U0_ap_idle,
+        ap_ready => top_gamma_i_U0_ap_ready,
+        start_out => top_gamma_i_U0_start_out,
+        start_write => top_gamma_i_U0_start_write,
+        enable => top_gamma_i_U0_enable,
+        strm_ltm_out_dout => strm_ltm_out_dout,
+        strm_ltm_out_num_data_valid => strm_ltm_out_num_data_valid,
+        strm_ltm_out_fifo_cap => strm_ltm_out_fifo_cap,
+        strm_ltm_out_empty_n => strm_ltm_out_empty_n,
+        strm_ltm_out_read => top_gamma_i_U0_strm_ltm_out_read,
+        strm_gamma_out_din => top_gamma_i_U0_strm_gamma_out_din,
+        strm_gamma_out_num_data_valid => strm_gamma_out_num_data_valid,
+        strm_gamma_out_fifo_cap => strm_gamma_out_fifo_cap,
+        strm_gamma_out_full_n => strm_gamma_out_full_n,
+        strm_gamma_out_write => top_gamma_i_U0_strm_gamma_out_write,
+        width => width,
+        height => height,
+        gamma_lut_table_address0 => top_gamma_i_U0_gamma_lut_table_address0,
+        gamma_lut_table_ce0 => top_gamma_i_U0_gamma_lut_table_ce0,
+        gamma_lut_table_q0 => gamma_lut_table_q0,
+        width_c87_din => top_gamma_i_U0_width_c87_din,
         width_c87_num_data_valid => width_c87_num_data_valid,
         width_c87_fifo_cap => width_c87_fifo_cap,
         width_c87_full_n => width_c87_full_n,
-        width_c87_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c87_write,
-        height_c101_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c101_din,
+        width_c87_write => top_gamma_i_U0_width_c87_write,
+        height_c101_din => top_gamma_i_U0_height_c101_din,
         height_c101_num_data_valid => height_c101_num_data_valid,
         height_c101_fifo_cap => height_c101_fifo_cap,
         height_c101_full_n => height_c101_full_n,
-        height_c101_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c101_write);
+        height_c101_write => top_gamma_i_U0_height_c101_write,
+        enable_c110_din => top_gamma_i_U0_enable_c110_din,
+        enable_c110_num_data_valid => enable_c110_num_data_valid,
+        enable_c110_fifo_cap => enable_c110_fifo_cap,
+        enable_c110_full_n => enable_c110_full_n,
+        enable_c110_write => top_gamma_i_U0_enable_c110_write);
 
     top_csc_i_U0 : component cisp_lite_top_csc_i
     port map (
@@ -4645,11 +4669,11 @@ begin
         enable_fifo_cap => enable_c110_fifo_cap,
         enable_empty_n => enable_c110_empty_n,
         enable_read => top_csc_i_U0_enable_read,
-        strm_ltm_out_dout => strm_ltm_out_dout,
-        strm_ltm_out_num_data_valid => strm_ltm_out_num_data_valid,
-        strm_ltm_out_fifo_cap => strm_ltm_out_fifo_cap,
-        strm_ltm_out_empty_n => strm_ltm_out_empty_n,
-        strm_ltm_out_read => top_csc_i_U0_strm_ltm_out_read,
+        strm_gamma_out_dout => strm_gamma_out_dout,
+        strm_gamma_out_num_data_valid => strm_gamma_out_num_data_valid,
+        strm_gamma_out_fifo_cap => strm_gamma_out_fifo_cap,
+        strm_gamma_out_empty_n => strm_gamma_out_empty_n,
+        strm_gamma_out_read => top_csc_i_U0_strm_gamma_out_read,
         strm_csc_out_din => top_csc_i_U0_strm_csc_out_din,
         strm_csc_out_num_data_valid => strm_csc_out_num_data_valid,
         strm_csc_out_fifo_cap => strm_csc_out_fifo_cap,
@@ -6197,22 +6221,7 @@ begin
         if_num_data_valid => strm_ccm_out_num_data_valid,
         if_fifo_cap => strm_ccm_out_fifo_cap,
         if_empty_n => strm_ccm_out_empty_n,
-        if_read => top_gamma_i_U0_strm_ccm_out_read);
-
-    strm_gamma_out_U : component cisp_lite_fifo_w72_d2_S
-    port map (
-        clk => ap_clk,
-        reset => ap_rst,
-        if_read_ce => ap_const_logic_1,
-        if_write_ce => ap_const_logic_1,
-        if_din => top_gamma_i_U0_strm_gamma_out_din,
-        if_full_n => strm_gamma_out_full_n,
-        if_write => top_gamma_i_U0_strm_gamma_out_write,
-        if_dout => strm_gamma_out_dout,
-        if_num_data_valid => strm_gamma_out_num_data_valid,
-        if_fifo_cap => strm_gamma_out_fifo_cap,
-        if_empty_n => strm_gamma_out_empty_n,
-        if_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_gamma_out_i17_read);
+        if_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ccm_out_i16_read);
 
     width_c88_U : component cisp_lite_fifo_w14_d2_S
     port map (
@@ -6220,9 +6229,9 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_gamma_i_U0_width_c88_din,
+        if_din => top_ccm_i_U0_width_c88_din,
         if_full_n => width_c88_full_n,
-        if_write => top_gamma_i_U0_width_c88_write,
+        if_write => top_ccm_i_U0_width_c88_write,
         if_dout => width_c88_dout,
         if_num_data_valid => width_c88_num_data_valid,
         if_fifo_cap => width_c88_fifo_cap,
@@ -6235,16 +6244,76 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_gamma_i_U0_height_c102_din,
+        if_din => top_ccm_i_U0_height_c102_din,
         if_full_n => height_c102_full_n,
-        if_write => top_gamma_i_U0_height_c102_write,
+        if_write => top_ccm_i_U0_height_c102_write,
         if_dout => height_c102_dout,
         if_num_data_valid => height_c102_num_data_valid,
         if_fifo_cap => height_c102_fifo_cap,
         if_empty_n => height_c102_empty_n,
         if_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_read);
 
-    enable_c110_U : component cisp_lite_fifo_w11_d3_S
+    strm_ltm_out_U : component cisp_lite_fifo_w48_d2_S
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_din,
+        if_full_n => strm_ltm_out_full_n,
+        if_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_write,
+        if_dout => strm_ltm_out_dout,
+        if_num_data_valid => strm_ltm_out_num_data_valid,
+        if_fifo_cap => strm_ltm_out_fifo_cap,
+        if_empty_n => strm_ltm_out_empty_n,
+        if_read => top_gamma_i_U0_strm_ltm_out_read);
+
+    strm_gamma_out_U : component cisp_lite_fifo_w48_d2_S
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => top_gamma_i_U0_strm_gamma_out_din,
+        if_full_n => strm_gamma_out_full_n,
+        if_write => top_gamma_i_U0_strm_gamma_out_write,
+        if_dout => strm_gamma_out_dout,
+        if_num_data_valid => strm_gamma_out_num_data_valid,
+        if_fifo_cap => strm_gamma_out_fifo_cap,
+        if_empty_n => strm_gamma_out_empty_n,
+        if_read => top_csc_i_U0_strm_gamma_out_read);
+
+    width_c87_U : component cisp_lite_fifo_w14_d2_S
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => top_gamma_i_U0_width_c87_din,
+        if_full_n => width_c87_full_n,
+        if_write => top_gamma_i_U0_width_c87_write,
+        if_dout => width_c87_dout,
+        if_num_data_valid => width_c87_num_data_valid,
+        if_fifo_cap => width_c87_fifo_cap,
+        if_empty_n => width_c87_empty_n,
+        if_read => top_csc_i_U0_width_read);
+
+    height_c101_U : component cisp_lite_fifo_w14_d2_S
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        if_read_ce => ap_const_logic_1,
+        if_write_ce => ap_const_logic_1,
+        if_din => top_gamma_i_U0_height_c101_din,
+        if_full_n => height_c101_full_n,
+        if_write => top_gamma_i_U0_height_c101_write,
+        if_dout => height_c101_dout,
+        if_num_data_valid => height_c101_num_data_valid,
+        if_fifo_cap => height_c101_fifo_cap,
+        if_empty_n => height_c101_empty_n,
+        if_read => top_csc_i_U0_height_read);
+
+    enable_c110_U : component cisp_lite_fifo_w11_d2_S
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -6258,51 +6327,6 @@ begin
         if_fifo_cap => enable_c110_fifo_cap,
         if_empty_n => enable_c110_empty_n,
         if_read => top_csc_i_U0_enable_read);
-
-    strm_ltm_out_U : component cisp_lite_fifo_w48_d2_S
-    port map (
-        clk => ap_clk,
-        reset => ap_rst,
-        if_read_ce => ap_const_logic_1,
-        if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i18_din,
-        if_full_n => strm_ltm_out_full_n,
-        if_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i18_write,
-        if_dout => strm_ltm_out_dout,
-        if_num_data_valid => strm_ltm_out_num_data_valid,
-        if_fifo_cap => strm_ltm_out_fifo_cap,
-        if_empty_n => strm_ltm_out_empty_n,
-        if_read => top_csc_i_U0_strm_ltm_out_read);
-
-    width_c87_U : component cisp_lite_fifo_w14_d2_S
-    port map (
-        clk => ap_clk,
-        reset => ap_rst,
-        if_read_ce => ap_const_logic_1,
-        if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c87_din,
-        if_full_n => width_c87_full_n,
-        if_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_width_c87_write,
-        if_dout => width_c87_dout,
-        if_num_data_valid => width_c87_num_data_valid,
-        if_fifo_cap => width_c87_fifo_cap,
-        if_empty_n => width_c87_empty_n,
-        if_read => top_csc_i_U0_width_read);
-
-    height_c101_U : component cisp_lite_fifo_w14_d2_S
-    port map (
-        clk => ap_clk,
-        reset => ap_rst,
-        if_read_ce => ap_const_logic_1,
-        if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c101_din,
-        if_full_n => height_c101_full_n,
-        if_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_height_c101_write,
-        if_dout => height_c101_dout,
-        if_num_data_valid => height_c101_num_data_valid,
-        if_fifo_cap => height_c101_fifo_cap,
-        if_empty_n => height_c101_empty_n,
-        if_read => top_csc_i_U0_height_read);
 
     strm_csc_out_U : component cisp_lite_fifo_w48_d2_S
     port map (
@@ -7274,7 +7298,7 @@ begin
         if_write_ce => ap_const_logic_1,
         if_din => start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_din,
         if_full_n => start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_full_n,
-        if_write => top_gamma_i_U0_start_write,
+        if_write => top_ccm_i_U0_start_write,
         if_dout => start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_dout,
         if_empty_n => start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_empty_n,
         if_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_ready);
@@ -8091,7 +8115,6 @@ begin
         top_gamma_i_U0_enable <= resvalue(11-1 downto 0);
     end process;
 
-    top_gamma_i_U0_start_full_n <= (start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_full_n and start_for_top_csc_i_U0_full_n);
     top_lsc_i_U0_ap_continue <= ap_const_logic_1;
     top_lsc_i_U0_ap_start <= ((ap_sync_reg_top_lsc_i_U0_ap_ready xor ap_const_logic_1) and ap_start);
     

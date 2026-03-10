@@ -1,4 +1,4 @@
-23:21:31 **** Incremental Build of configuration Debug for project cisp_lite_kv260 ****
+22:30:07 **** Incremental Build of configuration Debug for project cisp_lite_kv260 ****
 make all 
 'Building file: ../src/camif.c'
 'Invoking: ARM v8 gcc compiler'
@@ -365,5 +365,5 @@ aarch64-none-elf-size cisp_lite_kv260.elf  |tee "cisp_lite_kv260.elf.size"
 'Finished building: cisp_lite_kv260.elf.size'
 ' '
 
-23:21:34 Build Finished (took 2s.447ms)
+22:30:09 Build Finished (took 2s.221ms)
 

@@ -14,16 +14,16 @@ module cisp_lite_top_strm_chn_bits_cut_12_8_1_4096_4096_Pipeline_cols_loop (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_gamma_out_i17_dout,
-        strm_gamma_out_i17_num_data_valid,
-        strm_gamma_out_i17_fifo_cap,
-        strm_gamma_out_i17_empty_n,
-        strm_gamma_out_i17_read,
-        strm_ltm_out_i18_din,
-        strm_ltm_out_i18_num_data_valid,
-        strm_ltm_out_i18_fifo_cap,
-        strm_ltm_out_i18_full_n,
-        strm_ltm_out_i18_write,
+        strm_ccm_out_i16_dout,
+        strm_ccm_out_i16_num_data_valid,
+        strm_ccm_out_i16_fifo_cap,
+        strm_ccm_out_i16_empty_n,
+        strm_ccm_out_i16_read,
+        strm_ltm_out_i17_din,
+        strm_ltm_out_i17_num_data_valid,
+        strm_ltm_out_i17_fifo_cap,
+        strm_ltm_out_i17_full_n,
+        strm_ltm_out_i17_write,
         lshr_ln277_cast
 );
 
@@ -35,21 +35,21 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [71:0] strm_gamma_out_i17_dout;
-input  [1:0] strm_gamma_out_i17_num_data_valid;
-input  [1:0] strm_gamma_out_i17_fifo_cap;
-input   strm_gamma_out_i17_empty_n;
-output   strm_gamma_out_i17_read;
-output  [47:0] strm_ltm_out_i18_din;
-input  [1:0] strm_ltm_out_i18_num_data_valid;
-input  [1:0] strm_ltm_out_i18_fifo_cap;
-input   strm_ltm_out_i18_full_n;
-output   strm_ltm_out_i18_write;
+input  [71:0] strm_ccm_out_i16_dout;
+input  [1:0] strm_ccm_out_i16_num_data_valid;
+input  [1:0] strm_ccm_out_i16_fifo_cap;
+input   strm_ccm_out_i16_empty_n;
+output   strm_ccm_out_i16_read;
+output  [47:0] strm_ltm_out_i17_din;
+input  [1:0] strm_ltm_out_i17_num_data_valid;
+input  [1:0] strm_ltm_out_i17_fifo_cap;
+input   strm_ltm_out_i17_full_n;
+output   strm_ltm_out_i17_write;
 input  [13:0] lshr_ln277_cast;
 
 reg ap_idle;
-reg strm_gamma_out_i17_read;
-reg strm_ltm_out_i18_write;
+reg strm_ccm_out_i16_read;
+reg strm_ltm_out_i17_write;
 
 (* fsm_encoding = "none" *) reg   [0:0] ap_CS_fsm;
 wire    ap_CS_fsm_pp0_stage0;
@@ -63,9 +63,9 @@ wire   [0:0] icmp_ln281_fu_101_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-reg    strm_gamma_out_i17_blk_n;
+reg    strm_ccm_out_i16_blk_n;
 wire    ap_block_pp0_stage0;
-reg    strm_ltm_out_i18_blk_n;
+reg    strm_ltm_out_i17_blk_n;
 reg   [13:0] j_05_fu_70;
 wire   [13:0] j_19_fu_107_p2;
 wire    ap_loop_init;
@@ -200,33 +200,33 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_gamma_out_i17_blk_n = strm_gamma_out_i17_empty_n;
+        strm_ccm_out_i16_blk_n = strm_ccm_out_i16_empty_n;
     end else begin
-        strm_gamma_out_i17_blk_n = 1'b1;
+        strm_ccm_out_i16_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_gamma_out_i17_read = 1'b1;
+        strm_ccm_out_i16_read = 1'b1;
     end else begin
-        strm_gamma_out_i17_read = 1'b0;
+        strm_ccm_out_i16_read = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_ltm_out_i18_blk_n = strm_ltm_out_i18_full_n;
+        strm_ltm_out_i17_blk_n = strm_ltm_out_i17_full_n;
     end else begin
-        strm_ltm_out_i18_blk_n = 1'b1;
+        strm_ltm_out_i17_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_ltm_out_i18_write = 1'b1;
+        strm_ltm_out_i17_write = 1'b1;
     end else begin
-        strm_ltm_out_i18_write = 1'b0;
+        strm_ltm_out_i17_write = 1'b0;
     end
 end
 
@@ -246,21 +246,21 @@ assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_01001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((strm_ltm_out_i18_full_n == 1'b0) | (strm_gamma_out_i17_empty_n == 1'b0)));
+    ap_block_pp0_stage0_01001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((strm_ltm_out_i17_full_n == 1'b0) | (strm_ccm_out_i16_empty_n == 1'b0)));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((strm_ltm_out_i18_full_n == 1'b0) | (strm_gamma_out_i17_empty_n == 1'b0)));
+    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((strm_ltm_out_i17_full_n == 1'b0) | (strm_ccm_out_i16_empty_n == 1'b0)));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((strm_ltm_out_i18_full_n == 1'b0) | (strm_gamma_out_i17_empty_n == 1'b0)));
+    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((strm_ltm_out_i17_full_n == 1'b0) | (strm_ccm_out_i16_empty_n == 1'b0)));
 end
 
 assign ap_block_state1_pp0_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1 = ((strm_ltm_out_i18_full_n == 1'b0) | (strm_gamma_out_i17_empty_n == 1'b0));
+    ap_block_state2_pp0_stage0_iter1 = ((strm_ltm_out_i17_full_n == 1'b0) | (strm_ccm_out_i16_empty_n == 1'b0));
 end
 
 assign ap_enable_pp0 = (ap_idle_pp0 ^ 1'b1);
@@ -273,18 +273,18 @@ assign icmp_ln281_fu_101_p2 = ((ap_sig_allocacmp_j == lshr_ln277_cast) ? 1'b1 : 
 
 assign j_19_fu_107_p2 = (ap_sig_allocacmp_j + 14'd1);
 
-assign strm_ltm_out_i18_din = {{{{{{tmp_10_fu_168_p4}, {tmp_9_fu_158_p4}}, {tmp_7_fu_148_p4}}, {tmp_s_fu_138_p4}}, {tmp_8_fu_128_p4}}, {tmp3_fu_118_p4}};
+assign strm_ltm_out_i17_din = {{{{{{tmp_10_fu_168_p4}, {tmp_9_fu_158_p4}}, {tmp_7_fu_148_p4}}, {tmp_s_fu_138_p4}}, {tmp_8_fu_128_p4}}, {tmp3_fu_118_p4}};
 
-assign tmp3_fu_118_p4 = {{strm_gamma_out_i17_dout[11:4]}};
+assign tmp3_fu_118_p4 = {{strm_ccm_out_i16_dout[11:4]}};
 
-assign tmp_10_fu_168_p4 = {{strm_gamma_out_i17_dout[71:64]}};
+assign tmp_10_fu_168_p4 = {{strm_ccm_out_i16_dout[71:64]}};
 
-assign tmp_7_fu_148_p4 = {{strm_gamma_out_i17_dout[47:40]}};
+assign tmp_7_fu_148_p4 = {{strm_ccm_out_i16_dout[47:40]}};
 
-assign tmp_8_fu_128_p4 = {{strm_gamma_out_i17_dout[23:16]}};
+assign tmp_8_fu_128_p4 = {{strm_ccm_out_i16_dout[23:16]}};
 
-assign tmp_9_fu_158_p4 = {{strm_gamma_out_i17_dout[59:52]}};
+assign tmp_9_fu_158_p4 = {{strm_ccm_out_i16_dout[59:52]}};
 
-assign tmp_s_fu_138_p4 = {{strm_gamma_out_i17_dout[35:28]}};
+assign tmp_s_fu_138_p4 = {{strm_ccm_out_i16_dout[35:28]}};
 
 endmodule //cisp_lite_top_strm_chn_bits_cut_12_8_1_4096_4096_Pipeline_cols_loop

@@ -559,7 +559,7 @@ begin
         cmp_i_i202 => cmp_i_i202_reg_824,
         trunc_ln6 => trunc_ln153_reg_879);
 
-    mux_432_48_1_1_U2022 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U2015 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -577,7 +577,7 @@ begin
         din4 => row_i0_fu_120,
         dout => word_V_fu_442_p6);
 
-    mux_432_48_1_1_U2023 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U2016 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -595,7 +595,7 @@ begin
         din4 => empty_291_fu_140,
         dout => word_V_1_fu_470_p6);
 
-    mux_432_48_1_1_U2024 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U2017 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -613,7 +613,7 @@ begin
         din4 => empty_292_fu_144,
         dout => word_V_2_fu_497_p6);
 
-    mux_432_48_1_1_U2025 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U2018 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,

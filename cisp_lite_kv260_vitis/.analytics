@@ -74,3 +74,88 @@ timestamp=[2026-03-03 22:18:30], mode=BUILD, duration=0:00:01.043, duration_ms=1
 timestamp=[2026-03-03 22:22:56], mode=BUILD, duration=0:00:02.306, duration_ms=2306, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
 timestamp=[2026-03-03 22:24:50], mode=BUILD, duration=0:00:02.009, duration_ms=2009, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
 timestamp=[2026-03-03 23:21:34], mode=BUILD, duration=0:00:02.466, duration_ms=2466, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:12:33], mode=WORKBENCH_START, duration=0:00:07.035, duration_ms=7035, data={}
+timestamp=[2026-03-07 17:12:33], mode=WORKBENCH_UI_INIT, duration=0:00:00.688, duration_ms=688, data={editors_count=6, platform_editors_count=2, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,cisp_lite_kv260,cisp_lite_kv260_system,cisp_lite_kv260_wrapper}
+timestamp=[2026-03-07 17:12:34], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.420, duration_ms=420, data={}
+timestamp=[2026-03-07 17:13:39], mode=PLATFORM_GENERATION, duration=0:00:13.884, duration_ms=13884, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-07 17:13:39], mode=BUILD, duration=0:00:00.170, duration_ms=170, data={name=cisp_lite_kv260, configuration=Debug, clean_build=true}
+timestamp=[2026-03-07 17:15:34], mode=PLATFORM_GENERATION, duration=0:01:39.839, duration_ms=99839, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-07 17:15:47], mode=BUILD, duration=0:00:03.710, duration_ms=3710, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:16:00], mode=BUILD, duration=0:00:01.557, duration_ms=1557, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:16:58], mode=BUILD, duration=0:00:00.846, duration_ms=846, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:18:27], mode=BUILD, duration=0:00:00.834, duration_ms=834, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:19:56], mode=BUILD, duration=0:00:00.836, duration_ms=836, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:21:30], mode=BUILD, duration=0:00:00.835, duration_ms=835, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:22:42], mode=BUILD, duration=0:00:00.833, duration_ms=833, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:24:17], mode=BUILD, duration=0:00:00.838, duration_ms=838, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:24:41], mode=BUILD, duration=0:00:01.556, duration_ms=1556, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:25:57], mode=BUILD, duration=0:00:00.175, duration_ms=175, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:27:49], mode=BUILD, duration=0:00:00.177, duration_ms=177, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:29:38], mode=BUILD, duration=0:00:00.174, duration_ms=174, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:30:54], mode=BUILD, duration=0:00:01.552, duration_ms=1552, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-07 17:32:08], mode=BUILD, duration=0:00:01.554, duration_ms=1554, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 08:17:02], mode=WORKBENCH_START, duration=0:00:09.180, duration_ms=9180, data={}
+timestamp=[2026-03-09 08:17:03], mode=WORKBENCH_UI_INIT, duration=0:00:01.028, duration_ms=1028, data={editors_count=6, platform_editors_count=2, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,cisp_lite_kv260,cisp_lite_kv260_system,cisp_lite_kv260_wrapper}
+timestamp=[2026-03-09 08:17:04], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.656, duration_ms=656, data={}
+timestamp=[2026-03-09 08:17:42], mode=PLATFORM_GENERATION, duration=0:00:30.726, duration_ms=30726, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-09 08:17:42], mode=BUILD, duration=0:00:00.282, duration_ms=282, data={name=cisp_lite_kv260, configuration=Debug, clean_build=true}
+timestamp=[2026-03-09 08:19:07], mode=PLATFORM_GENERATION, duration=0:00:02.034, duration_ms=2034, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-09 08:19:08], mode=BUILD, duration=0:00:00.193, duration_ms=193, data={name=cisp_lite_kv260, configuration=Debug, clean_build=true}
+timestamp=[2026-03-09 08:21:17], mode=PLATFORM_GENERATION, duration=0:02:03.790, duration_ms=123790, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-09 08:21:33], mode=BUILD, duration=0:00:04.650, duration_ms=4650, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 09:05:36], mode=BUILD, duration=0:00:01.277, duration_ms=1277, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 12:03:12], mode=WORKBENCH_START, duration=0:00:12.657, duration_ms=12657, data={}
+timestamp=[2026-03-09 12:03:13], mode=WORKBENCH_UI_INIT, duration=0:00:01.310, duration_ms=1310, data={editors_count=6, platform_editors_count=2, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,cisp_lite_kv260,cisp_lite_kv260_system,cisp_lite_kv260_wrapper}
+timestamp=[2026-03-09 12:03:14], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.634, duration_ms=634, data={}
+timestamp=[2026-03-09 12:05:59], mode=PLATFORM_GENERATION, duration=0:00:16.446, duration_ms=16446, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-09 12:06:00], mode=BUILD, duration=0:00:00.267, duration_ms=267, data={name=cisp_lite_kv260, configuration=Debug, clean_build=true}
+timestamp=[2026-03-09 12:08:00], mode=PLATFORM_GENERATION, duration=0:01:56.205, duration_ms=116205, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-09 12:08:16], mode=BUILD, duration=0:00:04.038, duration_ms=4038, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 12:08:25], mode=BUILD, duration=0:00:00.269, duration_ms=269, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 12:15:14], mode=BUILD, duration=0:00:02.425, duration_ms=2425, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 12:18:20], mode=BUILD, duration=0:00:02.101, duration_ms=2101, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 12:19:28], mode=BUILD, duration=0:00:02.168, duration_ms=2168, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 15:14:28], mode=PLATFORM_GENERATION, duration=0:00:32.249, duration_ms=32249, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-09 15:14:44], mode=BUILD, duration=0:00:04.637, duration_ms=4637, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 15:20:03], mode=BUILD, duration=0:00:00.207, duration_ms=207, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 15:24:48], mode=BUILD, duration=0:00:02.120, duration_ms=2120, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 16:46:55], mode=PLATFORM_GENERATION, duration=0:00:20.710, duration_ms=20710, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-09 16:46:56], mode=BUILD, duration=0:00:00.256, duration_ms=256, data={name=cisp_lite_kv260, configuration=Debug, clean_build=true}
+timestamp=[2026-03-09 16:49:15], mode=PLATFORM_GENERATION, duration=0:02:07.447, duration_ms=127447, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-09 16:49:31], mode=BUILD, duration=0:00:04.325, duration_ms=4325, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 17:58:59], mode=PLATFORM_GENERATION, duration=0:00:17.363, duration_ms=17363, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-09 17:58:59], mode=BUILD, duration=0:00:00.200, duration_ms=200, data={name=cisp_lite_kv260, configuration=Debug, clean_build=true}
+timestamp=[2026-03-09 18:14:03], mode=PLATFORM_GENERATION, duration=0:02:03.314, duration_ms=123314, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-09 18:14:19], mode=BUILD, duration=0:00:04.222, duration_ms=4222, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 18:15:20], mode=BUILD, duration=0:00:01.984, duration_ms=1984, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 18:16:19], mode=BUILD, duration=0:00:02.049, duration_ms=2049, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 18:18:46], mode=BUILD, duration=0:00:02.099, duration_ms=2099, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 18:19:18], mode=BUILD, duration=0:00:00.261, duration_ms=261, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 18:20:35], mode=BUILD, duration=0:00:02.242, duration_ms=2242, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 18:22:54], mode=BUILD, duration=0:00:01.163, duration_ms=1163, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 18:24:07], mode=BUILD, duration=0:00:02.097, duration_ms=2097, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-09 18:25:09], mode=BUILD, duration=0:00:02.033, duration_ms=2033, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-10 21:26:54], mode=WORKBENCH_START, duration=0:00:11.046, duration_ms=11046, data={}
+timestamp=[2026-03-10 21:26:55], mode=WORKBENCH_UI_INIT, duration=0:00:00.990, duration_ms=990, data={editors_count=7, platform_editors_count=2, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,cisp_lite_kv260,cisp_lite_kv260_system,cisp_lite_kv260_wrapper}
+timestamp=[2026-03-10 21:26:56], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:00.608, duration_ms=608, data={}
+timestamp=[2026-03-10 21:28:13], mode=PLATFORM_GENERATION, duration=0:00:15.143, duration_ms=15143, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-10 21:28:14], mode=BUILD, duration=0:00:00.269, duration_ms=269, data={name=cisp_lite_kv260, configuration=Debug, clean_build=true}
+timestamp=[2026-03-10 21:30:29], mode=PLATFORM_GENERATION, duration=0:01:57.155, duration_ms=117155, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-10 21:30:43], mode=BUILD, duration=0:00:04.230, duration_ms=4230, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-10 21:30:44], mode=BUILD, duration=0:00:00.273, duration_ms=273, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-10 21:32:30], mode=BUILD, duration=0:00:02.055, duration_ms=2055, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-10 21:37:32], mode=BUILD, duration=0:00:02.256, duration_ms=2256, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-10 22:22:35], mode=PLATFORM_GENERATION, duration=0:00:13.583, duration_ms=13583, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-10 22:22:36], mode=BUILD, duration=0:00:00.211, duration_ms=211, data={name=cisp_lite_kv260, configuration=Debug, clean_build=true}
+timestamp=[2026-03-10 22:23:03], mode=PLATFORM_GENERATION, duration=0:00:01.912, duration_ms=1912, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-10 22:23:03], mode=BUILD, duration=0:00:00.248, duration_ms=248, data={name=cisp_lite_kv260, configuration=Debug, clean_build=true}
+timestamp=[2026-03-10 22:23:22], mode=PLATFORM_GENERATION, duration=0:00:01.925, duration_ms=1925, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-10 22:23:23], mode=BUILD, duration=0:00:00.203, duration_ms=203, data={name=cisp_lite_kv260, configuration=Debug, clean_build=true}
+timestamp=[2026-03-10 22:24:24], mode=PLATFORM_GENERATION, duration=0:00:01.931, duration_ms=1931, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-10 22:24:24], mode=BUILD, duration=0:00:00.193, duration_ms=193, data={name=cisp_lite_kv260, configuration=Debug, clean_build=true}
+timestamp=[2026-03-10 22:26:25], mode=PLATFORM_GENERATION, duration=0:01:54.415, duration_ms=114415, data={name=cisp_lite_kv260_wrapper}
+timestamp=[2026-03-10 22:26:39], mode=BUILD, duration=0:00:03.742, duration_ms=3742, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-10 22:27:07], mode=BUILD, duration=0:00:00.188, duration_ms=188, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-10 22:28:30], mode=BUILD, duration=0:00:02.176, duration_ms=2176, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-10 22:29:10], mode=BUILD, duration=0:00:02.231, duration_ms=2231, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}
+timestamp=[2026-03-10 22:30:09], mode=BUILD, duration=0:00:02.236, duration_ms=2236, data={name=cisp_lite_kv260, configuration=Debug, clean_build=false}

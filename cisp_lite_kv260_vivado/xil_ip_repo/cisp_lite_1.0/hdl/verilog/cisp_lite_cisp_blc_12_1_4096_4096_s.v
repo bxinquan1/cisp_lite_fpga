@@ -198,7 +198,7 @@ cisp_lite_cisp_blc_12_1_4096_4096_Pipeline_cols_loop grp_cisp_blc_12_1_4096_4096
     .tmp_black_V(tmp_black_V_reg_397),
     .rhs_V(tmp_mul_V_reg_402),
     .tmp_black_V_1(tmp_black_V_1_reg_407),
-    .rhs_V_60(tmp_mul_V_1_reg_412)
+    .rhs_V_55(tmp_mul_V_1_reg_412)
 );
 
 cisp_lite_mux_42_12_1_1 #(

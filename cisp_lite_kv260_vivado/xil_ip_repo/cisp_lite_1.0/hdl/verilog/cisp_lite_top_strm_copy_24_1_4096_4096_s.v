@@ -14,11 +14,11 @@ module cisp_lite_top_strm_copy_24_1_4096_4096_s (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_osd_out_i298_dout,
-        strm_osd_out_i298_num_data_valid,
-        strm_osd_out_i298_fifo_cap,
-        strm_osd_out_i298_empty_n,
-        strm_osd_out_i298_read,
+        strm_osd_out_i299_dout,
+        strm_osd_out_i299_num_data_valid,
+        strm_osd_out_i299_fifo_cap,
+        strm_osd_out_i299_empty_n,
+        strm_osd_out_i299_read,
         strm_vip_out_136_din,
         strm_vip_out_136_num_data_valid,
         strm_vip_out_136_fifo_cap,
@@ -38,11 +38,11 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [47:0] strm_osd_out_i298_dout;
-input  [1:0] strm_osd_out_i298_num_data_valid;
-input  [1:0] strm_osd_out_i298_fifo_cap;
-input   strm_osd_out_i298_empty_n;
-output   strm_osd_out_i298_read;
+input  [47:0] strm_osd_out_i299_dout;
+input  [1:0] strm_osd_out_i299_num_data_valid;
+input  [1:0] strm_osd_out_i299_fifo_cap;
+input   strm_osd_out_i299_empty_n;
+output   strm_osd_out_i299_read;
 output  [47:0] strm_vip_out_136_din;
 input  [1:0] strm_vip_out_136_num_data_valid;
 input  [1:0] strm_vip_out_136_fifo_cap;
@@ -54,7 +54,7 @@ input  [13:0] height;
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg strm_osd_out_i298_read;
+reg strm_osd_out_i299_read;
 reg strm_vip_out_136_write;
 
 (* fsm_encoding = "none" *) reg   [2:0] ap_CS_fsm;
@@ -64,7 +64,7 @@ wire    grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_ap_start;
 wire    grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_ap_done;
 wire    grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_ap_idle;
 wire    grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_ap_ready;
-wire    grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_strm_osd_out_i298_read;
+wire    grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_strm_osd_out_i299_read;
 wire   [47:0] grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_strm_vip_out_136_din;
 wire    grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_strm_vip_out_136_write;
 reg    grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_ap_start_reg;
@@ -94,11 +94,11 @@ cisp_lite_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop grp_top_strm_copy_24_1
     .ap_done(grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_ap_done),
     .ap_idle(grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_ap_idle),
     .ap_ready(grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_ap_ready),
-    .strm_osd_out_i298_dout(strm_osd_out_i298_dout),
-    .strm_osd_out_i298_num_data_valid(2'd0),
-    .strm_osd_out_i298_fifo_cap(2'd0),
-    .strm_osd_out_i298_empty_n(strm_osd_out_i298_empty_n),
-    .strm_osd_out_i298_read(grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_strm_osd_out_i298_read),
+    .strm_osd_out_i299_dout(strm_osd_out_i299_dout),
+    .strm_osd_out_i299_num_data_valid(2'd0),
+    .strm_osd_out_i299_fifo_cap(2'd0),
+    .strm_osd_out_i299_empty_n(strm_osd_out_i299_empty_n),
+    .strm_osd_out_i299_read(grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_strm_osd_out_i299_read),
     .strm_vip_out_136_din(grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_strm_vip_out_136_din),
     .strm_vip_out_136_num_data_valid(2'd0),
     .strm_vip_out_136_fifo_cap(2'd0),
@@ -185,9 +185,9 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        strm_osd_out_i298_read = grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_strm_osd_out_i298_read;
+        strm_osd_out_i299_read = grp_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop_fu_64_strm_osd_out_i299_read;
     end else begin
-        strm_osd_out_i298_read = 1'b0;
+        strm_osd_out_i299_read = 1'b0;
     end
 end
 

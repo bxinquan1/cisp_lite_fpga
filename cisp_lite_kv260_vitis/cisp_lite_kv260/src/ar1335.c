@@ -521,7 +521,8 @@ static void ar1335_mode_1080p30_raw10()
 static int ar1335_init_setting_4kp_48Mxclk()
 {
 	//[static struct vvsensor_ar1335_reg_value_t ar1335_init_setting_4kp_48Mxclk]
-	write_cmos_sensor_2byte(0x301A, 0x0219);// RESET_REGISTER
+    write_cmos_sensor_2byte(0x301A, 0x0219); // RESET_REGISTER
+	usleep(100*1000);
 	write_cmos_sensor_2byte(0x3042, 0x1004);// DARK_CONTROL2
 	write_cmos_sensor_2byte(0x30D2, 0x0120);// CRM_CONTROL
 	write_cmos_sensor_2byte(0x30D4, 0x0000);// COLUMN_CORRECTION

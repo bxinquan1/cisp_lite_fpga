@@ -1734,13 +1734,13 @@ wire   [11:0] R33_V_6_fu_7943_p3;
 wire   [11:0] B33_V_3_fu_8011_p3;
 wire   [11:0] B33_V_4_fu_8172_p3;
 wire   [36:0] p_Result_s_fu_8198_p5;
-wire   [36:0] p_Result_9_fu_8208_p5;
+wire   [36:0] p_Result_15_fu_8208_p5;
 wire   [36:0] out_word_V_3_fu_8218_p3;
 wire   [71:0] zext_ln244_fu_8225_p1;
 wire   [23:0] tmp_65_fu_8240_p3;
 wire   [23:0] tmp_66_fu_8246_p3;
 wire   [23:0] empty_305_fu_8252_p3;
-wire   [71:0] p_Result_10_fu_8229_p5;
+wire   [71:0] p_Result_16_fu_8229_p5;
 wire   [35:0] tmp_67_fu_8259_p3;
 reg    ap_done_reg;
 wire    ap_continue_int;
@@ -3964,11 +3964,11 @@ assign or_ln260_9_fu_5869_p2 = (tmp_119_fu_5827_p3 | icmp_ln268_fu_5845_p2);
 
 assign or_ln260_fu_5136_p2 = (tmp_73_fu_5094_p3 | icmp_ln285_fu_5112_p2);
 
-assign out_word_V_3_fu_8218_p3 = ((switch108[0:0] == 1'b1) ? p_Result_s_fu_8198_p5 : p_Result_9_fu_8208_p5);
+assign out_word_V_3_fu_8218_p3 = ((switch108[0:0] == 1'b1) ? p_Result_s_fu_8198_p5 : p_Result_15_fu_8208_p5);
 
-assign p_Result_10_fu_8229_p5 = {{zext_ln244_fu_8225_p1[71:12]}, {G33_V_1_reg_9356_pp0_iter4_reg}};
+assign p_Result_15_fu_8208_p5 = {{{{{{1'd0}, {B33_V_2_reg_9425}}}, {R33_V_2_reg_9350_pp0_iter4_reg}}}, {12'd0}};
 
-assign p_Result_9_fu_8208_p5 = {{{{{{1'd0}, {B33_V_2_reg_9425}}}, {R33_V_2_reg_9350_pp0_iter4_reg}}}, {12'd0}};
+assign p_Result_16_fu_8229_p5 = {{zext_ln244_fu_8225_p1[71:12]}, {G33_V_1_reg_9356_pp0_iter4_reg}};
 
 assign p_Result_s_fu_8198_p5 = {{{{{{1'd0}, {R33_V_2_reg_9350_pp0_iter4_reg}}}, {B33_V_2_reg_9425}}}, {12'd0}};
 
@@ -4466,7 +4466,7 @@ assign sext_ln53_9_fu_7194_p1 = $signed(add_ln53_18_fu_7189_p2);
 
 assign sext_ln53_fu_5062_p1 = $signed(add_ln53_fu_5057_p2);
 
-assign strm_demosaic_out_i12_din = {{tmp_67_fu_8259_p3}, {p_Result_10_fu_8229_p5[35:0]}};
+assign strm_demosaic_out_i12_din = {{tmp_67_fu_8259_p3}, {p_Result_16_fu_8229_p5[35:0]}};
 
 assign sub_ln106_1_fu_6863_p2 = (14'd0 - sub_ln106_fu_6849_p2);
 
