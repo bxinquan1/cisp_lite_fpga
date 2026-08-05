@@ -83,8 +83,8 @@ attribute shreg_extract : string;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
     signal ap_block_pp0_stage0_11001 : BOOLEAN;
-    signal empty_275_fu_282_p1 : STD_LOGIC_VECTOR (0 downto 0);
-    signal empty_275_reg_475 : STD_LOGIC_VECTOR (0 downto 0);
+    signal empty_269_fu_282_p1 : STD_LOGIC_VECTOR (0 downto 0);
+    signal empty_269_reg_475 : STD_LOGIC_VECTOR (0 downto 0);
     signal zext_ln171_fu_272_p1 : STD_LOGIC_VECTOR (63 downto 0);
     signal ap_block_pp0_stage0 : BOOLEAN;
     signal j_12_fu_76 : STD_LOGIC_VECTOR (1 downto 0);
@@ -154,7 +154,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mux_632_16_1_1_U1314 : component cisp_lite_mux_632_16_1_1
+    mux_632_16_1_1_U1369 : component cisp_lite_mux_632_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -307,7 +307,7 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((icmp_ln171_fu_260_p2 = ap_const_lv1_0) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                empty_275_reg_475 <= empty_275_fu_282_p1;
+                empty_269_reg_475 <= empty_269_fu_282_p1;
             end if;
         end if;
     end process;
@@ -392,7 +392,7 @@ begin
         end if; 
     end process;
 
-    empty_275_fu_282_p1 <= ap_sig_allocacmp_j(1 - 1 downto 0);
+    empty_269_fu_282_p1 <= ap_sig_allocacmp_j(1 - 1 downto 0);
     icmp_ln171_fu_260_p2 <= "1" when (ap_sig_allocacmp_j = ap_const_lv2_2) else "0";
     kernwindow_V_10_2_out <= kernwindow_V_10_2_fu_88;
 
@@ -507,16 +507,16 @@ begin
     end process;
 
     select_ln175_10_fu_355_p3 <= 
-        kernwindow_V_8_2_fu_80 when (empty_275_reg_475(0) = '1') else 
+        kernwindow_V_8_2_fu_80 when (empty_269_reg_475(0) = '1') else 
         kernwindow_V_fu_320_p1;
     select_ln175_8_fu_334_p3 <= 
-        kernwindow_V_32_fu_324_p4 when (empty_275_reg_475(0) = '1') else 
+        kernwindow_V_32_fu_324_p4 when (empty_269_reg_475(0) = '1') else 
         kernwindow_V_11_2_fu_92;
     select_ln175_9_fu_341_p3 <= 
-        kernwindow_V_fu_320_p1 when (empty_275_reg_475(0) = '1') else 
+        kernwindow_V_fu_320_p1 when (empty_269_reg_475(0) = '1') else 
         kernwindow_V_10_2_fu_88;
     select_ln175_fu_348_p3 <= 
-        kernwindow_V_9_2_fu_84 when (empty_275_reg_475(0) = '1') else 
+        kernwindow_V_9_2_fu_84 when (empty_269_reg_475(0) = '1') else 
         kernwindow_V_32_fu_324_p4;
     zext_ln171_fu_272_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(ap_sig_allocacmp_j),64));
 end behav;

@@ -406,7 +406,7 @@ attribute shreg_extract : string;
     signal ult_fu_528_p2 : STD_LOGIC_VECTOR (0 downto 0);
     signal notrhs_fu_539_p2 : STD_LOGIC_VECTOR (0 downto 0);
     signal rev154_fu_533_p2 : STD_LOGIC_VECTOR (0 downto 0);
-    signal empty_284_fu_551_p2 : STD_LOGIC_VECTOR (1 downto 0);
+    signal empty_278_fu_551_p2 : STD_LOGIC_VECTOR (1 downto 0);
     signal add_ln76_fu_617_p2 : STD_LOGIC_VECTOR (14 downto 0);
     signal tmp_fu_622_p4 : STD_LOGIC_VECTOR (13 downto 0);
     signal ap_block_state9_on_subcall_done : BOOLEAN;
@@ -1797,12 +1797,12 @@ begin
         end if; 
     end process;
 
-    bformat_a_V_1_fu_557_p2 <= (empty_284_fu_551_p2 xor bayer);
+    bformat_a_V_1_fu_557_p2 <= (empty_278_fu_551_p2 xor bayer);
     bformat_a_V_fu_522_p2 <= (tmp_s_fu_514_p3 xor bayer);
     brmerge_not_fu_544_p2 <= (rev154_fu_533_p2 and notrhs_fu_539_p2);
     col_loop_cnt_V_cast_fu_492_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(col_loop_cnt_V_fu_482_p4),15));
     col_loop_cnt_V_fu_482_p4 <= ret_V_fu_476_p2(14 downto 1);
-    empty_284_fu_551_p2 <= (tmp_s_fu_514_p3 or ap_const_lv2_1);
+    empty_278_fu_551_p2 <= (tmp_s_fu_514_p3 or ap_const_lv2_1);
     empty_fu_510_p1 <= i_20_fu_96(1 - 1 downto 0);
     grp_cisp_stat_ae_12_1_4096_4096_36_8_Pipeline_VITIS_LOOP_116_5_fu_408_ap_start <= grp_cisp_stat_ae_12_1_4096_4096_36_8_Pipeline_VITIS_LOOP_116_5_fu_408_ap_start_reg;
     grp_cisp_stat_ae_12_1_4096_4096_36_8_Pipeline_VITIS_LOOP_46_1_fu_303_ap_start <= grp_cisp_stat_ae_12_1_4096_4096_36_8_Pipeline_VITIS_LOOP_46_1_fu_303_ap_start_reg;
@@ -1813,7 +1813,7 @@ begin
     icmp_ln1073_fu_499_p2 <= "1" when (i_20_fu_96 = rows) else "0";
     icmp_ln886_1_fu_569_p2 <= "1" when (bformat_a_V_fu_522_p2 = ap_const_lv2_1) else "0";
     icmp_ln886_2_fu_576_p2 <= "1" when (bformat_a_V_fu_522_p2 = ap_const_lv2_2) else "0";
-    icmp_ln886_3_fu_590_p2 <= "1" when (empty_284_fu_551_p2 = bayer) else "0";
+    icmp_ln886_3_fu_590_p2 <= "1" when (empty_278_fu_551_p2 = bayer) else "0";
     icmp_ln886_4_fu_596_p2 <= "1" when (bformat_a_V_1_fu_557_p2 = ap_const_lv2_1) else "0";
     icmp_ln886_5_fu_603_p2 <= "1" when (bformat_a_V_1_fu_557_p2 = ap_const_lv2_2) else "0";
     icmp_ln886_fu_563_p2 <= "1" when (tmp_s_fu_514_p3 = bayer) else "0";

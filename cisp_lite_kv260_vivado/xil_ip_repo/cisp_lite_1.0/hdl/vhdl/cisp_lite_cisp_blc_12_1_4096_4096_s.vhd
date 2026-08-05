@@ -126,7 +126,7 @@ attribute shreg_extract : string;
     signal empty_fu_222_p1 : STD_LOGIC_VECTOR (0 downto 0);
     signal tmp_s_fu_226_p3 : STD_LOGIC_VECTOR (1 downto 0);
     signal bformat_V_fu_234_p2 : STD_LOGIC_VECTOR (1 downto 0);
-    signal empty_333_fu_261_p2 : STD_LOGIC_VECTOR (1 downto 0);
+    signal empty_356_fu_261_p2 : STD_LOGIC_VECTOR (1 downto 0);
     signal bformat_V_4_fu_267_p2 : STD_LOGIC_VECTOR (1 downto 0);
     signal ap_NS_fsm : STD_LOGIC_VECTOR (4 downto 0);
     signal ap_ST_fsm_state1_blk : STD_LOGIC;
@@ -523,13 +523,13 @@ begin
         end if; 
     end process;
 
-    bformat_V_4_fu_267_p2 <= (empty_333_fu_261_p2 xor bayer);
+    bformat_V_4_fu_267_p2 <= (empty_356_fu_261_p2 xor bayer);
     bformat_V_fu_234_p2 <= (tmp_s_fu_226_p3 xor bayer);
     blc_black_val_address0 <= grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_blc_black_val_address0;
     blc_black_val_ce0 <= grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_blc_black_val_ce0;
     blc_mul_coeff_address0 <= grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_blc_mul_coeff_address0;
     blc_mul_coeff_ce0 <= grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_blc_mul_coeff_ce0;
-    empty_333_fu_261_p2 <= (tmp_s_fu_226_p3 or ap_const_lv2_1);
+    empty_356_fu_261_p2 <= (tmp_s_fu_226_p3 or ap_const_lv2_1);
     empty_fu_222_p1 <= i_44_fu_76(1 - 1 downto 0);
     grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_ap_start <= grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_ap_start_reg;
     grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_start <= grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_146_ap_start_reg;

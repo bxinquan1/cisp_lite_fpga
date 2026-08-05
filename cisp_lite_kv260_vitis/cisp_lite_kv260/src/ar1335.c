@@ -137,6 +137,54 @@ static int iic_read_data(u8 *BufferPtr, int len)
 	return XST_SUCCESS;
 }
 
+static void vcm_w8(u8 addr, u8 data)
+{
+	iic_set_slave_addr(0x0c);
+  	u8 TxBuffer[2] = {addr, data};
+	iic_write_data(TxBuffer, sizeof(TxBuffer));
+	iic_set_slave_addr(AR1335_SENSOR_ADDR);
+}
+
+static void vcm_w16(u8 addr, u16 data)
+{
+	iic_set_slave_addr(0x0c);
+  	u8 TxBuffer[3] = {addr, (data >> 8), (data & 0x0ff)};
+	iic_write_data(TxBuffer, sizeof(TxBuffer));
+	iic_set_slave_addr(AR1335_SENSOR_ADDR);
+}
+
+static int vcm_r8(u8 addr)
+{
+  	u8 TxBuffer[1] = {addr};
+  	u8 RxBuffer[1] = {0};
+	iic_set_slave_addr(0x0c);
+	int Status = iic_write_data(TxBuffer, sizeof(TxBuffer));
+	if (Status == XST_SUCCESS) {
+		Status = iic_read_data(RxBuffer, sizeof(RxBuffer));
+	}
+	iic_set_slave_addr(AR1335_SENSOR_ADDR);
+	if (Status != XST_SUCCESS) {
+		return -1;
+	}
+	return (RxBuffer[0]);
+}
+
+static void vcm_init()
+{
+	printf("VCM ID = 0x%x\n", vcm_r8(0x00));
+	vcm_w8(0x02, 0x00);
+	usleep(1000);
+}
+
+void vcm_set_value(u16 code)
+{
+	printf("code = %u\n", code);
+	code = code << 6;
+	vcm_w16(0x00, code);
+}
+
+
+
 static int ar1335_iic_init()
 {
 	iic_init();
@@ -149,6 +197,9 @@ static int ar1335_iic_init()
 		printf("set TCA9546 channel to IAS1 fail\n");
 		return -1;
 	}
+
+	vcm_init();
+	vcm_set_value(180);
 
 	iic_set_slave_addr(AR1335_SENSOR_ADDR);
 	printf("ar1335 iic initialized ok\n");

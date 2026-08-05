@@ -70,3 +70,8 @@ platform clean
 platform config -updatehw {D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper.xsa}
 platform clean
 platform generate
+platform active {cisp_lite_kv260_wrapper}
+platform config -updatehw {D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper.xsa}
+platform clean
+platform clean
+platform generate

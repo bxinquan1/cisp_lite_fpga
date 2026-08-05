@@ -101,6 +101,9 @@ static int sd_write_data(char *file_name,u32 src_addr,u32 byte_len)
 }
 #endif
 
+extern void vcm_set_value(u16 code);
+
+
 int main()
 {
 
@@ -189,6 +192,14 @@ int main()
 		prev_isp_pipe_rd_int = now_isp_pipe_rd_int;
 		prev_isp_pipe_isp_int = now_isp_pipe_isp_int;
 		prev_isp_pipe_wr_int = now_isp_pipe_wr_int;
+
+		if (0) {
+			int code = 0;
+			scanf("%d", &code);
+			if (code >=0 && code < 1024) {
+				vcm_set_value(code);
+			}
+		}
 	}
 
     return 0;

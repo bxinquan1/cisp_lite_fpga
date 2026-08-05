@@ -255,7 +255,7 @@ cisp_lite_mac_muladd_8s_9ns_10ns_17_4_1 #(
     .din1_WIDTH( 9 ),
     .din2_WIDTH( 10 ),
     .dout_WIDTH( 17 ))
-mac_muladd_8s_9ns_10ns_17_4_1_U2046(
+mac_muladd_8s_9ns_10ns_17_4_1_U2099(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(ret_V_12_fu_176_p2),
@@ -272,7 +272,7 @@ cisp_lite_mac_muladd_8s_9ns_10ns_17_4_1 #(
     .din1_WIDTH( 9 ),
     .din2_WIDTH( 10 ),
     .dout_WIDTH( 17 ))
-mac_muladd_8s_9ns_10ns_17_4_1_U2047(
+mac_muladd_8s_9ns_10ns_17_4_1_U2100(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(ret_V_14_fu_216_p2),
@@ -289,7 +289,7 @@ cisp_lite_mac_muladd_8s_10ns_17s_19_4_1 #(
     .din1_WIDTH( 10 ),
     .din2_WIDTH( 17 ),
     .dout_WIDTH( 19 ))
-mac_muladd_8s_10ns_17s_19_4_1_U2048(
+mac_muladd_8s_10ns_17s_19_4_1_U2101(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_781_p0),
@@ -306,7 +306,7 @@ cisp_lite_mac_muladd_8s_11ns_10ns_19_4_1 #(
     .din1_WIDTH( 11 ),
     .din2_WIDTH( 10 ),
     .dout_WIDTH( 19 ))
-mac_muladd_8s_11ns_10ns_19_4_1_U2049(
+mac_muladd_8s_11ns_10ns_19_4_1_U2102(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(ret_V_12_reg_862),
@@ -323,7 +323,7 @@ cisp_lite_mac_muladd_8s_11ns_10ns_19_4_1 #(
     .din1_WIDTH( 11 ),
     .din2_WIDTH( 10 ),
     .dout_WIDTH( 19 ))
-mac_muladd_8s_11ns_10ns_19_4_1_U2050(
+mac_muladd_8s_11ns_10ns_19_4_1_U2103(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_800_p0),
@@ -340,7 +340,7 @@ cisp_lite_mac_muladd_8s_10ns_17s_19_4_1 #(
     .din1_WIDTH( 10 ),
     .din2_WIDTH( 17 ),
     .dout_WIDTH( 19 ))
-mac_muladd_8s_10ns_17s_19_4_1_U2051(
+mac_muladd_8s_10ns_17s_19_4_1_U2104(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_810_p0),
@@ -357,7 +357,7 @@ cisp_lite_mac_muladd_8s_11ns_10ns_19_4_1 #(
     .din1_WIDTH( 11 ),
     .din2_WIDTH( 10 ),
     .dout_WIDTH( 19 ))
-mac_muladd_8s_11ns_10ns_19_4_1_U2052(
+mac_muladd_8s_11ns_10ns_19_4_1_U2105(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(ret_V_14_reg_884),
@@ -374,7 +374,7 @@ cisp_lite_mac_muladd_8s_11ns_10ns_19_4_1 #(
     .din1_WIDTH( 11 ),
     .din2_WIDTH( 10 ),
     .dout_WIDTH( 19 ))
-mac_muladd_8s_11ns_10ns_19_4_1_U2053(
+mac_muladd_8s_11ns_10ns_19_4_1_U2106(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_829_p0),

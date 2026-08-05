@@ -222,7 +222,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mac_muladd_12ns_12ns_8ns_24_4_1_U1008 : component cisp_lite_mac_muladd_12ns_12ns_8ns_24_4_1
+    mac_muladd_12ns_12ns_8ns_24_4_1_U1063 : component cisp_lite_mac_muladd_12ns_12ns_8ns_24_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -239,7 +239,7 @@ begin
         ce => grp_fu_447_ce,
         dout => grp_fu_447_p3);
 
-    mac_muladd_12ns_12ns_8ns_24_4_1_U1009 : component cisp_lite_mac_muladd_12ns_12ns_8ns_24_4_1
+    mac_muladd_12ns_12ns_8ns_24_4_1_U1064 : component cisp_lite_mac_muladd_12ns_12ns_8ns_24_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -256,7 +256,7 @@ begin
         ce => grp_fu_456_ce,
         dout => grp_fu_456_p3);
 
-    mac_muladd_12ns_12ns_8ns_24_4_1_U1010 : component cisp_lite_mac_muladd_12ns_12ns_8ns_24_4_1
+    mac_muladd_12ns_12ns_8ns_24_4_1_U1065 : component cisp_lite_mac_muladd_12ns_12ns_8ns_24_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -273,7 +273,7 @@ begin
         ce => grp_fu_465_ce,
         dout => grp_fu_465_p3);
 
-    mac_muladd_12ns_12ns_8ns_24_4_1_U1011 : component cisp_lite_mac_muladd_12ns_12ns_8ns_24_4_1
+    mac_muladd_12ns_12ns_8ns_24_4_1_U1066 : component cisp_lite_mac_muladd_12ns_12ns_8ns_24_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -290,7 +290,7 @@ begin
         ce => grp_fu_474_ce,
         dout => grp_fu_474_p3);
 
-    mac_muladd_12ns_12ns_8ns_24_4_1_U1012 : component cisp_lite_mac_muladd_12ns_12ns_8ns_24_4_1
+    mac_muladd_12ns_12ns_8ns_24_4_1_U1067 : component cisp_lite_mac_muladd_12ns_12ns_8ns_24_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -307,7 +307,7 @@ begin
         ce => grp_fu_483_ce,
         dout => grp_fu_483_p3);
 
-    mac_muladd_12ns_12ns_8ns_24_4_1_U1013 : component cisp_lite_mac_muladd_12ns_12ns_8ns_24_4_1
+    mac_muladd_12ns_12ns_8ns_24_4_1_U1068 : component cisp_lite_mac_muladd_12ns_12ns_8ns_24_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,

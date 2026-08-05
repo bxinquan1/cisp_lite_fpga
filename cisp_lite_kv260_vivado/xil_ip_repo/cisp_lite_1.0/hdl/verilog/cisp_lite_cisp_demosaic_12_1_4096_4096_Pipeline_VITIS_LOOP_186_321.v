@@ -7,17 +7,17 @@
 
 `timescale 1 ns / 1 ps 
 
-module cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_175_321 (
+module cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_321 (
         ap_clk,
         ap_rst,
         ap_start,
         ap_done,
         ap_idle,
         ap_ready,
-        kernwindow_V_120_0,
-        kernwindow_V_119_0,
-        kernwindow_V_118_0,
-        kernwindow_V_117_0,
+        p_lcssa9761108,
+        p_0_0_01459_5_5104_lcssa1105,
+        p_lcssa9741102,
+        p_lcssa9731099,
         linebuffer_V_address0,
         linebuffer_V_ce0,
         linebuffer_V_q0,
@@ -37,14 +37,14 @@ module cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_175_321 (
         linebuffer_V_16_ce0,
         linebuffer_V_16_q0,
         empty,
-        kernwindow_V_120_2_out,
-        kernwindow_V_120_2_out_ap_vld,
-        kernwindow_V_119_2_out,
-        kernwindow_V_119_2_out_ap_vld,
-        kernwindow_V_118_2_out,
-        kernwindow_V_118_2_out_ap_vld,
-        kernwindow_V_117_2_out,
-        kernwindow_V_117_2_out_ap_vld
+        p_out,
+        p_out_ap_vld,
+        p_out1,
+        p_out1_ap_vld,
+        p_out2,
+        p_out2_ap_vld,
+        p_out3,
+        p_out3_ap_vld
 );
 
 parameter    ap_ST_fsm_pp0_stage0 = 1'd1;
@@ -55,10 +55,10 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [11:0] kernwindow_V_120_0;
-input  [11:0] kernwindow_V_119_0;
-input  [11:0] kernwindow_V_118_0;
-input  [11:0] kernwindow_V_117_0;
+input  [11:0] p_lcssa9761108;
+input  [11:0] p_0_0_01459_5_5104_lcssa1105;
+input  [11:0] p_lcssa9741102;
+input  [11:0] p_lcssa9731099;
 output  [10:0] linebuffer_V_address0;
 output   linebuffer_V_ce0;
 input  [23:0] linebuffer_V_q0;
@@ -78,14 +78,14 @@ output  [10:0] linebuffer_V_16_address0;
 output   linebuffer_V_16_ce0;
 input  [23:0] linebuffer_V_16_q0;
 input  [31:0] empty;
-output  [11:0] kernwindow_V_120_2_out;
-output   kernwindow_V_120_2_out_ap_vld;
-output  [11:0] kernwindow_V_119_2_out;
-output   kernwindow_V_119_2_out_ap_vld;
-output  [11:0] kernwindow_V_118_2_out;
-output   kernwindow_V_118_2_out_ap_vld;
-output  [11:0] kernwindow_V_117_2_out;
-output   kernwindow_V_117_2_out_ap_vld;
+output  [11:0] p_out;
+output   p_out_ap_vld;
+output  [11:0] p_out1;
+output   p_out1_ap_vld;
+output  [11:0] p_out2;
+output   p_out2_ap_vld;
+output  [11:0] p_out3;
+output   p_out3_ap_vld;
 
 reg ap_idle;
 reg linebuffer_V_ce0;
@@ -94,10 +94,10 @@ reg linebuffer_V_13_ce0;
 reg linebuffer_V_14_ce0;
 reg linebuffer_V_15_ce0;
 reg linebuffer_V_16_ce0;
-reg kernwindow_V_120_2_out_ap_vld;
-reg kernwindow_V_119_2_out_ap_vld;
-reg kernwindow_V_118_2_out_ap_vld;
-reg kernwindow_V_117_2_out_ap_vld;
+reg p_out_ap_vld;
+reg p_out1_ap_vld;
+reg p_out2_ap_vld;
+reg p_out3_ap_vld;
 
 (* fsm_encoding = "none" *) reg   [0:0] ap_CS_fsm;
 wire    ap_CS_fsm_pp0_stage0;
@@ -107,31 +107,31 @@ reg    ap_idle_pp0;
 wire    ap_block_state1_pp0_stage0_iter0;
 wire    ap_block_state2_pp0_stage0_iter1;
 wire    ap_block_pp0_stage0_subdone;
-wire   [0:0] icmp_ln175_fu_260_p2;
+wire   [0:0] icmp_ln186_fu_260_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
 wire    ap_block_pp0_stage0_11001;
-wire   [0:0] empty_306_fu_282_p1;
-reg   [0:0] empty_306_reg_475;
-wire   [63:0] zext_ln175_fu_272_p1;
+wire   [0:0] empty_309_fu_282_p1;
+reg   [0:0] empty_309_reg_475;
+wire   [63:0] zext_ln186_fu_272_p1;
 wire    ap_block_pp0_stage0;
 reg   [1:0] j_30_fu_76;
-wire   [1:0] add_ln175_fu_266_p2;
+wire   [1:0] add_ln186_fu_266_p2;
 wire    ap_loop_init;
 reg   [1:0] ap_sig_allocacmp_j;
-reg   [11:0] kernwindow_V_117_2_fu_80;
-wire   [11:0] select_ln179_3_fu_355_p3;
-reg   [11:0] kernwindow_V_118_2_fu_84;
-wire   [11:0] select_ln179_2_fu_348_p3;
-reg   [11:0] kernwindow_V_119_2_fu_88;
-wire   [11:0] select_ln179_1_fu_341_p3;
-reg   [11:0] kernwindow_V_120_2_fu_92;
-wire   [11:0] select_ln179_fu_334_p3;
+reg   [11:0] empty_305_fu_80;
+wire   [11:0] select_ln190_3_fu_355_p3;
+reg   [11:0] empty_306_fu_84;
+wire   [11:0] select_ln190_2_fu_348_p3;
+reg   [11:0] empty_307_fu_88;
+wire   [11:0] select_ln190_1_fu_341_p3;
+reg   [11:0] empty_308_fu_92;
+wire   [11:0] select_ln190_fu_334_p3;
 wire    ap_block_pp0_stage0_01001;
 wire   [23:0] p_Val2_s_fu_303_p8;
-wire   [11:0] kernwindow_V_63_fu_324_p4;
-wire   [11:0] kernwindow_V_fu_320_p1;
+wire   [11:0] tmp_s_fu_324_p4;
+wire   [11:0] trunc_ln674_fu_320_p1;
 reg    ap_done_reg;
 wire    ap_continue_int;
 reg    ap_done_int;
@@ -218,8 +218,48 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if (((icmp_ln175_fu_260_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_30_fu_76 <= add_ln175_fu_266_p2;
+        if ((ap_loop_init == 1'b1)) begin
+            empty_305_fu_80 <= p_lcssa9731099;
+        end else if ((ap_enable_reg_pp0_iter1 == 1'b1)) begin
+            empty_305_fu_80 <= select_ln190_3_fu_355_p3;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        if ((ap_loop_init == 1'b1)) begin
+            empty_306_fu_84 <= p_lcssa9741102;
+        end else if ((ap_enable_reg_pp0_iter1 == 1'b1)) begin
+            empty_306_fu_84 <= select_ln190_2_fu_348_p3;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        if ((ap_loop_init == 1'b1)) begin
+            empty_307_fu_88 <= p_0_0_01459_5_5104_lcssa1105;
+        end else if ((ap_enable_reg_pp0_iter1 == 1'b1)) begin
+            empty_307_fu_88 <= select_ln190_1_fu_341_p3;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        if ((ap_loop_init == 1'b1)) begin
+            empty_308_fu_92 <= p_lcssa9761108;
+        end else if ((ap_enable_reg_pp0_iter1 == 1'b1)) begin
+            empty_308_fu_92 <= select_ln190_fu_334_p3;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        if (((icmp_ln186_fu_260_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
+            j_30_fu_76 <= add_ln186_fu_266_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_30_fu_76 <= 2'd0;
         end
@@ -227,53 +267,13 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if ((ap_loop_init == 1'b1)) begin
-            kernwindow_V_117_2_fu_80 <= kernwindow_V_117_0;
-        end else if ((ap_enable_reg_pp0_iter1 == 1'b1)) begin
-            kernwindow_V_117_2_fu_80 <= select_ln179_3_fu_355_p3;
-        end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if ((ap_loop_init == 1'b1)) begin
-            kernwindow_V_118_2_fu_84 <= kernwindow_V_118_0;
-        end else if ((ap_enable_reg_pp0_iter1 == 1'b1)) begin
-            kernwindow_V_118_2_fu_84 <= select_ln179_2_fu_348_p3;
-        end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if ((ap_loop_init == 1'b1)) begin
-            kernwindow_V_119_2_fu_88 <= kernwindow_V_119_0;
-        end else if ((ap_enable_reg_pp0_iter1 == 1'b1)) begin
-            kernwindow_V_119_2_fu_88 <= select_ln179_1_fu_341_p3;
-        end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if ((ap_loop_init == 1'b1)) begin
-            kernwindow_V_120_2_fu_92 <= kernwindow_V_120_0;
-        end else if ((ap_enable_reg_pp0_iter1 == 1'b1)) begin
-            kernwindow_V_120_2_fu_92 <= select_ln179_fu_334_p3;
-        end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((icmp_ln175_fu_260_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        empty_306_reg_475 <= empty_306_fu_282_p1;
+    if (((icmp_ln186_fu_260_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        empty_309_reg_475 <= empty_309_fu_282_p1;
     end
 end
 
 always @ (*) begin
-    if (((icmp_ln175_fu_260_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln186_fu_260_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b1;
     end else begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b0;
@@ -317,38 +317,6 @@ always @ (*) begin
         ap_sig_allocacmp_j = 2'd0;
     end else begin
         ap_sig_allocacmp_j = j_30_fu_76;
-    end
-end
-
-always @ (*) begin
-    if (((icmp_ln175_fu_260_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        kernwindow_V_117_2_out_ap_vld = 1'b1;
-    end else begin
-        kernwindow_V_117_2_out_ap_vld = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((icmp_ln175_fu_260_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        kernwindow_V_118_2_out_ap_vld = 1'b1;
-    end else begin
-        kernwindow_V_118_2_out_ap_vld = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((icmp_ln175_fu_260_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        kernwindow_V_119_2_out_ap_vld = 1'b1;
-    end else begin
-        kernwindow_V_119_2_out_ap_vld = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((icmp_ln175_fu_260_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        kernwindow_V_120_2_out_ap_vld = 1'b1;
-    end else begin
-        kernwindow_V_120_2_out_ap_vld = 1'b0;
     end
 end
 
@@ -401,6 +369,38 @@ always @ (*) begin
 end
 
 always @ (*) begin
+    if (((icmp_ln186_fu_260_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        p_out1_ap_vld = 1'b1;
+    end else begin
+        p_out1_ap_vld = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((icmp_ln186_fu_260_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        p_out2_ap_vld = 1'b1;
+    end else begin
+        p_out2_ap_vld = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((icmp_ln186_fu_260_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        p_out3_ap_vld = 1'b1;
+    end else begin
+        p_out3_ap_vld = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((icmp_ln186_fu_260_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        p_out_ap_vld = 1'b1;
+    end else begin
+        p_out_ap_vld = 1'b0;
+    end
+end
+
+always @ (*) begin
     case (ap_CS_fsm)
         ap_ST_fsm_pp0_stage0 : begin
             ap_NS_fsm = ap_ST_fsm_pp0_stage0;
@@ -411,7 +411,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln175_fu_266_p2 = (ap_sig_allocacmp_j + 2'd1);
+assign add_ln186_fu_266_p2 = (ap_sig_allocacmp_j + 2'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
@@ -433,42 +433,42 @@ assign ap_enable_reg_pp0_iter0 = ap_start_int;
 
 assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
-assign empty_306_fu_282_p1 = ap_sig_allocacmp_j[0:0];
+assign empty_309_fu_282_p1 = ap_sig_allocacmp_j[0:0];
 
-assign icmp_ln175_fu_260_p2 = ((ap_sig_allocacmp_j == 2'd2) ? 1'b1 : 1'b0);
+assign icmp_ln186_fu_260_p2 = ((ap_sig_allocacmp_j == 2'd2) ? 1'b1 : 1'b0);
 
-assign kernwindow_V_117_2_out = kernwindow_V_117_2_fu_80;
+assign linebuffer_V_12_address0 = zext_ln186_fu_272_p1;
 
-assign kernwindow_V_118_2_out = kernwindow_V_118_2_fu_84;
+assign linebuffer_V_13_address0 = zext_ln186_fu_272_p1;
 
-assign kernwindow_V_119_2_out = kernwindow_V_119_2_fu_88;
+assign linebuffer_V_14_address0 = zext_ln186_fu_272_p1;
 
-assign kernwindow_V_120_2_out = kernwindow_V_120_2_fu_92;
+assign linebuffer_V_15_address0 = zext_ln186_fu_272_p1;
 
-assign kernwindow_V_63_fu_324_p4 = {{p_Val2_s_fu_303_p8[23:12]}};
+assign linebuffer_V_16_address0 = zext_ln186_fu_272_p1;
 
-assign kernwindow_V_fu_320_p1 = p_Val2_s_fu_303_p8[11:0];
+assign linebuffer_V_address0 = zext_ln186_fu_272_p1;
 
-assign linebuffer_V_12_address0 = zext_ln175_fu_272_p1;
+assign p_out = empty_308_fu_92;
 
-assign linebuffer_V_13_address0 = zext_ln175_fu_272_p1;
+assign p_out1 = empty_307_fu_88;
 
-assign linebuffer_V_14_address0 = zext_ln175_fu_272_p1;
+assign p_out2 = empty_306_fu_84;
 
-assign linebuffer_V_15_address0 = zext_ln175_fu_272_p1;
+assign p_out3 = empty_305_fu_80;
 
-assign linebuffer_V_16_address0 = zext_ln175_fu_272_p1;
+assign select_ln190_1_fu_341_p3 = ((empty_309_reg_475[0:0] == 1'b1) ? empty_307_fu_88 : trunc_ln674_fu_320_p1);
 
-assign linebuffer_V_address0 = zext_ln175_fu_272_p1;
+assign select_ln190_2_fu_348_p3 = ((empty_309_reg_475[0:0] == 1'b1) ? tmp_s_fu_324_p4 : empty_306_fu_84);
 
-assign select_ln179_1_fu_341_p3 = ((empty_306_reg_475[0:0] == 1'b1) ? kernwindow_V_fu_320_p1 : kernwindow_V_119_2_fu_88);
+assign select_ln190_3_fu_355_p3 = ((empty_309_reg_475[0:0] == 1'b1) ? trunc_ln674_fu_320_p1 : empty_305_fu_80);
 
-assign select_ln179_2_fu_348_p3 = ((empty_306_reg_475[0:0] == 1'b1) ? kernwindow_V_118_2_fu_84 : kernwindow_V_63_fu_324_p4);
+assign select_ln190_fu_334_p3 = ((empty_309_reg_475[0:0] == 1'b1) ? empty_308_fu_92 : tmp_s_fu_324_p4);
 
-assign select_ln179_3_fu_355_p3 = ((empty_306_reg_475[0:0] == 1'b1) ? kernwindow_V_117_2_fu_80 : kernwindow_V_fu_320_p1);
+assign tmp_s_fu_324_p4 = {{p_Val2_s_fu_303_p8[23:12]}};
 
-assign select_ln179_fu_334_p3 = ((empty_306_reg_475[0:0] == 1'b1) ? kernwindow_V_63_fu_324_p4 : kernwindow_V_120_2_fu_92);
+assign trunc_ln674_fu_320_p1 = p_Val2_s_fu_303_p8[11:0];
 
-assign zext_ln175_fu_272_p1 = ap_sig_allocacmp_j;
+assign zext_ln186_fu_272_p1 = ap_sig_allocacmp_j;
 
-endmodule //cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_175_321
+endmodule //cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_321

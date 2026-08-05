@@ -400,7 +400,7 @@ attribute shreg_extract : string;
     signal empty_fu_414_p1 : STD_LOGIC_VECTOR (0 downto 0);
     signal tmp_s_fu_418_p3 : STD_LOGIC_VECTOR (1 downto 0);
     signal bfmt_V_fu_426_p2 : STD_LOGIC_VECTOR (1 downto 0);
-    signal empty_288_fu_440_p2 : STD_LOGIC_VECTOR (1 downto 0);
+    signal empty_282_fu_440_p2 : STD_LOGIC_VECTOR (1 downto 0);
     signal bfmt_V_1_fu_446_p2 : STD_LOGIC_VECTOR (1 downto 0);
     signal zext_ln1541_fu_460_p1 : STD_LOGIC_VECTOR (14 downto 0);
     signal ret_V_fu_464_p2 : STD_LOGIC_VECTOR (14 downto 0);
@@ -1410,11 +1410,11 @@ begin
         end if; 
     end process;
 
-    bfmt_V_1_fu_446_p2 <= (empty_288_fu_440_p2 xor bayer);
+    bfmt_V_1_fu_446_p2 <= (empty_282_fu_440_p2 xor bayer);
     bfmt_V_fu_426_p2 <= (tmp_s_fu_418_p3 xor bayer);
     cmp80_fu_393_p2 <= "1" when (signed(add79_fu_387_p2) < signed(ap_const_lv32_C)) else "0";
     diff_y2_V_fu_399_p2 <= std_logic_vector(unsigned(grid_rows) - unsigned(lhs_fu_100));
-    empty_288_fu_440_p2 <= (tmp_s_fu_418_p3 or ap_const_lv2_1);
+    empty_282_fu_440_p2 <= (tmp_s_fu_418_p3 or ap_const_lv2_1);
     empty_fu_414_p1 <= i_fu_104(1 - 1 downto 0);
     g_index_i_1_fu_405_p3 <= 
         add79_fu_387_p2 when (cmp80_fu_393_p2(0) = '1') else 

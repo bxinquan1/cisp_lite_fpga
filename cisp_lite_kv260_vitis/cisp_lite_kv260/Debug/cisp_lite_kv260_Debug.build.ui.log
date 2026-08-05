@@ -1,10 +1,5 @@
-2026-03-10T22:30:07.206003700255-22:30:07 **** Incremental Build of configuration Debug for project cisp_lite_kv260 ****
+2026-08-05T21:08:37.508010100255-21:08:37 **** Incremental Build of configuration Debug for project cisp_lite_kv260 ****
 000-make all 
-000-'Building file: ../src/camif.c'
-000-'Invoking: ARM v8 gcc compiler'
-000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/camif.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/camif.d" -MT"src/camif.o" -o "src/camif.o" "../src/camif.c"
-000-'Finished building: ../src/camif.c'
-000-' '
 000-'Building file: ../src/isp_pipe.c'
 000-'Invoking: ARM v8 gcc compiler'
 000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/isp_pipe.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/isp_pipe.d" -MT"src/isp_pipe.o" -o "src/isp_pipe.o" "../src/isp_pipe.c"
@@ -324,35 +319,6 @@
 000-      |                                                                         ~~~~~~^~~~
 000-'Finished building: ../src/isp_pipe.c'
 000-' '
-000-'Building file: ../src/main.c'
-000-'Invoking: ARM v8 gcc compiler'
-000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
-000-../src/main.c: In function 'sd_write_data':
-000/cisp_lite_kv260/src/main.c97-1-1cast to pointer from integer of different size [-Wint-to-pointer-cast]1-../src/main.c:97:18: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
-000-   97 |     f_write(&fil,(void*) src_addr,byte_len,&bw);
-000-      |                  ^
-000-../src/main.c: In function 'main':
-000/cisp_lite_kv260/src/main.c115-1-1implicit declaration of function 'Xil_DCacheDisable' [-Wimplicit-function-declaration]1-../src/main.c:115:9: warning: implicit declaration of function 'Xil_DCacheDisable' [-Wimplicit-function-declaration]
-000-  115 |         Xil_DCacheDisable();
-000-      |         ^~~~~~~~~~~~~~~~~
-000/cisp_lite_kv260/src/main.c116-1-1implicit declaration of function 'Xil_ICacheDisable' [-Wimplicit-function-declaration]1-../src/main.c:116:9: warning: implicit declaration of function 'Xil_ICacheDisable' [-Wimplicit-function-declaration]
-000-  116 |         Xil_ICacheDisable();
-000-      |         ^~~~~~~~~~~~~~~~~
-000/cisp_lite_kv260/src/main.c162-1-1implicit declaration of function 'Xil_DCacheInvalidateRange' [-Wimplicit-function-declaration]1-../src/main.c:162:25: warning: implicit declaration of function 'Xil_DCacheInvalidateRange' [-Wimplicit-function-declaration]
-000-  162 |                         Xil_DCacheInvalidateRange(raw_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
-000-      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~
-000-In file included from ../src/main.c:6:
-000-../src/main.c: At top level:
-000/cisp_lite_kv260/src/xdpdma_video_example.h80-1-1'GraphicsOverlay' declared 'static' but never defined [-Wunused-function]1-../src/xdpdma_video_example.h:80:12: warning: 'GraphicsOverlay' declared 'static' but never defined [-Wunused-function]
-000-   80 | static u8* GraphicsOverlay(u8* Frame, Run_Config *RunCfgPtr);
-000-      |            ^~~~~~~~~~~~~~~
-000-'Finished building: ../src/main.c'
-000-' '
-000-'Building file: ../src/xdpdma_video_example.c'
-000-'Invoking: ARM v8 gcc compiler'
-000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/xdpdma_video_example.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/xdpdma_video_example.d" -MT"src/xdpdma_video_example.o" -o "src/xdpdma_video_example.o" "../src/xdpdma_video_example.c"
-000-'Finished building: ../src/xdpdma_video_example.c'
-000-' '
 000-'Building target: cisp_lite_kv260.elf'
 000-'Invoking: ARM v8 gcc linker'
 000-aarch64-none-elf-gcc -Wl,-T -Wl,../src/lscript.ld -LD:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bsplib/lib -o "cisp_lite_kv260.elf"  ./src/ar1335.o ./src/camif.o ./src/imx219.o ./src/isp_pipe.o ./src/main.o ./src/ov5647.o ./src/sys_intc.o ./src/xdpdma_video_example.o ./src/xdppsu_interrupt.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxilffs,-lxil,-lgcc,-lc,--end-group
@@ -361,9 +327,9 @@
 000-'Invoking: ARM v8 Print Size'
 000-aarch64-none-elf-size cisp_lite_kv260.elf  |tee "cisp_lite_kv260.elf.size"
 000-   text	   data	    bss	    dec	    hex	filename
-000- 384844	  10692	6255368	6650904	 657c18	cisp_lite_kv260.elf
+000- 385260	  10692	6255336	6651288	 657d98	cisp_lite_kv260.elf
 000-'Finished building: cisp_lite_kv260.elf.size'
 000-' '
 00255-
-22:30:09 Build Finished (took 2s.221ms)
+21:08:38 Build Finished (took 1s.221ms)
 

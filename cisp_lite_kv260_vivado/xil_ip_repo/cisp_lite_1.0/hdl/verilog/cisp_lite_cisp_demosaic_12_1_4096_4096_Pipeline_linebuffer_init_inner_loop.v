@@ -110,7 +110,7 @@ reg    ap_idle_pp0;
 wire    ap_block_state1_pp0_stage0_iter0;
 reg    ap_block_state2_pp0_stage0_iter1;
 reg    ap_block_pp0_stage0_subdone;
-wire   [0:0] icmp_ln147_fu_181_p2;
+wire   [0:0] icmp_ln158_fu_181_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
@@ -122,9 +122,9 @@ reg    ap_block_pp0_stage0_11001;
 reg   [10:0] linebuffer_V_14_addr_reg_222;
 reg   [10:0] linebuffer_V_15_addr_reg_227;
 reg   [10:0] linebuffer_V_16_addr_reg_232;
-wire   [63:0] zext_ln147_fu_193_p1;
+wire   [63:0] zext_ln158_fu_193_p1;
 reg   [13:0] j_fu_70;
-wire   [13:0] add_ln147_fu_187_p2;
+wire   [13:0] add_ln158_fu_187_p2;
 wire    ap_loop_init;
 reg   [13:0] ap_sig_allocacmp_j_39;
 reg    ap_done_reg;
@@ -191,8 +191,8 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if (((icmp_ln147_fu_181_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_fu_70 <= add_ln147_fu_187_p2;
+        if (((icmp_ln158_fu_181_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
+            j_fu_70 <= add_ln158_fu_187_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_fu_70 <= 14'd0;
         end
@@ -200,15 +200,15 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (posedge ap_clk) begin
-    if (((icmp_ln147_fu_181_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        linebuffer_V_14_addr_reg_222 <= zext_ln147_fu_193_p1;
-        linebuffer_V_15_addr_reg_227 <= zext_ln147_fu_193_p1;
-        linebuffer_V_16_addr_reg_232 <= zext_ln147_fu_193_p1;
+    if (((icmp_ln158_fu_181_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        linebuffer_V_14_addr_reg_222 <= zext_ln158_fu_193_p1;
+        linebuffer_V_15_addr_reg_227 <= zext_ln158_fu_193_p1;
+        linebuffer_V_16_addr_reg_232 <= zext_ln158_fu_193_p1;
     end
 end
 
 always @ (*) begin
-    if (((icmp_ln147_fu_181_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln158_fu_181_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b1;
     end else begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b0;
@@ -264,7 +264,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln147_fu_181_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (i_read_read_fu_74_p2 == 2'd1))) begin
+    if (((icmp_ln158_fu_181_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (i_read_read_fu_74_p2 == 2'd1))) begin
         linebuffer_V_12_we0 = 1'b1;
     end else begin
         linebuffer_V_12_we0 = 1'b0;
@@ -280,7 +280,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~(i_read_read_fu_74_p2 == 2'd0) & ~(i_read_read_fu_74_p2 == 2'd1) & (icmp_ln147_fu_181_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if ((~(i_read_read_fu_74_p2 == 2'd0) & ~(i_read_read_fu_74_p2 == 2'd1) & (icmp_ln158_fu_181_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         linebuffer_V_13_we0 = 1'b1;
     end else begin
         linebuffer_V_13_we0 = 1'b0;
@@ -344,7 +344,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln147_fu_181_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (i_read_read_fu_74_p2 == 2'd0))) begin
+    if (((icmp_ln158_fu_181_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (i_read_read_fu_74_p2 == 2'd0))) begin
         linebuffer_V_we0 = 1'b1;
     end else begin
         linebuffer_V_we0 = 1'b0;
@@ -378,7 +378,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln147_fu_187_p2 = (ap_sig_allocacmp_j_39 + 14'd1);
+assign add_ln158_fu_187_p2 = (ap_sig_allocacmp_j_39 + 14'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
@@ -408,13 +408,13 @@ assign i_read_read_fu_74_p2 = i;
 
 assign i_read_reg_215 = i;
 
-assign icmp_ln147_fu_181_p2 = ((ap_sig_allocacmp_j_39 == col_loop_cnt) ? 1'b1 : 1'b0);
+assign icmp_ln158_fu_181_p2 = ((ap_sig_allocacmp_j_39 == col_loop_cnt) ? 1'b1 : 1'b0);
 
-assign linebuffer_V_12_address0 = zext_ln147_fu_193_p1;
+assign linebuffer_V_12_address0 = zext_ln158_fu_193_p1;
 
 assign linebuffer_V_12_d0 = 24'd0;
 
-assign linebuffer_V_13_address0 = zext_ln147_fu_193_p1;
+assign linebuffer_V_13_address0 = zext_ln158_fu_193_p1;
 
 assign linebuffer_V_13_d0 = 24'd0;
 
@@ -430,10 +430,10 @@ assign linebuffer_V_16_address0 = linebuffer_V_16_addr_reg_232;
 
 assign linebuffer_V_16_d0 = strm_lsc_out_copy_i10_dout;
 
-assign linebuffer_V_address0 = zext_ln147_fu_193_p1;
+assign linebuffer_V_address0 = zext_ln158_fu_193_p1;
 
 assign linebuffer_V_d0 = 24'd0;
 
-assign zext_ln147_fu_193_p1 = ap_sig_allocacmp_j_39;
+assign zext_ln158_fu_193_p1 = ap_sig_allocacmp_j_39;
 
 endmodule //cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_linebuffer_init_inner_loop

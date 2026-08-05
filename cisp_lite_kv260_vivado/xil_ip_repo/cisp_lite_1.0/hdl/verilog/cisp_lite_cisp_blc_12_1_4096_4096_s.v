@@ -129,7 +129,7 @@ wire   [14:0] add_ln45_fu_192_p2;
 wire   [0:0] empty_fu_222_p1;
 wire   [1:0] tmp_s_fu_226_p3;
 wire   [1:0] bformat_V_fu_234_p2;
-wire   [1:0] empty_333_fu_261_p2;
+wire   [1:0] empty_356_fu_261_p2;
 wire   [1:0] bformat_V_4_fu_267_p2;
 reg   [4:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
@@ -447,7 +447,7 @@ assign ap_CS_fsm_state4 = ap_CS_fsm[32'd3];
 
 assign ap_CS_fsm_state5 = ap_CS_fsm[32'd4];
 
-assign bformat_V_4_fu_267_p2 = (empty_333_fu_261_p2 ^ bayer);
+assign bformat_V_4_fu_267_p2 = (empty_356_fu_261_p2 ^ bayer);
 
 assign bformat_V_fu_234_p2 = (tmp_s_fu_226_p3 ^ bayer);
 
@@ -459,7 +459,7 @@ assign blc_mul_coeff_address0 = grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_
 
 assign blc_mul_coeff_ce0 = grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_130_blc_mul_coeff_ce0;
 
-assign empty_333_fu_261_p2 = (tmp_s_fu_226_p3 | 2'd1);
+assign empty_356_fu_261_p2 = (tmp_s_fu_226_p3 | 2'd1);
 
 assign empty_fu_222_p1 = i_44_fu_76[0:0];
 

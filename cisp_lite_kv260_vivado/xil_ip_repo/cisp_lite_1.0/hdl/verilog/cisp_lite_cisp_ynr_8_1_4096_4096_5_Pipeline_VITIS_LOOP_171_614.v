@@ -112,8 +112,8 @@ reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
 wire    ap_block_pp0_stage0_11001;
-wire   [0:0] empty_274_fu_282_p1;
-reg   [0:0] empty_274_reg_475;
+wire   [0:0] empty_268_fu_282_p1;
+reg   [0:0] empty_268_reg_475;
 wire   [63:0] zext_ln171_fu_272_p1;
 wire    ap_block_pp0_stage0;
 reg   [1:0] j_13_fu_76;
@@ -158,7 +158,7 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U1330(
+mux_632_16_1_1_U1385(
     .din0(linebuffer_V_q0),
     .din1(linebuffer_V_1_q0),
     .din2(linebuffer_V_2_q0),
@@ -268,7 +268,7 @@ end
 
 always @ (posedge ap_clk) begin
     if (((icmp_ln171_fu_260_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        empty_274_reg_475 <= empty_274_fu_282_p1;
+        empty_268_reg_475 <= empty_268_fu_282_p1;
     end
 end
 
@@ -433,7 +433,7 @@ assign ap_enable_reg_pp0_iter0 = ap_start_int;
 
 assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
-assign empty_274_fu_282_p1 = ap_sig_allocacmp_j[0:0];
+assign empty_268_fu_282_p1 = ap_sig_allocacmp_j[0:0];
 
 assign icmp_ln171_fu_260_p2 = ((ap_sig_allocacmp_j == 2'd2) ? 1'b1 : 1'b0);
 
@@ -461,13 +461,13 @@ assign linebuffer_V_5_address0 = zext_ln171_fu_272_p1;
 
 assign linebuffer_V_address0 = zext_ln171_fu_272_p1;
 
-assign select_ln175_7_fu_341_p3 = ((empty_274_reg_475[0:0] == 1'b1) ? kernwindow_V_fu_320_p1 : kernwindow_V_14_2_fu_88);
+assign select_ln175_7_fu_341_p3 = ((empty_268_reg_475[0:0] == 1'b1) ? kernwindow_V_fu_320_p1 : kernwindow_V_14_2_fu_88);
 
-assign select_ln175_8_fu_348_p3 = ((empty_274_reg_475[0:0] == 1'b1) ? kernwindow_V_13_2_fu_84 : kernwindow_V_31_fu_324_p4);
+assign select_ln175_8_fu_348_p3 = ((empty_268_reg_475[0:0] == 1'b1) ? kernwindow_V_13_2_fu_84 : kernwindow_V_31_fu_324_p4);
 
-assign select_ln175_9_fu_355_p3 = ((empty_274_reg_475[0:0] == 1'b1) ? kernwindow_V_12_2_fu_80 : kernwindow_V_fu_320_p1);
+assign select_ln175_9_fu_355_p3 = ((empty_268_reg_475[0:0] == 1'b1) ? kernwindow_V_12_2_fu_80 : kernwindow_V_fu_320_p1);
 
-assign select_ln175_fu_334_p3 = ((empty_274_reg_475[0:0] == 1'b1) ? kernwindow_V_31_fu_324_p4 : kernwindow_V_15_2_fu_92);
+assign select_ln175_fu_334_p3 = ((empty_268_reg_475[0:0] == 1'b1) ? kernwindow_V_31_fu_324_p4 : kernwindow_V_15_2_fu_92);
 
 assign zext_ln171_fu_272_p1 = ap_sig_allocacmp_j;
 

@@ -403,7 +403,7 @@ wire   [0:0] cmp80_fu_393_p2;
 wire   [0:0] empty_fu_414_p1;
 wire   [1:0] tmp_s_fu_418_p3;
 wire   [1:0] bfmt_V_fu_426_p2;
-wire   [1:0] empty_288_fu_440_p2;
+wire   [1:0] empty_282_fu_440_p2;
 wire   [1:0] bfmt_V_1_fu_446_p2;
 wire   [14:0] zext_ln1541_fu_460_p1;
 wire   [14:0] ret_V_fu_464_p2;
@@ -1760,7 +1760,7 @@ assign ap_CS_fsm_state3 = ap_CS_fsm[32'd2];
 
 assign ap_CS_fsm_state4 = ap_CS_fsm[32'd3];
 
-assign bfmt_V_1_fu_446_p2 = (empty_288_fu_440_p2 ^ bayer);
+assign bfmt_V_1_fu_446_p2 = (empty_282_fu_440_p2 ^ bayer);
 
 assign bfmt_V_fu_426_p2 = (tmp_s_fu_418_p3 ^ bayer);
 
@@ -1768,7 +1768,7 @@ assign cmp80_fu_393_p2 = (($signed(add79_fu_387_p2) < $signed(32'd12)) ? 1'b1 : 
 
 assign diff_y2_V_fu_399_p2 = (grid_rows - lhs_fu_100);
 
-assign empty_288_fu_440_p2 = (tmp_s_fu_418_p3 | 2'd1);
+assign empty_282_fu_440_p2 = (tmp_s_fu_418_p3 | 2'd1);
 
 assign empty_fu_414_p1 = i_fu_104[0:0];
 

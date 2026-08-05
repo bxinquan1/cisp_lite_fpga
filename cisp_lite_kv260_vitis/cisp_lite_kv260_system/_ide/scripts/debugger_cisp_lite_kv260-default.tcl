@@ -14,7 +14,7 @@ source D:/Xilinx/Vitis/2022.1/scripts/vitis/util/zynqmp_utils.tcl
 targets -set -nocase -filter {name =~"APU*"}
 rst -system
 after 3000
-targets -set -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL135B4TJF4A" && level==0 && jtag_device_ctx=="jsn-X-MLCC-01-XFL135B4TJF4A-04724093-0"}
+targets -set -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==0 && jtag_device_ctx=="jsn-X-MLCC-01-XFL14IR3AYK4A-04724093-0"}
 fpga -file D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/bitstream/cisp_lite_kv260_wrapper.bit
 targets -set -nocase -filter {name =~"APU*"}
 loadhw -hw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs

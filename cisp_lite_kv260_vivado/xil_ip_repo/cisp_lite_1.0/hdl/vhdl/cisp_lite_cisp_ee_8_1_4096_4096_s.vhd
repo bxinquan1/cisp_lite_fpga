@@ -224,8 +224,8 @@ attribute shreg_extract : string;
     signal p_Val2_45_fu_606_p3 : STD_LOGIC_VECTOR (47 downto 0);
     signal p_Val2_39_fu_136 : STD_LOGIC_VECTOR (47 downto 0);
     signal p_Val2_44_fu_598_p3 : STD_LOGIC_VECTOR (47 downto 0);
-    signal empty_291_fu_140 : STD_LOGIC_VECTOR (31 downto 0);
-    signal empty_292_fu_144 : STD_LOGIC_VECTOR (31 downto 0);
+    signal empty_285_fu_140 : STD_LOGIC_VECTOR (31 downto 0);
+    signal empty_286_fu_144 : STD_LOGIC_VECTOR (31 downto 0);
     signal row_i0_2_fu_148 : STD_LOGIC_VECTOR (31 downto 0);
     signal zext_ln1541_fu_301_p1 : STD_LOGIC_VECTOR (14 downto 0);
     signal ret_V_fu_305_p2 : STD_LOGIC_VECTOR (14 downto 0);
@@ -305,15 +305,15 @@ attribute shreg_extract : string;
         strm_isp_out32_full_n : IN STD_LOGIC;
         strm_isp_out32_write : OUT STD_LOGIC;
         tmp_26 : IN STD_LOGIC_VECTOR (23 downto 0);
+        tmp_s : IN STD_LOGIC_VECTOR (23 downto 0);
         trunc_ln1 : IN STD_LOGIC_VECTOR (7 downto 0);
+        trunc_ln : IN STD_LOGIC_VECTOR (7 downto 0);
         tmp_30 : IN STD_LOGIC_VECTOR (7 downto 0);
         tmp_29 : IN STD_LOGIC_VECTOR (7 downto 0);
         tmp_28 : IN STD_LOGIC_VECTOR (7 downto 0);
         tmp_27 : IN STD_LOGIC_VECTOR (7 downto 0);
-        tmp_s : IN STD_LOGIC_VECTOR (23 downto 0);
         trunc_ln136_1 : IN STD_LOGIC_VECTOR (7 downto 0);
         trunc_ln674_1 : IN STD_LOGIC_VECTOR (7 downto 0);
-        trunc_ln : IN STD_LOGIC_VECTOR (7 downto 0);
         col_loop_cnt : IN STD_LOGIC_VECTOR (13 downto 0);
         strength_r : IN STD_LOGIC_VECTOR (7 downto 0);
         linebuffer_V_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
@@ -345,8 +345,8 @@ attribute shreg_extract : string;
         linebuffer_V_8_ce1 : OUT STD_LOGIC;
         linebuffer_V_8_q1 : IN STD_LOGIC_VECTOR (47 downto 0);
         row_i0 : IN STD_LOGIC_VECTOR (31 downto 0);
-        empty_143 : IN STD_LOGIC_VECTOR (31 downto 0);
-        empty_144 : IN STD_LOGIC_VECTOR (31 downto 0);
+        empty_137 : IN STD_LOGIC_VECTOR (31 downto 0);
+        empty_138 : IN STD_LOGIC_VECTOR (31 downto 0);
         empty : IN STD_LOGIC_VECTOR (31 downto 0);
         cmp_i_i202 : IN STD_LOGIC_VECTOR (0 downto 0);
         trunc_ln6 : IN STD_LOGIC_VECTOR (1 downto 0) );
@@ -513,15 +513,15 @@ begin
         strm_isp_out32_full_n => strm_isp_out32_full_n,
         strm_isp_out32_write => grp_cisp_ee_8_1_4096_4096_Pipeline_cols_loop_fu_251_strm_isp_out32_write,
         tmp_26 => tmp_s_reg_854,
+        tmp_s => trunc_ln674_18_reg_849,
         trunc_ln1 => trunc_ln1_reg_834,
+        trunc_ln => trunc_ln674_reg_829,
         tmp_30 => tmp_30_cast_reg_889,
         tmp_29 => trunc_ln674_20_reg_884,
         tmp_28 => tmp_28_cast_reg_864,
         tmp_27 => trunc_ln674_19_reg_859,
-        tmp_s => trunc_ln674_18_reg_849,
         trunc_ln136_1 => trunc_ln136_1_reg_844,
         trunc_ln674_1 => trunc_ln674_17_reg_839,
-        trunc_ln => trunc_ln674_reg_829,
         col_loop_cnt => col_loop_cnt_reg_694,
         strength_r => strength_r,
         linebuffer_V_address0 => grp_cisp_ee_8_1_4096_4096_Pipeline_cols_loop_fu_251_linebuffer_V_address0,
@@ -553,13 +553,13 @@ begin
         linebuffer_V_8_ce1 => grp_cisp_ee_8_1_4096_4096_Pipeline_cols_loop_fu_251_linebuffer_V_8_ce1,
         linebuffer_V_8_q1 => linebuffer_V_8_q1,
         row_i0 => row_i0_load_reg_874,
-        empty_143 => p_load79_reg_800,
-        empty_144 => p_load78_reg_806,
+        empty_137 => p_load79_reg_800,
+        empty_138 => p_load78_reg_806,
         empty => row_i0_2_load_reg_811,
         cmp_i_i202 => cmp_i_i202_reg_824,
         trunc_ln6 => trunc_ln153_reg_879);
 
-    mux_432_48_1_1_U2015 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U2068 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -577,7 +577,7 @@ begin
         din4 => row_i0_fu_120,
         dout => word_V_fu_442_p6);
 
-    mux_432_48_1_1_U2016 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U2069 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -592,10 +592,10 @@ begin
         din1 => p_Val2_37_fu_128,
         din2 => p_Val2_38_fu_132,
         din3 => p_Val2_39_fu_136,
-        din4 => empty_291_fu_140,
+        din4 => empty_285_fu_140,
         dout => word_V_1_fu_470_p6);
 
-    mux_432_48_1_1_U2017 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U2070 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -610,10 +610,10 @@ begin
         din1 => p_Val2_37_fu_128,
         din2 => p_Val2_38_fu_132,
         din3 => p_Val2_39_fu_136,
-        din4 => empty_292_fu_144,
+        din4 => empty_286_fu_144,
         dout => word_V_2_fu_497_p6);
 
-    mux_432_48_1_1_U2018 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U2071 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -679,24 +679,24 @@ begin
     end process;
 
 
-    empty_291_fu_140_assign_proc : process (ap_clk)
+    empty_285_fu_140_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((icmp_ln1073_fu_354_p2 = ap_const_lv1_0) and (icmp_ln103_fu_329_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
-                empty_291_fu_140 <= ap_const_lv32_1;
+                empty_285_fu_140 <= ap_const_lv32_1;
             elsif ((not(((cmp_i_i202_reg_824 = ap_const_lv1_1) and (strm_yuv_merge_out_i26_empty_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state6))) then 
-                empty_291_fu_140 <= empty_292_fu_144;
+                empty_285_fu_140 <= empty_286_fu_144;
             end if; 
         end if;
     end process;
 
-    empty_292_fu_144_assign_proc : process (ap_clk)
+    empty_286_fu_144_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((icmp_ln1073_fu_354_p2 = ap_const_lv1_0) and (icmp_ln103_fu_329_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
-                empty_292_fu_144 <= ap_const_lv32_2;
+                empty_286_fu_144 <= ap_const_lv32_2;
             elsif ((not(((cmp_i_i202_reg_824 = ap_const_lv1_1) and (strm_yuv_merge_out_i26_empty_n = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state6))) then 
-                empty_292_fu_144 <= row_i0_2_fu_148;
+                empty_286_fu_144 <= row_i0_2_fu_148;
             end if; 
         end if;
     end process;
@@ -830,8 +830,8 @@ begin
         if (ap_clk'event and ap_clk = '1') then
             if (((icmp_ln1073_reg_713 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state5))) then
                 i_42_reg_819 <= i_42_fu_425_p2;
-                p_load78_reg_806 <= empty_292_fu_144;
-                p_load79_reg_800 <= empty_291_fu_140;
+                p_load78_reg_806 <= empty_286_fu_144;
+                p_load79_reg_800 <= empty_285_fu_140;
                 row_i0_2_load_reg_811 <= row_i0_2_fu_148;
             end if;
         end if;
