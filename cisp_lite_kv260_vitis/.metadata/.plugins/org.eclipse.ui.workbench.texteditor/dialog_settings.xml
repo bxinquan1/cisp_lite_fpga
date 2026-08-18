@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog">
+		<item key="selection" value="af"/>
+		<item key="wrap" value="true"/>
+		<item key="casesensitive" value="false"/>
+		<item key="wholeword" value="false"/>
+		<item key="incremental" value="false"/>
+		<item key="isRegEx" value="false"/>
+		<list key="findhistory">
+			<item value="af"/>
+			<item value="Get_out"/>
+			<item value="af_stat"/>
+			<item value="count"/>
+			<item value="Get_stat_af"/>
+			<item value="get_stat_af"/>
+			<item value="get_af"/>
+			<item value="af_thre"/>
+			<item value="osd_ram_1"/>
+			<item value="osd_ram_2"/>
+			<item value="blend"/>
+			<item value="fg"/>
+			<item value="osd_fg"/>
+			<item value="osd_fb"/>
+			<item value="osd_rect"/>
+		</list>
+		<list key="replacehistory">
+			<item value="&amp;cisp_inst"/>
+		</list>
+	</section>
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
+		<item key="DIALOG_X_ORIGIN" value="1322"/>
+		<item key="DIALOG_Y_ORIGIN" value="262"/>
+		<item key="DIALOG_WIDTH" value="356"/>
+		<item key="DIALOG_HEIGHT" value="454"/>
+		<item key="DIALOG_FONT_NAME" value="1|Microsoft YaHei UI|9.0|0|WINDOWS|1|-15|0|0|0|400|0|0|0|1|0|0|0|0|Microsoft YaHei UI"/>
+	</section>
+</section>
