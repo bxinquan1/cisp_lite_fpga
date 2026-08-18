@@ -1,11 +1,11 @@
 `timescale 1 ns / 1 ps
 
-module cisp_lite_hls_deadlock_idx1_monitor ( // for module cisp_lite_cisp_lite_inst.grp_top_pipeline_fu_600
+module cisp_lite_hls_deadlock_idx1_monitor ( // for module cisp_lite_cisp_lite_inst.grp_top_pipeline_fu_2078
     input wire clock,
     input wire reset,
     input wire [2:0] axis_block_sigs,
-    input wire [43:0] inst_idle_sigs,
-    input wire [35:0] inst_block_sigs,
+    input wire [44:0] inst_idle_sigs,
+    input wire [36:0] inst_block_sigs,
     output wire block
 );
 
@@ -14,9 +14,9 @@ reg monitor_find_block;
 wire idx2_block;
 wire idx4_block;
 wire idx6_block;
-wire [35:0] process_idle_vec;
-wire [35:0] process_chan_block_vec;
-wire [35:0] process_axis_block_vec;
+wire [36:0] process_idle_vec;
+wire [36:0] process_chan_block_vec;
+wire [36:0] process_axis_block_vec;
 wire df_has_axis_block;
 wire all_process_stop;
 
@@ -24,10 +24,10 @@ assign block = monitor_find_block;
 assign idx2_block = axis_block_sigs[-1];
 assign idx4_block = axis_block_sigs[-1];
 assign idx6_block = axis_block_sigs[-1];
-assign process_axis_block_vec[0] = 1'b0;
+assign process_axis_block_vec[0] = idx2_block & (1'b0 | axis_block_sigs[-1]);
 assign process_idle_vec[0] = inst_idle_sigs[0];
 assign process_chan_block_vec[0] = inst_block_sigs[0];
-assign process_axis_block_vec[1] = idx2_block & (1'b0 | axis_block_sigs[-1]);
+assign process_axis_block_vec[1] = 1'b0;
 assign process_idle_vec[1] = inst_idle_sigs[1];
 assign process_chan_block_vec[1] = inst_block_sigs[1];
 assign process_axis_block_vec[2] = 1'b0;
@@ -126,14 +126,17 @@ assign process_chan_block_vec[32] = inst_block_sigs[32];
 assign process_axis_block_vec[33] = 1'b0;
 assign process_idle_vec[33] = inst_idle_sigs[33];
 assign process_chan_block_vec[33] = inst_block_sigs[33];
-assign process_axis_block_vec[34] = idx4_block & (1'b0 | axis_block_sigs[-1]);
+assign process_axis_block_vec[34] = 1'b0;
 assign process_idle_vec[34] = inst_idle_sigs[34];
 assign process_chan_block_vec[34] = inst_block_sigs[34];
-assign process_axis_block_vec[35] = idx6_block & (1'b0 | axis_block_sigs[-1]);
+assign process_axis_block_vec[35] = idx4_block & (1'b0 | axis_block_sigs[-1]);
 assign process_idle_vec[35] = inst_idle_sigs[35];
 assign process_chan_block_vec[35] = inst_block_sigs[35];
+assign process_axis_block_vec[36] = idx6_block & (1'b0 | axis_block_sigs[-1]);
+assign process_idle_vec[36] = inst_idle_sigs[36];
+assign process_chan_block_vec[36] = inst_block_sigs[36];
 assign df_has_axis_block = |{process_axis_block_vec};
-assign all_process_stop = (process_idle_vec[0] | process_chan_block_vec[0] | process_axis_block_vec[0]) & (process_idle_vec[1] | process_chan_block_vec[1] | process_axis_block_vec[1]) & (process_idle_vec[2] | process_chan_block_vec[2] | process_axis_block_vec[2]) & (process_idle_vec[3] | process_chan_block_vec[3] | process_axis_block_vec[3]) & (process_idle_vec[4] | process_chan_block_vec[4] | process_axis_block_vec[4]) & (process_idle_vec[5] | process_chan_block_vec[5] | process_axis_block_vec[5]) & (process_idle_vec[6] | process_chan_block_vec[6] | process_axis_block_vec[6]) & (process_idle_vec[7] | process_chan_block_vec[7] | process_axis_block_vec[7]) & (process_idle_vec[8] | process_chan_block_vec[8] | process_axis_block_vec[8]) & (process_idle_vec[9] | process_chan_block_vec[9] | process_axis_block_vec[9]) & (process_idle_vec[10] | process_chan_block_vec[10] | process_axis_block_vec[10]) & (process_idle_vec[11] | process_chan_block_vec[11] | process_axis_block_vec[11]) & (process_idle_vec[12] | process_chan_block_vec[12] | process_axis_block_vec[12]) & (process_idle_vec[13] | process_chan_block_vec[13] | process_axis_block_vec[13]) & (process_idle_vec[14] | process_chan_block_vec[14] | process_axis_block_vec[14]) & (process_idle_vec[15] | process_chan_block_vec[15] | process_axis_block_vec[15]) & (process_idle_vec[16] | process_chan_block_vec[16] | process_axis_block_vec[16]) & (process_idle_vec[17] | process_chan_block_vec[17] | process_axis_block_vec[17]) & (process_idle_vec[18] | process_chan_block_vec[18] | process_axis_block_vec[18]) & (process_idle_vec[19] | process_chan_block_vec[19] | process_axis_block_vec[19]) & (process_idle_vec[20] | process_chan_block_vec[20] | process_axis_block_vec[20]) & (process_idle_vec[21] | process_chan_block_vec[21] | process_axis_block_vec[21]) & (process_idle_vec[22] | process_chan_block_vec[22] | process_axis_block_vec[22]) & (process_idle_vec[23] | process_chan_block_vec[23] | process_axis_block_vec[23]) & (process_idle_vec[24] | process_chan_block_vec[24] | process_axis_block_vec[24]) & (process_idle_vec[25] | process_chan_block_vec[25] | process_axis_block_vec[25]) & (process_idle_vec[26] | process_chan_block_vec[26] | process_axis_block_vec[26]) & (process_idle_vec[27] | process_chan_block_vec[27] | process_axis_block_vec[27]) & (process_idle_vec[28] | process_chan_block_vec[28] | process_axis_block_vec[28]) & (process_idle_vec[29] | process_chan_block_vec[29] | process_axis_block_vec[29]) & (process_idle_vec[30] | process_chan_block_vec[30] | process_axis_block_vec[30]) & (process_idle_vec[31] | process_chan_block_vec[31] | process_axis_block_vec[31]) & (process_idle_vec[32] | process_chan_block_vec[32] | process_axis_block_vec[32]) & (process_idle_vec[33] | process_chan_block_vec[33] | process_axis_block_vec[33]) & (process_idle_vec[34] | process_chan_block_vec[34] | process_axis_block_vec[34]) & (process_idle_vec[35] | process_chan_block_vec[35] | process_axis_block_vec[35]);
+assign all_process_stop = (process_idle_vec[0] | process_chan_block_vec[0] | process_axis_block_vec[0]) & (process_idle_vec[1] | process_chan_block_vec[1] | process_axis_block_vec[1]) & (process_idle_vec[2] | process_chan_block_vec[2] | process_axis_block_vec[2]) & (process_idle_vec[3] | process_chan_block_vec[3] | process_axis_block_vec[3]) & (process_idle_vec[4] | process_chan_block_vec[4] | process_axis_block_vec[4]) & (process_idle_vec[5] | process_chan_block_vec[5] | process_axis_block_vec[5]) & (process_idle_vec[6] | process_chan_block_vec[6] | process_axis_block_vec[6]) & (process_idle_vec[7] | process_chan_block_vec[7] | process_axis_block_vec[7]) & (process_idle_vec[8] | process_chan_block_vec[8] | process_axis_block_vec[8]) & (process_idle_vec[9] | process_chan_block_vec[9] | process_axis_block_vec[9]) & (process_idle_vec[10] | process_chan_block_vec[10] | process_axis_block_vec[10]) & (process_idle_vec[11] | process_chan_block_vec[11] | process_axis_block_vec[11]) & (process_idle_vec[12] | process_chan_block_vec[12] | process_axis_block_vec[12]) & (process_idle_vec[13] | process_chan_block_vec[13] | process_axis_block_vec[13]) & (process_idle_vec[14] | process_chan_block_vec[14] | process_axis_block_vec[14]) & (process_idle_vec[15] | process_chan_block_vec[15] | process_axis_block_vec[15]) & (process_idle_vec[16] | process_chan_block_vec[16] | process_axis_block_vec[16]) & (process_idle_vec[17] | process_chan_block_vec[17] | process_axis_block_vec[17]) & (process_idle_vec[18] | process_chan_block_vec[18] | process_axis_block_vec[18]) & (process_idle_vec[19] | process_chan_block_vec[19] | process_axis_block_vec[19]) & (process_idle_vec[20] | process_chan_block_vec[20] | process_axis_block_vec[20]) & (process_idle_vec[21] | process_chan_block_vec[21] | process_axis_block_vec[21]) & (process_idle_vec[22] | process_chan_block_vec[22] | process_axis_block_vec[22]) & (process_idle_vec[23] | process_chan_block_vec[23] | process_axis_block_vec[23]) & (process_idle_vec[24] | process_chan_block_vec[24] | process_axis_block_vec[24]) & (process_idle_vec[25] | process_chan_block_vec[25] | process_axis_block_vec[25]) & (process_idle_vec[26] | process_chan_block_vec[26] | process_axis_block_vec[26]) & (process_idle_vec[27] | process_chan_block_vec[27] | process_axis_block_vec[27]) & (process_idle_vec[28] | process_chan_block_vec[28] | process_axis_block_vec[28]) & (process_idle_vec[29] | process_chan_block_vec[29] | process_axis_block_vec[29]) & (process_idle_vec[30] | process_chan_block_vec[30] | process_axis_block_vec[30]) & (process_idle_vec[31] | process_chan_block_vec[31] | process_axis_block_vec[31]) & (process_idle_vec[32] | process_chan_block_vec[32] | process_axis_block_vec[32]) & (process_idle_vec[33] | process_chan_block_vec[33] | process_axis_block_vec[33]) & (process_idle_vec[34] | process_chan_block_vec[34] | process_axis_block_vec[34]) & (process_idle_vec[35] | process_chan_block_vec[35] | process_axis_block_vec[35]) & (process_idle_vec[36] | process_chan_block_vec[36] | process_axis_block_vec[36]);
 
 always @(posedge clock) begin
     if (reset == 1'b1)

@@ -55,7 +55,7 @@ reg    ap_ready_int;
 reg    strm_stat_ae_in_i11_blk_n;
 wire    ap_block_pp0_stage0;
 reg   [13:0] j_03_fu_38;
-wire   [13:0] j_7_fu_68_p2;
+wire   [13:0] j_8_fu_68_p2;
 wire    ap_loop_init;
 reg    ap_block_pp0_stage0_11001;
 reg   [13:0] ap_sig_allocacmp_j;
@@ -124,7 +124,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln152_fu_62_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_03_fu_38 <= j_7_fu_68_p2;
+            j_03_fu_38 <= j_8_fu_68_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_03_fu_38 <= 14'd0;
         end
@@ -232,6 +232,6 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign icmp_ln152_fu_62_p2 = ((ap_sig_allocacmp_j == lshr_ln148_cast) ? 1'b1 : 1'b0);
 
-assign j_7_fu_68_p2 = (ap_sig_allocacmp_j + 14'd1);
+assign j_8_fu_68_p2 = (ap_sig_allocacmp_j + 14'd1);
 
 endmodule //cisp_lite_top_strm_null_12_1_4096_4096_Pipeline_cols_loop

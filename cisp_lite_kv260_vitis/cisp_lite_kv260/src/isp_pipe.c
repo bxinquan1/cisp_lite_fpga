@@ -6,6 +6,7 @@
 #include "xv_frmbufwr_l2.h"
 #include "xv_frmbufrd_l2.h"
 #include "isp_pipe.h"
+#include "isp_cfg.h"
 #include "xcisp_lite.h"
 
 #include "ov5647.h"
@@ -30,6 +31,21 @@ static XV_FrmbufRd_l2     v_frmbuf_rd;
 static XV_FrmbufWr_l2     v_frmbuf_wr;
 static XV_FrmbufWr_l2     v_frmbuf_wr1;
 static XCisp_lite          cisp_inst = {0};
+
+static void isp_cfg_set_u(u32 mem[], int byte_off, int bit_w, u32 val)
+{
+	int sh = (byte_off & 3) * 8;
+	u32 mask = (bit_w >= 32) ? 0xffffffffu : ((1u << bit_w) - 1u);
+	mem[byte_off >> 2] &= ~(mask << sh);
+	mem[byte_off >> 2] |= (val & mask) << sh;
+}
+
+static u32 isp_cfg_get_u(const u32 mem[], int byte_off, int bit_w)
+{
+	int sh = (byte_off & 3) * 8;
+	u32 mask = (bit_w >= 32) ? 0xffffffffu : ((1u << bit_w) - 1u);
+	return (mem[byte_off >> 2] >> sh) & mask;
+}
 
 
 static void _v_frmbuf_rd_callback(void *data)
@@ -235,7 +251,7 @@ static int v_frmbuf_wr1_init_rgb8(UINTPTR yptr, UINTPTR cptr, unsigned width, un
 
 static void isp_isr(UINTPTR isr_context)
 {
-	XCisp_lite_InterruptGetStatus(isr_context); //clear on read
+	XCisp_lite_InterruptGetStatus((XCisp_lite *)isr_context); //clear on read
 	// printf("isp_isr\n");
 	_isp_int_num ++;
 	// XCisp_lite_Start(&cisp_inst);
@@ -254,12 +270,12 @@ static unsigned short ccm_matrix[3*3] = { 416,-160,0,-48,336,-32,16,-192,432 };
 static unsigned short ccm_offset[3] = {0, 0, 0};
 static unsigned char  gamma_lut_table[(1 << 8)*3] = {0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255,0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255,0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255};
 static unsigned char  ynr_space_kernel[7*7] = {28,29,29,30,29,29,28,29,30,30,30,30,30,29,29,30,31,31,31,30,29,30,30,31,31,31,30,30,29,30,31,31,31,30,29,29,30,30,30,30,30,29,28,29,29,30,29,29,28};
-static unsigned char  ynr_color_curve_x[9]= {6,12,18,24,30,36,42,48,54};
-static unsigned char  ynr_color_curve_y[9] = {25,20,16,12,8,5,3,1,1};
+static unsigned char  ynr_color_weight_table[256] = {31,31,31,31,31,31,25,25,25,25,25,25,20,20,20,20,20,20,16,16,16,16,16,16,12,12,12,12,12,12,8,8,8,8,8,8,5,5,5,5,5,5,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1};
 static unsigned char  ynr_cnr_level = 4;
 static unsigned char  ee_strength = 30;
 static unsigned short stat_ae_rect[4] = {0,0,0,0};
 static unsigned short stat_awb_rect[4] = {0,0,0,0};
+static unsigned short stat_af_rect[4] = {0,0,0,0};
 static unsigned short stat_awb_min_val[3] = {0, 0, 0};
 static unsigned short stat_awb_max_val[3] = {4095,4095,4095};
 
@@ -338,6 +354,7 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 #define ISP_EN_BIT_EE          11
 #define ISP_EN_BIT_STAT_AE     12
 #define ISP_EN_BIT_STAT_AWB    13
+#define ISP_EN_BIT_STAT_AF     14
 #define VIP_EN_BIT_YUV2RGB     0
 #define VIP_EN_BIT_CROP        1
 #define VIP_EN_BIT_DSCALE      2
@@ -366,6 +383,7 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	isp_enable |= 1 << ISP_EN_BIT_EE      ;
 	isp_enable |= 1 << ISP_EN_BIT_STAT_AE ;
 	isp_enable |= 1 << ISP_EN_BIT_STAT_AWB;
+	isp_enable |= 1 << ISP_EN_BIT_STAT_AF ;
 
 	vip_enable |= 1 << VIP_EN_BIT_YUV2RGB    ;
 	vip_enable |= 1 << VIP_EN_BIT_CROP       ;
@@ -406,6 +424,10 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	stat_ae_rect[3] = height;
 	stat_awb_rect[2] = width;
 	stat_awb_rect[3] = height;
+	stat_af_rect[0] = width/4;
+	stat_af_rect[1] = height/4;
+	stat_af_rect[2] = width/2;
+	stat_af_rect[3] = height/2;
 	
 	unsigned short crop_rect[4] = {0};
 	crop_rect[0] = (width - out_width) / 2 / 4 * 4;
@@ -425,70 +447,78 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	unsigned osd_color_fg = 0x8080ff;
 	unsigned osd_color_bg = 0x808000;
 	unsigned char osd_blend = 40;
-
-	XCisp_lite_Set_bayer(&cisp_inst, bayer);
-	XCisp_lite_Set_width(&cisp_inst, width);
-	XCisp_lite_Set_height(&cisp_inst, height);
-	XCisp_lite_Set_enable(&cisp_inst, isp_enable);
-	XCisp_lite_Set_dpc_threshold(&cisp_inst, dpc_threshold);
-	XCisp_lite_Write_blc_black_val_Bytes(&cisp_inst, 0, blc_black_val, sizeof(blc_black_val));
-	XCisp_lite_Write_blc_mul_coeff_Bytes(&cisp_inst, 0, blc_mul_coeff, sizeof(blc_mul_coeff));
-	XCisp_lite_Write_bnr_space_kernel_1_Bytes(&cisp_inst, 0, bnr_space_kernel_1, sizeof(bnr_space_kernel_1));
-	XCisp_lite_Write_bnr_space_kernel_2_Bytes(&cisp_inst, 0, bnr_space_kernel_2, sizeof(bnr_space_kernel_2));
-	XCisp_lite_Write_bnr_color_curve_x_Bytes(&cisp_inst, 0, bnr_color_curve_x, sizeof(bnr_color_curve_x));
-	XCisp_lite_Write_bnr_color_curve_y_Bytes(&cisp_inst, 0, bnr_color_curve_y, sizeof(bnr_color_curve_y));
-	XCisp_lite_Set_dgain_gain(&cisp_inst, dgain_gain);
-	XCisp_lite_Set_lsc_grid_width(&cisp_inst, grid_width);
-	XCisp_lite_Set_lsc_grid_height(&cisp_inst, grid_height);
-	XCisp_lite_Set_lsc_grid_width_mul(&cisp_inst, grid_width_mul);
-	XCisp_lite_Set_lsc_grid_width_rshift(&cisp_inst, grid_width_rshift);
-	XCisp_lite_Set_lsc_grid_height_mul(&cisp_inst, grid_height_mul);
-	XCisp_lite_Set_lsc_grid_height_rshift(&cisp_inst, grid_height_rshift);
-	XCisp_lite_Write_lsc_grid_gain_table_Bytes(&cisp_inst, 0, grid_gain_table, sizeof(grid_gain_table));
-	XCisp_lite_Write_wb_gain_Bytes(&cisp_inst, 0, wb_gain, sizeof(wb_gain));
-	XCisp_lite_Write_ccm_matrix_Bytes(&cisp_inst, 0, ccm_matrix, sizeof(ccm_matrix));
-	XCisp_lite_Write_ccm_offset_Bytes(&cisp_inst, 0, ccm_offset, sizeof(ccm_offset));
-	XCisp_lite_Write_gamma_lut_table_Bytes(&cisp_inst, 0, gamma_lut_table, sizeof(gamma_lut_table));
-	XCisp_lite_Write_ynr_space_kernel_Bytes(&cisp_inst, 0, ynr_space_kernel, sizeof(ynr_space_kernel));
-	XCisp_lite_Write_ynr_color_curve_x_Bytes(&cisp_inst, 0, ynr_color_curve_x, sizeof(ynr_color_curve_x));
-	XCisp_lite_Write_ynr_color_curve_y_Bytes(&cisp_inst, 0, ynr_color_curve_y, sizeof(ynr_color_curve_y));
-	XCisp_lite_Set_ynr_cnr_level(&cisp_inst, ynr_cnr_level);
-	XCisp_lite_Set_ee_strength(&cisp_inst, ee_strength);
-	XCisp_lite_Write_stat_ae_rect_Bytes(&cisp_inst, 0, stat_ae_rect, sizeof(stat_ae_rect));
-	XCisp_lite_Write_stat_awb_rect_Bytes(&cisp_inst, 0, stat_awb_rect, sizeof(stat_awb_rect));
-	XCisp_lite_Write_stat_awb_min_val_Bytes(&cisp_inst, 0, stat_awb_min_val, sizeof(stat_awb_min_val));
-	XCisp_lite_Write_stat_awb_max_val_Bytes(&cisp_inst, 0, stat_awb_max_val, sizeof(stat_awb_max_val));
-
-	XCisp_lite_Set_vip_enable(&cisp_inst, vip_enable);
-	XCisp_lite_Write_crop_rect_Bytes(&cisp_inst, 0, crop_rect, sizeof(crop_rect));
-	XCisp_lite_Set_dscale_h(&cisp_inst, 0);
-	XCisp_lite_Set_dscale_v(&cisp_inst, 0);
-	XCisp_lite_Write_osd_ram_Bytes(&cisp_inst, 0, osd_bitmap, sizeof(osd_bitmap));
-	XCisp_lite_Write_osd_rect_Bytes(&cisp_inst, 0, osd_rect, sizeof(osd_rect));
-	XCisp_lite_Set_osd_color_fg(&cisp_inst, osd_color_fg);
-	XCisp_lite_Set_osd_color_bg(&cisp_inst, osd_color_bg);
-	XCisp_lite_Set_osd_blend(&cisp_inst, osd_blend);
-	XCisp_lite_Set_yuv444to422_mode(&cisp_inst, 0);
-
-	u32 vip_enable_1 = 0;//1 << VIP_EN_BIT_CROP       ;
+	u32 vip_enable_1 = 0; /* 1 << VIP_EN_BIT_CROP */
 	unsigned short crop_rect_1[4] = {0};
-	XCisp_lite_Set_vip_enable_1(&cisp_inst, vip_enable_1);
-	XCisp_lite_Write_crop_rect_1_Bytes(&cisp_inst, 0, crop_rect_1, sizeof(crop_rect_1));
-	XCisp_lite_Set_dscale_h_1(&cisp_inst, 0);
-	XCisp_lite_Set_dscale_v_1(&cisp_inst, 0);
-	XCisp_lite_Write_osd_ram_1_Bytes(&cisp_inst, 0, osd_bitmap, sizeof(osd_bitmap));
-	XCisp_lite_Write_osd_rect_1_Bytes(&cisp_inst, 0, osd_rect, sizeof(osd_rect));
-	XCisp_lite_Set_osd_color_fg_1(&cisp_inst, osd_color_fg);
-	XCisp_lite_Set_osd_color_bg_1(&cisp_inst, osd_color_bg);
-	XCisp_lite_Set_osd_blend_1(&cisp_inst, osd_blend);
-	XCisp_lite_Set_yuv444to422_mode_1(&cisp_inst, 0);
 
+	u32 isp_cfg[TOP_ISP_CFG_SIZE] = {0};
+	int i;
+	isp_cfg_set_u(isp_cfg, TOP_CFG_BAYER, 8, bayer);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_RESOLUTION, 32, ((u32)height << 16) | (u32)width);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_ENABLE, 32, isp_enable);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_ENABLE, 32, vip_enable);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_ENABLE, 32, vip_enable_1);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_DPC_THRESHOLD, 16, dpc_threshold);
+	for (i = 0; i < 4; i++) {
+		isp_cfg_set_u(isp_cfg, TOP_CFG_BLC_BLACK_VAL + i * 2, 16, blc_black_val[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_BLC_MUL_COEFF + i * 2, 16, blc_mul_coeff[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_BNR_SPACE_KERNEL_2 + i * 1, 8, bnr_space_kernel_2[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_STAT_AE_RECT + i * 2, 16, stat_ae_rect[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_STAT_AWB_RECT + i * 2, 16, stat_awb_rect[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_STAT_AF_RECT + i * 2, 16, stat_af_rect[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_CROP_RECT + i * 2, 16, crop_rect[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_OSD_RECT + i * 2, 16, osd_rect[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_CROP_RECT + i * 2, 16, crop_rect_1[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_OSD_RECT + i * 2, 16, osd_rect[i]);
+	}
+	for (i = 0; i < 9; i++) {
+		isp_cfg_set_u(isp_cfg, TOP_CFG_BNR_SPACE_KERNEL_1 + i * 1, 8, bnr_space_kernel_1[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_BNR_COLOR_CURVE_X + i * 2, 16, bnr_color_curve_x[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_BNR_COLOR_CURVE_Y + i * 1, 8, bnr_color_curve_y[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_CCM_MATRIX + i * 2, 16, ccm_matrix[i]);
+	}
+	for (i = 0; i < 3; i++) {
+		isp_cfg_set_u(isp_cfg, TOP_CFG_STAT_AWB_MIN_VAL + i * 2, 16, stat_awb_min_val[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_STAT_AWB_MAX_VAL + i * 2, 16, stat_awb_max_val[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_WB_GAIN + i * 2, 16, wb_gain[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_CCM_OFFSET + i * 2, 16, ccm_offset[i]);
+	}
+	isp_cfg_set_u(isp_cfg, TOP_CFG_DGAIN_GAIN, 16, dgain_gain);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_LSC_GRID_WIDTH, 16, grid_width);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_LSC_GRID_HEIGHT, 16, grid_height);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_LSC_GRID_WIDTH_MUL, 16, grid_width_mul);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_LSC_GRID_WIDTH_RSHIFT, 8, grid_width_rshift);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_LSC_GRID_HEIGHT_MUL, 16, grid_height_mul);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_LSC_GRID_HEIGHT_RSHIFT, 8, grid_height_rshift);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_STAT_AF_THRESHOLD, 8, 5);
+	for (i = 0; i < 49; i++)
+		isp_cfg_set_u(isp_cfg, TOP_CFG_YNR_SPACE_KERNEL + i * 1, 8, ynr_space_kernel[i]);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_YNR_CNR_LEVEL, 8, ynr_cnr_level);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_EE_STRENGTH, 8, ee_strength);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_DSCALE_H, 8, 0);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_DSCALE_V, 8, 0);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_OSD_COLOR_FG, 32, osd_color_fg);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_OSD_COLOR_BG, 32, osd_color_bg);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_OSD_BLEND, 8, osd_blend);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_YUV444TO422_MODE, 8, 0);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_DSCALE_H, 8, 0);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_DSCALE_V, 8, 0);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_OSD_COLOR_FG, 32, osd_color_fg);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_OSD_COLOR_BG, 32, osd_color_bg);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_OSD_BLEND, 8, osd_blend);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_YUV444TO422_MODE, 8, 0);
+
+	XCisp_lite_Write_isp_cfg_Words(&cisp_inst, 0, isp_cfg, TOP_ISP_CFG_SIZE);
+	XCisp_lite_Write_lsc_grid_gain_table_Bytes(&cisp_inst, 0, (char *)grid_gain_table, sizeof(grid_gain_table));
+	XCisp_lite_Write_gamma_lut_table_Bytes(&cisp_inst, 0, (char *)gamma_lut_table, sizeof(gamma_lut_table));
+	XCisp_lite_Write_ynr_color_weight_table_Bytes(&cisp_inst, 0, (char *)ynr_color_weight_table, sizeof(ynr_color_weight_table));
+	XCisp_lite_Write_osd_ram_Bytes(&cisp_inst, 0, (char *)osd_bitmap, sizeof(osd_bitmap));
+	XCisp_lite_Write_osd_ram_1_Bytes(&cisp_inst, 0, (char *)osd_bitmap, sizeof(osd_bitmap));
 
 	printf("format %u %u x %u enable %x\n",
-			XCisp_lite_Get_bayer(&cisp_inst),
-			XCisp_lite_Get_width(&cisp_inst),
-			XCisp_lite_Get_height(&cisp_inst),
-			XCisp_lite_Get_enable(&cisp_inst));
+			isp_cfg_get_u(isp_cfg, TOP_CFG_BAYER, 8),
+			isp_cfg_get_u(isp_cfg, TOP_CFG_RESOLUTION, 16),
+			isp_cfg_get_u(isp_cfg, TOP_CFG_RESOLUTION, 32) >> 16,
+			isp_cfg_get_u(isp_cfg, TOP_CFG_ENABLE, 32));
 
 	XCisp_lite_InterruptEnable(&cisp_inst, 1<<0);//ap_done interrupt
 	XCisp_lite_InterruptGlobalEnable(&cisp_inst);
@@ -515,11 +545,27 @@ static void _set_gain(unsigned gain, void* priv_data)
 #endif
 }
 
+static void _set_focus(unsigned focus_pos/*0-1023*/, void* priv_data)
+{
+#if SNS_TYPE == SNS_TYPE_AR1335
+	vcm_set_value(focus_pos);
+#endif
+}
+
+enum {
+	AF_STATE_INIT = 0,
+	AF_STATE_COARSE,
+	AF_STATE_FINE,
+	AF_STATE_GOTO_BEST,
+	AF_STATE_LOCKED
+};
+
 typedef struct {
 	XCisp_lite* pinst;
 	//CMOS I/F
 	void (*pfn_set_exposure)(unsigned exposure, void* priv_data);
 	void (*pfn_set_gain)(unsigned gain, void* priv_data);
+	void (*pfn_set_focus)(unsigned focus_pos, void* priv_data);
 	void *priv_data;
 
 	//AE config
@@ -535,6 +581,26 @@ typedef struct {
 	//AWB runtime
 	unsigned awb_cur_rgain;
 	unsigned awb_cur_bgain;
+
+	//AF config
+	unsigned af_min_pos;
+	unsigned af_max_pos;
+	unsigned af_coarse_step;
+	unsigned af_fine_step;
+	unsigned af_settle_frames;
+	float    af_relock_low;  // fv/locked_fv below this -> scene change / defocus
+	float    af_relock_high; // fv/locked_fv above this -> scene change (FV may rise)
+
+	//AF runtime
+	unsigned af_state;
+	unsigned af_cur_pos;
+	unsigned af_best_pos;
+	float    af_best_fv;
+	float    af_locked_fv; // baseline FV at lock time
+	unsigned af_fine_min;
+	unsigned af_fine_max;
+	unsigned af_settle_cnt;
+	unsigned af_unstable_cnt; // consecutive frames out of band before relock
 } IspContext;
 
 static void isp_ae_handler(IspContext *context)
@@ -549,8 +615,8 @@ static void isp_ae_handler(IspContext *context)
 
 	u64 stat_ae_cnt[4];
 	u64 stat_ae_sum[4];
-	XCisp_lite_Read_stat_ae_out_cnt_Bytes(pinst, 0, stat_ae_cnt, sizeof(stat_ae_cnt));
-	XCisp_lite_Read_stat_ae_out_sum_Bytes(pinst, 0, stat_ae_sum, sizeof(stat_ae_sum));
+	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AE_OUT_CNT, (char *)stat_ae_cnt, sizeof(stat_ae_cnt));
+	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AE_OUT_SUM, (char *)stat_ae_sum, sizeof(stat_ae_sum));
 	u32 ae_avg_luma[4] = {0};
 	ae_avg_luma[0] = (stat_ae_sum[0] + stat_ae_cnt[0] / 2) / stat_ae_cnt[0];
 	ae_avg_luma[1] = (stat_ae_sum[1] + stat_ae_cnt[1] / 2) / stat_ae_cnt[1];
@@ -629,8 +695,10 @@ static void isp_ae_handler(IspContext *context)
 			context->pfn_set_exposure(tar_exposure, context->priv_data);
 		if (cur_gain != tar_gain)
 			context->pfn_set_gain(tar_gain, context->priv_data);
-		if (cur_isp_dgain != tar_isp_dgain)
-			XCisp_lite_Set_dgain_gain(pinst, tar_isp_dgain);
+		if (cur_isp_dgain != tar_isp_dgain) {
+			u32 word = tar_isp_dgain;
+			XCisp_lite_Write_isp_cfg_Words(pinst, TOP_CFG_DGAIN_GAIN / 4, &word, 1);
+		}
 		context->ae_cur_exposure = tar_exposure;
 		context->ae_cur_gain = tar_gain;
 		context->ae_cur_isp_dgain = tar_isp_dgain;
@@ -645,8 +713,8 @@ static void isp_awb_handler(IspContext *context)
 
 	u64 stat_awb_cnt[3];
 	u64 stat_awb_sum[3];
-	XCisp_lite_Read_stat_awb_out_cnt_Bytes(pinst, 0, stat_awb_cnt, sizeof(stat_awb_cnt));
-	XCisp_lite_Read_stat_awb_out_sum_Bytes(pinst, 0, stat_awb_sum, sizeof(stat_awb_sum));
+	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AWB_OUT_CNT, (char *)stat_awb_cnt, sizeof(stat_awb_cnt));
+	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AWB_OUT_SUM, (char *)stat_awb_sum, sizeof(stat_awb_sum));
 	u32 awb_avg_luma[3] = {0};
 	awb_avg_luma[0] = (stat_awb_sum[0] + stat_awb_cnt[0] / 2) / stat_awb_cnt[0];
 	awb_avg_luma[1] = (stat_awb_sum[1] + stat_awb_cnt[1] / 2) / stat_awb_cnt[1];
@@ -678,9 +746,141 @@ static void isp_awb_handler(IspContext *context)
 		printf("ALG_AWB RGain:0x%03X BGain:0x%03X (avg_rgb:%llu,%llu,%llu)\n",
 				tar_rgain, tar_bgain, awb_avg_luma[0], awb_avg_luma[1], awb_avg_luma[2]);
 		u16 wb_gain[3] = {tar_rgain, 0x100, tar_bgain};
-		XCisp_lite_Write_wb_gain_Bytes(pinst, 0, wb_gain, sizeof(wb_gain));
+		XCisp_lite_Write_isp_cfg_Bytes(pinst, TOP_CFG_WB_GAIN, (char *)wb_gain, sizeof(wb_gain));
 		context->awb_cur_rgain = tar_rgain;
 		context->awb_cur_bgain = tar_bgain;
+	}
+}
+
+static void af_move_focus(IspContext *context, unsigned pos)
+{
+	if (pos < context->af_min_pos)
+		pos = context->af_min_pos;
+	if (pos > context->af_max_pos)
+		pos = context->af_max_pos;
+	context->af_cur_pos = pos;
+	if (context->pfn_set_focus)
+		context->pfn_set_focus(pos, context->priv_data);
+	context->af_settle_cnt = context->af_settle_frames;
+}
+
+static void af_restart(IspContext *context)
+{
+	context->af_best_fv = 0.0f;
+	context->af_best_pos = context->af_min_pos;
+	context->af_locked_fv = 0.0f;
+	context->af_unstable_cnt = 0;
+	context->af_state = AF_STATE_COARSE;
+	af_move_focus(context, context->af_min_pos);
+	printf("ALG_AF: restart coarse scan [%u..%u] step %u\n",
+			context->af_min_pos, context->af_max_pos, context->af_coarse_step);
+}
+
+/*
+ * Contrast AF: coarse scan -> fine scan around peak -> lock at best position.
+ * FV from HW: normalized |grad|^2 of Y in ROI (H+V).
+ */
+static void isp_af_handler(IspContext *context)
+{
+	XCisp_lite* pinst = context->pinst;
+/*
+ * CISP - Auto Focus Statistics
+ * 统计指定ROI内Y通道水平/垂直梯度差分平方和(对焦评价值)
+ * FV_H = Σ (Y(i,j) - Y(i,j-1))^2
+ * FV_V = Σ (Y(i,j) - Y(i-1,j))^2
+ * CNT_H/CNT_V: 实际计入FV的像素个数(|grad| >= threshold)
+ * 可选 threshold: |grad| < threshold 时不累计,用于抑制噪声
+ */
+	u64 out_fv[2];
+	u64 out_cnt[2];
+	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AF_OUT_FV, (char *)out_fv, sizeof(out_fv));
+	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AF_OUT_CNT, (char *)out_cnt, sizeof(out_cnt));
+	u64 fv_h = out_fv[0];
+	u64 fv_v = out_fv[1];
+	u64 cnt_h = out_cnt[0];
+	u64 cnt_v = out_cnt[1];
+	float avg_h = (cnt_h > 0) ? ((float)fv_h / (float)cnt_h) : 0.0f;
+	float avg_v = (cnt_v > 0) ? ((float)fv_v / (float)cnt_v) : 0.0f;
+	float fv = avg_h + avg_v;
+
+	if (context->af_state == AF_STATE_INIT) {
+		af_restart(context);
+		return;
+	}
+
+	if (context->af_settle_cnt > 0) {
+		context->af_settle_cnt--;
+		return;
+	}
+
+	if (cnt_h == 0 && cnt_v == 0)
+		return;
+
+	unsigned cur = context->af_cur_pos;
+
+	if (context->af_state == AF_STATE_LOCKED) {
+		/*
+		 * Scene / FOV change may make FV either drop (blur) or rise a lot
+		 * (new texture / different content while still soft). Detect both.
+		 */
+		if (context->af_locked_fv > 0.0f) {
+			float ratio = fv / context->af_locked_fv;
+			if (ratio < context->af_relock_low || ratio > context->af_relock_high) {
+				context->af_unstable_cnt++;
+				if (context->af_unstable_cnt >= 3) {
+					printf("ALG_AF: FV change %.2f vs locked %.2f (ratio %.2f), relock\n",
+							fv, context->af_locked_fv, ratio);
+					af_restart(context);
+				}
+			} else {
+				context->af_unstable_cnt = 0;
+			}
+		}
+		return;
+	}
+
+	if (fv > context->af_best_fv) {
+		context->af_best_fv = fv;
+		context->af_best_pos = cur;
+	}
+
+	printf("ALG_AF: state %u pos %u fv %.2f best_pos %u best_fv %.2f "
+			"(fv_h %llu cnt_h %llu avg_h %.2f fv_v %llu cnt_v %llu avg_v %.2f)\n",
+			context->af_state, cur, fv, context->af_best_pos, context->af_best_fv,
+			fv_h, cnt_h, avg_h, fv_v, cnt_v, avg_v);
+
+	if (context->af_state == AF_STATE_COARSE) {
+		if (cur + context->af_coarse_step <= context->af_max_pos) {
+			af_move_focus(context, cur + context->af_coarse_step);
+		} else {
+			unsigned half = context->af_coarse_step;
+			unsigned fmin = (context->af_best_pos > context->af_min_pos + half) ?
+					(context->af_best_pos - half) : context->af_min_pos;
+			unsigned fmax = (context->af_best_pos + half < context->af_max_pos) ?
+					(context->af_best_pos + half) : context->af_max_pos;
+			context->af_fine_min = fmin;
+			context->af_fine_max = fmax;
+			context->af_best_fv = 0.0f; /* re-evaluate peak in fine pass */
+			context->af_state = AF_STATE_FINE;
+			printf("ALG_AF: coarse done, fine scan [%u..%u] step %u\n",
+					fmin, fmax, context->af_fine_step);
+			af_move_focus(context, fmin);
+		}
+	} else if (context->af_state == AF_STATE_FINE) {
+		if (cur + context->af_fine_step <= context->af_fine_max) {
+			af_move_focus(context, cur + context->af_fine_step);
+		} else {
+			context->af_state = AF_STATE_GOTO_BEST;
+			printf("ALG_AF: fine done, goto best %u fv %.2f\n",
+					context->af_best_pos, context->af_best_fv);
+			af_move_focus(context, context->af_best_pos);
+		}
+	} else if (context->af_state == AF_STATE_GOTO_BEST) {
+		context->af_best_fv = fv;
+		context->af_locked_fv = fv;
+		context->af_unstable_cnt = 0;
+		context->af_state = AF_STATE_LOCKED;
+		printf("ALG_AF: locked pos %u fv %.2f\n", context->af_cur_pos, fv);
 	}
 }
 
@@ -704,6 +904,7 @@ int isp_pipe_init(UINTPTR rawptr, UINTPTR rgbptr)
 	isp_context.pinst = &cisp_inst;
 	isp_context.pfn_set_exposure = _set_exposure;
 	isp_context.pfn_set_gain = _set_gain;
+	isp_context.pfn_set_focus = _set_focus;
 	isp_context.priv_data = NULL;
 	isp_context.ae_target_luminance = 4095*18/100;
 	isp_context.ae_max_exposure = max_exposure;
@@ -713,6 +914,22 @@ int isp_pipe_init(UINTPTR rawptr, UINTPTR rgbptr)
 	isp_context.ae_cur_isp_dgain = 0x0100;
 	isp_context.awb_cur_rgain = 0x0100;
 	isp_context.awb_cur_bgain = 0x0100;
+	isp_context.af_min_pos = 0;
+	isp_context.af_max_pos = 1023;
+	isp_context.af_coarse_step = 64;
+	isp_context.af_fine_step = 8;
+	isp_context.af_settle_frames = 2;
+	isp_context.af_relock_low = 0.90f;
+	isp_context.af_relock_high = 1.10f;
+	isp_context.af_state = AF_STATE_INIT;
+	isp_context.af_cur_pos = 0;
+	isp_context.af_best_pos = 0;
+	isp_context.af_best_fv = 0.0f;
+	isp_context.af_locked_fv = 0.0f;
+	isp_context.af_fine_min = 0;
+	isp_context.af_fine_max = 0;
+	isp_context.af_settle_cnt = 0;
+	isp_context.af_unstable_cnt = 0;
 
 	XIntc_Connect(&AxiIntc, RD_IRQ_INTR, (XInterruptHandler)XVFrmbufRd_InterruptHandler, &v_frmbuf_rd);
 	XIntc_Connect(&AxiIntc, ISP_IRQ_INTR, (XInterruptHandler)isp_isr, &cisp_inst);
@@ -738,6 +955,7 @@ int isp_pipe_handler(void)
 {
 	isp_ae_handler(&isp_context);
 	isp_awb_handler(&isp_context);
+	isp_af_handler(&isp_context);
 
 	//unsigned long long pix_cnt = XIL_ISP_LITE_mReadReg(ISP_BASE, ISP_REG_STAT_AE_PIX_CNT_L) | ((unsigned long long)XIL_ISP_LITE_mReadReg(ISP_BASE, ISP_REG_STAT_AE_PIX_CNT_H) << 32);
 	//unsigned long long luma_sum = XIL_ISP_LITE_mReadReg(ISP_BASE, ISP_REG_STAT_AE_SUM_L) | ((unsigned long long)XIL_ISP_LITE_mReadReg(ISP_BASE, ISP_REG_STAT_AE_SUM_H) << 32);

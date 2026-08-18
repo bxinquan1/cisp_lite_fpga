@@ -153,7 +153,7 @@
       <spirit:parameters>
         <spirit:parameter>
           <spirit:name>ADDR_WIDTH</spirit:name>
-          <spirit:value spirit:id="BUSIFPARAM_VALUE.S_AXI_CTRL.ADDR_WIDTH">14</spirit:value>
+          <spirit:value spirit:id="BUSIFPARAM_VALUE.S_AXI_CTRL.ADDR_WIDTH">15</spirit:value>
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>DATA_WIDTH</spirit:name>
@@ -832,1233 +832,22 @@
           </spirit:field>
         </spirit:register>
         <spirit:register>
-          <spirit:name>bayer</spirit:name>
-          <spirit:displayName>bayer</spirit:displayName>
-          <spirit:description>Data signal of bayer</spirit:description>
-          <spirit:addressOffset>16</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>bayer</spirit:name>
-            <spirit:description>Bit 1 to 0 of bayer</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">2</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>2</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">30</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>width</spirit:name>
-          <spirit:displayName>width</spirit:displayName>
-          <spirit:description>Data signal of width</spirit:description>
-          <spirit:addressOffset>24</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>width</spirit:name>
-            <spirit:description>Bit 13 to 0 of width</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">14</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>14</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">18</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>height</spirit:name>
-          <spirit:displayName>height</spirit:displayName>
-          <spirit:description>Data signal of height</spirit:description>
-          <spirit:addressOffset>32</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>height</spirit:name>
-            <spirit:description>Bit 13 to 0 of height</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">14</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>14</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">18</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>enable</spirit:name>
-          <spirit:displayName>enable</spirit:displayName>
-          <spirit:description>Data signal of enable</spirit:description>
-          <spirit:addressOffset>40</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>enable</spirit:name>
-            <spirit:description>Bit 31 to 0 of enable</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">32</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>dpc_threshold</spirit:name>
-          <spirit:displayName>dpc_threshold</spirit:displayName>
-          <spirit:description>Data signal of dpc_threshold</spirit:description>
-          <spirit:addressOffset>48</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>dpc_threshold</spirit:name>
-            <spirit:description>Bit 11 to 0 of dpc_threshold</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">12</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>12</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">20</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>dgain_gain</spirit:name>
-          <spirit:displayName>dgain_gain</spirit:displayName>
-          <spirit:description>Data signal of dgain_gain</spirit:description>
-          <spirit:addressOffset>144</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>dgain_gain</spirit:name>
-            <spirit:description>Bit 11 to 0 of dgain_gain</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">12</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>12</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">20</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>lsc_grid_width</spirit:name>
-          <spirit:displayName>lsc_grid_width</spirit:displayName>
-          <spirit:description>Data signal of lsc_grid_width</spirit:description>
-          <spirit:addressOffset>152</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>lsc_grid_width</spirit:name>
-            <spirit:description>Bit 13 to 0 of lsc_grid_width</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">14</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>14</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">18</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>lsc_grid_height</spirit:name>
-          <spirit:displayName>lsc_grid_height</spirit:displayName>
-          <spirit:description>Data signal of lsc_grid_height</spirit:description>
-          <spirit:addressOffset>160</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>lsc_grid_height</spirit:name>
-            <spirit:description>Bit 13 to 0 of lsc_grid_height</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">14</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>14</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">18</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>lsc_grid_width_mul</spirit:name>
-          <spirit:displayName>lsc_grid_width_mul</spirit:displayName>
-          <spirit:description>Data signal of lsc_grid_width_mul</spirit:description>
-          <spirit:addressOffset>168</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>lsc_grid_width_mul</spirit:name>
-            <spirit:description>Bit 15 to 0 of lsc_grid_width_mul</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">16</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>16</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">16</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>lsc_grid_width_rshift</spirit:name>
-          <spirit:displayName>lsc_grid_width_rshift</spirit:displayName>
-          <spirit:description>Data signal of lsc_grid_width_rshift</spirit:description>
-          <spirit:addressOffset>176</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>lsc_grid_width_rshift</spirit:name>
-            <spirit:description>Bit 3 to 0 of lsc_grid_width_rshift</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">4</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>4</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">28</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>lsc_grid_height_mul</spirit:name>
-          <spirit:displayName>lsc_grid_height_mul</spirit:displayName>
-          <spirit:description>Data signal of lsc_grid_height_mul</spirit:description>
-          <spirit:addressOffset>184</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>lsc_grid_height_mul</spirit:name>
-            <spirit:description>Bit 15 to 0 of lsc_grid_height_mul</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">16</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>16</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">16</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>lsc_grid_height_rshift</spirit:name>
-          <spirit:displayName>lsc_grid_height_rshift</spirit:displayName>
-          <spirit:description>Data signal of lsc_grid_height_rshift</spirit:description>
-          <spirit:addressOffset>192</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>lsc_grid_height_rshift</spirit:name>
-            <spirit:description>Bit 3 to 0 of lsc_grid_height_rshift</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">4</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>4</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">28</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>ynr_cnr_level</spirit:name>
-          <spirit:displayName>ynr_cnr_level</spirit:displayName>
-          <spirit:description>Data signal of ynr_cnr_level</spirit:description>
-          <spirit:addressOffset>312</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>ynr_cnr_level</spirit:name>
-            <spirit:description>Bit 3 to 0 of ynr_cnr_level</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">4</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>4</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">28</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>ee_strength</spirit:name>
-          <spirit:displayName>ee_strength</spirit:displayName>
-          <spirit:description>Data signal of ee_strength</spirit:description>
-          <spirit:addressOffset>512</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>ee_strength</spirit:name>
-            <spirit:description>Bit 7 to 0 of ee_strength</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">8</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>8</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">24</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>vip_enable</spirit:name>
-          <spirit:displayName>vip_enable</spirit:displayName>
-          <spirit:description>Data signal of vip_enable</spirit:description>
-          <spirit:addressOffset>520</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>vip_enable</spirit:name>
-            <spirit:description>Bit 31 to 0 of vip_enable</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">32</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>dscale_h</spirit:name>
-          <spirit:displayName>dscale_h</spirit:displayName>
-          <spirit:description>Data signal of dscale_h</spirit:description>
-          <spirit:addressOffset>536</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>dscale_h</spirit:name>
-            <spirit:description>Bit 1 to 0 of dscale_h</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">2</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>2</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">30</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>dscale_v</spirit:name>
-          <spirit:displayName>dscale_v</spirit:displayName>
-          <spirit:description>Data signal of dscale_v</spirit:description>
-          <spirit:addressOffset>544</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>dscale_v</spirit:name>
-            <spirit:description>Bit 1 to 0 of dscale_v</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">2</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>2</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">30</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>osd_color_fg</spirit:name>
-          <spirit:displayName>osd_color_fg</spirit:displayName>
-          <spirit:description>Data signal of osd_color_fg</spirit:description>
-          <spirit:addressOffset>560</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>osd_color_fg</spirit:name>
-            <spirit:description>Bit 23 to 0 of osd_color_fg</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">24</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>24</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">8</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>osd_color_bg</spirit:name>
-          <spirit:displayName>osd_color_bg</spirit:displayName>
-          <spirit:description>Data signal of osd_color_bg</spirit:description>
-          <spirit:addressOffset>568</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>osd_color_bg</spirit:name>
-            <spirit:description>Bit 23 to 0 of osd_color_bg</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">24</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>24</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">8</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>osd_blend</spirit:name>
-          <spirit:displayName>osd_blend</spirit:displayName>
-          <spirit:description>Data signal of osd_blend</spirit:description>
-          <spirit:addressOffset>576</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>osd_blend</spirit:name>
-            <spirit:description>Bit 7 to 0 of osd_blend</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">8</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>8</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">24</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>yuv444to422_mode</spirit:name>
-          <spirit:displayName>yuv444to422_mode</spirit:displayName>
-          <spirit:description>Data signal of yuv444to422_mode</spirit:description>
-          <spirit:addressOffset>584</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>yuv444to422_mode</spirit:name>
-            <spirit:description>Bit 1 to 0 of yuv444to422_mode</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">2</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>2</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">30</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>vip_enable_1</spirit:name>
-          <spirit:displayName>vip_enable_1</spirit:displayName>
-          <spirit:description>Data signal of vip_enable_1</spirit:description>
-          <spirit:addressOffset>592</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>vip_enable_1</spirit:name>
-            <spirit:description>Bit 31 to 0 of vip_enable_1</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">32</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>dscale_h_1</spirit:name>
-          <spirit:displayName>dscale_h_1</spirit:displayName>
-          <spirit:description>Data signal of dscale_h_1</spirit:description>
-          <spirit:addressOffset>608</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>dscale_h_1</spirit:name>
-            <spirit:description>Bit 1 to 0 of dscale_h_1</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">2</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>2</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">30</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>dscale_v_1</spirit:name>
-          <spirit:displayName>dscale_v_1</spirit:displayName>
-          <spirit:description>Data signal of dscale_v_1</spirit:description>
-          <spirit:addressOffset>616</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>dscale_v_1</spirit:name>
-            <spirit:description>Bit 1 to 0 of dscale_v_1</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">2</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>2</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">30</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>osd_color_fg_1</spirit:name>
-          <spirit:displayName>osd_color_fg_1</spirit:displayName>
-          <spirit:description>Data signal of osd_color_fg_1</spirit:description>
-          <spirit:addressOffset>632</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>osd_color_fg_1</spirit:name>
-            <spirit:description>Bit 23 to 0 of osd_color_fg_1</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">24</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>24</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">8</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>osd_color_bg_1</spirit:name>
-          <spirit:displayName>osd_color_bg_1</spirit:displayName>
-          <spirit:description>Data signal of osd_color_bg_1</spirit:description>
-          <spirit:addressOffset>640</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>osd_color_bg_1</spirit:name>
-            <spirit:description>Bit 23 to 0 of osd_color_bg_1</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">24</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>24</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">8</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>osd_blend_1</spirit:name>
-          <spirit:displayName>osd_blend_1</spirit:displayName>
-          <spirit:description>Data signal of osd_blend_1</spirit:description>
-          <spirit:addressOffset>648</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>osd_blend_1</spirit:name>
-            <spirit:description>Bit 7 to 0 of osd_blend_1</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">8</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>8</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">24</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>yuv444to422_mode_1</spirit:name>
-          <spirit:displayName>yuv444to422_mode_1</spirit:displayName>
-          <spirit:description>Data signal of yuv444to422_mode_1</spirit:description>
-          <spirit:addressOffset>656</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>write-only</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-          <spirit:field>
-            <spirit:name>yuv444to422_mode_1</spirit:name>
-            <spirit:description>Bit 1 to 0 of yuv444to422_mode_1</spirit:description>
-            <spirit:bitOffset>0</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">2</spirit:bitWidth>
-            <spirit:access>write-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-          <spirit:field>
-            <spirit:name>RESERVED</spirit:name>
-            <spirit:description>Reserved.  0s on read.</spirit:description>
-            <spirit:bitOffset>2</spirit:bitOffset>
-            <spirit:bitWidth spirit:format="long">30</spirit:bitWidth>
-            <spirit:access>read-only</spirit:access>
-            <spirit:writeValueConstraint>
-              <spirit:minimum>0</spirit:minimum>
-              <spirit:maximum>0</spirit:maximum>
-            </spirit:writeValueConstraint>
-            <spirit:readAction>modify</spirit:readAction>
-            <spirit:testable spirit:testConstraint="unconstrained">false</spirit:testable>
-          </spirit:field>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_blc_black_val</spirit:name>
-          <spirit:displayName>Memory_blc_black_val</spirit:displayName>
-          <spirit:description>Memory blc_black_val</spirit:description>
-          <spirit:addressOffset>56</spirit:addressOffset>
-          <spirit:size spirit:format="long">8</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_blc_mul_coeff</spirit:name>
-          <spirit:displayName>Memory_blc_mul_coeff</spirit:displayName>
-          <spirit:description>Memory blc_mul_coeff</spirit:description>
-          <spirit:addressOffset>64</spirit:addressOffset>
-          <spirit:size spirit:format="long">8</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_bnr_space_kernel_2</spirit:name>
-          <spirit:displayName>Memory_bnr_space_kernel_2</spirit:displayName>
-          <spirit:description>Memory bnr_space_kernel_2</spirit:description>
-          <spirit:addressOffset>72</spirit:addressOffset>
-          <spirit:size spirit:format="long">8</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_bnr_space_kernel_1</spirit:name>
-          <spirit:displayName>Memory_bnr_space_kernel_1</spirit:displayName>
-          <spirit:description>Memory bnr_space_kernel_1</spirit:description>
-          <spirit:addressOffset>80</spirit:addressOffset>
-          <spirit:size spirit:format="long">16</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_bnr_color_curve_x</spirit:name>
-          <spirit:displayName>Memory_bnr_color_curve_x</spirit:displayName>
-          <spirit:description>Memory bnr_color_curve_x</spirit:description>
-          <spirit:addressOffset>96</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_bnr_color_curve_y</spirit:name>
-          <spirit:displayName>Memory_bnr_color_curve_y</spirit:displayName>
-          <spirit:description>Memory bnr_color_curve_y</spirit:description>
-          <spirit:addressOffset>128</spirit:addressOffset>
-          <spirit:size spirit:format="long">16</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_stat_ae_rect</spirit:name>
-          <spirit:displayName>Memory_stat_ae_rect</spirit:displayName>
-          <spirit:description>Memory stat_ae_rect</spirit:description>
-          <spirit:addressOffset>200</spirit:addressOffset>
-          <spirit:size spirit:format="long">8</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_stat_awb_rect</spirit:name>
-          <spirit:displayName>Memory_stat_awb_rect</spirit:displayName>
-          <spirit:description>Memory stat_awb_rect</spirit:description>
-          <spirit:addressOffset>208</spirit:addressOffset>
-          <spirit:size spirit:format="long">8</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_stat_awb_min_val</spirit:name>
-          <spirit:displayName>Memory_stat_awb_min_val</spirit:displayName>
-          <spirit:description>Memory stat_awb_min_val</spirit:description>
-          <spirit:addressOffset>216</spirit:addressOffset>
-          <spirit:size spirit:format="long">8</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_stat_ae_out_cnt</spirit:name>
-          <spirit:displayName>Memory_stat_ae_out_cnt</spirit:displayName>
-          <spirit:description>Memory stat_ae_out_cnt</spirit:description>
-          <spirit:addressOffset>224</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_stat_ae_out_sum</spirit:name>
-          <spirit:displayName>Memory_stat_ae_out_sum</spirit:displayName>
-          <spirit:description>Memory stat_ae_out_sum</spirit:description>
+          <spirit:name>Memory_ynr_color_weight_table</spirit:name>
+          <spirit:displayName>Memory_ynr_color_weight_table</spirit:displayName>
+          <spirit:description>Memory ynr_color_weight_table</spirit:description>
           <spirit:addressOffset>256</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
+          <spirit:size spirit:format="long">256</spirit:size>
           <spirit:access>read-write</spirit:access>
           <spirit:reset>
             <spirit:value spirit:format="long">0</spirit:value>
           </spirit:reset>
         </spirit:register>
         <spirit:register>
-          <spirit:name>Memory_stat_awb_max_val</spirit:name>
-          <spirit:displayName>Memory_stat_awb_max_val</spirit:displayName>
-          <spirit:description>Memory stat_awb_max_val</spirit:description>
-          <spirit:addressOffset>288</spirit:addressOffset>
-          <spirit:size spirit:format="long">8</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_wb_gain</spirit:name>
-          <spirit:displayName>Memory_wb_gain</spirit:displayName>
-          <spirit:description>Memory wb_gain</spirit:description>
-          <spirit:addressOffset>296</spirit:addressOffset>
-          <spirit:size spirit:format="long">8</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_ccm_offset</spirit:name>
-          <spirit:displayName>Memory_ccm_offset</spirit:displayName>
-          <spirit:description>Memory ccm_offset</spirit:description>
-          <spirit:addressOffset>304</spirit:addressOffset>
-          <spirit:size spirit:format="long">8</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_stat_awb_out_cnt</spirit:name>
-          <spirit:displayName>Memory_stat_awb_out_cnt</spirit:displayName>
-          <spirit:description>Memory stat_awb_out_cnt</spirit:description>
-          <spirit:addressOffset>320</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_stat_awb_out_sum</spirit:name>
-          <spirit:displayName>Memory_stat_awb_out_sum</spirit:displayName>
-          <spirit:description>Memory stat_awb_out_sum</spirit:description>
-          <spirit:addressOffset>352</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_ccm_matrix</spirit:name>
-          <spirit:displayName>Memory_ccm_matrix</spirit:displayName>
-          <spirit:description>Memory ccm_matrix</spirit:description>
-          <spirit:addressOffset>384</spirit:addressOffset>
-          <spirit:size spirit:format="long">32</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_ynr_color_curve_x</spirit:name>
-          <spirit:displayName>Memory_ynr_color_curve_x</spirit:displayName>
-          <spirit:description>Memory ynr_color_curve_x</spirit:description>
-          <spirit:addressOffset>416</spirit:addressOffset>
-          <spirit:size spirit:format="long">16</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_ynr_color_curve_y</spirit:name>
-          <spirit:displayName>Memory_ynr_color_curve_y</spirit:displayName>
-          <spirit:description>Memory ynr_color_curve_y</spirit:description>
-          <spirit:addressOffset>432</spirit:addressOffset>
-          <spirit:size spirit:format="long">16</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_ynr_space_kernel</spirit:name>
-          <spirit:displayName>Memory_ynr_space_kernel</spirit:displayName>
-          <spirit:description>Memory ynr_space_kernel</spirit:description>
-          <spirit:addressOffset>448</spirit:addressOffset>
-          <spirit:size spirit:format="long">64</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_crop_rect</spirit:name>
-          <spirit:displayName>Memory_crop_rect</spirit:displayName>
-          <spirit:description>Memory crop_rect</spirit:description>
-          <spirit:addressOffset>528</spirit:addressOffset>
-          <spirit:size spirit:format="long">8</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_osd_rect</spirit:name>
-          <spirit:displayName>Memory_osd_rect</spirit:displayName>
-          <spirit:description>Memory osd_rect</spirit:description>
-          <spirit:addressOffset>552</spirit:addressOffset>
-          <spirit:size spirit:format="long">8</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_crop_rect_1</spirit:name>
-          <spirit:displayName>Memory_crop_rect_1</spirit:displayName>
-          <spirit:description>Memory crop_rect_1</spirit:description>
-          <spirit:addressOffset>600</spirit:addressOffset>
-          <spirit:size spirit:format="long">8</spirit:size>
-          <spirit:access>read-write</spirit:access>
-          <spirit:reset>
-            <spirit:value spirit:format="long">0</spirit:value>
-          </spirit:reset>
-        </spirit:register>
-        <spirit:register>
-          <spirit:name>Memory_osd_rect_1</spirit:name>
-          <spirit:displayName>Memory_osd_rect_1</spirit:displayName>
-          <spirit:description>Memory osd_rect_1</spirit:description>
-          <spirit:addressOffset>624</spirit:addressOffset>
-          <spirit:size spirit:format="long">8</spirit:size>
+          <spirit:name>Memory_isp_cfg</spirit:name>
+          <spirit:displayName>Memory_isp_cfg</spirit:displayName>
+          <spirit:description>Memory isp_cfg</spirit:description>
+          <spirit:addressOffset>512</spirit:addressOffset>
+          <spirit:size spirit:format="long">512</spirit:size>
           <spirit:access>read-write</spirit:access>
           <spirit:reset>
             <spirit:value spirit:format="long">0</spirit:value>
@@ -2087,20 +876,20 @@
           </spirit:reset>
         </spirit:register>
         <spirit:register>
-          <spirit:name>Memory_osd_ram</spirit:name>
-          <spirit:displayName>Memory_osd_ram</spirit:displayName>
-          <spirit:description>Memory osd_ram</spirit:description>
+          <spirit:name>Memory_stat_out</spirit:name>
+          <spirit:displayName>Memory_stat_out</spirit:displayName>
+          <spirit:description>Memory stat_out</spirit:description>
           <spirit:addressOffset>4096</spirit:addressOffset>
-          <spirit:size spirit:format="long">2048</spirit:size>
+          <spirit:size spirit:format="long">256</spirit:size>
           <spirit:access>read-write</spirit:access>
           <spirit:reset>
             <spirit:value spirit:format="long">0</spirit:value>
           </spirit:reset>
         </spirit:register>
         <spirit:register>
-          <spirit:name>Memory_osd_ram_1</spirit:name>
-          <spirit:displayName>Memory_osd_ram_1</spirit:displayName>
-          <spirit:description>Memory osd_ram_1</spirit:description>
+          <spirit:name>Memory_osd_ram</spirit:name>
+          <spirit:displayName>Memory_osd_ram</spirit:displayName>
+          <spirit:description>Memory osd_ram</spirit:description>
           <spirit:addressOffset>6144</spirit:addressOffset>
           <spirit:size spirit:format="long">2048</spirit:size>
           <spirit:access>read-write</spirit:access>
@@ -2114,6 +903,17 @@
           <spirit:description>Memory stat_ae_out_hist</spirit:description>
           <spirit:addressOffset>8192</spirit:addressOffset>
           <spirit:size spirit:format="long">8192</spirit:size>
+          <spirit:access>read-write</spirit:access>
+          <spirit:reset>
+            <spirit:value spirit:format="long">0</spirit:value>
+          </spirit:reset>
+        </spirit:register>
+        <spirit:register>
+          <spirit:name>Memory_osd_ram_1</spirit:name>
+          <spirit:displayName>Memory_osd_ram_1</spirit:displayName>
+          <spirit:description>Memory osd_ram_1</spirit:description>
+          <spirit:addressOffset>16384</spirit:addressOffset>
+          <spirit:size spirit:format="long">2048</spirit:size>
           <spirit:access>read-write</spirit:access>
           <spirit:reset>
             <spirit:value spirit:format="long">0</spirit:value>
@@ -2136,7 +936,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>334c00b5</spirit:value>
+            <spirit:value>9d4fe39c</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -2152,7 +952,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>f5c175cc</spirit:value>
+            <spirit:value>e24de304</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -2168,7 +968,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>59316ab2</spirit:value>
+            <spirit:value>b3c36574</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -2184,7 +984,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>2f2a5770</spirit:value>
+            <spirit:value>85d1cb92</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -2198,7 +998,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>c522f307</spirit:value>
+            <spirit:value>e9479c80</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -2234,7 +1034,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>a2b3cb23</spirit:value>
+            <spirit:value>cb7f372e</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -2259,7 +1059,7 @@
         <spirit:wire>
           <spirit:direction>in</spirit:direction>
           <spirit:vector>
-            <spirit:left spirit:format="long" spirit:resolve="dependent" spirit:dependency="(spirit:decode(id(&apos;MODELPARAM_VALUE.C_S_AXI_CTRL_ADDR_WIDTH&apos;)) - 1)">13</spirit:left>
+            <spirit:left spirit:format="long" spirit:resolve="dependent" spirit:dependency="(spirit:decode(id(&apos;MODELPARAM_VALUE.C_S_AXI_CTRL_ADDR_WIDTH&apos;)) - 1)">14</spirit:left>
             <spirit:right spirit:format="long">0</spirit:right>
           </spirit:vector>
           <spirit:wireTypeDefs>
@@ -2405,7 +1205,7 @@
         <spirit:wire>
           <spirit:direction>in</spirit:direction>
           <spirit:vector>
-            <spirit:left spirit:format="long" spirit:resolve="dependent" spirit:dependency="(spirit:decode(id(&apos;MODELPARAM_VALUE.C_S_AXI_CTRL_ADDR_WIDTH&apos;)) - 1)">13</spirit:left>
+            <spirit:left spirit:format="long" spirit:resolve="dependent" spirit:dependency="(spirit:decode(id(&apos;MODELPARAM_VALUE.C_S_AXI_CTRL_ADDR_WIDTH&apos;)) - 1)">14</spirit:left>
             <spirit:right spirit:format="long">0</spirit:right>
           </spirit:vector>
           <spirit:wireTypeDefs>
@@ -2999,7 +1799,7 @@
     <spirit:modelParameters>
       <spirit:modelParameter xsi:type="spirit:nameValueTypeType" spirit:dataType="integer">
         <spirit:name>C_S_AXI_CTRL_ADDR_WIDTH</spirit:name>
-        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_S_AXI_CTRL_ADDR_WIDTH">14</spirit:value>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_S_AXI_CTRL_ADDR_WIDTH">15</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>C_S_AXI_CTRL_DATA_WIDTH</spirit:name>
@@ -3010,6 +1810,12 @@
   <spirit:fileSets>
     <spirit:fileSet>
       <spirit:name>xilinx_verilogsynthesis_view_fileset</spirit:name>
+      <spirit:file>
+        <spirit:name>constraints/cisp_lite.xdc</spirit:name>
+        <spirit:userFileType>xdc</spirit:userFileType>
+        <spirit:userFileType>USED_IN_implementation</spirit:userFileType>
+        <spirit:userFileType>USED_IN_synthesis</spirit:userFileType>
+      </spirit:file>
       <spirit:file>
         <spirit:name>constraints/cisp_lite_ooc.xdc</spirit:name>
         <spirit:userFileType>xdc</spirit:userFileType>
@@ -3160,23 +1966,23 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_317.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_330.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_318.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_331.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_319.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_332.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_320.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_333.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_321.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_334.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3284,6 +2090,18 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_stat_af_8_1_4096_4096_40_s.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_stat_af_8_1_4096_4096_40_s_linebuffer_V_RAM_T2P_BRAM_1R1W.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -3308,6 +2126,10 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_color_weight_table_init_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_cols_loop.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -3320,35 +2142,31 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_112_1_VITIS_LOOP_113_2.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_64_1_VITIS_LOOP_65_2.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_117_3.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_7.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_6.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_725.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_612.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_726.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_613.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_727.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_614.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_728.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_615.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_616.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_729.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3357,6 +2175,10 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_s_linebuffer_V_RAM_T2P_BRAM_1R1W.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_s_p_color_weight_table_V_RAM_1P_LUTRAM_1R1W.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3401,78 +2223,6 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cvip_yuv444to422_8_1_4096_4096_s.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_entry_proc.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w1_d3_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w1_d21_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w2_d3_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w2_d23_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w2_d25_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w3_d2_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w4_d2_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w4_d17_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w5_d2_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w6_d3_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w8_d19_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w11_d2_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w11_d3_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w12_d3_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w12_d6_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w14_d2_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w14_d23_S.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3560,6 +2310,10 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mac_muladd_8ns_9ns_15ns_17_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -3580,27 +2334,27 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_18ns_19_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_18ns_19_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_19ns_20_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_19ns_20_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_20ns_21_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_20ns_21_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_21ns_22_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_21ns_22_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_22ns_23_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_22ns_23_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_23ns_24_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_23ns_24_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3680,7 +2434,7 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mul_mul_10ns_8ns_18_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mul_mul_10ns_8ns_18_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3712,6 +2466,10 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_42_5_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mux_42_12_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -3720,7 +2478,19 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_43_12_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mux_43_36_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_94_5_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_94_12_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3744,7 +2514,19 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_964_5_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_964_12_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mux_1232_12_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_4964_5_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3764,11 +2546,19 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_p_ynr_bilateral_filter_8_5_s.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_regslice_both.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_regslice_both.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_blc_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_bnr_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_ccm_i_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3777,6 +2567,14 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_start_for_top_cnr_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_crop_i_3_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_crop_i_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3808,6 +2606,34 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_gamma_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_lsc_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_osd_i_5_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_osd_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_stat_ae_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_stat_af_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_stat_awb_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -3817,6 +2643,10 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_start_for_top_strm_chn_split3_8_1_4096_4096_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_strm_copy2_8_1_4096_4096_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3837,6 +2667,14 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_wb_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_ynr_i_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3944,6 +2782,10 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_stat_af_i.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_stat_awb_i.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -3977,6 +2819,14 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_strm_chn_split3_8_1_4096_4096_s.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy2_8_1_4096_4096_s.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -4020,6 +2870,14 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_96110115122129.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_96110115122129_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -4033,6 +2891,14 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_36_1_4096_4096_s.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_null_8_1_4096_4096_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_null_8_1_4096_4096_s.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -4092,7 +2958,7 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_udiv_25ns_16ns_24_29_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_udiv_25ns_16ns_24_29_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -4280,27 +3146,27 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_317.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_330.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_318.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_331.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_319.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_332.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_320.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_333.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_321.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_334.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -4435,6 +3301,21 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_stat_af_8_1_4096_4096_40_s.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_stat_af_8_1_4096_4096_40_s_linebuffer_V_RAM_T2P_BRAM_1R1W.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -4465,6 +3346,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_color_weight_table_init_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_cols_loop.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -4480,42 +3366,37 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_112_1_VITIS_LOOP_113_2.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_64_1_VITIS_LOOP_65_2.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_117_3.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_7.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_6.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_725.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_612.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_726.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_613.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_727.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_614.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_728.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_615.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_616.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_729.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -4526,6 +3407,11 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_s_linebuffer_V_RAM_T2P_BRAM_1R1W.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_s_p_color_weight_table_V_RAM_1P_LUTRAM_1R1W.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -4581,96 +3467,6 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cvip_yuv444to422_8_1_4096_4096_s.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_entry_proc.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w1_d3_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w1_d21_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w2_d3_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w2_d23_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w2_d25_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w3_d2_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w4_d2_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w4_d17_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w5_d2_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w6_d3_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w8_d19_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w11_d2_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w11_d3_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w12_d3_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w12_d6_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w14_d2_S.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_fifo_w14_d23_S.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -4780,6 +3576,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mac_muladd_8ns_9ns_15ns_17_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -4805,32 +3606,32 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_18ns_19_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_18ns_19_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_19ns_20_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_19ns_20_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_20ns_21_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_20ns_21_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_21ns_22_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_21ns_22_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_22ns_23_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_22ns_23_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_23ns_24_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_10ns_8ns_23ns_24_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -4930,7 +3731,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_mul_mul_10ns_8ns_18_4_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_mul_mul_10ns_8ns_18_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -4970,6 +3771,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_42_5_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mux_42_12_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -4980,7 +3786,22 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_43_12_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mux_43_36_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_94_5_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_94_12_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -5010,7 +3831,22 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_964_5_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_964_12_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mux_1232_12_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mux_4964_5_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -5035,12 +3871,22 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_p_ynr_bilateral_filter_8_5_s.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_regslice_both.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_regslice_both.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_blc_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_bnr_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_ccm_i_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -5051,6 +3897,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_start_for_top_cnr_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_crop_i_3_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_crop_i_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -5090,6 +3946,41 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_gamma_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_lsc_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_osd_i_5_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_osd_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_stat_ae_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_stat_af_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_stat_awb_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -5101,6 +3992,11 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_start_for_top_strm_chn_split3_8_1_4096_4096_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_strm_copy2_8_1_4096_4096_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -5126,6 +4022,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_wb_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_ynr_i_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -5260,6 +4166,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_stat_af_i.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_stat_awb_i.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -5301,6 +4212,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_strm_chn_split3_8_1_4096_4096_s.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy2_8_1_4096_4096_s.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -5355,6 +4276,16 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_96110115122129.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_96110115122129_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -5371,6 +4302,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_36_1_4096_4096_s.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_null_8_1_4096_4096_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_null_8_1_4096_4096_s.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -5445,7 +4386,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_udiv_25ns_16ns_24_29_0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_udiv_25ns_16ns_24_29_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -5462,6 +4403,12 @@
     </spirit:fileSet>
     <spirit:fileSet>
       <spirit:name>xilinx_vhdlsynthesis_view_fileset</spirit:name>
+      <spirit:file>
+        <spirit:name>constraints/cisp_lite.xdc</spirit:name>
+        <spirit:userFileType>xdc</spirit:userFileType>
+        <spirit:userFileType>USED_IN_implementation</spirit:userFileType>
+        <spirit:userFileType>USED_IN_synthesis</spirit:userFileType>
+      </spirit:file>
       <spirit:file>
         <spirit:name>constraints/cisp_lite_ooc.xdc</spirit:name>
         <spirit:userFileType>xdc</spirit:userFileType>
@@ -5584,23 +4531,23 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_317.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_330.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_318.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_331.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_319.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_332.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_320.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_333.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_321.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_334.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -5708,6 +4655,18 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_stat_af_8_1_4096_4096_40_s.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_stat_af_8_1_4096_4096_40_s_linebuffer_V_RAM_T2P_BRAM_1R1W.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -5732,6 +4691,10 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_color_weight_table_init_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_cols_loop.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -5744,35 +4707,31 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_112_1_VITIS_LOOP_113_2.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_64_1_VITIS_LOOP_65_2.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_117_3.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_7.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_6.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_725.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_612.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_726.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_613.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_727.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_614.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_728.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_615.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_616.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_729.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -5781,6 +4740,10 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_s_linebuffer_V_RAM_T2P_BRAM_1R1W.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_s_p_color_weight_table_V_RAM_1P_LUTRAM_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -5825,78 +4788,6 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cvip_yuv444to422_8_1_4096_4096_s.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_entry_proc.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w1_d3_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w1_d21_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w2_d3_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w2_d23_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w2_d25_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w3_d2_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w4_d2_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w4_d17_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w5_d2_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w6_d3_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w8_d19_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w11_d2_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w11_d3_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w12_d3_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w12_d6_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w14_d2_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w14_d23_S.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -5960,6 +4851,10 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_8ns_9ns_15ns_17_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -5980,27 +4875,27 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_18ns_19_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_18ns_19_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_19ns_20_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_19ns_20_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_20ns_21_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_20ns_21_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_21ns_22_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_21ns_22_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_22ns_23_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_22ns_23_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_23ns_24_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_23ns_24_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -6080,7 +4975,7 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mul_mul_10ns_8ns_18_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mul_mul_10ns_8ns_18_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -6112,6 +5007,10 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_42_5_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mux_42_12_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -6120,7 +5019,19 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_43_12_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mux_43_36_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_94_5_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_94_12_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -6144,7 +5055,19 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_964_5_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_964_12_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mux_1232_12_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_4964_5_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -6164,11 +5087,19 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_p_ynr_bilateral_filter_8_5_s.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_regslice_both.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_regslice_both.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_blc_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_bnr_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_ccm_i_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -6177,6 +5108,14 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_start_for_top_cnr_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_crop_i_3_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_crop_i_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -6208,6 +5147,34 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_gamma_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_lsc_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_osd_i_5_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_osd_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_stat_ae_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_stat_af_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_stat_awb_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -6217,6 +5184,10 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_start_for_top_strm_chn_split3_8_1_4096_4096_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_strm_copy2_8_1_4096_4096_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -6237,6 +5208,14 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_wb_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_ynr_i_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -6344,6 +5323,10 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_stat_af_i.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_stat_awb_i.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -6377,6 +5360,14 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_strm_chn_split3_8_1_4096_4096_s.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy2_8_1_4096_4096_s.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -6420,6 +5411,14 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_96110115122129.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_96110115122129_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -6433,6 +5432,14 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_36_1_4096_4096_s.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_null_8_1_4096_4096_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_null_8_1_4096_4096_s.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -6492,7 +5499,7 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_udiv_25ns_16ns_24_29_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_udiv_25ns_16ns_24_29_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -6502,7 +5509,7 @@
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>CHECKSUM_6d962028</spirit:userFileType>
+        <spirit:userFileType>CHECKSUM_360281c5</spirit:userFileType>
       </spirit:file>
     </spirit:fileSet>
     <spirit:fileSet>
@@ -6653,27 +5660,27 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_317.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_330.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_318.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_331.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_319.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_332.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_320.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_333.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_321.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_334.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -6808,6 +5815,21 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_stat_af_8_1_4096_4096_40_s.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_stat_af_8_1_4096_4096_40_s_linebuffer_V_RAM_T2P_BRAM_1R1W.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_stat_awb_12_1_4096_4096_36_Pipeline_cols_loop.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -6838,6 +5860,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_color_weight_table_init_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_cols_loop.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -6853,42 +5880,37 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_112_1_VITIS_LOOP_113_2.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_64_1_VITIS_LOOP_65_2.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_117_3.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_7.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_6.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_725.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_612.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_726.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_613.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_727.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_614.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_728.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_615.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_171_616.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_729.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -6899,6 +5921,11 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_s_linebuffer_V_RAM_T2P_BRAM_1R1W.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_s_p_color_weight_table_V_RAM_1P_LUTRAM_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -6954,96 +5981,6 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cvip_yuv444to422_8_1_4096_4096_s.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_entry_proc.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w1_d3_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w1_d21_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w2_d3_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w2_d23_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w2_d25_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w3_d2_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w4_d2_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w4_d17_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w5_d2_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w6_d3_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w8_d19_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w11_d2_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w11_d3_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w12_d3_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w12_d6_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w14_d2_S.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_fifo_w14_d23_S.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7123,6 +6060,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_8ns_9ns_15ns_17_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -7148,32 +6090,32 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_18ns_19_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_18ns_19_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_19ns_20_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_19ns_20_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_20ns_21_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_20ns_21_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_21ns_22_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_21ns_22_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_22ns_23_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_22ns_23_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_23ns_24_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_10ns_8ns_23ns_24_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7273,7 +6215,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_mul_mul_10ns_8ns_18_4_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_mul_mul_10ns_8ns_18_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7313,6 +6255,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_42_5_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mux_42_12_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -7323,7 +6270,22 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_43_12_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mux_43_36_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_94_5_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_94_12_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7353,7 +6315,22 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_964_5_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_964_12_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mux_1232_12_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mux_4964_5_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7378,12 +6355,22 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_p_ynr_bilateral_filter_8_5_s.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_regslice_both.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_regslice_both.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_blc_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_bnr_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_ccm_i_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7394,6 +6381,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_start_for_top_cnr_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_crop_i_3_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_crop_i_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7433,6 +6430,41 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_gamma_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_lsc_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_osd_i_5_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_osd_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_stat_ae_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_stat_af_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_stat_awb_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -7444,6 +6476,11 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_start_for_top_strm_chn_split3_8_1_4096_4096_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_strm_copy2_8_1_4096_4096_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7469,6 +6506,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_start_for_top_strm_to_axis_video_8_1_4096_4096_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_wb_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_ynr_i_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7603,6 +6650,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_stat_af_i.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_stat_awb_i.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -7644,6 +6696,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_strm_chn_split3_8_1_4096_4096_s.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy2_8_1_4096_4096_s.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7698,6 +6760,16 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_96110115122129.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_96110115122129_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_Pipeline_cols_loop.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -7714,6 +6786,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_36_1_4096_4096_s.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_null_8_1_4096_4096_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_null_8_1_4096_4096_s.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7788,7 +6870,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_udiv_25ns_16ns_24_29_0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_udiv_25ns_16ns_24_29_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7857,7 +6939,7 @@
       <spirit:file>
         <spirit:name>xgui/cisp_lite_v1_0.tcl</spirit:name>
         <spirit:fileType>tclSource</spirit:fileType>
-        <spirit:userFileType>CHECKSUM_a2b3cb23</spirit:userFileType>
+        <spirit:userFileType>CHECKSUM_cb7f372e</spirit:userFileType>
         <spirit:userFileType>XGUI_VERSION_2</spirit:userFileType>
       </spirit:file>
     </spirit:fileSet>
@@ -7890,7 +6972,7 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>latency</spirit:name>
-      <spirit:value spirit:id="PARAM_VALUE.latency" spirit:order="5">263</spirit:value>
+      <spirit:value spirit:id="PARAM_VALUE.latency" spirit:order="5">369</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>II</spirit:name>
@@ -7907,8 +6989,8 @@
       </xilinx:taxonomies>
       <xilinx:displayName>Cisp_lite</xilinx:displayName>
       <xilinx:definitionSource>HLS</xilinx:definitionSource>
-      <xilinx:coreRevision>2114722612</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-08-01T10:52:31Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>2114745949</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2026-08-17T15:49:58Z</xilinx:coreCreationDateTime>
       <xilinx:sdxKernelAttributes>
         <xilinx:sdx_kernel>true</xilinx:sdx_kernel>
         <xilinx:sdx_kernel_type>hls</xilinx:sdx_kernel_type>
@@ -7916,12 +6998,12 @@
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2022.1</xilinx:xilinxVersion>
-      <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="a3b24542"/>
-      <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="27bdc28e"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="30661a50"/>
-      <xilinx:checksum xilinx:scope="ports" xilinx:value="5c11bb76"/>
-      <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="f1f9fabb"/>
-      <xilinx:checksum xilinx:scope="parameters" xilinx:value="08fcfc98"/>
+      <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="591ed021"/>
+      <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="72baa0dd"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="119f845d"/>
+      <xilinx:checksum xilinx:scope="ports" xilinx:value="a03f3cec"/>
+      <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="6f1fd3f2"/>
+      <xilinx:checksum xilinx:scope="parameters" xilinx:value="dacb33b6"/>
     </xilinx:packagingInfo>
   </spirit:vendorExtensions>
 </spirit:component>

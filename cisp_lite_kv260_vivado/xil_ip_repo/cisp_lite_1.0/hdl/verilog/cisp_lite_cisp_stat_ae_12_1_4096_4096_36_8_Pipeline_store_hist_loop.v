@@ -83,8 +83,8 @@ wire    ap_block_pp0_stage0_11001;
 wire   [63:0] zext_ln128_fu_141_p1;
 reg   [63:0] zext_ln128_reg_181;
 reg   [63:0] zext_ln128_reg_181_pp0_iter1_reg;
-wire   [35:0] add_ln886_13_fu_152_p2;
-reg   [35:0] add_ln886_13_reg_208;
+wire   [35:0] add_ln886_214_fu_152_p2;
+reg   [35:0] add_ln886_214_reg_208;
 wire    ap_block_pp0_stage0;
 reg   [10:0] i_23_fu_52;
 wire   [10:0] add_ln128_fu_135_p2;
@@ -177,7 +177,7 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        add_ln886_13_reg_208 <= add_ln886_13_fu_152_p2;
+        add_ln886_214_reg_208 <= add_ln886_214_fu_152_p2;
         ap_loop_exit_ready_pp0_iter1_reg <= ap_loop_exit_ready;
         zext_ln128_reg_181_pp0_iter1_reg[10 : 0] <= zext_ln128_reg_181[10 : 0];
     end
@@ -298,7 +298,7 @@ end
 
 assign add_ln128_fu_135_p2 = (ap_sig_allocacmp_i + 11'd1);
 
-assign add_ln886_13_fu_152_p2 = (tmp_hist_a_V_1_q0 + tmp_hist_b_V_1_q0);
+assign add_ln886_214_fu_152_p2 = (tmp_hist_a_V_1_q0 + tmp_hist_b_V_1_q0);
 
 assign add_ln886_fu_158_p2 = (tmp_hist_b_V_q0 + tmp_hist_a_V_q0);
 
@@ -326,7 +326,7 @@ assign icmp_ln128_fu_129_p2 = ((ap_sig_allocacmp_i == 11'd1024) ? 1'b1 : 1'b0);
 
 assign stat_ae_out_hist_address0 = zext_ln128_reg_181_pp0_iter1_reg;
 
-assign stat_ae_out_hist_d0 = (add_ln886_13_reg_208 + add_ln886_fu_158_p2);
+assign stat_ae_out_hist_d0 = (add_ln886_214_reg_208 + add_ln886_fu_158_p2);
 
 assign tmp_hist_a_V_1_address0 = zext_ln128_fu_141_p1;
 

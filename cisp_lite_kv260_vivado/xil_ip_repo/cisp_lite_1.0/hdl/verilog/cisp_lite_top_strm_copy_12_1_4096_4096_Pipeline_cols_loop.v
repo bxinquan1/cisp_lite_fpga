@@ -67,7 +67,7 @@ reg    strm_dgain_out_i84_blk_n;
 wire    ap_block_pp0_stage0;
 reg    strm_lsc_out_i9_blk_n;
 reg   [13:0] j_03_fu_42;
-wire   [13:0] j_11_fu_80_p2;
+wire   [13:0] j_13_fu_80_p2;
 wire    ap_loop_init;
 reg    ap_block_pp0_stage0_11001;
 reg   [13:0] ap_sig_allocacmp_j;
@@ -137,7 +137,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln107_fu_74_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_03_fu_42 <= j_11_fu_80_p2;
+            j_03_fu_42 <= j_13_fu_80_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_03_fu_42 <= 14'd0;
         end
@@ -265,7 +265,7 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign icmp_ln107_fu_74_p2 = ((ap_sig_allocacmp_j == lshr_ln103_cast) ? 1'b1 : 1'b0);
 
-assign j_11_fu_80_p2 = (ap_sig_allocacmp_j + 14'd1);
+assign j_13_fu_80_p2 = (ap_sig_allocacmp_j + 14'd1);
 
 assign strm_lsc_out_i9_din = strm_dgain_out_i84_dout;
 

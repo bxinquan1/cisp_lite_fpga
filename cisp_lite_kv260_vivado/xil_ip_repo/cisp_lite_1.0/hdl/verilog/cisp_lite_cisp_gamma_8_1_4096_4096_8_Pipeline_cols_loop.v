@@ -118,16 +118,16 @@ wire   [63:0] zext_ln76_1_fu_275_p1;
 wire   [63:0] zext_ln78_1_fu_280_p1;
 wire   [63:0] zext_ln80_1_fu_285_p1;
 reg   [13:0] j_21_fu_80;
-wire   [13:0] j_35_fu_195_p2;
+wire   [13:0] j_39_fu_195_p2;
 wire    ap_loop_init;
 reg   [13:0] ap_sig_allocacmp_j;
 reg    ap_block_pp0_stage0_01001;
 wire   [7:0] p_Result_s_fu_206_p4;
-wire   [7:0] p_Result_9_fu_216_p1;
-wire   [7:0] p_Result_10_fu_220_p4;
-wire   [7:0] p_Result_11_fu_245_p4;
-wire   [7:0] p_Result_12_fu_255_p4;
-wire   [7:0] p_Result_13_fu_265_p4;
+wire   [7:0] p_Result_106_fu_216_p1;
+wire   [7:0] p_Result_107_fu_220_p4;
+wire   [7:0] p_Result_108_fu_245_p4;
+wire   [7:0] p_Result_109_fu_255_p4;
+wire   [7:0] p_Result_110_fu_265_p4;
 reg    ap_done_reg;
 wire    ap_continue_int;
 reg    ap_done_int;
@@ -205,7 +205,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln56_fu_189_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_21_fu_80 <= j_35_fu_195_p2;
+            j_21_fu_80 <= j_39_fu_195_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_21_fu_80 <= 14'd0;
         end
@@ -391,17 +391,17 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign icmp_ln56_fu_189_p2 = ((ap_sig_allocacmp_j == lshr_ln52_cast) ? 1'b1 : 1'b0);
 
-assign j_35_fu_195_p2 = (ap_sig_allocacmp_j + 14'd1);
+assign j_39_fu_195_p2 = (ap_sig_allocacmp_j + 14'd1);
 
-assign p_Result_10_fu_220_p4 = {{strm_ltm_out_i17_dout[15:8]}};
+assign p_Result_106_fu_216_p1 = strm_ltm_out_i17_dout[7:0];
 
-assign p_Result_11_fu_245_p4 = {{strm_ltm_out_i17_dout[47:40]}};
+assign p_Result_107_fu_220_p4 = {{strm_ltm_out_i17_dout[15:8]}};
 
-assign p_Result_12_fu_255_p4 = {{strm_ltm_out_i17_dout[31:24]}};
+assign p_Result_108_fu_245_p4 = {{strm_ltm_out_i17_dout[47:40]}};
 
-assign p_Result_13_fu_265_p4 = {{strm_ltm_out_i17_dout[39:32]}};
+assign p_Result_109_fu_255_p4 = {{strm_ltm_out_i17_dout[31:24]}};
 
-assign p_Result_9_fu_216_p1 = strm_ltm_out_i17_dout[7:0];
+assign p_Result_110_fu_265_p4 = {{strm_ltm_out_i17_dout[39:32]}};
 
 assign p_Result_s_fu_206_p4 = {{strm_ltm_out_i17_dout[23:16]}};
 
@@ -419,16 +419,16 @@ assign p_lut_table_V_address0 = zext_ln76_fu_230_p1;
 
 assign strm_gamma_out_i18_din = {{{{{{p_lut_table_V_3_q0}, {p_lut_table_V_5_q0}}, {p_lut_table_V_4_q0}}, {p_lut_table_V_q0}}, {p_lut_table_V_2_q0}}, {p_lut_table_V_1_q0}};
 
-assign zext_ln76_1_fu_275_p1 = p_Result_11_fu_245_p4;
+assign zext_ln76_1_fu_275_p1 = p_Result_108_fu_245_p4;
 
 assign zext_ln76_fu_230_p1 = p_Result_s_fu_206_p4;
 
-assign zext_ln78_1_fu_280_p1 = p_Result_12_fu_255_p4;
+assign zext_ln78_1_fu_280_p1 = p_Result_109_fu_255_p4;
 
-assign zext_ln78_fu_235_p1 = p_Result_9_fu_216_p1;
+assign zext_ln78_fu_235_p1 = p_Result_106_fu_216_p1;
 
-assign zext_ln80_1_fu_285_p1 = p_Result_13_fu_265_p4;
+assign zext_ln80_1_fu_285_p1 = p_Result_110_fu_265_p4;
 
-assign zext_ln80_fu_240_p1 = p_Result_10_fu_220_p4;
+assign zext_ln80_fu_240_p1 = p_Result_107_fu_220_p4;
 
 endmodule //cisp_lite_cisp_gamma_8_1_4096_4096_8_Pipeline_cols_loop

@@ -14,26 +14,26 @@ module cisp_lite_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_ynr_out_y_i23_dout,
-        strm_ynr_out_y_i23_num_data_valid,
-        strm_ynr_out_y_i23_fifo_cap,
-        strm_ynr_out_y_i23_empty_n,
-        strm_ynr_out_y_i23_read,
-        strm_cnr_out_u_i24_dout,
-        strm_cnr_out_u_i24_num_data_valid,
-        strm_cnr_out_u_i24_fifo_cap,
-        strm_cnr_out_u_i24_empty_n,
-        strm_cnr_out_u_i24_read,
-        strm_cnr_out_v_i25_dout,
-        strm_cnr_out_v_i25_num_data_valid,
-        strm_cnr_out_v_i25_fifo_cap,
-        strm_cnr_out_v_i25_empty_n,
-        strm_cnr_out_v_i25_read,
-        strm_yuv_merge_out_i26_din,
-        strm_yuv_merge_out_i26_num_data_valid,
-        strm_yuv_merge_out_i26_fifo_cap,
-        strm_yuv_merge_out_i26_full_n,
-        strm_yuv_merge_out_i26_write,
+        strm_ynr_out_y_i25_dout,
+        strm_ynr_out_y_i25_num_data_valid,
+        strm_ynr_out_y_i25_fifo_cap,
+        strm_ynr_out_y_i25_empty_n,
+        strm_ynr_out_y_i25_read,
+        strm_cnr_out_u_i26_dout,
+        strm_cnr_out_u_i26_num_data_valid,
+        strm_cnr_out_u_i26_fifo_cap,
+        strm_cnr_out_u_i26_empty_n,
+        strm_cnr_out_u_i26_read,
+        strm_cnr_out_v_i27_dout,
+        strm_cnr_out_v_i27_num_data_valid,
+        strm_cnr_out_v_i27_fifo_cap,
+        strm_cnr_out_v_i27_empty_n,
+        strm_cnr_out_v_i27_read,
+        strm_yuv_merge_out_i28_din,
+        strm_yuv_merge_out_i28_num_data_valid,
+        strm_yuv_merge_out_i28_fifo_cap,
+        strm_yuv_merge_out_i28_full_n,
+        strm_yuv_merge_out_i28_write,
         lshr_ln243_cast
 );
 
@@ -45,33 +45,33 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [15:0] strm_ynr_out_y_i23_dout;
-input  [1:0] strm_ynr_out_y_i23_num_data_valid;
-input  [1:0] strm_ynr_out_y_i23_fifo_cap;
-input   strm_ynr_out_y_i23_empty_n;
-output   strm_ynr_out_y_i23_read;
-input  [15:0] strm_cnr_out_u_i24_dout;
-input  [12:0] strm_cnr_out_u_i24_num_data_valid;
-input  [12:0] strm_cnr_out_u_i24_fifo_cap;
-input   strm_cnr_out_u_i24_empty_n;
-output   strm_cnr_out_u_i24_read;
-input  [15:0] strm_cnr_out_v_i25_dout;
-input  [12:0] strm_cnr_out_v_i25_num_data_valid;
-input  [12:0] strm_cnr_out_v_i25_fifo_cap;
-input   strm_cnr_out_v_i25_empty_n;
-output   strm_cnr_out_v_i25_read;
-output  [47:0] strm_yuv_merge_out_i26_din;
-input  [1:0] strm_yuv_merge_out_i26_num_data_valid;
-input  [1:0] strm_yuv_merge_out_i26_fifo_cap;
-input   strm_yuv_merge_out_i26_full_n;
-output   strm_yuv_merge_out_i26_write;
+input  [15:0] strm_ynr_out_y_i25_dout;
+input  [1:0] strm_ynr_out_y_i25_num_data_valid;
+input  [1:0] strm_ynr_out_y_i25_fifo_cap;
+input   strm_ynr_out_y_i25_empty_n;
+output   strm_ynr_out_y_i25_read;
+input  [15:0] strm_cnr_out_u_i26_dout;
+input  [12:0] strm_cnr_out_u_i26_num_data_valid;
+input  [12:0] strm_cnr_out_u_i26_fifo_cap;
+input   strm_cnr_out_u_i26_empty_n;
+output   strm_cnr_out_u_i26_read;
+input  [15:0] strm_cnr_out_v_i27_dout;
+input  [12:0] strm_cnr_out_v_i27_num_data_valid;
+input  [12:0] strm_cnr_out_v_i27_fifo_cap;
+input   strm_cnr_out_v_i27_empty_n;
+output   strm_cnr_out_v_i27_read;
+output  [47:0] strm_yuv_merge_out_i28_din;
+input  [1:0] strm_yuv_merge_out_i28_num_data_valid;
+input  [1:0] strm_yuv_merge_out_i28_fifo_cap;
+input   strm_yuv_merge_out_i28_full_n;
+output   strm_yuv_merge_out_i28_write;
 input  [13:0] lshr_ln243_cast;
 
 reg ap_idle;
-reg strm_ynr_out_y_i23_read;
-reg strm_cnr_out_u_i24_read;
-reg strm_cnr_out_v_i25_read;
-reg strm_yuv_merge_out_i26_write;
+reg strm_ynr_out_y_i25_read;
+reg strm_cnr_out_u_i26_read;
+reg strm_cnr_out_v_i27_read;
+reg strm_yuv_merge_out_i28_write;
 
 (* fsm_encoding = "none" *) reg   [0:0] ap_CS_fsm;
 wire    ap_CS_fsm_pp0_stage0;
@@ -85,13 +85,13 @@ wire   [0:0] icmp_ln246_fu_97_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-reg    strm_ynr_out_y_i23_blk_n;
+reg    strm_ynr_out_y_i25_blk_n;
 wire    ap_block_pp0_stage0;
-reg    strm_cnr_out_u_i24_blk_n;
-reg    strm_cnr_out_v_i25_blk_n;
-reg    strm_yuv_merge_out_i26_blk_n;
+reg    strm_cnr_out_u_i26_blk_n;
+reg    strm_cnr_out_v_i27_blk_n;
+reg    strm_yuv_merge_out_i28_blk_n;
 reg   [13:0] j_5_fu_54;
-wire   [13:0] j_17_fu_103_p2;
+wire   [13:0] j_20_fu_103_p2;
 wire    ap_loop_init;
 reg    ap_block_pp0_stage0_11001;
 reg   [13:0] ap_sig_allocacmp_j;
@@ -167,7 +167,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln246_fu_97_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_5_fu_54 <= j_17_fu_103_p2;
+            j_5_fu_54 <= j_20_fu_103_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_5_fu_54 <= 14'd0;
         end
@@ -224,65 +224,65 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_cnr_out_u_i24_blk_n = strm_cnr_out_u_i24_empty_n;
+        strm_cnr_out_u_i26_blk_n = strm_cnr_out_u_i26_empty_n;
     end else begin
-        strm_cnr_out_u_i24_blk_n = 1'b1;
+        strm_cnr_out_u_i26_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_cnr_out_u_i24_read = 1'b1;
+        strm_cnr_out_u_i26_read = 1'b1;
     end else begin
-        strm_cnr_out_u_i24_read = 1'b0;
+        strm_cnr_out_u_i26_read = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_cnr_out_v_i25_blk_n = strm_cnr_out_v_i25_empty_n;
+        strm_cnr_out_v_i27_blk_n = strm_cnr_out_v_i27_empty_n;
     end else begin
-        strm_cnr_out_v_i25_blk_n = 1'b1;
+        strm_cnr_out_v_i27_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_cnr_out_v_i25_read = 1'b1;
+        strm_cnr_out_v_i27_read = 1'b1;
     end else begin
-        strm_cnr_out_v_i25_read = 1'b0;
+        strm_cnr_out_v_i27_read = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_ynr_out_y_i23_blk_n = strm_ynr_out_y_i23_empty_n;
+        strm_ynr_out_y_i25_blk_n = strm_ynr_out_y_i25_empty_n;
     end else begin
-        strm_ynr_out_y_i23_blk_n = 1'b1;
+        strm_ynr_out_y_i25_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_ynr_out_y_i23_read = 1'b1;
+        strm_ynr_out_y_i25_read = 1'b1;
     end else begin
-        strm_ynr_out_y_i23_read = 1'b0;
+        strm_ynr_out_y_i25_read = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_yuv_merge_out_i26_blk_n = strm_yuv_merge_out_i26_full_n;
+        strm_yuv_merge_out_i28_blk_n = strm_yuv_merge_out_i28_full_n;
     end else begin
-        strm_yuv_merge_out_i26_blk_n = 1'b1;
+        strm_yuv_merge_out_i28_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_yuv_merge_out_i26_write = 1'b1;
+        strm_yuv_merge_out_i28_write = 1'b1;
     end else begin
-        strm_yuv_merge_out_i26_write = 1'b0;
+        strm_yuv_merge_out_i28_write = 1'b0;
     end
 end
 
@@ -302,21 +302,21 @@ assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_01001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((strm_yuv_merge_out_i26_full_n == 1'b0) | (strm_cnr_out_v_i25_empty_n == 1'b0) | (strm_cnr_out_u_i24_empty_n == 1'b0) | (strm_ynr_out_y_i23_empty_n == 1'b0)));
+    ap_block_pp0_stage0_01001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((strm_yuv_merge_out_i28_full_n == 1'b0) | (strm_cnr_out_v_i27_empty_n == 1'b0) | (strm_cnr_out_u_i26_empty_n == 1'b0) | (strm_ynr_out_y_i25_empty_n == 1'b0)));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((strm_yuv_merge_out_i26_full_n == 1'b0) | (strm_cnr_out_v_i25_empty_n == 1'b0) | (strm_cnr_out_u_i24_empty_n == 1'b0) | (strm_ynr_out_y_i23_empty_n == 1'b0)));
+    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((strm_yuv_merge_out_i28_full_n == 1'b0) | (strm_cnr_out_v_i27_empty_n == 1'b0) | (strm_cnr_out_u_i26_empty_n == 1'b0) | (strm_ynr_out_y_i25_empty_n == 1'b0)));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((strm_yuv_merge_out_i26_full_n == 1'b0) | (strm_cnr_out_v_i25_empty_n == 1'b0) | (strm_cnr_out_u_i24_empty_n == 1'b0) | (strm_ynr_out_y_i23_empty_n == 1'b0)));
+    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((strm_yuv_merge_out_i28_full_n == 1'b0) | (strm_cnr_out_v_i27_empty_n == 1'b0) | (strm_cnr_out_u_i26_empty_n == 1'b0) | (strm_ynr_out_y_i25_empty_n == 1'b0)));
 end
 
 assign ap_block_state1_pp0_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1 = ((strm_yuv_merge_out_i26_full_n == 1'b0) | (strm_cnr_out_v_i25_empty_n == 1'b0) | (strm_cnr_out_u_i24_empty_n == 1'b0) | (strm_ynr_out_y_i23_empty_n == 1'b0));
+    ap_block_state2_pp0_stage0_iter1 = ((strm_yuv_merge_out_i28_full_n == 1'b0) | (strm_cnr_out_v_i27_empty_n == 1'b0) | (strm_cnr_out_u_i26_empty_n == 1'b0) | (strm_ynr_out_y_i25_empty_n == 1'b0));
 end
 
 assign ap_enable_pp0 = (ap_idle_pp0 ^ 1'b1);
@@ -327,20 +327,20 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign icmp_ln246_fu_97_p2 = ((ap_sig_allocacmp_j == lshr_ln243_cast) ? 1'b1 : 1'b0);
 
-assign j_17_fu_103_p2 = (ap_sig_allocacmp_j + 14'd1);
+assign j_20_fu_103_p2 = (ap_sig_allocacmp_j + 14'd1);
 
-assign strm_yuv_merge_out_i26_din = {{{{{{tmp_6_fu_146_p4}, {tmp_5_fu_136_p4}}, {tmp_s_fu_126_p4}}, {trunc_ln674_2_fu_122_p1}}, {trunc_ln674_1_fu_118_p1}}, {trunc_ln674_fu_114_p1}};
+assign strm_yuv_merge_out_i28_din = {{{{{{tmp_6_fu_146_p4}, {tmp_5_fu_136_p4}}, {tmp_s_fu_126_p4}}, {trunc_ln674_2_fu_122_p1}}, {trunc_ln674_1_fu_118_p1}}, {trunc_ln674_fu_114_p1}};
 
-assign tmp_5_fu_136_p4 = {{strm_cnr_out_u_i24_dout[15:8]}};
+assign tmp_5_fu_136_p4 = {{strm_cnr_out_u_i26_dout[15:8]}};
 
-assign tmp_6_fu_146_p4 = {{strm_cnr_out_v_i25_dout[15:8]}};
+assign tmp_6_fu_146_p4 = {{strm_cnr_out_v_i27_dout[15:8]}};
 
-assign tmp_s_fu_126_p4 = {{strm_ynr_out_y_i23_dout[15:8]}};
+assign tmp_s_fu_126_p4 = {{strm_ynr_out_y_i25_dout[15:8]}};
 
-assign trunc_ln674_1_fu_118_p1 = strm_cnr_out_u_i24_dout[7:0];
+assign trunc_ln674_1_fu_118_p1 = strm_cnr_out_u_i26_dout[7:0];
 
-assign trunc_ln674_2_fu_122_p1 = strm_cnr_out_v_i25_dout[7:0];
+assign trunc_ln674_2_fu_122_p1 = strm_cnr_out_v_i27_dout[7:0];
 
-assign trunc_ln674_fu_114_p1 = strm_ynr_out_y_i23_dout[7:0];
+assign trunc_ln674_fu_114_p1 = strm_ynr_out_y_i25_dout[7:0];
 
 endmodule //cisp_lite_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop

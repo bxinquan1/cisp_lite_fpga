@@ -21,11 +21,7 @@ port (
     ap_ready : OUT STD_LOGIC;
     start_out : OUT STD_LOGIC;
     start_write : OUT STD_LOGIC;
-    enable_dout : IN STD_LOGIC_VECTOR (10 downto 0);
-    enable_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    enable_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    enable_empty_n : IN STD_LOGIC;
-    enable_read : OUT STD_LOGIC;
+    enable : IN STD_LOGIC_VECTOR (9 downto 0);
     strm_gamma_out_dout : IN STD_LOGIC_VECTOR (47 downto 0);
     strm_gamma_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
     strm_gamma_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -36,36 +32,8 @@ port (
     strm_csc_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
     strm_csc_out_full_n : IN STD_LOGIC;
     strm_csc_out_write : OUT STD_LOGIC;
-    width_dout : IN STD_LOGIC_VECTOR (13 downto 0);
-    width_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    width_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    width_empty_n : IN STD_LOGIC;
-    width_read : OUT STD_LOGIC;
-    height_dout : IN STD_LOGIC_VECTOR (13 downto 0);
-    height_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    height_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    height_empty_n : IN STD_LOGIC;
-    height_read : OUT STD_LOGIC;
-    width_c86_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-    width_c86_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    width_c86_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    width_c86_full_n : IN STD_LOGIC;
-    width_c86_write : OUT STD_LOGIC;
-    height_c100_din : OUT STD_LOGIC_VECTOR (13 downto 0);
-    height_c100_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    height_c100_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    height_c100_full_n : IN STD_LOGIC;
-    height_c100_write : OUT STD_LOGIC;
-    enable_c108_din : OUT STD_LOGIC_VECTOR (10 downto 0);
-    enable_c108_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-    enable_c108_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-    enable_c108_full_n : IN STD_LOGIC;
-    enable_c108_write : OUT STD_LOGIC;
-    enable_c109_din : OUT STD_LOGIC_VECTOR (10 downto 0);
-    enable_c109_num_data_valid : IN STD_LOGIC_VECTOR (2 downto 0);
-    enable_c109_fifo_cap : IN STD_LOGIC_VECTOR (2 downto 0);
-    enable_c109_full_n : IN STD_LOGIC;
-    enable_c109_write : OUT STD_LOGIC );
+    width : IN STD_LOGIC_VECTOR (13 downto 0);
+    height : IN STD_LOGIC_VECTOR (13 downto 0) );
 end;
 
 
@@ -93,36 +61,26 @@ attribute shreg_extract : string;
     signal ap_CS_fsm_state1 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state1 : signal is "none";
     signal internal_ap_ready : STD_LOGIC;
-    signal enable_blk_n : STD_LOGIC;
-    signal width_blk_n : STD_LOGIC;
-    signal height_blk_n : STD_LOGIC;
-    signal width_c86_blk_n : STD_LOGIC;
-    signal height_c100_blk_n : STD_LOGIC;
-    signal enable_c108_blk_n : STD_LOGIC;
-    signal enable_c109_blk_n : STD_LOGIC;
-    signal height_read_reg_136 : STD_LOGIC_VECTOR (13 downto 0);
-    signal width_read_reg_142 : STD_LOGIC_VECTOR (13 downto 0);
-    signal tmp_fu_128_p3 : STD_LOGIC_VECTOR (0 downto 0);
-    signal tmp_reg_148 : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_start : STD_LOGIC;
-    signal grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_done : STD_LOGIC;
-    signal grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_idle : STD_LOGIC;
-    signal grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_ready : STD_LOGIC;
-    signal grp_top_strm_copy_24_1_4096_4096_s_fu_104_strm_osd_out_i299_read : STD_LOGIC;
-    signal grp_top_strm_copy_24_1_4096_4096_s_fu_104_strm_vip_out_136_din : STD_LOGIC_VECTOR (47 downto 0);
-    signal grp_top_strm_copy_24_1_4096_4096_s_fu_104_strm_vip_out_136_write : STD_LOGIC;
-    signal grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_start : STD_LOGIC;
-    signal grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_done : STD_LOGIC;
-    signal grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_idle : STD_LOGIC;
-    signal grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_ready : STD_LOGIC;
-    signal grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_gamma_out_i18_read : STD_LOGIC;
-    signal grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_csc_out_i19_din : STD_LOGIC_VECTOR (47 downto 0);
-    signal grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_csc_out_i19_write : STD_LOGIC;
-    signal grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_start_reg : STD_LOGIC := '0';
+    signal tmp_fu_78_p3 : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start : STD_LOGIC;
+    signal grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_done : STD_LOGIC;
+    signal grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_idle : STD_LOGIC;
+    signal grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_ready : STD_LOGIC;
+    signal grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_osd_out_i319_read : STD_LOGIC;
+    signal grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_din : STD_LOGIC_VECTOR (47 downto 0);
+    signal grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_write : STD_LOGIC;
+    signal grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start : STD_LOGIC;
+    signal grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_done : STD_LOGIC;
+    signal grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_idle : STD_LOGIC;
+    signal grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_ready : STD_LOGIC;
+    signal grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_gamma_out_i18_read : STD_LOGIC;
+    signal grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_din : STD_LOGIC_VECTOR (47 downto 0);
+    signal grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_write : STD_LOGIC;
+    signal grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start_reg : STD_LOGIC := '0';
     signal ap_block_state1_ignore_call0 : BOOLEAN;
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
-    signal grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_start_reg : STD_LOGIC := '0';
+    signal grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start_reg : STD_LOGIC := '0';
     signal ap_block_state1 : BOOLEAN;
     signal ap_block_state2_on_subcall_done : BOOLEAN;
     signal ap_NS_fsm : STD_LOGIC_VECTOR (1 downto 0);
@@ -138,16 +96,16 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_osd_out_i299_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-        strm_osd_out_i299_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_osd_out_i299_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_osd_out_i299_empty_n : IN STD_LOGIC;
-        strm_osd_out_i299_read : OUT STD_LOGIC;
-        strm_vip_out_136_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-        strm_vip_out_136_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_vip_out_136_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_vip_out_136_full_n : IN STD_LOGIC;
-        strm_vip_out_136_write : OUT STD_LOGIC;
+        strm_osd_out_i319_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+        strm_osd_out_i319_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_osd_out_i319_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_osd_out_i319_empty_n : IN STD_LOGIC;
+        strm_osd_out_i319_read : OUT STD_LOGIC;
+        strm_vip_out_138_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+        strm_vip_out_138_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_vip_out_138_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_vip_out_138_full_n : IN STD_LOGIC;
+        strm_vip_out_138_write : OUT STD_LOGIC;
         width : IN STD_LOGIC_VECTOR (13 downto 0);
         height : IN STD_LOGIC_VECTOR (13 downto 0) );
     end component;
@@ -178,47 +136,47 @@ attribute shreg_extract : string;
 
 
 begin
-    grp_top_strm_copy_24_1_4096_4096_s_fu_104 : component cisp_lite_top_strm_copy_24_1_4096_4096_s
+    grp_top_strm_copy_24_1_4096_4096_s_fu_54 : component cisp_lite_top_strm_copy_24_1_4096_4096_s
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_start,
-        ap_done => grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_done,
-        ap_idle => grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_idle,
-        ap_ready => grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_ready,
-        strm_osd_out_i299_dout => strm_gamma_out_dout,
-        strm_osd_out_i299_num_data_valid => ap_const_lv2_0,
-        strm_osd_out_i299_fifo_cap => ap_const_lv2_0,
-        strm_osd_out_i299_empty_n => strm_gamma_out_empty_n,
-        strm_osd_out_i299_read => grp_top_strm_copy_24_1_4096_4096_s_fu_104_strm_osd_out_i299_read,
-        strm_vip_out_136_din => grp_top_strm_copy_24_1_4096_4096_s_fu_104_strm_vip_out_136_din,
-        strm_vip_out_136_num_data_valid => ap_const_lv2_0,
-        strm_vip_out_136_fifo_cap => ap_const_lv2_0,
-        strm_vip_out_136_full_n => strm_csc_out_full_n,
-        strm_vip_out_136_write => grp_top_strm_copy_24_1_4096_4096_s_fu_104_strm_vip_out_136_write,
-        width => width_read_reg_142,
-        height => height_read_reg_136);
+        ap_start => grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start,
+        ap_done => grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_done,
+        ap_idle => grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_idle,
+        ap_ready => grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_ready,
+        strm_osd_out_i319_dout => strm_gamma_out_dout,
+        strm_osd_out_i319_num_data_valid => ap_const_lv2_0,
+        strm_osd_out_i319_fifo_cap => ap_const_lv2_0,
+        strm_osd_out_i319_empty_n => strm_gamma_out_empty_n,
+        strm_osd_out_i319_read => grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_osd_out_i319_read,
+        strm_vip_out_138_din => grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_din,
+        strm_vip_out_138_num_data_valid => ap_const_lv2_0,
+        strm_vip_out_138_fifo_cap => ap_const_lv2_0,
+        strm_vip_out_138_full_n => strm_csc_out_full_n,
+        strm_vip_out_138_write => grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_write,
+        width => width,
+        height => height);
 
-    grp_cisp_csc_8_1_4096_4096_s_fu_116 : component cisp_lite_cisp_csc_8_1_4096_4096_s
+    grp_cisp_csc_8_1_4096_4096_s_fu_66 : component cisp_lite_cisp_csc_8_1_4096_4096_s
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_start,
-        ap_done => grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_done,
-        ap_idle => grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_idle,
-        ap_ready => grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_ready,
+        ap_start => grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start,
+        ap_done => grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_done,
+        ap_idle => grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_idle,
+        ap_ready => grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_ready,
         strm_gamma_out_i18_dout => strm_gamma_out_dout,
         strm_gamma_out_i18_num_data_valid => ap_const_lv2_0,
         strm_gamma_out_i18_fifo_cap => ap_const_lv2_0,
         strm_gamma_out_i18_empty_n => strm_gamma_out_empty_n,
-        strm_gamma_out_i18_read => grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_gamma_out_i18_read,
-        strm_csc_out_i19_din => grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_csc_out_i19_din,
+        strm_gamma_out_i18_read => grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_gamma_out_i18_read,
+        strm_csc_out_i19_din => grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_din,
         strm_csc_out_i19_num_data_valid => ap_const_lv2_0,
         strm_csc_out_i19_fifo_cap => ap_const_lv2_0,
         strm_csc_out_i19_full_n => strm_csc_out_full_n,
-        strm_csc_out_i19_write => grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_csc_out_i19_write,
-        cols => width_read_reg_142,
-        rows => height_read_reg_136);
+        strm_csc_out_i19_write => grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_write,
+        cols => width,
+        rows => height);
 
 
 
@@ -252,32 +210,32 @@ begin
     end process;
 
 
-    grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_start_reg_assign_proc : process(ap_clk)
+    grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_start_reg <= ap_const_logic_0;
+                grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start_reg <= ap_const_logic_0;
             else
-                if ((not(((enable_c109_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (enable_c108_full_n = ap_const_logic_0) or (height_c100_full_n = ap_const_logic_0) or (width_c86_full_n = ap_const_logic_0) or (height_empty_n = ap_const_logic_0) or (width_empty_n = ap_const_logic_0) or (enable_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1) and (tmp_fu_128_p3 = ap_const_lv1_1))) then 
-                    grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_ready = ap_const_logic_1)) then 
-                    grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_start_reg <= ap_const_logic_0;
+                if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (tmp_fu_78_p3 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+                    grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_ready = ap_const_logic_1)) then 
+                    grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_start_reg_assign_proc : process(ap_clk)
+    grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_start_reg <= ap_const_logic_0;
+                grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start_reg <= ap_const_logic_0;
             else
-                if ((not(((enable_c109_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (enable_c108_full_n = ap_const_logic_0) or (height_c100_full_n = ap_const_logic_0) or (width_c86_full_n = ap_const_logic_0) or (height_empty_n = ap_const_logic_0) or (width_empty_n = ap_const_logic_0) or (enable_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1) and (tmp_fu_128_p3 = ap_const_lv1_0))) then 
-                    grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_ready = ap_const_logic_1)) then 
-                    grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_start_reg <= ap_const_logic_0;
+                if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (tmp_fu_78_p3 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+                    grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_ready = ap_const_logic_1)) then 
+                    grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
@@ -299,22 +257,12 @@ begin
         end if;
     end process;
 
-    process (ap_clk)
-    begin
-        if (ap_clk'event and ap_clk = '1') then
-            if ((ap_const_logic_1 = ap_CS_fsm_state1)) then
-                height_read_reg_136 <= height_dout;
-                tmp_reg_148 <= enable_dout(9 downto 9);
-                width_read_reg_142 <= width_dout;
-            end if;
-        end if;
-    end process;
 
-    ap_NS_fsm_assign_proc : process (real_start, ap_done_reg, ap_CS_fsm, ap_CS_fsm_state1, enable_empty_n, width_empty_n, height_empty_n, width_c86_full_n, height_c100_full_n, enable_c108_full_n, enable_c109_full_n, ap_CS_fsm_state2, ap_block_state2_on_subcall_done)
+    ap_NS_fsm_assign_proc : process (real_start, ap_done_reg, ap_CS_fsm, ap_CS_fsm_state1, ap_CS_fsm_state2, ap_block_state2_on_subcall_done)
     begin
         case ap_CS_fsm is
             when ap_ST_fsm_state1 => 
-                if ((not(((enable_c109_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (enable_c108_full_n = ap_const_logic_0) or (height_c100_full_n = ap_const_logic_0) or (width_c86_full_n = ap_const_logic_0) or (height_empty_n = ap_const_logic_0) or (width_empty_n = ap_const_logic_0) or (enable_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
                     ap_NS_fsm <= ap_ST_fsm_state2;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state1;
@@ -332,9 +280,9 @@ begin
     ap_CS_fsm_state1 <= ap_CS_fsm(0);
     ap_CS_fsm_state2 <= ap_CS_fsm(1);
 
-    ap_ST_fsm_state1_blk_assign_proc : process(real_start, ap_done_reg, enable_empty_n, width_empty_n, height_empty_n, width_c86_full_n, height_c100_full_n, enable_c108_full_n, enable_c109_full_n)
+    ap_ST_fsm_state1_blk_assign_proc : process(real_start, ap_done_reg)
     begin
-        if (((enable_c109_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (enable_c108_full_n = ap_const_logic_0) or (height_c100_full_n = ap_const_logic_0) or (width_c86_full_n = ap_const_logic_0) or (height_empty_n = ap_const_logic_0) or (width_empty_n = ap_const_logic_0) or (enable_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) then 
+        if (((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) then 
             ap_ST_fsm_state1_blk <= ap_const_logic_1;
         else 
             ap_ST_fsm_state1_blk <= ap_const_logic_0;
@@ -352,21 +300,21 @@ begin
     end process;
 
 
-    ap_block_state1_assign_proc : process(real_start, ap_done_reg, enable_empty_n, width_empty_n, height_empty_n, width_c86_full_n, height_c100_full_n, enable_c108_full_n, enable_c109_full_n)
+    ap_block_state1_assign_proc : process(real_start, ap_done_reg)
     begin
-                ap_block_state1 <= ((enable_c109_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (enable_c108_full_n = ap_const_logic_0) or (height_c100_full_n = ap_const_logic_0) or (width_c86_full_n = ap_const_logic_0) or (height_empty_n = ap_const_logic_0) or (width_empty_n = ap_const_logic_0) or (enable_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1));
+                ap_block_state1 <= ((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1));
     end process;
 
 
-    ap_block_state1_ignore_call0_assign_proc : process(real_start, ap_done_reg, enable_empty_n, width_empty_n, height_empty_n, width_c86_full_n, height_c100_full_n, enable_c108_full_n, enable_c109_full_n)
+    ap_block_state1_ignore_call0_assign_proc : process(real_start, ap_done_reg)
     begin
-                ap_block_state1_ignore_call0 <= ((enable_c109_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (enable_c108_full_n = ap_const_logic_0) or (height_c100_full_n = ap_const_logic_0) or (width_c86_full_n = ap_const_logic_0) or (height_empty_n = ap_const_logic_0) or (width_empty_n = ap_const_logic_0) or (enable_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1));
+                ap_block_state1_ignore_call0 <= ((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1));
     end process;
 
 
-    ap_block_state2_on_subcall_done_assign_proc : process(tmp_reg_148, grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_done, grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_done)
+    ap_block_state2_on_subcall_done_assign_proc : process(tmp_fu_78_p3, grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_done, grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_done)
     begin
-                ap_block_state2_on_subcall_done <= (((grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_done = ap_const_logic_0) and (tmp_reg_148 = ap_const_lv1_1)) or ((grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_done = ap_const_logic_0) and (tmp_reg_148 = ap_const_lv1_0)));
+                ap_block_state2_on_subcall_done <= (((grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_done = ap_const_logic_0) and (tmp_fu_78_p3 = ap_const_lv1_1)) or ((grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_done = ap_const_logic_0) and (tmp_fu_78_p3 = ap_const_lv1_0)));
     end process;
 
 
@@ -390,111 +338,8 @@ begin
     end process;
 
     ap_ready <= internal_ap_ready;
-
-    enable_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, enable_empty_n)
-    begin
-        if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            enable_blk_n <= enable_empty_n;
-        else 
-            enable_blk_n <= ap_const_logic_1;
-        end if; 
-    end process;
-
-
-    enable_c108_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, enable_c108_full_n)
-    begin
-        if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            enable_c108_blk_n <= enable_c108_full_n;
-        else 
-            enable_c108_blk_n <= ap_const_logic_1;
-        end if; 
-    end process;
-
-    enable_c108_din <= enable_dout;
-
-    enable_c108_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, enable_empty_n, width_empty_n, height_empty_n, width_c86_full_n, height_c100_full_n, enable_c108_full_n, enable_c109_full_n)
-    begin
-        if ((not(((enable_c109_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (enable_c108_full_n = ap_const_logic_0) or (height_c100_full_n = ap_const_logic_0) or (width_c86_full_n = ap_const_logic_0) or (height_empty_n = ap_const_logic_0) or (width_empty_n = ap_const_logic_0) or (enable_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            enable_c108_write <= ap_const_logic_1;
-        else 
-            enable_c108_write <= ap_const_logic_0;
-        end if; 
-    end process;
-
-
-    enable_c109_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, enable_c109_full_n)
-    begin
-        if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            enable_c109_blk_n <= enable_c109_full_n;
-        else 
-            enable_c109_blk_n <= ap_const_logic_1;
-        end if; 
-    end process;
-
-    enable_c109_din <= enable_dout;
-
-    enable_c109_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, enable_empty_n, width_empty_n, height_empty_n, width_c86_full_n, height_c100_full_n, enable_c108_full_n, enable_c109_full_n)
-    begin
-        if ((not(((enable_c109_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (enable_c108_full_n = ap_const_logic_0) or (height_c100_full_n = ap_const_logic_0) or (width_c86_full_n = ap_const_logic_0) or (height_empty_n = ap_const_logic_0) or (width_empty_n = ap_const_logic_0) or (enable_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            enable_c109_write <= ap_const_logic_1;
-        else 
-            enable_c109_write <= ap_const_logic_0;
-        end if; 
-    end process;
-
-
-    enable_read_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, enable_empty_n, width_empty_n, height_empty_n, width_c86_full_n, height_c100_full_n, enable_c108_full_n, enable_c109_full_n)
-    begin
-        if ((not(((enable_c109_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (enable_c108_full_n = ap_const_logic_0) or (height_c100_full_n = ap_const_logic_0) or (width_c86_full_n = ap_const_logic_0) or (height_empty_n = ap_const_logic_0) or (width_empty_n = ap_const_logic_0) or (enable_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            enable_read <= ap_const_logic_1;
-        else 
-            enable_read <= ap_const_logic_0;
-        end if; 
-    end process;
-
-    grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_start <= grp_cisp_csc_8_1_4096_4096_s_fu_116_ap_start_reg;
-    grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_start <= grp_top_strm_copy_24_1_4096_4096_s_fu_104_ap_start_reg;
-
-    height_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, height_empty_n)
-    begin
-        if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            height_blk_n <= height_empty_n;
-        else 
-            height_blk_n <= ap_const_logic_1;
-        end if; 
-    end process;
-
-
-    height_c100_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, height_c100_full_n)
-    begin
-        if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            height_c100_blk_n <= height_c100_full_n;
-        else 
-            height_c100_blk_n <= ap_const_logic_1;
-        end if; 
-    end process;
-
-    height_c100_din <= height_dout;
-
-    height_c100_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, enable_empty_n, width_empty_n, height_empty_n, width_c86_full_n, height_c100_full_n, enable_c108_full_n, enable_c109_full_n)
-    begin
-        if ((not(((enable_c109_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (enable_c108_full_n = ap_const_logic_0) or (height_c100_full_n = ap_const_logic_0) or (width_c86_full_n = ap_const_logic_0) or (height_empty_n = ap_const_logic_0) or (width_empty_n = ap_const_logic_0) or (enable_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            height_c100_write <= ap_const_logic_1;
-        else 
-            height_c100_write <= ap_const_logic_0;
-        end if; 
-    end process;
-
-
-    height_read_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, enable_empty_n, width_empty_n, height_empty_n, width_c86_full_n, height_c100_full_n, enable_c108_full_n, enable_c109_full_n)
-    begin
-        if ((not(((enable_c109_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (enable_c108_full_n = ap_const_logic_0) or (height_c100_full_n = ap_const_logic_0) or (width_c86_full_n = ap_const_logic_0) or (height_empty_n = ap_const_logic_0) or (width_empty_n = ap_const_logic_0) or (enable_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            height_read <= ap_const_logic_1;
-        else 
-            height_read <= ap_const_logic_0;
-        end if; 
-    end process;
-
+    grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start <= grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start_reg;
+    grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start <= grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start_reg;
 
     internal_ap_ready_assign_proc : process(ap_CS_fsm_state2, ap_block_state2_on_subcall_done)
     begin
@@ -527,29 +372,29 @@ begin
     end process;
 
 
-    strm_csc_out_din_assign_proc : process(tmp_reg_148, grp_top_strm_copy_24_1_4096_4096_s_fu_104_strm_vip_out_136_din, grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_csc_out_i19_din, ap_CS_fsm_state2)
+    strm_csc_out_din_assign_proc : process(tmp_fu_78_p3, grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_din, grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_din, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then
-            if ((tmp_reg_148 = ap_const_lv1_1)) then 
-                strm_csc_out_din <= grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_csc_out_i19_din;
-            elsif ((tmp_reg_148 = ap_const_lv1_0)) then 
-                strm_csc_out_din <= grp_top_strm_copy_24_1_4096_4096_s_fu_104_strm_vip_out_136_din;
+            if ((tmp_fu_78_p3 = ap_const_lv1_1)) then 
+                strm_csc_out_din <= grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_din;
+            elsif ((tmp_fu_78_p3 = ap_const_lv1_0)) then 
+                strm_csc_out_din <= grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_din;
             else 
-                strm_csc_out_din <= grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_csc_out_i19_din;
+                strm_csc_out_din <= grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_din;
             end if;
         else 
-            strm_csc_out_din <= grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_csc_out_i19_din;
+            strm_csc_out_din <= grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_din;
         end if; 
     end process;
 
 
-    strm_csc_out_write_assign_proc : process(tmp_reg_148, grp_top_strm_copy_24_1_4096_4096_s_fu_104_strm_vip_out_136_write, grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_csc_out_i19_write, ap_CS_fsm_state2)
+    strm_csc_out_write_assign_proc : process(tmp_fu_78_p3, grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_write, grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_write, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then
-            if ((tmp_reg_148 = ap_const_lv1_1)) then 
-                strm_csc_out_write <= grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_csc_out_i19_write;
-            elsif ((tmp_reg_148 = ap_const_lv1_0)) then 
-                strm_csc_out_write <= grp_top_strm_copy_24_1_4096_4096_s_fu_104_strm_vip_out_136_write;
+            if ((tmp_fu_78_p3 = ap_const_lv1_1)) then 
+                strm_csc_out_write <= grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_write;
+            elsif ((tmp_fu_78_p3 = ap_const_lv1_0)) then 
+                strm_csc_out_write <= grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_write;
             else 
                 strm_csc_out_write <= ap_const_logic_0;
             end if;
@@ -559,13 +404,13 @@ begin
     end process;
 
 
-    strm_gamma_out_read_assign_proc : process(tmp_reg_148, grp_top_strm_copy_24_1_4096_4096_s_fu_104_strm_osd_out_i299_read, grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_gamma_out_i18_read, ap_CS_fsm_state2)
+    strm_gamma_out_read_assign_proc : process(tmp_fu_78_p3, grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_osd_out_i319_read, grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_gamma_out_i18_read, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then
-            if ((tmp_reg_148 = ap_const_lv1_1)) then 
-                strm_gamma_out_read <= grp_cisp_csc_8_1_4096_4096_s_fu_116_strm_gamma_out_i18_read;
-            elsif ((tmp_reg_148 = ap_const_lv1_0)) then 
-                strm_gamma_out_read <= grp_top_strm_copy_24_1_4096_4096_s_fu_104_strm_osd_out_i299_read;
+            if ((tmp_fu_78_p3 = ap_const_lv1_1)) then 
+                strm_gamma_out_read <= grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_gamma_out_i18_read;
+            elsif ((tmp_fu_78_p3 = ap_const_lv1_0)) then 
+                strm_gamma_out_read <= grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_osd_out_i319_read;
             else 
                 strm_gamma_out_read <= ap_const_logic_0;
             end if;
@@ -574,46 +419,5 @@ begin
         end if; 
     end process;
 
-    tmp_fu_128_p3 <= enable_dout(9 downto 9);
-
-    width_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, width_empty_n)
-    begin
-        if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            width_blk_n <= width_empty_n;
-        else 
-            width_blk_n <= ap_const_logic_1;
-        end if; 
-    end process;
-
-
-    width_c86_blk_n_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, width_c86_full_n)
-    begin
-        if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            width_c86_blk_n <= width_c86_full_n;
-        else 
-            width_c86_blk_n <= ap_const_logic_1;
-        end if; 
-    end process;
-
-    width_c86_din <= width_dout;
-
-    width_c86_write_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, enable_empty_n, width_empty_n, height_empty_n, width_c86_full_n, height_c100_full_n, enable_c108_full_n, enable_c109_full_n)
-    begin
-        if ((not(((enable_c109_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (enable_c108_full_n = ap_const_logic_0) or (height_c100_full_n = ap_const_logic_0) or (width_c86_full_n = ap_const_logic_0) or (height_empty_n = ap_const_logic_0) or (width_empty_n = ap_const_logic_0) or (enable_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            width_c86_write <= ap_const_logic_1;
-        else 
-            width_c86_write <= ap_const_logic_0;
-        end if; 
-    end process;
-
-
-    width_read_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, enable_empty_n, width_empty_n, height_empty_n, width_c86_full_n, height_c100_full_n, enable_c108_full_n, enable_c109_full_n)
-    begin
-        if ((not(((enable_c109_full_n = ap_const_logic_0) or (real_start = ap_const_logic_0) or (enable_c108_full_n = ap_const_logic_0) or (height_c100_full_n = ap_const_logic_0) or (width_c86_full_n = ap_const_logic_0) or (height_empty_n = ap_const_logic_0) or (width_empty_n = ap_const_logic_0) or (enable_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            width_read <= ap_const_logic_1;
-        else 
-            width_read <= ap_const_logic_0;
-        end if; 
-    end process;
-
+    tmp_fu_78_p3 <= enable(9 downto 9);
 end behav;

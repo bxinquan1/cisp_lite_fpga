@@ -116,7 +116,7 @@ attribute shreg_extract : string;
     signal trunc_ln49_fu_314_p1 : STD_LOGIC_VECTOR (1 downto 0);
     signal i_fu_98 : STD_LOGIC_VECTOR (2 downto 0);
     signal add_ln46_fu_308_p2 : STD_LOGIC_VECTOR (2 downto 0);
-    signal ap_sig_allocacmp_i_35 : STD_LOGIC_VECTOR (2 downto 0);
+    signal ap_sig_allocacmp_i_40 : STD_LOGIC_VECTOR (2 downto 0);
     signal ap_done_reg : STD_LOGIC := '0';
     signal ap_continue_int : STD_LOGIC;
     signal ap_done_int : STD_LOGIC;
@@ -213,7 +213,7 @@ begin
                 ap_NS_fsm <= "X";
         end case;
     end process;
-    add_ln46_fu_308_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_i_35) + unsigned(ap_const_lv3_1));
+    add_ln46_fu_308_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_i_40) + unsigned(ap_const_lv3_1));
     ap_CS_fsm_state1 <= ap_CS_fsm(0);
 
     ap_ST_fsm_state1_blk_assign_proc : process(ap_start_int)
@@ -273,16 +273,16 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_i_35_assign_proc : process(ap_CS_fsm_state1, ap_loop_init, i_fu_98)
+    ap_sig_allocacmp_i_40_assign_proc : process(ap_CS_fsm_state1, ap_loop_init, i_fu_98)
     begin
         if (((ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            ap_sig_allocacmp_i_35 <= ap_const_lv3_0;
+            ap_sig_allocacmp_i_40 <= ap_const_lv3_0;
         else 
-            ap_sig_allocacmp_i_35 <= i_fu_98;
+            ap_sig_allocacmp_i_40 <= i_fu_98;
         end if; 
     end process;
 
-    icmp_ln46_fu_302_p2 <= "1" when (ap_sig_allocacmp_i_35 = ap_const_lv3_4) else "0";
+    icmp_ln46_fu_302_p2 <= "1" when (ap_sig_allocacmp_i_40 = ap_const_lv3_4) else "0";
     tmp_cnt_a_V_1_out <= ap_const_lv36_0;
 
     tmp_cnt_a_V_1_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln46_fu_302_p2, ap_loop_init, trunc_ln49_fu_314_p1, ap_start_int)
@@ -635,5 +635,5 @@ begin
         end if; 
     end process;
 
-    trunc_ln49_fu_314_p1 <= ap_sig_allocacmp_i_35(2 - 1 downto 0);
+    trunc_ln49_fu_314_p1 <= ap_sig_allocacmp_i_40(2 - 1 downto 0);
 end behav;

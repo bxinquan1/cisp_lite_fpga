@@ -47,6 +47,7 @@ static void gpio_init()
 
 static int raw_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x4000000;
 static int rgb_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x6000000;
+static int tmp_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x8000000;
 
 
 #if 1
@@ -89,12 +90,14 @@ static int sd_write_data(char *file_name,u32 src_addr,u32 byte_len)
     FIL fil;         //文件对象
     UINT bw;         //f_write函数返回已写入的字节数
 
+    memcpy((void*)tmp_buf, (void*)src_addr, byte_len);
+
     //打开一个文件,如果不存在，则创建一个文件
     f_open(&fil,file_name,FA_CREATE_ALWAYS | FA_WRITE);
     //移动打开的文件对象的文件读/写指针     0:指向文件开头
     f_lseek(&fil, 0);
     //向文件中写入数据
-    f_write(&fil,(void*) src_addr,byte_len,&bw);
+    f_write(&fil,(void*) tmp_buf,byte_len,&bw);
     //关闭文件
     f_close(&fil);
     return 0;
@@ -102,7 +105,6 @@ static int sd_write_data(char *file_name,u32 src_addr,u32 byte_len)
 #endif
 
 extern void vcm_set_value(u16 code);
-
 
 int main()
 {
@@ -147,7 +149,7 @@ int main()
 			isp_pipe_get_int_num(NULL, &cur_isp_int, NULL);
 			now_isp_int = cur_isp_int;
 			XTime_GetTime(&now_time);
-			while (cur_isp_int == now_isp_int && now_time < prev_time + COUNTS_PER_SECOND)
+			while (cur_isp_int == now_isp_int && now_time < prev_time + COUNTS_PER_SECOND / 2)
 			{
 				XTime_GetTime(&now_time);
 				isp_pipe_get_int_num(NULL, &now_isp_int, NULL);
@@ -155,7 +157,7 @@ int main()
 			if (now_isp_int % 2 == 0) {
 				isp_pipe_handler();
 			}
-		} while (now_time < prev_time + COUNTS_PER_SECOND);
+		} while (now_time < prev_time + COUNTS_PER_SECOND / 2);
 		prev_time = now_time;
 
 
@@ -163,11 +165,11 @@ int main()
 		if (count == 10) {
 			printf("writing dump_cam_raw.bin ... ");
 			Xil_DCacheInvalidateRange(raw_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
-			sd_write_data("dump_cam_raw.bin", raw_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
+			//sd_write_data("dump_cam_raw.bin", raw_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
 			printf("OK\n");
 			printf("writing dump_out_rgb.bin ... ");
 			Xil_DCacheInvalidateRange(rgb_buf, ALIGN(DISP_WIDTH * 3, 256) * DISP_HEIGHT);
-			sd_write_data("dump_out_rgb.bin", rgb_buf, ALIGN(DISP_WIDTH * 3, 256) * DISP_HEIGHT);
+			//sd_write_data("dump_out_rgb.bin", rgb_buf, ALIGN(DISP_WIDTH * 3, 256) * DISP_HEIGHT);
 			printf("OK\n");
 		}
 
@@ -193,13 +195,6 @@ int main()
 		prev_isp_pipe_isp_int = now_isp_pipe_isp_int;
 		prev_isp_pipe_wr_int = now_isp_pipe_wr_int;
 
-		if (0) {
-			int code = 0;
-			scanf("%d", &code);
-			if (code >=0 && code < 1024) {
-				vcm_set_value(code);
-			}
-		}
 	}
 
     return 0;

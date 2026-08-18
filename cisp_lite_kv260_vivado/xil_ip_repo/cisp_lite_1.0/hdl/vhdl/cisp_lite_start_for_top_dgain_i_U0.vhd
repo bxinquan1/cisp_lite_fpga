@@ -11,8 +11,8 @@ use IEEE.std_logic_unsigned.all;
 entity cisp_lite_start_for_top_dgain_i_U0_shiftReg is
     generic (
         DATA_WIDTH : integer := 1;
-        ADDR_WIDTH : integer := 3;
-        DEPTH : integer := 5);
+        ADDR_WIDTH : integer := 1;
+        DEPTH : integer := 2);
     port (
         clk : in std_logic;
         data : in std_logic_vector(DATA_WIDTH-1 downto 0);
@@ -48,8 +48,8 @@ entity cisp_lite_start_for_top_dgain_i_U0 is
     generic (
         MEM_STYLE  : string := "shiftreg"; 
         DATA_WIDTH : integer := 1;
-        ADDR_WIDTH : integer := 3;
-        DEPTH : integer := 5);
+        ADDR_WIDTH : integer := 1;
+        DEPTH : integer := 2);
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -68,8 +68,8 @@ architecture rtl of cisp_lite_start_for_top_dgain_i_U0 is
     component cisp_lite_start_for_top_dgain_i_U0_shiftReg is
     generic (
         DATA_WIDTH : integer := 1;
-        ADDR_WIDTH : integer := 3;
-        DEPTH : integer := 5);
+        ADDR_WIDTH : integer := 1;
+        DEPTH : integer := 2);
     port (
         clk : in std_logic;
         data : in std_logic_vector(DATA_WIDTH-1 downto 0);

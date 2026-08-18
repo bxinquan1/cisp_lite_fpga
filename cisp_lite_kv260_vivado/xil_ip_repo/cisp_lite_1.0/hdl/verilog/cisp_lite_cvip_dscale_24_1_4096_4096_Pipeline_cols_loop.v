@@ -14,16 +14,16 @@ module cisp_lite_cvip_dscale_24_1_4096_4096_Pipeline_cols_loop (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_crop_out_i28_dout,
-        strm_crop_out_i28_num_data_valid,
-        strm_crop_out_i28_fifo_cap,
-        strm_crop_out_i28_empty_n,
-        strm_crop_out_i28_read,
-        strm_dscale_out_i30_din,
-        strm_dscale_out_i30_num_data_valid,
-        strm_dscale_out_i30_fifo_cap,
-        strm_dscale_out_i30_full_n,
-        strm_dscale_out_i30_write,
+        strm_crop_out_i30_dout,
+        strm_crop_out_i30_num_data_valid,
+        strm_crop_out_i30_fifo_cap,
+        strm_crop_out_i30_empty_n,
+        strm_crop_out_i30_read,
+        strm_dscale_out_i32_din,
+        strm_dscale_out_i32_num_data_valid,
+        strm_dscale_out_i32_fifo_cap,
+        strm_dscale_out_i32_full_n,
+        strm_dscale_out_i32_write,
         lshr_ln40_cast,
         cmp_i_i932,
         h_cnt_max_V,
@@ -40,16 +40,16 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [47:0] strm_crop_out_i28_dout;
-input  [1:0] strm_crop_out_i28_num_data_valid;
-input  [1:0] strm_crop_out_i28_fifo_cap;
-input   strm_crop_out_i28_empty_n;
-output   strm_crop_out_i28_read;
-output  [47:0] strm_dscale_out_i30_din;
-input  [1:0] strm_dscale_out_i30_num_data_valid;
-input  [1:0] strm_dscale_out_i30_fifo_cap;
-input   strm_dscale_out_i30_full_n;
-output   strm_dscale_out_i30_write;
+input  [47:0] strm_crop_out_i30_dout;
+input  [1:0] strm_crop_out_i30_num_data_valid;
+input  [1:0] strm_crop_out_i30_fifo_cap;
+input   strm_crop_out_i30_empty_n;
+output   strm_crop_out_i30_read;
+output  [47:0] strm_dscale_out_i32_din;
+input  [1:0] strm_dscale_out_i32_num_data_valid;
+input  [1:0] strm_dscale_out_i32_fifo_cap;
+input   strm_dscale_out_i32_full_n;
+output   strm_dscale_out_i32_write;
 input  [13:0] lshr_ln40_cast;
 input  [0:0] cmp_i_i932;
 input  [4:0] h_cnt_max_V;
@@ -58,8 +58,8 @@ output  [47:0] buff_V_5_out_o;
 output   buff_V_5_out_o_ap_vld;
 
 reg ap_idle;
-reg strm_crop_out_i28_read;
-reg strm_dscale_out_i30_write;
+reg strm_crop_out_i30_read;
+reg strm_dscale_out_i32_write;
 reg[47:0] buff_V_5_out_o;
 reg buff_V_5_out_o_ap_vld;
 
@@ -79,9 +79,9 @@ wire   [0:0] icmp_ln46_fu_147_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-reg    strm_crop_out_i28_blk_n;
+reg    strm_crop_out_i30_blk_n;
 wire    ap_block_pp0_stage0;
-reg    strm_dscale_out_i30_blk_n;
+reg    strm_dscale_out_i32_blk_n;
 wire   [0:0] cmp_i_i932_read_read_fu_104_p2;
 reg    ap_block_pp0_stage0_11001;
 wire   [0:0] icmp_ln1065_fu_162_p2;
@@ -100,7 +100,7 @@ reg   [47:0] shl_ln414_reg_490;
 wire   [0:0] icmp_ln1065_1_fu_329_p2;
 wire   [47:0] buff_V_fu_418_p3;
 reg   [13:0] j_06_fu_86;
-wire   [13:0] j_26_fu_153_p2;
+wire   [13:0] j_29_fu_153_p2;
 wire    ap_loop_init;
 reg   [13:0] ap_sig_allocacmp_j;
 reg   [1:0] buf_p_V_fu_90;
@@ -226,7 +226,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln46_fu_147_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_06_fu_86 <= j_26_fu_153_p2;
+            j_06_fu_86 <= j_29_fu_153_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_06_fu_86 <= 14'd0;
         end
@@ -354,33 +354,33 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_crop_out_i28_blk_n = strm_crop_out_i28_empty_n;
+        strm_crop_out_i30_blk_n = strm_crop_out_i30_empty_n;
     end else begin
-        strm_crop_out_i28_blk_n = 1'b1;
+        strm_crop_out_i30_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_crop_out_i28_read = 1'b1;
+        strm_crop_out_i30_read = 1'b1;
     end else begin
-        strm_crop_out_i28_read = 1'b0;
+        strm_crop_out_i30_read = 1'b0;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_predicate_op78_write_state3 == 1'b1) & (ap_enable_reg_pp0_iter2 == 1'b1))) begin
-        strm_dscale_out_i30_blk_n = strm_dscale_out_i30_full_n;
+        strm_dscale_out_i32_blk_n = strm_dscale_out_i32_full_n;
     end else begin
-        strm_dscale_out_i30_blk_n = 1'b1;
+        strm_dscale_out_i32_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_predicate_op78_write_state3 == 1'b1) & (ap_enable_reg_pp0_iter2 == 1'b1))) begin
-        strm_dscale_out_i30_write = 1'b1;
+        strm_dscale_out_i32_write = 1'b1;
     end else begin
-        strm_dscale_out_i30_write = 1'b0;
+        strm_dscale_out_i32_write = 1'b0;
     end
 end
 
@@ -410,25 +410,25 @@ assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_01001 = (((ap_predicate_op78_write_state3 == 1'b1) & (strm_dscale_out_i30_full_n == 1'b0) & (ap_enable_reg_pp0_iter2 == 1'b1)) | ((strm_crop_out_i28_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1)));
+    ap_block_pp0_stage0_01001 = (((ap_predicate_op78_write_state3 == 1'b1) & (strm_dscale_out_i32_full_n == 1'b0) & (ap_enable_reg_pp0_iter2 == 1'b1)) | ((strm_crop_out_i30_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1)));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = (((ap_predicate_op78_write_state3 == 1'b1) & (strm_dscale_out_i30_full_n == 1'b0) & (ap_enable_reg_pp0_iter2 == 1'b1)) | ((strm_crop_out_i28_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1)));
+    ap_block_pp0_stage0_11001 = (((ap_predicate_op78_write_state3 == 1'b1) & (strm_dscale_out_i32_full_n == 1'b0) & (ap_enable_reg_pp0_iter2 == 1'b1)) | ((strm_crop_out_i30_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1)));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = (((ap_predicate_op78_write_state3 == 1'b1) & (strm_dscale_out_i30_full_n == 1'b0) & (ap_enable_reg_pp0_iter2 == 1'b1)) | ((strm_crop_out_i28_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1)));
+    ap_block_pp0_stage0_subdone = (((ap_predicate_op78_write_state3 == 1'b1) & (strm_dscale_out_i32_full_n == 1'b0) & (ap_enable_reg_pp0_iter2 == 1'b1)) | ((strm_crop_out_i30_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1)));
 end
 
 assign ap_block_state1_pp0_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1 = (strm_crop_out_i28_empty_n == 1'b0);
+    ap_block_state2_pp0_stage0_iter1 = (strm_crop_out_i30_empty_n == 1'b0);
 end
 
 always @ (*) begin
-    ap_block_state3_pp0_stage0_iter2 = ((ap_predicate_op78_write_state3 == 1'b1) & (strm_dscale_out_i30_full_n == 1'b0));
+    ap_block_state3_pp0_stage0_iter2 = ((ap_predicate_op78_write_state3 == 1'b1) & (strm_dscale_out_i32_full_n == 1'b0));
 end
 
 always @ (*) begin
@@ -467,13 +467,13 @@ assign icmp_ln414_fu_262_p2 = ((Lo_fu_244_p2 > 8'd232) ? 1'b1 : 1'b0);
 
 assign icmp_ln46_fu_147_p2 = ((ap_sig_allocacmp_j == lshr_ln40_cast) ? 1'b1 : 1'b0);
 
-assign j_26_fu_153_p2 = (ap_sig_allocacmp_j + 14'd1);
+assign j_29_fu_153_p2 = (ap_sig_allocacmp_j + 14'd1);
 
 assign lshr_ln414_fu_382_p2 = 48'd281474976710655 >> zext_ln414_2_fu_358_p1;
 
 assign p_Result_5_fu_412_p2 = (and_ln414_2_fu_406_p2 | and_ln414_1_fu_400_p2);
 
-assign p_Result_s_fu_254_p1 = strm_crop_out_i28_dout[23:0];
+assign p_Result_s_fu_254_p1 = strm_crop_out_i30_dout[23:0];
 
 assign ret_V_fu_175_p2 = (zext_ln1541_fu_171_p1 + 5'd2);
 
@@ -493,7 +493,7 @@ assign shl_ln598_1_fu_232_p3 = {{buf_p_V_fu_90}, {3'd0}};
 
 assign shl_ln_fu_220_p3 = {{buf_p_V_fu_90}, {5'd0}};
 
-assign strm_dscale_out_i30_din = ((icmp_ln1065_reg_463_pp0_iter1_reg[0:0] == 1'b1) ? p_Result_5_fu_412_p2 : buff_V_5_out_i);
+assign strm_dscale_out_i32_din = ((icmp_ln1065_reg_463_pp0_iter1_reg[0:0] == 1'b1) ? p_Result_5_fu_412_p2 : buff_V_5_out_i);
 
 assign sub_ln414_1_fu_300_p2 = ($signed(6'd47) - $signed(select_ln414_fu_284_p3));
 

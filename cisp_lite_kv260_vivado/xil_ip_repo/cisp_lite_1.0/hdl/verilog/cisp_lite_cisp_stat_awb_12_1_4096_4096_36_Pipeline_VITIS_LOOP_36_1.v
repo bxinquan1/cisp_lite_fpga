@@ -95,10 +95,10 @@ reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
 wire    ap_loop_init;
-wire   [1:0] i_33_load_fu_133_p1;
+wire   [1:0] i_36_load_fu_133_p1;
 reg   [1:0] i_fu_52;
 wire   [1:0] add_ln36_fu_142_p2;
-reg   [1:0] ap_sig_allocacmp_i_33;
+reg   [1:0] ap_sig_allocacmp_i_36;
 reg    ap_done_reg;
 wire    ap_continue_int;
 reg    ap_done_int;
@@ -200,14 +200,14 @@ end
 
 always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
-        ap_sig_allocacmp_i_33 = 2'd0;
+        ap_sig_allocacmp_i_36 = 2'd0;
     end else begin
-        ap_sig_allocacmp_i_33 = i_fu_52;
+        ap_sig_allocacmp_i_36 = i_fu_52;
     end
 end
 
 always @ (*) begin
-    if ((((i_33_load_fu_133_p1 == 2'd1) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
+    if ((((i_36_load_fu_133_p1 == 2'd1) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
         tmp_cnt_V_1_out_ap_vld = 1'b1;
     end else begin
         tmp_cnt_V_1_out_ap_vld = 1'b0;
@@ -215,7 +215,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((~(i_33_load_fu_133_p1 == 2'd1) & ~(i_33_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
+    if (((~(i_36_load_fu_133_p1 == 2'd1) & ~(i_36_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
         tmp_cnt_V_2_out_ap_vld = 1'b1;
     end else begin
         tmp_cnt_V_2_out_ap_vld = 1'b0;
@@ -223,7 +223,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((i_33_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
+    if ((((i_36_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
         tmp_cnt_V_3_out_ap_vld = 1'b1;
     end else begin
         tmp_cnt_V_3_out_ap_vld = 1'b0;
@@ -231,7 +231,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((i_33_load_fu_133_p1 == 2'd1) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
+    if ((((i_36_load_fu_133_p1 == 2'd1) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
         tmp_cnt_V_4_out_ap_vld = 1'b1;
     end else begin
         tmp_cnt_V_4_out_ap_vld = 1'b0;
@@ -239,7 +239,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((~(i_33_load_fu_133_p1 == 2'd1) & ~(i_33_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
+    if (((~(i_36_load_fu_133_p1 == 2'd1) & ~(i_36_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
         tmp_cnt_V_5_out_ap_vld = 1'b1;
     end else begin
         tmp_cnt_V_5_out_ap_vld = 1'b0;
@@ -247,7 +247,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((i_33_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
+    if ((((i_36_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
         tmp_cnt_V_out_ap_vld = 1'b1;
     end else begin
         tmp_cnt_V_out_ap_vld = 1'b0;
@@ -255,7 +255,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((i_33_load_fu_133_p1 == 2'd1) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
+    if ((((i_36_load_fu_133_p1 == 2'd1) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
         tmp_sum_V_1_out_ap_vld = 1'b1;
     end else begin
         tmp_sum_V_1_out_ap_vld = 1'b0;
@@ -263,7 +263,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((~(i_33_load_fu_133_p1 == 2'd1) & ~(i_33_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
+    if (((~(i_36_load_fu_133_p1 == 2'd1) & ~(i_36_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
         tmp_sum_V_2_out_ap_vld = 1'b1;
     end else begin
         tmp_sum_V_2_out_ap_vld = 1'b0;
@@ -271,7 +271,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((i_33_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
+    if ((((i_36_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
         tmp_sum_V_3_out_ap_vld = 1'b1;
     end else begin
         tmp_sum_V_3_out_ap_vld = 1'b0;
@@ -279,7 +279,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((i_33_load_fu_133_p1 == 2'd1) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
+    if ((((i_36_load_fu_133_p1 == 2'd1) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
         tmp_sum_V_4_out_ap_vld = 1'b1;
     end else begin
         tmp_sum_V_4_out_ap_vld = 1'b0;
@@ -287,7 +287,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((~(i_33_load_fu_133_p1 == 2'd1) & ~(i_33_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
+    if (((~(i_36_load_fu_133_p1 == 2'd1) & ~(i_36_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
         tmp_sum_V_5_out_ap_vld = 1'b1;
     end else begin
         tmp_sum_V_5_out_ap_vld = 1'b0;
@@ -295,7 +295,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((((i_33_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
+    if ((((i_36_load_fu_133_p1 == 2'd0) & (icmp_ln36_fu_136_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)) | ((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1)))) begin
         tmp_sum_V_out_ap_vld = 1'b1;
     end else begin
         tmp_sum_V_out_ap_vld = 1'b0;
@@ -313,7 +313,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln36_fu_142_p2 = (ap_sig_allocacmp_i_33 + 2'd1);
+assign add_ln36_fu_142_p2 = (ap_sig_allocacmp_i_36 + 2'd1);
 
 assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
 
@@ -323,9 +323,9 @@ end
 
 assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
-assign i_33_load_fu_133_p1 = ap_sig_allocacmp_i_33;
+assign i_36_load_fu_133_p1 = ap_sig_allocacmp_i_36;
 
-assign icmp_ln36_fu_136_p2 = ((ap_sig_allocacmp_i_33 == 2'd3) ? 1'b1 : 1'b0);
+assign icmp_ln36_fu_136_p2 = ((ap_sig_allocacmp_i_36 == 2'd3) ? 1'b1 : 1'b0);
 
 assign tmp_cnt_V_1_out = 36'd0;
 

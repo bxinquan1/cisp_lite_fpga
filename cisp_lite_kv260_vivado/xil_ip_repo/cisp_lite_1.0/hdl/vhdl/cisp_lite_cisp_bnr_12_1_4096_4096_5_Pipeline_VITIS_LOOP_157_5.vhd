@@ -17,46 +17,58 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    bnr_color_curve_y_address0 : OUT STD_LOGIC_VECTOR (3 downto 0);
-    bnr_color_curve_y_ce0 : OUT STD_LOGIC;
-    bnr_color_curve_y_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_curve_x_address0 : OUT STD_LOGIC_VECTOR (3 downto 0);
-    bnr_color_curve_x_ce0 : OUT STD_LOGIC;
-    bnr_color_curve_x_q0 : IN STD_LOGIC_VECTOR (11 downto 0);
-    p_color_curve_y_V_16_out : OUT STD_LOGIC_VECTOR (4 downto 0);
-    p_color_curve_y_V_16_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_y_V_15_out : OUT STD_LOGIC_VECTOR (4 downto 0);
-    p_color_curve_y_V_15_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_y_V_14_out : OUT STD_LOGIC_VECTOR (4 downto 0);
-    p_color_curve_y_V_14_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_y_V_13_out : OUT STD_LOGIC_VECTOR (4 downto 0);
-    p_color_curve_y_V_13_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_y_V_12_out : OUT STD_LOGIC_VECTOR (4 downto 0);
-    p_color_curve_y_V_12_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_y_V_11_out : OUT STD_LOGIC_VECTOR (4 downto 0);
-    p_color_curve_y_V_11_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_y_V_10_out : OUT STD_LOGIC_VECTOR (4 downto 0);
-    p_color_curve_y_V_10_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_y_V_9_out : OUT STD_LOGIC_VECTOR (4 downto 0);
-    p_color_curve_y_V_9_out_ap_vld : OUT STD_LOGIC;
+    color_curve_x_0_load : IN STD_LOGIC_VECTOR (11 downto 0);
+    color_curve_x_1_load : IN STD_LOGIC_VECTOR (11 downto 0);
+    color_curve_x_2_load : IN STD_LOGIC_VECTOR (11 downto 0);
+    color_curve_x_3_load : IN STD_LOGIC_VECTOR (11 downto 0);
+    color_curve_x_4_load : IN STD_LOGIC_VECTOR (11 downto 0);
+    color_curve_x_5_load : IN STD_LOGIC_VECTOR (11 downto 0);
+    color_curve_x_6_load : IN STD_LOGIC_VECTOR (11 downto 0);
+    color_curve_x_7_load : IN STD_LOGIC_VECTOR (11 downto 0);
+    color_curve_x_8_load : IN STD_LOGIC_VECTOR (11 downto 0);
+    color_curve_y_0_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    color_curve_y_1_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    color_curve_y_2_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    color_curve_y_3_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    color_curve_y_4_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    color_curve_y_5_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    color_curve_y_6_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    color_curve_y_7_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    color_curve_y_8_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_color_curve_y_V_8_out : OUT STD_LOGIC_VECTOR (4 downto 0);
+    p_color_curve_y_V_8_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_x_V_8_out : OUT STD_LOGIC_VECTOR (11 downto 0);
+    p_color_curve_x_V_8_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_y_V_7_out : OUT STD_LOGIC_VECTOR (4 downto 0);
+    p_color_curve_y_V_7_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_x_V_7_out : OUT STD_LOGIC_VECTOR (11 downto 0);
+    p_color_curve_x_V_7_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_y_V_6_out : OUT STD_LOGIC_VECTOR (4 downto 0);
+    p_color_curve_y_V_6_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_x_V_6_out : OUT STD_LOGIC_VECTOR (11 downto 0);
+    p_color_curve_x_V_6_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_y_V_5_out : OUT STD_LOGIC_VECTOR (4 downto 0);
+    p_color_curve_y_V_5_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_x_V_5_out : OUT STD_LOGIC_VECTOR (11 downto 0);
+    p_color_curve_x_V_5_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_y_V_4_out : OUT STD_LOGIC_VECTOR (4 downto 0);
+    p_color_curve_y_V_4_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_x_V_4_out : OUT STD_LOGIC_VECTOR (11 downto 0);
+    p_color_curve_x_V_4_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_y_V_3_out : OUT STD_LOGIC_VECTOR (4 downto 0);
+    p_color_curve_y_V_3_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_x_V_3_out : OUT STD_LOGIC_VECTOR (11 downto 0);
+    p_color_curve_x_V_3_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_y_V_2_out : OUT STD_LOGIC_VECTOR (4 downto 0);
+    p_color_curve_y_V_2_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_x_V_2_out : OUT STD_LOGIC_VECTOR (11 downto 0);
+    p_color_curve_x_V_2_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_y_V_1_out : OUT STD_LOGIC_VECTOR (4 downto 0);
+    p_color_curve_y_V_1_out_ap_vld : OUT STD_LOGIC;
+    p_color_curve_x_V_1_out : OUT STD_LOGIC_VECTOR (11 downto 0);
+    p_color_curve_x_V_1_out_ap_vld : OUT STD_LOGIC;
     p_color_curve_y_V_out : OUT STD_LOGIC_VECTOR (4 downto 0);
     p_color_curve_y_V_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_x_V_16_out : OUT STD_LOGIC_VECTOR (11 downto 0);
-    p_color_curve_x_V_16_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_x_V_15_out : OUT STD_LOGIC_VECTOR (11 downto 0);
-    p_color_curve_x_V_15_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_x_V_14_out : OUT STD_LOGIC_VECTOR (11 downto 0);
-    p_color_curve_x_V_14_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_x_V_13_out : OUT STD_LOGIC_VECTOR (11 downto 0);
-    p_color_curve_x_V_13_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_x_V_12_out : OUT STD_LOGIC_VECTOR (11 downto 0);
-    p_color_curve_x_V_12_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_x_V_11_out : OUT STD_LOGIC_VECTOR (11 downto 0);
-    p_color_curve_x_V_11_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_x_V_10_out : OUT STD_LOGIC_VECTOR (11 downto 0);
-    p_color_curve_x_V_10_out_ap_vld : OUT STD_LOGIC;
-    p_color_curve_x_V_9_out : OUT STD_LOGIC_VECTOR (11 downto 0);
-    p_color_curve_x_V_9_out_ap_vld : OUT STD_LOGIC;
     p_color_curve_x_V_out : OUT STD_LOGIC_VECTOR (11 downto 0);
     p_color_curve_x_V_out_ap_vld : OUT STD_LOGIC );
 end;
@@ -65,13 +77,11 @@ end;
 architecture behav of cisp_lite_cisp_bnr_12_1_4096_4096_5_Pipeline_VITIS_LOOP_157_5 is 
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_logic_0 : STD_LOGIC := '0';
-    constant ap_ST_fsm_pp0_stage0 : STD_LOGIC_VECTOR (0 downto 0) := "1";
+    constant ap_ST_fsm_state1 : STD_LOGIC_VECTOR (0 downto 0) := "1";
     constant ap_const_lv32_0 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    constant ap_const_boolean_1 : BOOLEAN := true;
-    constant ap_const_boolean_0 : BOOLEAN := false;
     constant ap_const_lv1_1 : STD_LOGIC_VECTOR (0 downto 0) := "1";
-    constant ap_const_lv1_0 : STD_LOGIC_VECTOR (0 downto 0) := "0";
     constant ap_const_lv4_0 : STD_LOGIC_VECTOR (3 downto 0) := "0000";
+    constant ap_const_lv1_0 : STD_LOGIC_VECTOR (0 downto 0) := "0";
     constant ap_const_lv4_7 : STD_LOGIC_VECTOR (3 downto 0) := "0111";
     constant ap_const_lv4_6 : STD_LOGIC_VECTOR (3 downto 0) := "0110";
     constant ap_const_lv4_5 : STD_LOGIC_VECTOR (3 downto 0) := "0101";
@@ -80,57 +90,111 @@ architecture behav of cisp_lite_cisp_bnr_12_1_4096_4096_5_Pipeline_VITIS_LOOP_15
     constant ap_const_lv4_2 : STD_LOGIC_VECTOR (3 downto 0) := "0010";
     constant ap_const_lv4_1 : STD_LOGIC_VECTOR (3 downto 0) := "0001";
     constant ap_const_lv4_9 : STD_LOGIC_VECTOR (3 downto 0) := "1001";
+    constant ap_const_boolean_1 : BOOLEAN := true;
 
 attribute shreg_extract : string;
     signal ap_CS_fsm : STD_LOGIC_VECTOR (0 downto 0) := "1";
     attribute fsm_encoding : string;
     attribute fsm_encoding of ap_CS_fsm : signal is "none";
-    signal ap_CS_fsm_pp0_stage0 : STD_LOGIC;
-    attribute fsm_encoding of ap_CS_fsm_pp0_stage0 : signal is "none";
-    signal ap_enable_reg_pp0_iter0 : STD_LOGIC;
-    signal ap_enable_reg_pp0_iter1 : STD_LOGIC := '0';
-    signal ap_idle_pp0 : STD_LOGIC;
+    signal ap_CS_fsm_state1 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state1 : signal is "none";
     signal ap_block_state1_pp0_stage0_iter0 : BOOLEAN;
-    signal ap_block_state2_pp0_stage0_iter1 : BOOLEAN;
-    signal ap_block_pp0_stage0_subdone : BOOLEAN;
-    signal icmp_ln157_fu_332_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal icmp_ln157_fu_438_p2 : STD_LOGIC_VECTOR (0 downto 0);
     signal ap_condition_exit_pp0_iter0_stage0 : STD_LOGIC;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
-    signal i_reg_632 : STD_LOGIC_VECTOR (3 downto 0);
-    signal ap_block_pp0_stage0_11001 : BOOLEAN;
-    signal trunc_ln158_cast_fu_344_p1 : STD_LOGIC_VECTOR (63 downto 0);
-    signal ap_block_pp0_stage0 : BOOLEAN;
-    signal i_40_fu_96 : STD_LOGIC_VECTOR (3 downto 0);
-    signal add_ln157_fu_338_p2 : STD_LOGIC_VECTOR (3 downto 0);
+    signal i_40_fu_120 : STD_LOGIC_VECTOR (3 downto 0);
+    signal add_ln157_fu_444_p2 : STD_LOGIC_VECTOR (3 downto 0);
     signal ap_loop_init : STD_LOGIC;
     signal ap_sig_allocacmp_i : STD_LOGIC_VECTOR (3 downto 0);
-    signal p_color_curve_x_V_fu_100 : STD_LOGIC_VECTOR (11 downto 0);
-    signal p_color_curve_x_V_9_fu_104 : STD_LOGIC_VECTOR (11 downto 0);
-    signal p_color_curve_x_V_10_fu_108 : STD_LOGIC_VECTOR (11 downto 0);
-    signal p_color_curve_x_V_11_fu_112 : STD_LOGIC_VECTOR (11 downto 0);
-    signal p_color_curve_x_V_12_fu_116 : STD_LOGIC_VECTOR (11 downto 0);
-    signal p_color_curve_x_V_13_fu_120 : STD_LOGIC_VECTOR (11 downto 0);
-    signal p_color_curve_x_V_14_fu_124 : STD_LOGIC_VECTOR (11 downto 0);
-    signal p_color_curve_x_V_15_fu_128 : STD_LOGIC_VECTOR (11 downto 0);
-    signal p_color_curve_x_V_16_fu_132 : STD_LOGIC_VECTOR (11 downto 0);
-    signal p_color_curve_y_V_fu_136 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_curve_y_V_9_fu_140 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_curve_y_V_10_fu_144 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_curve_y_V_11_fu_148 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_curve_y_V_12_fu_152 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_curve_y_V_13_fu_156 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_curve_y_V_14_fu_160 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_curve_y_V_15_fu_164 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_curve_y_V_16_fu_168 : STD_LOGIC_VECTOR (4 downto 0);
-    signal ap_block_pp0_stage0_01001 : BOOLEAN;
+    signal i_load_fu_435_p1 : STD_LOGIC_VECTOR (3 downto 0);
+    signal p_color_curve_x_V_fu_124 : STD_LOGIC_VECTOR (11 downto 0);
+    signal tmp_s_fu_450_p11 : STD_LOGIC_VECTOR (11 downto 0);
+    signal p_color_curve_y_V_fu_128 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_78_fu_474_p11 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_color_curve_x_V_1_fu_132 : STD_LOGIC_VECTOR (11 downto 0);
+    signal p_color_curve_y_V_1_fu_136 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_color_curve_x_V_2_fu_140 : STD_LOGIC_VECTOR (11 downto 0);
+    signal p_color_curve_y_V_2_fu_144 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_color_curve_x_V_3_fu_148 : STD_LOGIC_VECTOR (11 downto 0);
+    signal p_color_curve_y_V_3_fu_152 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_color_curve_x_V_4_fu_156 : STD_LOGIC_VECTOR (11 downto 0);
+    signal p_color_curve_y_V_4_fu_160 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_color_curve_x_V_5_fu_164 : STD_LOGIC_VECTOR (11 downto 0);
+    signal p_color_curve_y_V_5_fu_168 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_color_curve_x_V_6_fu_172 : STD_LOGIC_VECTOR (11 downto 0);
+    signal p_color_curve_y_V_6_fu_176 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_color_curve_x_V_7_fu_180 : STD_LOGIC_VECTOR (11 downto 0);
+    signal p_color_curve_y_V_7_fu_184 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_color_curve_x_V_8_fu_188 : STD_LOGIC_VECTOR (11 downto 0);
+    signal p_color_curve_y_V_8_fu_192 : STD_LOGIC_VECTOR (4 downto 0);
     signal ap_done_reg : STD_LOGIC := '0';
     signal ap_continue_int : STD_LOGIC;
     signal ap_done_int : STD_LOGIC;
     signal ap_NS_fsm : STD_LOGIC_VECTOR (0 downto 0);
-    signal ap_enable_pp0 : STD_LOGIC;
+    signal ap_ST_fsm_state1_blk : STD_LOGIC;
     signal ap_start_int : STD_LOGIC;
     signal ap_ce_reg : STD_LOGIC;
+
+    component cisp_lite_mux_94_12_1_1 IS
+    generic (
+        ID : INTEGER;
+        NUM_STAGE : INTEGER;
+        din0_WIDTH : INTEGER;
+        din1_WIDTH : INTEGER;
+        din2_WIDTH : INTEGER;
+        din3_WIDTH : INTEGER;
+        din4_WIDTH : INTEGER;
+        din5_WIDTH : INTEGER;
+        din6_WIDTH : INTEGER;
+        din7_WIDTH : INTEGER;
+        din8_WIDTH : INTEGER;
+        din9_WIDTH : INTEGER;
+        dout_WIDTH : INTEGER );
+    port (
+        din0 : IN STD_LOGIC_VECTOR (11 downto 0);
+        din1 : IN STD_LOGIC_VECTOR (11 downto 0);
+        din2 : IN STD_LOGIC_VECTOR (11 downto 0);
+        din3 : IN STD_LOGIC_VECTOR (11 downto 0);
+        din4 : IN STD_LOGIC_VECTOR (11 downto 0);
+        din5 : IN STD_LOGIC_VECTOR (11 downto 0);
+        din6 : IN STD_LOGIC_VECTOR (11 downto 0);
+        din7 : IN STD_LOGIC_VECTOR (11 downto 0);
+        din8 : IN STD_LOGIC_VECTOR (11 downto 0);
+        din9 : IN STD_LOGIC_VECTOR (3 downto 0);
+        dout : OUT STD_LOGIC_VECTOR (11 downto 0) );
+    end component;
+
+
+    component cisp_lite_mux_94_5_1_1 IS
+    generic (
+        ID : INTEGER;
+        NUM_STAGE : INTEGER;
+        din0_WIDTH : INTEGER;
+        din1_WIDTH : INTEGER;
+        din2_WIDTH : INTEGER;
+        din3_WIDTH : INTEGER;
+        din4_WIDTH : INTEGER;
+        din5_WIDTH : INTEGER;
+        din6_WIDTH : INTEGER;
+        din7_WIDTH : INTEGER;
+        din8_WIDTH : INTEGER;
+        din9_WIDTH : INTEGER;
+        dout_WIDTH : INTEGER );
+    port (
+        din0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        din1 : IN STD_LOGIC_VECTOR (4 downto 0);
+        din2 : IN STD_LOGIC_VECTOR (4 downto 0);
+        din3 : IN STD_LOGIC_VECTOR (4 downto 0);
+        din4 : IN STD_LOGIC_VECTOR (4 downto 0);
+        din5 : IN STD_LOGIC_VECTOR (4 downto 0);
+        din6 : IN STD_LOGIC_VECTOR (4 downto 0);
+        din7 : IN STD_LOGIC_VECTOR (4 downto 0);
+        din8 : IN STD_LOGIC_VECTOR (4 downto 0);
+        din9 : IN STD_LOGIC_VECTOR (3 downto 0);
+        dout : OUT STD_LOGIC_VECTOR (4 downto 0) );
+    end component;
+
 
     component cisp_lite_flow_control_loop_pipe_sequential_init IS
     port (
@@ -151,6 +215,62 @@ attribute shreg_extract : string;
 
 
 begin
+    mux_94_12_1_1_U192 : component cisp_lite_mux_94_12_1_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 1,
+        din0_WIDTH => 12,
+        din1_WIDTH => 12,
+        din2_WIDTH => 12,
+        din3_WIDTH => 12,
+        din4_WIDTH => 12,
+        din5_WIDTH => 12,
+        din6_WIDTH => 12,
+        din7_WIDTH => 12,
+        din8_WIDTH => 12,
+        din9_WIDTH => 4,
+        dout_WIDTH => 12)
+    port map (
+        din0 => color_curve_x_0_load,
+        din1 => color_curve_x_1_load,
+        din2 => color_curve_x_2_load,
+        din3 => color_curve_x_3_load,
+        din4 => color_curve_x_4_load,
+        din5 => color_curve_x_5_load,
+        din6 => color_curve_x_6_load,
+        din7 => color_curve_x_7_load,
+        din8 => color_curve_x_8_load,
+        din9 => ap_sig_allocacmp_i,
+        dout => tmp_s_fu_450_p11);
+
+    mux_94_5_1_1_U193 : component cisp_lite_mux_94_5_1_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 1,
+        din0_WIDTH => 5,
+        din1_WIDTH => 5,
+        din2_WIDTH => 5,
+        din3_WIDTH => 5,
+        din4_WIDTH => 5,
+        din5_WIDTH => 5,
+        din6_WIDTH => 5,
+        din7_WIDTH => 5,
+        din8_WIDTH => 5,
+        din9_WIDTH => 4,
+        dout_WIDTH => 5)
+    port map (
+        din0 => color_curve_y_0_load,
+        din1 => color_curve_y_1_load,
+        din2 => color_curve_y_2_load,
+        din3 => color_curve_y_3_load,
+        din4 => color_curve_y_4_load,
+        din5 => color_curve_y_5_load,
+        din6 => color_curve_y_6_load,
+        din7 => color_curve_y_7_load,
+        din8 => color_curve_y_8_load,
+        din9 => ap_sig_allocacmp_i,
+        dout => tmp_78_fu_474_p11);
+
     flow_control_loop_pipe_sequential_init_U : component cisp_lite_flow_control_loop_pipe_sequential_init
     port map (
         ap_clk => ap_clk,
@@ -174,7 +294,7 @@ begin
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                ap_CS_fsm <= ap_ST_fsm_pp0_stage0;
+                ap_CS_fsm <= ap_ST_fsm_state1;
             else
                 ap_CS_fsm <= ap_NS_fsm;
             end if;
@@ -190,7 +310,7 @@ begin
             else
                 if ((ap_continue_int = ap_const_logic_1)) then 
                     ap_done_reg <= ap_const_logic_0;
-                elsif (((ap_loop_exit_ready = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+                elsif (((ap_loop_exit_ready = ap_const_logic_1) and (ap_start_int = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
                     ap_done_reg <= ap_const_logic_1;
                 end if; 
             end if;
@@ -198,30 +318,14 @@ begin
     end process;
 
 
-    ap_enable_reg_pp0_iter1_assign_proc : process(ap_clk)
-    begin
-        if (ap_clk'event and ap_clk =  '1') then
-            if (ap_rst = '1') then
-                ap_enable_reg_pp0_iter1 <= ap_const_logic_0;
-            else
-                if ((ap_const_logic_1 = ap_condition_exit_pp0_iter0_stage0)) then 
-                    ap_enable_reg_pp0_iter1 <= ap_const_logic_0;
-                elsif (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-                    ap_enable_reg_pp0_iter1 <= ap_start_int;
-                end if; 
-            end if;
-        end if;
-    end process;
-
-
-    i_40_fu_96_assign_proc : process (ap_clk)
+    i_40_fu_120_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                if (((icmp_ln157_fu_332_p2 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1))) then 
-                    i_40_fu_96 <= add_ln157_fu_338_p2;
+            if (((ap_start_int = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                if ((icmp_ln157_fu_438_p2 = ap_const_lv1_0)) then 
+                    i_40_fu_120 <= add_ln157_fu_444_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    i_40_fu_96 <= ap_const_lv4_0;
+                    i_40_fu_120 <= ap_const_lv4_0;
                 end if;
             end if; 
         end if;
@@ -229,114 +333,116 @@ begin
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                i_reg_632 <= ap_sig_allocacmp_i;
+            if (((i_load_fu_435_p1 = ap_const_lv4_6) and (ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                p_color_curve_x_V_1_fu_132 <= tmp_s_fu_450_p11;
+                p_color_curve_y_V_1_fu_136 <= tmp_78_fu_474_p11;
             end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((i_reg_632 = ap_const_lv4_5) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                p_color_curve_x_V_10_fu_108 <= bnr_color_curve_x_q0;
-                p_color_curve_y_V_10_fu_144 <= bnr_color_curve_y_q0;
+            if (((i_load_fu_435_p1 = ap_const_lv4_5) and (ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                p_color_curve_x_V_2_fu_140 <= tmp_s_fu_450_p11;
+                p_color_curve_y_V_2_fu_144 <= tmp_78_fu_474_p11;
             end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((i_reg_632 = ap_const_lv4_4) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                p_color_curve_x_V_11_fu_112 <= bnr_color_curve_x_q0;
-                p_color_curve_y_V_11_fu_148 <= bnr_color_curve_y_q0;
+            if (((i_load_fu_435_p1 = ap_const_lv4_4) and (ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                p_color_curve_x_V_3_fu_148 <= tmp_s_fu_450_p11;
+                p_color_curve_y_V_3_fu_152 <= tmp_78_fu_474_p11;
             end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((i_reg_632 = ap_const_lv4_3) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                p_color_curve_x_V_12_fu_116 <= bnr_color_curve_x_q0;
-                p_color_curve_y_V_12_fu_152 <= bnr_color_curve_y_q0;
+            if (((i_load_fu_435_p1 = ap_const_lv4_3) and (ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                p_color_curve_x_V_4_fu_156 <= tmp_s_fu_450_p11;
+                p_color_curve_y_V_4_fu_160 <= tmp_78_fu_474_p11;
             end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((i_reg_632 = ap_const_lv4_2) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                p_color_curve_x_V_13_fu_120 <= bnr_color_curve_x_q0;
-                p_color_curve_y_V_13_fu_156 <= bnr_color_curve_y_q0;
+            if (((i_load_fu_435_p1 = ap_const_lv4_2) and (ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                p_color_curve_x_V_5_fu_164 <= tmp_s_fu_450_p11;
+                p_color_curve_y_V_5_fu_168 <= tmp_78_fu_474_p11;
             end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((i_reg_632 = ap_const_lv4_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                p_color_curve_x_V_14_fu_124 <= bnr_color_curve_x_q0;
-                p_color_curve_y_V_14_fu_160 <= bnr_color_curve_y_q0;
+            if (((i_load_fu_435_p1 = ap_const_lv4_1) and (ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                p_color_curve_x_V_6_fu_172 <= tmp_s_fu_450_p11;
+                p_color_curve_y_V_6_fu_176 <= tmp_78_fu_474_p11;
             end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((i_reg_632 = ap_const_lv4_0) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                p_color_curve_x_V_15_fu_128 <= bnr_color_curve_x_q0;
-                p_color_curve_y_V_15_fu_164 <= bnr_color_curve_y_q0;
+            if (((i_load_fu_435_p1 = ap_const_lv4_0) and (ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                p_color_curve_x_V_7_fu_180 <= tmp_s_fu_450_p11;
+                p_color_curve_y_V_7_fu_184 <= tmp_78_fu_474_p11;
             end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if ((not((i_reg_632 = ap_const_lv4_0)) and not((i_reg_632 = ap_const_lv4_1)) and not((i_reg_632 = ap_const_lv4_2)) and not((i_reg_632 = ap_const_lv4_3)) and not((i_reg_632 = ap_const_lv4_4)) and not((i_reg_632 = ap_const_lv4_5)) and not((i_reg_632 = ap_const_lv4_6)) and not((i_reg_632 = ap_const_lv4_7)) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                p_color_curve_x_V_16_fu_132 <= bnr_color_curve_x_q0;
-                p_color_curve_y_V_16_fu_168 <= bnr_color_curve_y_q0;
+            if ((not((i_load_fu_435_p1 = ap_const_lv4_0)) and not((i_load_fu_435_p1 = ap_const_lv4_1)) and not((i_load_fu_435_p1 = ap_const_lv4_2)) and not((i_load_fu_435_p1 = ap_const_lv4_3)) and not((i_load_fu_435_p1 = ap_const_lv4_4)) and not((i_load_fu_435_p1 = ap_const_lv4_5)) and not((i_load_fu_435_p1 = ap_const_lv4_6)) and not((i_load_fu_435_p1 = ap_const_lv4_7)) and (ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                p_color_curve_x_V_8_fu_188 <= tmp_s_fu_450_p11;
+                p_color_curve_y_V_8_fu_192 <= tmp_78_fu_474_p11;
             end if;
         end if;
     end process;
     process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if (((i_reg_632 = ap_const_lv4_6) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                p_color_curve_x_V_9_fu_104 <= bnr_color_curve_x_q0;
-                p_color_curve_y_V_9_fu_140 <= bnr_color_curve_y_q0;
-            end if;
-        end if;
-    end process;
-    process (ap_clk)
-    begin
-        if (ap_clk'event and ap_clk = '1') then
-            if (((i_reg_632 = ap_const_lv4_7) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
-                p_color_curve_x_V_fu_100 <= bnr_color_curve_x_q0;
-                p_color_curve_y_V_fu_136 <= bnr_color_curve_y_q0;
+            if (((i_load_fu_435_p1 = ap_const_lv4_7) and (ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                p_color_curve_x_V_fu_124 <= tmp_s_fu_450_p11;
+                p_color_curve_y_V_fu_128 <= tmp_78_fu_474_p11;
             end if;
         end if;
     end process;
 
-    ap_NS_fsm_assign_proc : process (ap_CS_fsm)
+    ap_NS_fsm_assign_proc : process (ap_CS_fsm, ap_CS_fsm_state1, ap_start_int)
     begin
         case ap_CS_fsm is
-            when ap_ST_fsm_pp0_stage0 => 
-                ap_NS_fsm <= ap_ST_fsm_pp0_stage0;
+            when ap_ST_fsm_state1 => 
+                ap_NS_fsm <= ap_ST_fsm_state1;
             when others =>  
                 ap_NS_fsm <= "X";
         end case;
     end process;
-    add_ln157_fu_338_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_i) + unsigned(ap_const_lv4_1));
-    ap_CS_fsm_pp0_stage0 <= ap_CS_fsm(0);
-        ap_block_pp0_stage0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
-        ap_block_pp0_stage0_01001 <= not((ap_const_boolean_1 = ap_const_boolean_1));
-        ap_block_pp0_stage0_11001 <= not((ap_const_boolean_1 = ap_const_boolean_1));
-        ap_block_pp0_stage0_subdone <= not((ap_const_boolean_1 = ap_const_boolean_1));
-        ap_block_state1_pp0_stage0_iter0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
-        ap_block_state2_pp0_stage0_iter1 <= not((ap_const_boolean_1 = ap_const_boolean_1));
+    add_ln157_fu_444_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_i) + unsigned(ap_const_lv4_1));
+    ap_CS_fsm_state1 <= ap_CS_fsm(0);
 
-    ap_condition_exit_pp0_iter0_stage0_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter0, ap_block_pp0_stage0_subdone, icmp_ln157_fu_332_p2)
+    ap_ST_fsm_state1_blk_assign_proc : process(ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if ((ap_start_int = ap_const_logic_0)) then 
+            ap_ST_fsm_state1_blk <= ap_const_logic_1;
+        else 
+            ap_ST_fsm_state1_blk <= ap_const_logic_0;
+        end if; 
+    end process;
+
+
+    ap_block_state1_pp0_stage0_iter0_assign_proc : process(ap_start_int)
+    begin
+                ap_block_state1_pp0_stage0_iter0 <= (ap_start_int = ap_const_logic_0);
+    end process;
+
+
+    ap_condition_exit_pp0_iter0_stage0_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
+    begin
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ap_condition_exit_pp0_iter0_stage0 <= ap_const_logic_1;
         else 
             ap_condition_exit_pp0_iter0_stage0 <= ap_const_logic_0;
@@ -344,42 +450,30 @@ begin
     end process;
 
 
-    ap_done_int_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0_subdone, ap_loop_exit_ready, ap_done_reg)
+    ap_done_int_assign_proc : process(ap_CS_fsm_state1, ap_loop_exit_ready, ap_done_reg, ap_start_int)
     begin
-        if (((ap_loop_exit_ready = ap_const_logic_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_loop_exit_ready = ap_const_logic_1) and (ap_start_int = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ap_done_int <= ap_const_logic_1;
         else 
             ap_done_int <= ap_done_reg;
         end if; 
     end process;
 
-    ap_enable_pp0 <= (ap_idle_pp0 xor ap_const_logic_1);
-    ap_enable_reg_pp0_iter0 <= ap_start_int;
 
-    ap_idle_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_idle_pp0, ap_start_int)
+    ap_idle_assign_proc : process(ap_CS_fsm_state1, ap_start_int)
     begin
-        if (((ap_start_int = ap_const_logic_0) and (ap_idle_pp0 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_start_int = ap_const_logic_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ap_idle <= ap_const_logic_1;
         else 
             ap_idle <= ap_const_logic_0;
         end if; 
     end process;
 
-
-    ap_idle_pp0_assign_proc : process(ap_enable_reg_pp0_iter0, ap_enable_reg_pp0_iter1)
-    begin
-        if (((ap_enable_reg_pp0_iter1 = ap_const_logic_0) and (ap_enable_reg_pp0_iter0 = ap_const_logic_0))) then 
-            ap_idle_pp0 <= ap_const_logic_1;
-        else 
-            ap_idle_pp0 <= ap_const_logic_0;
-        end if; 
-    end process;
-
     ap_loop_exit_ready <= ap_condition_exit_pp0_iter0_stage0;
 
-    ap_ready_int_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter0, ap_block_pp0_stage0_subdone)
+    ap_ready_int_assign_proc : process(ap_CS_fsm_state1, ap_start_int)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_subdone) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_start_int = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ap_ready_int <= ap_const_logic_1;
         else 
             ap_ready_int <= ap_const_logic_0;
@@ -387,235 +481,213 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_i_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, i_40_fu_96, ap_loop_init)
+    ap_sig_allocacmp_i_assign_proc : process(ap_CS_fsm_state1, i_40_fu_120, ap_loop_init)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_loop_init = ap_const_logic_1))) then 
+        if (((ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ap_sig_allocacmp_i <= ap_const_lv4_0;
         else 
-            ap_sig_allocacmp_i <= i_40_fu_96;
+            ap_sig_allocacmp_i <= i_40_fu_120;
         end if; 
     end process;
 
-    bnr_color_curve_x_address0 <= trunc_ln158_cast_fu_344_p1(4 - 1 downto 0);
+    i_load_fu_435_p1 <= ap_sig_allocacmp_i;
+    icmp_ln157_fu_438_p2 <= "1" when (ap_sig_allocacmp_i = ap_const_lv4_9) else "0";
+    p_color_curve_x_V_1_out <= p_color_curve_x_V_1_fu_132;
 
-    bnr_color_curve_x_ce0_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter0, ap_block_pp0_stage0_11001)
+    p_color_curve_x_V_1_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            bnr_color_curve_x_ce0 <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_x_V_1_out_ap_vld <= ap_const_logic_1;
         else 
-            bnr_color_curve_x_ce0 <= ap_const_logic_0;
+            p_color_curve_x_V_1_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    bnr_color_curve_y_address0 <= trunc_ln158_cast_fu_344_p1(4 - 1 downto 0);
+    p_color_curve_x_V_2_out <= p_color_curve_x_V_2_fu_140;
 
-    bnr_color_curve_y_ce0_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter0, ap_block_pp0_stage0_11001)
+    p_color_curve_x_V_2_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            bnr_color_curve_y_ce0 <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_x_V_2_out_ap_vld <= ap_const_logic_1;
         else 
-            bnr_color_curve_y_ce0 <= ap_const_logic_0;
+            p_color_curve_x_V_2_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    icmp_ln157_fu_332_p2 <= "1" when (ap_sig_allocacmp_i = ap_const_lv4_9) else "0";
-    p_color_curve_x_V_10_out <= p_color_curve_x_V_10_fu_108;
+    p_color_curve_x_V_3_out <= p_color_curve_x_V_3_fu_148;
 
-    p_color_curve_x_V_10_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_x_V_3_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_x_V_10_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_x_V_3_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_x_V_10_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_x_V_3_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_x_V_11_out <= p_color_curve_x_V_11_fu_112;
+    p_color_curve_x_V_4_out <= p_color_curve_x_V_4_fu_156;
 
-    p_color_curve_x_V_11_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_x_V_4_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_x_V_11_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_x_V_4_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_x_V_11_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_x_V_4_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_x_V_12_out <= p_color_curve_x_V_12_fu_116;
+    p_color_curve_x_V_5_out <= p_color_curve_x_V_5_fu_164;
 
-    p_color_curve_x_V_12_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_x_V_5_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_x_V_12_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_x_V_5_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_x_V_12_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_x_V_5_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_x_V_13_out <= p_color_curve_x_V_13_fu_120;
+    p_color_curve_x_V_6_out <= p_color_curve_x_V_6_fu_172;
 
-    p_color_curve_x_V_13_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_x_V_6_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_x_V_13_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_x_V_6_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_x_V_13_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_x_V_6_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_x_V_14_out <= p_color_curve_x_V_14_fu_124;
+    p_color_curve_x_V_7_out <= p_color_curve_x_V_7_fu_180;
 
-    p_color_curve_x_V_14_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_x_V_7_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_x_V_14_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_x_V_7_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_x_V_14_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_x_V_7_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_x_V_15_out <= p_color_curve_x_V_15_fu_128;
+    p_color_curve_x_V_8_out <= p_color_curve_x_V_8_fu_188;
 
-    p_color_curve_x_V_15_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_x_V_8_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_x_V_15_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_x_V_8_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_x_V_15_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_x_V_8_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_x_V_16_out <= p_color_curve_x_V_16_fu_132;
+    p_color_curve_x_V_out <= p_color_curve_x_V_fu_124;
 
-    p_color_curve_x_V_16_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_x_V_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_x_V_16_out_ap_vld <= ap_const_logic_1;
-        else 
-            p_color_curve_x_V_16_out_ap_vld <= ap_const_logic_0;
-        end if; 
-    end process;
-
-    p_color_curve_x_V_9_out <= p_color_curve_x_V_9_fu_104;
-
-    p_color_curve_x_V_9_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
-    begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_x_V_9_out_ap_vld <= ap_const_logic_1;
-        else 
-            p_color_curve_x_V_9_out_ap_vld <= ap_const_logic_0;
-        end if; 
-    end process;
-
-    p_color_curve_x_V_out <= p_color_curve_x_V_fu_100;
-
-    p_color_curve_x_V_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
-    begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             p_color_curve_x_V_out_ap_vld <= ap_const_logic_1;
         else 
             p_color_curve_x_V_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_y_V_10_out <= p_color_curve_y_V_10_fu_144;
+    p_color_curve_y_V_1_out <= p_color_curve_y_V_1_fu_136;
 
-    p_color_curve_y_V_10_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_y_V_1_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_y_V_10_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_y_V_1_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_y_V_10_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_y_V_1_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_y_V_11_out <= p_color_curve_y_V_11_fu_148;
+    p_color_curve_y_V_2_out <= p_color_curve_y_V_2_fu_144;
 
-    p_color_curve_y_V_11_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_y_V_2_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_y_V_11_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_y_V_2_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_y_V_11_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_y_V_2_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_y_V_12_out <= p_color_curve_y_V_12_fu_152;
+    p_color_curve_y_V_3_out <= p_color_curve_y_V_3_fu_152;
 
-    p_color_curve_y_V_12_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_y_V_3_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_y_V_12_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_y_V_3_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_y_V_12_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_y_V_3_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_y_V_13_out <= p_color_curve_y_V_13_fu_156;
+    p_color_curve_y_V_4_out <= p_color_curve_y_V_4_fu_160;
 
-    p_color_curve_y_V_13_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_y_V_4_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_y_V_13_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_y_V_4_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_y_V_13_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_y_V_4_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_y_V_14_out <= p_color_curve_y_V_14_fu_160;
+    p_color_curve_y_V_5_out <= p_color_curve_y_V_5_fu_168;
 
-    p_color_curve_y_V_14_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_y_V_5_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_y_V_14_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_y_V_5_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_y_V_14_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_y_V_5_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_y_V_15_out <= p_color_curve_y_V_15_fu_164;
+    p_color_curve_y_V_6_out <= p_color_curve_y_V_6_fu_176;
 
-    p_color_curve_y_V_15_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_y_V_6_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_y_V_15_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_y_V_6_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_y_V_15_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_y_V_6_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_y_V_16_out <= p_color_curve_y_V_16_fu_168;
+    p_color_curve_y_V_7_out <= p_color_curve_y_V_7_fu_184;
 
-    p_color_curve_y_V_16_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_y_V_7_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_y_V_16_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_y_V_7_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_y_V_16_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_y_V_7_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_y_V_9_out <= p_color_curve_y_V_9_fu_140;
+    p_color_curve_y_V_8_out <= p_color_curve_y_V_8_fu_192;
 
-    p_color_curve_y_V_9_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_y_V_8_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            p_color_curve_y_V_9_out_ap_vld <= ap_const_logic_1;
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            p_color_curve_y_V_8_out_ap_vld <= ap_const_logic_1;
         else 
-            p_color_curve_y_V_9_out_ap_vld <= ap_const_logic_0;
+            p_color_curve_y_V_8_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    p_color_curve_y_V_out <= p_color_curve_y_V_fu_136;
+    p_color_curve_y_V_out <= p_color_curve_y_V_fu_128;
 
-    p_color_curve_y_V_out_ap_vld_assign_proc : process(ap_CS_fsm_pp0_stage0, icmp_ln157_fu_332_p2, ap_block_pp0_stage0_11001)
+    p_color_curve_y_V_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln157_fu_438_p2, ap_start_int)
     begin
-        if (((icmp_ln157_fu_332_p2 = ap_const_lv1_1) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
+        if (((ap_start_int = ap_const_logic_1) and (icmp_ln157_fu_438_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             p_color_curve_y_V_out_ap_vld <= ap_const_logic_1;
         else 
             p_color_curve_y_V_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-    trunc_ln158_cast_fu_344_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(ap_sig_allocacmp_i),64));
 end behav;

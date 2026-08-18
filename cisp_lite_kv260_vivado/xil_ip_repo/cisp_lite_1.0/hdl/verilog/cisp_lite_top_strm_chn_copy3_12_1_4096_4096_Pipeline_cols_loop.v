@@ -67,7 +67,7 @@ reg    strm_lsc_out_copy_i10_blk_n;
 wire    ap_block_pp0_stage0;
 reg    strm_demosaic_out_i12_blk_n;
 reg   [13:0] j_05_fu_50;
-wire   [13:0] j_18_fu_87_p2;
+wire   [13:0] j_21_fu_87_p2;
 wire    ap_loop_init;
 reg    ap_block_pp0_stage0_11001;
 reg   [13:0] ap_sig_allocacmp_j;
@@ -139,7 +139,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln173_fu_81_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_05_fu_50 <= j_18_fu_87_p2;
+            j_05_fu_50 <= j_21_fu_87_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_05_fu_50 <= 14'd0;
         end
@@ -267,7 +267,7 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign icmp_ln173_fu_81_p2 = ((ap_sig_allocacmp_j == lshr_ln169_cast) ? 1'b1 : 1'b0);
 
-assign j_18_fu_87_p2 = (ap_sig_allocacmp_j + 14'd1);
+assign j_21_fu_87_p2 = (ap_sig_allocacmp_j + 14'd1);
 
 assign strm_demosaic_out_i12_din = {{{{{tmp_3_fu_102_p4}, {tmp_3_fu_102_p4}}, {strm_lsc_out_copy_i10_dout}}, {trunc_ln674_fu_98_p1}}, {trunc_ln674_fu_98_p1}};
 
