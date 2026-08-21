@@ -74,97 +74,97 @@ void XCisp_lite_DisableAutoRestart(XCisp_lite *InstancePtr) {
     XCisp_lite_WriteReg(InstancePtr->Ctrl_BaseAddress, XCISP_LITE_CTRL_ADDR_AP_CTRL, 0);
 }
 
-u32 XCisp_lite_Get_ynr_color_weight_table_BaseAddress(XCisp_lite *InstancePtr) {
+u32 XCisp_lite_Get_drc_lut_table_BaseAddress(XCisp_lite *InstancePtr) {
     Xil_AssertNonvoid(InstancePtr != NULL);
     Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
 
-    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE);
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_BASE);
 }
 
-u32 XCisp_lite_Get_ynr_color_weight_table_HighAddress(XCisp_lite *InstancePtr) {
+u32 XCisp_lite_Get_drc_lut_table_HighAddress(XCisp_lite *InstancePtr) {
     Xil_AssertNonvoid(InstancePtr != NULL);
     Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
 
-    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH);
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_HIGH);
 }
 
-u32 XCisp_lite_Get_ynr_color_weight_table_TotalBytes(XCisp_lite *InstancePtr) {
+u32 XCisp_lite_Get_drc_lut_table_TotalBytes(XCisp_lite *InstancePtr) {
     Xil_AssertNonvoid(InstancePtr != NULL);
     Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
 
-    return (XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + 1);
+    return (XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_BASE + 1);
 }
 
-u32 XCisp_lite_Get_ynr_color_weight_table_BitWidth(XCisp_lite *InstancePtr) {
+u32 XCisp_lite_Get_drc_lut_table_BitWidth(XCisp_lite *InstancePtr) {
     Xil_AssertNonvoid(InstancePtr != NULL);
     Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
 
-    return XCISP_LITE_CTRL_WIDTH_YNR_COLOR_WEIGHT_TABLE;
+    return XCISP_LITE_CTRL_WIDTH_DRC_LUT_TABLE;
 }
 
-u32 XCisp_lite_Get_ynr_color_weight_table_Depth(XCisp_lite *InstancePtr) {
+u32 XCisp_lite_Get_drc_lut_table_Depth(XCisp_lite *InstancePtr) {
     Xil_AssertNonvoid(InstancePtr != NULL);
     Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
 
-    return XCISP_LITE_CTRL_DEPTH_YNR_COLOR_WEIGHT_TABLE;
+    return XCISP_LITE_CTRL_DEPTH_DRC_LUT_TABLE;
 }
 
-u32 XCisp_lite_Write_ynr_color_weight_table_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+u32 XCisp_lite_Write_drc_lut_table_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
     Xil_AssertNonvoid(InstancePtr != NULL);
     Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
 
     int i;
 
-    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + 1))
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_BASE + 1))
         return 0;
 
     for (i = 0; i < length; i++) {
-        *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + (offset + i)*4) = *(data + i);
+        *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_BASE + (offset + i)*4) = *(data + i);
     }
     return length;
 }
 
-u32 XCisp_lite_Read_ynr_color_weight_table_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+u32 XCisp_lite_Read_drc_lut_table_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
     Xil_AssertNonvoid(InstancePtr != NULL);
     Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
 
     int i;
 
-    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + 1))
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_BASE + 1))
         return 0;
 
     for (i = 0; i < length; i++) {
-        *(data + i) = *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + (offset + i)*4);
+        *(data + i) = *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_BASE + (offset + i)*4);
     }
     return length;
 }
 
-u32 XCisp_lite_Write_ynr_color_weight_table_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+u32 XCisp_lite_Write_drc_lut_table_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
     Xil_AssertNonvoid(InstancePtr != NULL);
     Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
 
     int i;
 
-    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + 1))
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_BASE + 1))
         return 0;
 
     for (i = 0; i < length; i++) {
-        *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + offset + i) = *(data + i);
+        *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_BASE + offset + i) = *(data + i);
     }
     return length;
 }
 
-u32 XCisp_lite_Read_ynr_color_weight_table_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+u32 XCisp_lite_Read_drc_lut_table_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
     Xil_AssertNonvoid(InstancePtr != NULL);
     Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
 
     int i;
 
-    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + 1))
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_BASE + 1))
         return 0;
 
     for (i = 0; i < length; i++) {
-        *(data + i) = *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + offset + i);
+        *(data + i) = *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_BASE + offset + i);
     }
     return length;
 }
@@ -450,6 +450,101 @@ u32 XCisp_lite_Read_lsc_grid_gain_table_Bytes(XCisp_lite *InstancePtr, int offse
 
     for (i = 0; i < length; i++) {
         *(data + i) = *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_LSC_GRID_GAIN_TABLE_BASE + offset + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Get_ynr_color_weight_table_BaseAddress(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE);
+}
+
+u32 XCisp_lite_Get_ynr_color_weight_table_HighAddress(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH);
+}
+
+u32 XCisp_lite_Get_ynr_color_weight_table_TotalBytes(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + 1);
+}
+
+u32 XCisp_lite_Get_ynr_color_weight_table_BitWidth(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return XCISP_LITE_CTRL_WIDTH_YNR_COLOR_WEIGHT_TABLE;
+}
+
+u32 XCisp_lite_Get_ynr_color_weight_table_Depth(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return XCISP_LITE_CTRL_DEPTH_YNR_COLOR_WEIGHT_TABLE;
+}
+
+u32 XCisp_lite_Write_ynr_color_weight_table_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + (offset + i)*4) = *(data + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Read_ynr_color_weight_table_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(data + i) = *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + (offset + i)*4);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Write_ynr_color_weight_table_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + offset + i) = *(data + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Read_ynr_color_weight_table_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH - XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(data + i) = *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE + offset + i);
     }
     return length;
 }

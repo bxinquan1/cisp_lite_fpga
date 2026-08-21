@@ -122,13 +122,13 @@ wire    ap_CS_fsm_state2;
 reg    grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_216_ap_start_reg;
 wire    ap_CS_fsm_state5;
 reg   [13:0] i_43_fu_86;
-wire   [13:0] i_64_fu_286_p2;
+wire   [13:0] i_65_fu_286_p2;
 wire   [14:0] zext_ln45_fu_258_p1;
 wire   [14:0] add_ln45_fu_262_p2;
 wire   [0:0] empty_fu_292_p1;
 wire   [1:0] tmp_s_fu_296_p3;
 wire   [1:0] bformat_V_fu_304_p2;
-wire   [1:0] empty_245_fu_331_p2;
+wire   [1:0] empty_249_fu_331_p2;
 wire   [1:0] bformat_V_4_fu_337_p2;
 reg   [4:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
@@ -310,7 +310,7 @@ always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
         i_43_fu_86 <= 14'd0;
     end else if (((icmp_ln1073_fu_281_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state4))) begin
-        i_43_fu_86 <= i_64_fu_286_p2;
+        i_43_fu_86 <= i_65_fu_286_p2;
     end
 end
 
@@ -440,11 +440,11 @@ assign ap_CS_fsm_state4 = ap_CS_fsm[32'd3];
 
 assign ap_CS_fsm_state5 = ap_CS_fsm[32'd4];
 
-assign bformat_V_4_fu_337_p2 = (empty_245_fu_331_p2 ^ bayer);
+assign bformat_V_4_fu_337_p2 = (empty_249_fu_331_p2 ^ bayer);
 
 assign bformat_V_fu_304_p2 = (tmp_s_fu_296_p3 ^ bayer);
 
-assign empty_245_fu_331_p2 = (tmp_s_fu_296_p3 | 2'd1);
+assign empty_249_fu_331_p2 = (tmp_s_fu_296_p3 | 2'd1);
 
 assign empty_fu_292_p1 = i_43_fu_86[0:0];
 
@@ -454,7 +454,7 @@ assign grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_216_ap_start = grp_cisp
 
 assign grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_216_lshr_ln45_cast = {{add_ln45_fu_262_p2[14:1]}};
 
-assign i_64_fu_286_p2 = (i_43_fu_86 + 14'd1);
+assign i_65_fu_286_p2 = (i_43_fu_86 + 14'd1);
 
 assign icmp_ln1073_fu_281_p2 = ((i_43_fu_86 == rows) ? 1'b1 : 1'b0);
 

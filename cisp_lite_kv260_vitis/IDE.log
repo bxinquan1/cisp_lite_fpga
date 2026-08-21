@@ -11281,3 +11281,130 @@ con
 
 10:10:51 INFO  : Launch script is exported to file 'D:\CISP_Lite_Root\cisp_lite_fpga\cisp_lite_kv260_vitis\cisp_lite_kv260_system\_ide\scripts\debugger_cisp_lite_kv260-default.tcl'
 10:24:53 INFO  : Disconnected from the channel tcfchan#7.
+11:06:08 DEBUG : Logs will be stored at 'D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/IDE.log'.
+11:06:09 INFO  : Launching XSCT server: xsct.bat -n  -interactive D:\CISP_Lite_Root\cisp_lite_fpga\cisp_lite_kv260_vitis\temp_xsdb_launch_script.tcl
+11:06:15 INFO  : XSCT server has started successfully.
+11:06:15 INFO  : Successfully done setting XSCT server connection channel  
+11:06:15 INFO  : plnx-install-location is set to ''
+11:06:15 INFO  : Successfully done setting workspace for the tool. 
+11:06:18 INFO  : Platform repository initialization has completed.
+11:06:18 INFO  : Registering command handlers for Vitis TCF services
+11:06:23 INFO  : Successfully done query RDI_DATADIR 
+11:06:23 INFO  : Restoring global repository preferences: 
+		 D:\Xilinx\device-tree-xlnx-xilinx_v2022.1_update3
+11:13:12 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+11:13:13 INFO  : Jtag cable 'Xilinx X-MLCC-01 XFL14IR3AYK4A' is selected.
+11:13:13 INFO  : 'jtag frequency' command is executed.
+11:13:13 INFO  : Sourcing of 'D:/Xilinx/Vitis/2022.1/scripts/vitis/util/zynqmp_utils.tcl' is done.
+11:13:13 INFO  : Context for 'APU' is selected.
+11:13:14 INFO  : System reset is completed.
+11:13:17 INFO  : 'after 3000' command is executed.
+11:13:17 INFO  : 'targets -set -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==0 && jtag_device_ctx=="jsn-X-MLCC-01-XFL14IR3AYK4A-04724093-0"}' command is executed.
+11:13:22 INFO  : Device configured successfully with "D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/bitstream/cisp_lite_kv260_wrapper.bit"
+11:13:22 INFO  : Context for 'APU' is selected.
+11:13:23 INFO  : Hardware design and registers information is loaded from 'D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa'.
+11:13:23 INFO  : 'configparams force-mem-access 1' command is executed.
+11:13:24 INFO  : Context for 'APU' is selected.
+11:13:24 INFO  : Sourcing of 'D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/psinit/psu_init.tcl' is done.
+11:13:25 INFO  : 'psu_init' command is executed.
+11:13:26 INFO  : 'after 1000' command is executed.
+11:13:26 INFO  : 'psu_ps_pl_isolation_removal' command is executed.
+11:13:27 INFO  : 'after 1000' command is executed.
+11:13:27 INFO  : 'psu_ps_pl_reset_config' command is executed.
+11:13:27 INFO  : 'catch {psu_protection}' command is executed.
+11:13:27 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+11:13:27 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+11:13:30 INFO  : The application 'D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/Debug/cisp_lite_kv260.elf' is downloaded to processor 'psu_cortexa53_0'.
+11:13:30 INFO  : 'configparams force-mem-access 0' command is executed.
+11:13:30 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+source D:/Xilinx/Vitis/2022.1/scripts/vitis/util/zynqmp_utils.tcl
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==0 && jtag_device_ctx=="jsn-X-MLCC-01-XFL14IR3AYK4A-04724093-0"}
+fpga -file D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/bitstream/cisp_lite_kv260_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/psinit/psu_init.tcl
+psu_init
+after 1000
+psu_ps_pl_isolation_removal
+after 1000
+psu_ps_pl_reset_config
+catch {psu_protection}
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/Debug/cisp_lite_kv260.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+11:13:30 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+11:13:30 INFO  : 'con' command is executed.
+11:13:30 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A53*#0"}
+con
+----------------End of Script----------------
+
+11:13:30 INFO  : Launch script is exported to file 'D:\CISP_Lite_Root\cisp_lite_fpga\cisp_lite_kv260_vitis\cisp_lite_kv260_system\_ide\scripts\debugger_cisp_lite_kv260-default.tcl'
+11:19:43 INFO  : Disconnected from the channel tcfchan#1.
+11:19:44 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+11:19:44 INFO  : Jtag cable 'Xilinx X-MLCC-01 XFL14IR3AYK4A' is selected.
+11:19:44 INFO  : 'jtag frequency' command is executed.
+11:19:44 INFO  : Sourcing of 'D:/Xilinx/Vitis/2022.1/scripts/vitis/util/zynqmp_utils.tcl' is done.
+11:19:44 INFO  : Context for 'APU' is selected.
+11:19:44 INFO  : System reset is completed.
+11:19:47 INFO  : 'after 3000' command is executed.
+11:19:48 INFO  : 'targets -set -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==0 && jtag_device_ctx=="jsn-X-MLCC-01-XFL14IR3AYK4A-04724093-0"}' command is executed.
+11:19:52 INFO  : Device configured successfully with "D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/bitstream/cisp_lite_kv260_wrapper.bit"
+11:19:52 INFO  : Context for 'APU' is selected.
+11:20:02 INFO  : Hardware design and registers information is loaded from 'D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa'.
+11:20:02 INFO  : 'configparams force-mem-access 1' command is executed.
+11:20:02 INFO  : Context for 'APU' is selected.
+11:20:02 INFO  : Sourcing of 'D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/psinit/psu_init.tcl' is done.
+11:20:03 INFO  : 'psu_init' command is executed.
+11:20:04 INFO  : 'after 1000' command is executed.
+11:20:04 INFO  : 'psu_ps_pl_isolation_removal' command is executed.
+11:20:05 INFO  : 'after 1000' command is executed.
+11:20:06 INFO  : 'psu_ps_pl_reset_config' command is executed.
+11:20:06 INFO  : 'catch {psu_protection}' command is executed.
+11:20:06 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+11:20:06 INFO  : Processor reset is completed for 'psu_cortexa53_0'.
+11:20:08 INFO  : The application 'D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/Debug/cisp_lite_kv260.elf' is downloaded to processor 'psu_cortexa53_0'.
+11:20:08 INFO  : 'configparams force-mem-access 0' command is executed.
+11:20:08 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+source D:/Xilinx/Vitis/2022.1/scripts/vitis/util/zynqmp_utils.tcl
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Xilinx X-MLCC-01 XFL14IR3AYK4A" && level==0 && jtag_device_ctx=="jsn-X-MLCC-01-XFL14IR3AYK4A-04724093-0"}
+fpga -file D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/bitstream/cisp_lite_kv260_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/hw/cisp_lite_kv260_wrapper.xsa -mem-ranges [list {0x80000000 0xbfffffff} {0x400000000 0x5ffffffff} {0x1000000000 0x7fffffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/_ide/psinit/psu_init.tcl
+psu_init
+after 1000
+psu_ps_pl_isolation_removal
+after 1000
+psu_ps_pl_reset_config
+catch {psu_protection}
+targets -set -nocase -filter {name =~ "*A53*#0"}
+rst -processor
+dow D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260/Debug/cisp_lite_kv260.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+11:20:08 INFO  : Context for processor 'psu_cortexa53_0' is selected.
+11:20:08 INFO  : 'con' command is executed.
+11:20:08 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A53*#0"}
+con
+----------------End of Script----------------
+
+11:20:08 INFO  : Launch script is exported to file 'D:\CISP_Lite_Root\cisp_lite_fpga\cisp_lite_kv260_vitis\cisp_lite_kv260_system\_ide\scripts\debugger_cisp_lite_kv260-default.tcl'
+11:22:29 INFO  : Disconnected from the channel tcfchan#2.

@@ -11,13 +11,9 @@ module cisp_lite_top_strm_chn_bits_cut_12_8_1_4096_4096_s (
         ap_clk,
         ap_rst,
         ap_start,
-        start_full_n,
         ap_done,
-        ap_continue,
         ap_idle,
         ap_ready,
-        start_out,
-        start_write,
         strm_ccm_out_i16_dout,
         strm_ccm_out_i16_num_data_valid,
         strm_ccm_out_i16_fifo_cap,
@@ -39,13 +35,9 @@ parameter    ap_ST_fsm_state3 = 3'd4;
 input   ap_clk;
 input   ap_rst;
 input   ap_start;
-input   start_full_n;
 output   ap_done;
-input   ap_continue;
 output   ap_idle;
 output   ap_ready;
-output   start_out;
-output   start_write;
 input  [71:0] strm_ccm_out_i16_dout;
 input  [1:0] strm_ccm_out_i16_num_data_valid;
 input  [1:0] strm_ccm_out_i16_fifo_cap;
@@ -61,16 +53,12 @@ input  [13:0] height;
 
 reg ap_done;
 reg ap_idle;
-reg start_write;
+reg ap_ready;
 reg strm_ccm_out_i16_read;
 reg strm_ltm_out_i17_write;
 
-reg    real_start;
-reg    start_once_reg;
-reg    ap_done_reg;
 (* fsm_encoding = "none" *) reg   [2:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
-reg    internal_ap_ready;
 wire    grp_top_strm_chn_bits_cut_12_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_start;
 wire    grp_top_strm_chn_bits_cut_12_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_done;
 wire    grp_top_strm_chn_bits_cut_12_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_idle;
@@ -85,7 +73,6 @@ wire   [0:0] icmp_ln1073_fu_105_p2;
 wire    ap_CS_fsm_state3;
 reg   [13:0] i_07_fu_52;
 wire   [13:0] i_22_fu_110_p2;
-reg    ap_block_state1;
 wire   [14:0] zext_ln277_fu_77_p1;
 wire   [14:0] add_ln277_fu_81_p2;
 reg   [2:0] ap_NS_fsm;
@@ -96,8 +83,6 @@ wire    ap_ce_reg;
 
 // power-on initialization
 initial begin
-#0 start_once_reg = 1'b0;
-#0 ap_done_reg = 1'b0;
 #0 ap_CS_fsm = 3'd1;
 #0 grp_top_strm_chn_bits_cut_12_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_start_reg = 1'b0;
 end
@@ -132,18 +117,6 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        ap_done_reg <= 1'b0;
-    end else begin
-        if ((ap_continue == 1'b1)) begin
-            ap_done_reg <= 1'b0;
-        end else if (((icmp_ln1073_fu_105_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2))) begin
-            ap_done_reg <= 1'b1;
-        end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (ap_rst == 1'b1) begin
         grp_top_strm_chn_bits_cut_12_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_start_reg <= 1'b0;
     end else begin
         if (((icmp_ln1073_fu_105_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2))) begin
@@ -155,19 +128,7 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (posedge ap_clk) begin
-    if (ap_rst == 1'b1) begin
-        start_once_reg <= 1'b0;
-    end else begin
-        if (((real_start == 1'b1) & (internal_ap_ready == 1'b0))) begin
-            start_once_reg <= 1'b1;
-        end else if ((internal_ap_ready == 1'b1)) begin
-            start_once_reg <= 1'b0;
-        end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
         i_07_fu_52 <= 14'd0;
     end else if (((icmp_ln1073_fu_105_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2))) begin
         i_07_fu_52 <= i_22_fu_110_p2;
@@ -175,7 +136,7 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (*) begin
-    if (((real_start == 1'b0) | (ap_done_reg == 1'b1))) begin
+    if ((ap_start == 1'b0)) begin
         ap_ST_fsm_state1_blk = 1'b1;
     end else begin
         ap_ST_fsm_state1_blk = 1'b0;
@@ -193,15 +154,15 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln1073_fu_105_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2))) begin
+    if ((((ap_start == 1'b0) & (1'b1 == ap_CS_fsm_state1)) | ((icmp_ln1073_fu_105_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2)))) begin
         ap_done = 1'b1;
     end else begin
-        ap_done = ap_done_reg;
+        ap_done = 1'b0;
     end
 end
 
 always @ (*) begin
-    if (((real_start == 1'b0) & (1'b1 == ap_CS_fsm_state1))) begin
+    if (((ap_start == 1'b0) & (1'b1 == ap_CS_fsm_state1))) begin
         ap_idle = 1'b1;
     end else begin
         ap_idle = 1'b0;
@@ -210,25 +171,9 @@ end
 
 always @ (*) begin
     if (((icmp_ln1073_fu_105_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state2))) begin
-        internal_ap_ready = 1'b1;
+        ap_ready = 1'b1;
     end else begin
-        internal_ap_ready = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((start_once_reg == 1'b0) & (start_full_n == 1'b0))) begin
-        real_start = 1'b0;
-    end else begin
-        real_start = ap_start;
-    end
-end
-
-always @ (*) begin
-    if (((real_start == 1'b1) & (start_once_reg == 1'b0))) begin
-        start_write = 1'b1;
-    end else begin
-        start_write = 1'b0;
+        ap_ready = 1'b0;
     end
 end
 
@@ -251,7 +196,7 @@ end
 always @ (*) begin
     case (ap_CS_fsm)
         ap_ST_fsm_state1 : begin
-            if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
+            if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
                 ap_NS_fsm = ap_ST_fsm_state2;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state1;
@@ -285,12 +230,6 @@ assign ap_CS_fsm_state2 = ap_CS_fsm[32'd1];
 
 assign ap_CS_fsm_state3 = ap_CS_fsm[32'd2];
 
-always @ (*) begin
-    ap_block_state1 = ((real_start == 1'b0) | (ap_done_reg == 1'b1));
-end
-
-assign ap_ready = internal_ap_ready;
-
 assign grp_top_strm_chn_bits_cut_12_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_start = grp_top_strm_chn_bits_cut_12_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_start_reg;
 
 assign grp_top_strm_chn_bits_cut_12_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln277_cast = {{add_ln277_fu_81_p2[14:1]}};
@@ -298,8 +237,6 @@ assign grp_top_strm_chn_bits_cut_12_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_
 assign i_22_fu_110_p2 = (i_07_fu_52 + 14'd1);
 
 assign icmp_ln1073_fu_105_p2 = ((i_07_fu_52 == height) ? 1'b1 : 1'b0);
-
-assign start_out = real_start;
 
 assign strm_ltm_out_i17_din = grp_top_strm_chn_bits_cut_12_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_ltm_out_i17_din;
 

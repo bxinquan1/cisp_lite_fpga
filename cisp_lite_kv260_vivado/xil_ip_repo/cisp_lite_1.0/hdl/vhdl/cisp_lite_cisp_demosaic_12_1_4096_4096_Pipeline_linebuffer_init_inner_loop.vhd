@@ -94,7 +94,7 @@ attribute shreg_extract : string;
     signal j_fu_70 : STD_LOGIC_VECTOR (13 downto 0);
     signal add_ln158_fu_187_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal ap_loop_init : STD_LOGIC;
-    signal ap_sig_allocacmp_j_45 : STD_LOGIC_VECTOR (13 downto 0);
+    signal ap_sig_allocacmp_j_47 : STD_LOGIC_VECTOR (13 downto 0);
     signal ap_done_reg : STD_LOGIC := '0';
     signal ap_continue_int : STD_LOGIC;
     signal ap_done_int : STD_LOGIC;
@@ -217,7 +217,7 @@ begin
                 ap_NS_fsm <= "X";
         end case;
     end process;
-    add_ln158_fu_187_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_j_45) + unsigned(ap_const_lv14_1));
+    add_ln158_fu_187_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_j_47) + unsigned(ap_const_lv14_1));
     ap_CS_fsm_pp0_stage0 <= ap_CS_fsm(0);
         ap_block_pp0_stage0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
 
@@ -293,18 +293,18 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_j_45_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, j_fu_70, ap_loop_init)
+    ap_sig_allocacmp_j_47_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, j_fu_70, ap_loop_init)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_loop_init = ap_const_logic_1))) then 
-            ap_sig_allocacmp_j_45 <= ap_const_lv14_0;
+            ap_sig_allocacmp_j_47 <= ap_const_lv14_0;
         else 
-            ap_sig_allocacmp_j_45 <= j_fu_70;
+            ap_sig_allocacmp_j_47 <= j_fu_70;
         end if; 
     end process;
 
     i_read_read_fu_74_p2 <= i;
     i_read_reg_215 <= i;
-    icmp_ln158_fu_181_p2 <= "1" when (ap_sig_allocacmp_j_45 = col_loop_cnt) else "0";
+    icmp_ln158_fu_181_p2 <= "1" when (ap_sig_allocacmp_j_47 = col_loop_cnt) else "0";
     linebuffer_V_14_address0 <= zext_ln158_fu_193_p1(11 - 1 downto 0);
 
     linebuffer_V_14_ce0_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter0, ap_block_pp0_stage0_11001)
@@ -457,5 +457,5 @@ begin
         end if; 
     end process;
 
-    zext_ln158_fu_193_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(ap_sig_allocacmp_j_45),64));
+    zext_ln158_fu_193_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(ap_sig_allocacmp_j_47),64));
 end behav;

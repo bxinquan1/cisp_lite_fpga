@@ -62,10 +62,10 @@ wire   [0:0] icmp_ln152_fu_152_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-reg   [1:0] j_37_fu_54;
+reg   [1:0] j_39_fu_54;
 wire   [1:0] add_ln153_fu_308_p2;
 wire    ap_loop_init;
-reg   [1:0] ap_sig_allocacmp_j_37_load;
+reg   [1:0] ap_sig_allocacmp_j_39_load;
 reg   [4:0] p_0_0_0290152_fu_58;
 wire   [4:0] p_0_0_0290150_fu_300_p3;
 reg   [4:0] p_0_0_0290155_fu_62;
@@ -182,9 +182,9 @@ end
 always @ (posedge ap_clk) begin
     if (((ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
         if ((icmp_ln152_fu_152_p2 == 1'd0)) begin
-            j_37_fu_54 <= add_ln153_fu_308_p2;
+            j_39_fu_54 <= add_ln153_fu_308_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            j_37_fu_54 <= 2'd0;
+            j_39_fu_54 <= 2'd0;
         end
     end
 end
@@ -256,9 +256,9 @@ end
 
 always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
-        ap_sig_allocacmp_j_37_load = 2'd0;
+        ap_sig_allocacmp_j_39_load = 2'd0;
     end else begin
-        ap_sig_allocacmp_j_37_load = j_37_fu_54;
+        ap_sig_allocacmp_j_39_load = j_39_fu_54;
     end
 end
 
@@ -321,7 +321,7 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign icmp_ln152_fu_152_p2 = ((ap_sig_allocacmp_indvar_flatten9_load == 3'd4) ? 1'b1 : 1'b0);
 
-assign icmp_ln153_fu_188_p2 = ((ap_sig_allocacmp_j_37_load == 2'd2) ? 1'b1 : 1'b0);
+assign icmp_ln153_fu_188_p2 = ((ap_sig_allocacmp_j_39_load == 2'd2) ? 1'b1 : 1'b0);
 
 assign p_0_0_0290150_fu_300_p3 = ((trunc_ln152_fu_210_p1[0:0] == 1'b1) ? select_ln154_1_fu_252_p3 : p_0_0_0290152_fu_58);
 
@@ -341,7 +341,7 @@ assign p_0_0_0290160_fu_276_p3 = ((trunc_ln152_fu_210_p1[0:0] == 1'b1) ? p_0_0_0
 
 assign select_ln152_1_fu_202_p3 = ((icmp_ln153_fu_188_p2[0:0] == 1'b1) ? add_ln152_fu_182_p2 : ap_sig_allocacmp_i_38_load);
 
-assign select_ln152_fu_194_p3 = ((icmp_ln153_fu_188_p2[0:0] == 1'b1) ? 2'd0 : ap_sig_allocacmp_j_37_load);
+assign select_ln152_fu_194_p3 = ((icmp_ln153_fu_188_p2[0:0] == 1'b1) ? 2'd0 : ap_sig_allocacmp_j_39_load);
 
 assign select_ln154_1_fu_252_p3 = ((trunc_ln154_fu_240_p1[0:0] == 1'b1) ? tmp_s_fu_226_p6 : p_0_0_0290152_fu_58);
 

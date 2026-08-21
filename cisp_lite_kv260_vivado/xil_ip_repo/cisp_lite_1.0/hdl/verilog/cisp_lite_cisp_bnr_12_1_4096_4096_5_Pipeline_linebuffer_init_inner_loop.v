@@ -100,7 +100,7 @@ wire   [0:0] i_55_cast_read_read_fu_66_p2;
 reg    ap_block_pp0_stage0_11001;
 wire   [63:0] zext_ln183_fu_160_p1;
 reg   [63:0] zext_ln183_reg_185;
-reg   [13:0] j_38_fu_62;
+reg   [13:0] j_40_fu_62;
 wire   [13:0] add_ln183_fu_154_p2;
 wire    ap_loop_init;
 reg   [13:0] ap_sig_allocacmp_j;
@@ -169,9 +169,9 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln183_fu_148_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_38_fu_62 <= add_ln183_fu_154_p2;
+            j_40_fu_62 <= add_ln183_fu_154_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            j_38_fu_62 <= 14'd0;
+            j_40_fu_62 <= 14'd0;
         end
     end
 end
@@ -226,7 +226,7 @@ always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
         ap_sig_allocacmp_j = 14'd0;
     end else begin
-        ap_sig_allocacmp_j = j_38_fu_62;
+        ap_sig_allocacmp_j = j_40_fu_62;
     end
 end
 

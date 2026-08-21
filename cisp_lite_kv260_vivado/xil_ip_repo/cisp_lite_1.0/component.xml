@@ -832,9 +832,9 @@
           </spirit:field>
         </spirit:register>
         <spirit:register>
-          <spirit:name>Memory_ynr_color_weight_table</spirit:name>
-          <spirit:displayName>Memory_ynr_color_weight_table</spirit:displayName>
-          <spirit:description>Memory ynr_color_weight_table</spirit:description>
+          <spirit:name>Memory_drc_lut_table</spirit:name>
+          <spirit:displayName>Memory_drc_lut_table</spirit:displayName>
+          <spirit:description>Memory drc_lut_table</spirit:description>
           <spirit:addressOffset>256</spirit:addressOffset>
           <spirit:size spirit:format="long">256</spirit:size>
           <spirit:access>read-write</spirit:access>
@@ -876,10 +876,21 @@
           </spirit:reset>
         </spirit:register>
         <spirit:register>
+          <spirit:name>Memory_ynr_color_weight_table</spirit:name>
+          <spirit:displayName>Memory_ynr_color_weight_table</spirit:displayName>
+          <spirit:description>Memory ynr_color_weight_table</spirit:description>
+          <spirit:addressOffset>4096</spirit:addressOffset>
+          <spirit:size spirit:format="long">256</spirit:size>
+          <spirit:access>read-write</spirit:access>
+          <spirit:reset>
+            <spirit:value spirit:format="long">0</spirit:value>
+          </spirit:reset>
+        </spirit:register>
+        <spirit:register>
           <spirit:name>Memory_stat_out</spirit:name>
           <spirit:displayName>Memory_stat_out</spirit:displayName>
           <spirit:description>Memory stat_out</spirit:description>
-          <spirit:addressOffset>4096</spirit:addressOffset>
+          <spirit:addressOffset>4352</spirit:addressOffset>
           <spirit:size spirit:format="long">256</spirit:size>
           <spirit:access>read-write</spirit:access>
           <spirit:reset>
@@ -936,7 +947,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>798260b3</spirit:value>
+            <spirit:value>a72d097e</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -952,7 +963,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>412fa44b</spirit:value>
+            <spirit:value>91089b31</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -968,7 +979,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>62d135fe</spirit:value>
+            <spirit:value>3ce81eee</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -984,7 +995,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>a99a02e1</spirit:value>
+            <spirit:value>157a1631</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -998,7 +1009,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>8e21ad44</spirit:value>
+            <spirit:value>3369f7a1</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1966,14 +1977,6 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_330.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_331.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_332.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -1983,6 +1986,14 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_334.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_335.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_336.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -2011,6 +2022,22 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_dpc_12_1_4096_4096_s_linebuffer_V_RAM_T2P_BRAM_1R1W.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_drc_12_8_1_4096_4096_8_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_drc_12_8_1_4096_4096_8_Pipeline_lut_copy_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_drc_12_8_1_4096_4096_8_s.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_drc_12_8_1_4096_4096_8_s_p_lut_table_V_RAM_AUTO_1R1W.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -2150,14 +2177,6 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_725.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_726.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_727.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -2167,6 +2186,14 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_729.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_730.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_731.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -2198,87 +2225,87 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubibkb.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubibkb.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubibkb.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubibkb.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubicud.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubicud.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubicud.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubicud.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubidEe.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubidEe.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubidEe.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubidEe.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubieOg.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubieOg.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubieOg.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubieOg.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_linebuffer_V_RAM_S2P_BRAM_1R1W.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_linebuffer_V_RAM_S2P_BRAM_1R1W.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_0149_ROM_AUTOfYi.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_0152_ROM_AUTOfYi.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_0149_ROM_AUTOfYi.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_0152_ROM_AUTOfYi.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_1150_ROM_AUTOg8j.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_1153_ROM_AUTOg8j.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_1150_ROM_AUTOg8j.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_1153_ROM_AUTOg8j.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_2151_ROM_AUTOhbi.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_2154_ROM_AUTOhbi.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_2151_ROM_AUTOhbi.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_2154_ROM_AUTOhbi.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_3152_ROM_AUTOibs.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_3155_ROM_AUTOibs.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_3152_ROM_AUTOibs.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_3155_ROM_AUTOibs.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_Pipeline_cols_loop.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_Pipeline_cols_loop.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -2462,6 +2489,14 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_12ns_5ns_19ns_19_4_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_12ns_8ns_19ns_20_4_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mac_muladd_12ns_10ns_22ns_23_4_0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -2526,6 +2561,10 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mul_9s_4ns_13_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mul_32ns_16ns_48_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -2535,6 +2574,10 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mul_mul_10ns_8ns_18_4_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mul_mul_12ns_7ns_19_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -2682,7 +2725,7 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_start_for_cvip_dscale_v_8_1_4096_4096_3_119124130_U0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -2730,6 +2773,10 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_drc_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_start_for_top_dscale_i_4_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -2767,10 +2814,6 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_start_for_top_stat_awb_i_U0.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -2879,6 +2922,10 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_dpc_i.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_drc_i.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3006,11 +3053,11 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_98112118128137.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_101115121131140.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_98112118128137_Pipeline_cols_loop.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_101115121131140_Pipeline_cols_loop.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3286,16 +3333,6 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_330.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_331.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_332.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -3307,6 +3344,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_334.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_335.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_336.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -3342,6 +3389,26 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_dpc_12_1_4096_4096_s_linebuffer_V_RAM_T2P_BRAM_1R1W.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_drc_12_8_1_4096_4096_8_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_drc_12_8_1_4096_4096_8_Pipeline_lut_copy_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_drc_12_8_1_4096_4096_8_s.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_drc_12_8_1_4096_4096_8_s_p_lut_table_V_RAM_AUTO_1R1W.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -3516,16 +3583,6 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_725.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_726.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_727.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -3537,6 +3594,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_729.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_730.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_731.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -3576,99 +3643,99 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubibkb.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubibkb.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubibkb.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubibkb.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubicud.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubicud.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubicud.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubicud.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubidEe.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubidEe.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubidEe.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubidEe.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubieOg.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubieOg.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubieOg.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubieOg.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_linebuffer_V_RAM_S2P_BRAM_1R1W.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_linebuffer_V_RAM_S2P_BRAM_1R1W.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_0149_ROM_AUTOfYi.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_0152_ROM_AUTOfYi.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_0149_ROM_AUTOfYi.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_0152_ROM_AUTOfYi.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_1150_ROM_AUTOg8j.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_1153_ROM_AUTOg8j.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_1150_ROM_AUTOg8j.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_1153_ROM_AUTOg8j.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_2151_ROM_AUTOhbi.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_2154_ROM_AUTOhbi.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_2151_ROM_AUTOhbi.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_2154_ROM_AUTOhbi.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_3152_ROM_AUTOibs.dat</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_3155_ROM_AUTOibs.dat</spirit:name>
         <spirit:userFileType>mif</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_3152_ROM_AUTOibs.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_3155_ROM_AUTOibs.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_Pipeline_cols_loop.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_Pipeline_cols_loop.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -3898,6 +3965,16 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_12ns_5ns_19ns_19_4_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mac_muladd_12ns_8ns_19ns_20_4_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mac_muladd_12ns_10ns_22ns_23_4_0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -3978,6 +4055,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mul_9s_4ns_13_1_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mul_32ns_16ns_48_1_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -3989,6 +4071,11 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mul_mul_10ns_8ns_18_4_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mul_mul_12ns_7ns_19_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -4173,7 +4260,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_start_for_cvip_dscale_v_8_1_4096_4096_3_119124130_U0.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -4233,6 +4320,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_start_for_top_drc_i_U0.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_start_for_top_dscale_i_4_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -4279,11 +4371,6 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_start_for_top_stat_awb_i_U0.v</spirit:name>
-        <spirit:fileType>verilogSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -4419,6 +4506,11 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_dpc_i.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_drc_i.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -4578,12 +4670,12 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_98112118128137.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_101115121131140.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_98112118128137_Pipeline_cols_loop.v</spirit:name>
+        <spirit:name>hdl/verilog/cisp_lite_top_strm_copy_24_1_4096_4096_101115121131140_Pipeline_cols_loop.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -4838,14 +4930,6 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_330.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_331.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_332.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -4855,6 +4939,14 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_334.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_335.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_336.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -4883,6 +4975,22 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_dpc_12_1_4096_4096_s_linebuffer_V_RAM_T2P_BRAM_1R1W.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_drc_12_8_1_4096_4096_8_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_drc_12_8_1_4096_4096_8_Pipeline_lut_copy_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_drc_12_8_1_4096_4096_8_s.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_drc_12_8_1_4096_4096_8_s_p_lut_table_V_RAM_AUTO_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -5022,14 +5130,6 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_725.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_726.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_727.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -5039,6 +5139,14 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_729.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_730.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_731.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -5070,55 +5178,55 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubibkb.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubibkb.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubicud.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubicud.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubidEe.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubidEe.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubieOg.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubieOg.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_linebuffer_V_RAM_S2P_BRAM_1R1W.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_linebuffer_V_RAM_S2P_BRAM_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_0149_ROM_AUTOfYi.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_0152_ROM_AUTOfYi.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_1150_ROM_AUTOg8j.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_1153_ROM_AUTOg8j.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_2151_ROM_AUTOhbi.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_2154_ROM_AUTOhbi.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_3152_ROM_AUTOibs.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_3155_ROM_AUTOibs.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_Pipeline_cols_loop.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -5278,6 +5386,14 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_12ns_5ns_19ns_19_4_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_12ns_8ns_19ns_20_4_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_12ns_10ns_22ns_23_4_0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -5342,6 +5458,10 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mul_9s_4ns_13_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mul_32ns_16ns_48_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -5351,6 +5471,10 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mul_mul_10ns_8ns_18_4_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mul_mul_12ns_7ns_19_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -5498,7 +5622,7 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_start_for_cvip_dscale_v_8_1_4096_4096_3_119124130_U0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -5546,6 +5670,10 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_drc_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_start_for_top_dscale_i_4_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -5583,10 +5711,6 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_start_for_top_stat_awb_i_U0.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -5695,6 +5819,10 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_dpc_i.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_drc_i.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -5822,11 +5950,11 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_98112118128137.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_101115121131140.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_98112118128137_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_101115121131140_Pipeline_cols_loop.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -5924,7 +6052,7 @@
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>CHECKSUM_2991b754</spirit:userFileType>
+        <spirit:userFileType>CHECKSUM_e9317473</spirit:userFileType>
       </spirit:file>
     </spirit:fileSet>
     <spirit:fileSet>
@@ -6075,16 +6203,6 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_330.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_331.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_332.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -6096,6 +6214,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_334.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_335.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_demosaic_12_1_4096_4096_Pipeline_VITIS_LOOP_186_336.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -6131,6 +6259,26 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_dpc_12_1_4096_4096_s_linebuffer_V_RAM_T2P_BRAM_1R1W.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_drc_12_8_1_4096_4096_8_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_drc_12_8_1_4096_4096_8_Pipeline_lut_copy_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_drc_12_8_1_4096_4096_8_s.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_drc_12_8_1_4096_4096_8_s_p_lut_table_V_RAM_AUTO_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -6305,16 +6453,6 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_725.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_726.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_727.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -6326,6 +6464,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_729.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_730.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_137_731.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -6365,67 +6513,67 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubibkb.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubibkb.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubicud.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubicud.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubidEe.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubidEe.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_116120125_Pipeline_cols_loop_p_ZL17_dscale_cubieOg.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128_Pipeline_cols_loop_p_ZL17_dscale_cubieOg.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_linebuffer_V_RAM_S2P_BRAM_1R1W.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_linebuffer_V_RAM_S2P_BRAM_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_0149_ROM_AUTOfYi.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_0152_ROM_AUTOfYi.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_1150_ROM_AUTOg8j.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_1153_ROM_AUTOg8j.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_2151_ROM_AUTOhbi.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_2154_ROM_AUTOhbi.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_p_ZL17_dscale_cubic_lut_3152_ROM_AUTOibs.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_p_ZL17_dscale_cubic_lut_3155_ROM_AUTOibs.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_119124130_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133_Pipeline_cols_loop.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -6625,6 +6773,16 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_12ns_5ns_19ns_19_4_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_12ns_8ns_19ns_20_4_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mac_muladd_12ns_10ns_22ns_23_4_0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -6705,6 +6863,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mul_9s_4ns_13_1_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mul_32ns_16ns_48_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -6716,6 +6879,11 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mul_mul_10ns_8ns_18_4_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mul_mul_12ns_7ns_19_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -6900,7 +7068,7 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_start_for_cvip_dscale_v_8_1_4096_4096_3_119124130_U0.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -6960,6 +7128,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_drc_i_U0.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_start_for_top_dscale_i_4_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -7006,11 +7179,6 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_start_for_top_stat_awb_i_U0.vhd</spirit:name>
-        <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
-      </spirit:file>
-      <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7146,6 +7314,11 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_dpc_i.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_drc_i.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7305,12 +7478,12 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_98112118128137.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_101115121131140.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_98112118128137_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/cisp_lite_top_strm_copy_24_1_4096_4096_101115121131140_Pipeline_cols_loop.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -7522,7 +7695,7 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>latency</spirit:name>
-      <spirit:value spirit:id="PARAM_VALUE.latency" spirit:order="5">409</spirit:value>
+      <spirit:value spirit:id="PARAM_VALUE.latency" spirit:order="5">418</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>II</spirit:name>
@@ -7539,8 +7712,8 @@
       </xilinx:taxonomies>
       <xilinx:displayName>Cisp_lite</xilinx:displayName>
       <xilinx:definitionSource>HLS</xilinx:definitionSource>
-      <xilinx:coreRevision>2114750755</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-08-20T23:55:33Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>2114751638</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2026-08-21T14:38:37Z</xilinx:coreCreationDateTime>
       <xilinx:sdxKernelAttributes>
         <xilinx:sdx_kernel>true</xilinx:sdx_kernel>
         <xilinx:sdx_kernel_type>hls</xilinx:sdx_kernel_type>
@@ -7549,11 +7722,11 @@
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2022.1</xilinx:xilinxVersion>
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="591ed021"/>
-      <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="72baa0dd"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="3b2c58ea"/>
+      <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="ac873393"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="f0f84b18"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="a03f3cec"/>
       <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="6f1fd3f2"/>
-      <xilinx:checksum xilinx:scope="parameters" xilinx:value="fed26c28"/>
+      <xilinx:checksum xilinx:scope="parameters" xilinx:value="416c5cb8"/>
     </xilinx:packagingInfo>
   </spirit:vendorExtensions>
 </spirit:component>

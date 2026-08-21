@@ -1,229 +1,6 @@
-2026-08-21T10:10:19.111556500255-10:10:19 **** Build of configuration Debug for project cisp_lite_kv260 ****
+2026-08-22T00:37:56.1990700255-00:37:56 **** Incremental Build of configuration Debug for project cisp_lite_kv260 ****
 000-make all 
-000-'Building file: ../src/ar1335.c'
-000-'Invoking: ARM v8 gcc compiler'
-000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/ar1335.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/ar1335.d" -MT"src/ar1335.o" -o "src/ar1335.o" "../src/ar1335.c"
-000-../src/ar1335.c: In function 'ar1335_init_setting_4kp_48Mxclk':
-000/cisp_lite_kv260/src/ar1335.c887-1-1no return statement in function returning non-void [-Wreturn-type]1-../src/ar1335.c:887:1: warning: no return statement in function returning non-void [-Wreturn-type]
-000-  887 | }
-000-      | ^
-000-At top level:
-000/cisp_lite_kv260/src/ar1335.c236-1-1'read_cmos_sensor_2' defined but not used [-Wunused-function]1read_cmos_sensor_2../src/ar1335.c:236:12: warning: 'read_cmos_sensor_2' defined but not used [-Wunused-function]
-000-  236 | static u16 read_cmos_sensor_2(u16 addr)
-000-      |            ^~~~~~~~~~~~~~~~~~
-000/cisp_lite_kv260/src/ar1335.c210-1-1'write_cmos_sensor' defined but not used [-Wunused-function]1write_cmos_sensor../src/ar1335.c:210:13: warning: 'write_cmos_sensor' defined but not used [-Wunused-function]
-000-  210 | static void write_cmos_sensor(u16 addr , u8 data)
-000-      |             ^~~~~~~~~~~~~~~~~
-000-'Finished building: ../src/ar1335.c'
-000-' '
-000-'Building file: ../src/camif.c'
-000-'Invoking: ARM v8 gcc compiler'
-000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/camif.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/camif.d" -MT"src/camif.o" -o "src/camif.o" "../src/camif.c"
-000-'Finished building: ../src/camif.c'
-000-' '
-000-'Building file: ../src/imx219.c'
-000-'Invoking: ARM v8 gcc compiler'
-000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/imx219.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/imx219.d" -MT"src/imx219.o" -o "src/imx219.o" "../src/imx219.c"
-000/cisp_lite_kv260/src/imx219.c327-1-1'write_cmos_sensor_2byte' defined but not used [-Wunused-function]1write_cmos_sensor_2byte../src/imx219.c:327:13: warning: 'write_cmos_sensor_2byte' defined but not used [-Wunused-function]
-000-  327 | static void write_cmos_sensor_2byte(u16 addr , u16 data)
-000-      |             ^~~~~~~~~~~~~~~~~~~~~~~
-000/cisp_lite_kv260/src/imx219.c313-1-1'read_cmos_sensor' defined but not used [-Wunused-function]1read_cmos_sensor../src/imx219.c:313:12: warning: 'read_cmos_sensor' defined but not used [-Wunused-function]
-000-  313 | static u16 read_cmos_sensor(u16 addr)
-000-      |            ^~~~~~~~~~~~~~~~
-000/cisp_lite_kv260/src/imx219.c130-1-1'raw8_framefmt_regs' defined but not used [-Wunused-const-variable=]1raw8_framefmt_regs../src/imx219.c:130:23: warning: 'raw8_framefmt_regs' defined but not used [-Wunused-const-variable=]
-000-  130 | static const unsigned raw8_framefmt_regs[][2] = {
-000-      |                       ^~~~~~~~~~~~~~~~~~
-000-'Finished building: ../src/imx219.c'
-000-' '
-000-'Building file: ../src/isp_pipe.c'
-000-'Invoking: ARM v8 gcc compiler'
-000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/isp_pipe.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/isp_pipe.d" -MT"src/isp_pipe.o" -o "src/isp_pipe.o" "../src/isp_pipe.c"
-000-../src/isp_pipe.c: In function 'cisp_ppl_init_hw':
-000/cisp_lite_kv260/src/isp_pipe.c452-1-1unused variable 'crop_rect_1' [-Wunused-variable]1-../src/isp_pipe.c:452:24: warning: unused variable 'crop_rect_1' [-Wunused-variable]
-000-  452 |         unsigned short crop_rect_1[4] = {0};
-000-      |                        ^~~~~~~~~~~
-000-../src/isp_pipe.c: In function '_set_focus':
-000/cisp_lite_kv260/src/isp_pipe.c551-1-1implicit declaration of function 'vcm_set_value' [-Wimplicit-function-declaration]1-../src/isp_pipe.c:551:9: warning: implicit declaration of function 'vcm_set_value' [-Wimplicit-function-declaration]
-000-  551 |         vcm_set_value(focus_pos);
-000-      |         ^~~~~~~~~~~~~
-000-../src/isp_pipe.c: In function 'isp_ae_handler':
-000/cisp_lite_kv260/src/isp_pipe.c620-1-1variable 'ae_avg_luma' set but not used [-Wunused-but-set-variable]1-../src/isp_pipe.c:620:13: warning: variable 'ae_avg_luma' set but not used [-Wunused-but-set-variable]
-000-  620 |         u32 ae_avg_luma[4] = {0};
-000-      |             ^~~~~~~~~~~
-000-../src/isp_pipe.c: In function 'isp_awb_handler':
-000/cisp_lite_kv260/src/isp_pipe.c745-1-1implicit declaration of function 'abs' [-Wimplicit-function-declaration]1-../src/isp_pipe.c:745:13: warning: implicit declaration of function 'abs' [-Wimplicit-function-declaration]
-000-  745 |         if (abs((int)cur_rgain - (int)tar_rgain) > 0x1 || abs((int)cur_bgain - (int)tar_bgain) > 0x1) {
-000-      |             ^~~
-000/cisp_lite_kv260/src/isp_pipe.c318-1-1include '<stdlib.h>' or provide a declaration of 'abs'0-../src/isp_pipe.c:318:1: note: include '<stdlib.h>' or provide a declaration of 'abs'
-000-  317 | #include <math.h>
-000-  +++ |+#include <stdlib.h>
-000-  318 | static float get_best_mul_rshift(float radio, int max_rshift, int *mul, int *rshift)
-000/cisp_lite_kv260/src/isp_pipe.c746-1-1format '%llu' expects argument of type 'long long unsigned int', but argument 4 has type 'u32' {aka 'unsigned int'} [-Wformat=]1-../src/isp_pipe.c:746:71: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 4 has type 'u32' {aka 'unsigned int'} [-Wformat=]
-000-  746 |                 printf("ALG_AWB RGain:0x%03X BGain:0x%03X (avg_rgb:%llu,%llu,%llu)\n",
-000-      |                                                                    ~~~^
-000-      |                                                                       |
-000-      |                                                                       long long unsigned int
-000-      |                                                                    %u
-000-  747 |                                 tar_rgain, tar_bgain, awb_avg_luma[0], awb_avg_luma[1], awb_avg_luma[2]);
-000-      |                                                       ~~~~~~~~~~~~~~~  
-000-      |                                                                   |
-000-      |                                                                   u32 {aka unsigned int}
-000/cisp_lite_kv260/src/isp_pipe.c746-1-1format '%llu' expects argument of type 'long long unsigned int', but argument 5 has type 'u32' {aka 'unsigned int'} [-Wformat=]1-../src/isp_pipe.c:746:76: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 5 has type 'u32' {aka 'unsigned int'} [-Wformat=]
-000-  746 |                 printf("ALG_AWB RGain:0x%03X BGain:0x%03X (avg_rgb:%llu,%llu,%llu)\n",
-000-      |                                                                         ~~~^
-000-      |                                                                            |
-000-      |                                                                            long long unsigned int
-000-      |                                                                         %u
-000-  747 |                                 tar_rgain, tar_bgain, awb_avg_luma[0], awb_avg_luma[1], awb_avg_luma[2]);
-000-      |                                                                        ~~~~~~~~~~~~~~~
-000-      |                                                                                    |
-000-      |                                                                                    u32 {aka unsigned int}
-000/cisp_lite_kv260/src/isp_pipe.c746-1-1format '%llu' expects argument of type 'long long unsigned int', but argument 6 has type 'u32' {aka 'unsigned int'} [-Wformat=]1-../src/isp_pipe.c:746:81: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 6 has type 'u32' {aka 'unsigned int'} [-Wformat=]
-000-  746 |                 printf("ALG_AWB RGain:0x%03X BGain:0x%03X (avg_rgb:%llu,%llu,%llu)\n",
-000-      |                                                                              ~~~^
-000-      |                                                                                 |
-000-      |                                                                                 long long unsigned int
-000-      |                                                                              %u
-000-  747 |                                 tar_rgain, tar_bgain, awb_avg_luma[0], awb_avg_luma[1], awb_avg_luma[2]);
-000-      |                                                                                         ~~~~~~~~~~~~~~~
-000-      |                                                                                                     |
-000-      |                                                                                                     u32 {aka unsigned int}
-000-../src/isp_pipe.c: In function 'isp_af_handler':
-000/cisp_lite_kv260/src/isp_pipe.c847-1-1format '%llu' expects argument of type 'long long unsigned int', but argument 7 has type 'u64' {aka 'long unsigned int'} [-Wformat=]1-../src/isp_pipe.c:847:16: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 7 has type 'u64' {aka 'long unsigned int'} [-Wformat=]
-000-  847 |         printf("ALG_AF: state %u pos %u fv %.2f best_pos %u best_fv %.2f "
-000-      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-000-......
-000-  850 |                         fv_h, cnt_h, avg_h, fv_v, cnt_v, avg_v);
-000-      |                         ~~~~
-000-      |                         |
-000-      |                         u64 {aka long unsigned int}
-000/cisp_lite_kv260/src/isp_pipe.c848-1-1format string is defined here0-../src/isp_pipe.c:848:35: note: format string is defined here
-000-  848 |                         "(fv_h %llu cnt_h %llu avg_h %.2f fv_v %llu cnt_v %llu avg_v %.2f)\n",
-000-      |                                ~~~^
-000-      |                                   |
-000-      |                                   long long unsigned int
-000-      |                                %lu
-000/cisp_lite_kv260/src/isp_pipe.c847-1-1format '%llu' expects argument of type 'long long unsigned int', but argument 8 has type 'u64' {aka 'long unsigned int'} [-Wformat=]1-../src/isp_pipe.c:847:16: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 8 has type 'u64' {aka 'long unsigned int'} [-Wformat=]
-000-  847 |         printf("ALG_AF: state %u pos %u fv %.2f best_pos %u best_fv %.2f "
-000-      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-000-......
-000-  850 |                         fv_h, cnt_h, avg_h, fv_v, cnt_v, avg_v);
-000-      |                               ~~~~~
-000-      |                               |
-000-      |                               u64 {aka long unsigned int}
-000/cisp_lite_kv260/src/isp_pipe.c848-1-1format string is defined here0-../src/isp_pipe.c:848:46: note: format string is defined here
-000-  848 |                         "(fv_h %llu cnt_h %llu avg_h %.2f fv_v %llu cnt_v %llu avg_v %.2f)\n",
-000-      |                                           ~~~^
-000-      |                                              |
-000-      |                                              long long unsigned int
-000-      |                                           %lu
-000/cisp_lite_kv260/src/isp_pipe.c847-1-1format '%llu' expects argument of type 'long long unsigned int', but argument 10 has type 'u64' {aka 'long unsigned int'} [-Wformat=]1-../src/isp_pipe.c:847:16: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 10 has type 'u64' {aka 'long unsigned int'} [-Wformat=]
-000-  847 |         printf("ALG_AF: state %u pos %u fv %.2f best_pos %u best_fv %.2f "
-000-      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-000-......
-000-  850 |                         fv_h, cnt_h, avg_h, fv_v, cnt_v, avg_v);
-000-      |                                             ~~~~
-000-      |                                             |
-000-      |                                             u64 {aka long unsigned int}
-000/cisp_lite_kv260/src/isp_pipe.c848-1-1format string is defined here0-../src/isp_pipe.c:848:67: note: format string is defined here
-000-  848 |                         "(fv_h %llu cnt_h %llu avg_h %.2f fv_v %llu cnt_v %llu avg_v %.2f)\n",
-000-      |                                                                ~~~^
-000-      |                                                                   |
-000-      |                                                                   long long unsigned int
-000-      |                                                                %lu
-000/cisp_lite_kv260/src/isp_pipe.c847-1-1format '%llu' expects argument of type 'long long unsigned int', but argument 11 has type 'u64' {aka 'long unsigned int'} [-Wformat=]1-../src/isp_pipe.c:847:16: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 11 has type 'u64' {aka 'long unsigned int'} [-Wformat=]
-000-  847 |         printf("ALG_AF: state %u pos %u fv %.2f best_pos %u best_fv %.2f "
-000-      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-000-......
-000-  850 |                         fv_h, cnt_h, avg_h, fv_v, cnt_v, avg_v);
-000-      |                                                   ~~~~~
-000-      |                                                   |
-000-      |                                                   u64 {aka long unsigned int}
-000/cisp_lite_kv260/src/isp_pipe.c848-1-1format string is defined here0-../src/isp_pipe.c:848:78: note: format string is defined here
-000-  848 |                         "(fv_h %llu cnt_h %llu avg_h %.2f fv_v %llu cnt_v %llu avg_v %.2f)\n",
-000-      |                                                                           ~~~^
-000-      |                                                                              |
-000-      |                                                                              long long unsigned int
-000-      |                                                                           %lu
-000-'Finished building: ../src/isp_pipe.c'
-000-' '
-000-'Building file: ../src/main.c'
-000-'Invoking: ARM v8 gcc compiler'
-000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/main.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/main.d" -MT"src/main.o" -o "src/main.o" "../src/main.c"
-000-../src/main.c: In function 'sd_write_data':
-000/cisp_lite_kv260/src/main.c93-1-1cast to pointer from integer of different size [-Wint-to-pointer-cast]1-../src/main.c:93:12: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
-000-   93 |     memcpy((void*)tmp_buf, (void*)src_addr, byte_len);
-000-      |            ^
-000/cisp_lite_kv260/src/main.c93-1-1cast to pointer from integer of different size [-Wint-to-pointer-cast]1-../src/main.c:93:28: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
-000-   93 |     memcpy((void*)tmp_buf, (void*)src_addr, byte_len);
-000-      |                            ^
-000/cisp_lite_kv260/src/main.c100-1-1cast to pointer from integer of different size [-Wint-to-pointer-cast]1-../src/main.c:100:18: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
-000-  100 |     f_write(&fil,(void*) tmp_buf,byte_len,&bw);
-000-      |                  ^
-000-../src/main.c: In function 'main':
-000/cisp_lite_kv260/src/main.c120-1-1implicit declaration of function 'Xil_DCacheDisable' [-Wimplicit-function-declaration]1-../src/main.c:120:9: warning: implicit declaration of function 'Xil_DCacheDisable' [-Wimplicit-function-declaration]
-000-  120 |         Xil_DCacheDisable();
-000-      |         ^~~~~~~~~~~~~~~~~
-000/cisp_lite_kv260/src/main.c121-1-1implicit declaration of function 'Xil_ICacheDisable' [-Wimplicit-function-declaration]1-../src/main.c:121:9: warning: implicit declaration of function 'Xil_ICacheDisable' [-Wimplicit-function-declaration]
-000-  121 |         Xil_ICacheDisable();
-000-      |         ^~~~~~~~~~~~~~~~~
-000/cisp_lite_kv260/src/main.c167-1-1implicit declaration of function 'Xil_DCacheInvalidateRange' [-Wimplicit-function-declaration]1-../src/main.c:167:25: warning: implicit declaration of function 'Xil_DCacheInvalidateRange' [-Wimplicit-function-declaration]
-000-  167 |                         Xil_DCacheInvalidateRange(raw_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
-000-      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~
-000-In file included from ../src/main.c:6:
-000-../src/main.c: At top level:
-000/cisp_lite_kv260/src/xdpdma_video_example.h80-1-1'GraphicsOverlay' declared 'static' but never defined [-Wunused-function]1-../src/xdpdma_video_example.h:80:12: warning: 'GraphicsOverlay' declared 'static' but never defined [-Wunused-function]
-000-   80 | static u8* GraphicsOverlay(u8* Frame, Run_Config *RunCfgPtr);
-000-      |            ^~~~~~~~~~~~~~~
-000/cisp_lite_kv260/src/main.c88-1-1'sd_write_data' defined but not used [-Wunused-function]1sd_write_data../src/main.c:88:12: warning: 'sd_write_data' defined but not used [-Wunused-function]
-000-   88 | static int sd_write_data(char *file_name,u32 src_addr,u32 byte_len)
-000-      |            ^~~~~~~~~~~~~
-000-'Finished building: ../src/main.c'
-000-' '
-000-'Building file: ../src/ov5647.c'
-000-'Invoking: ARM v8 gcc compiler'
-000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/ov5647.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/ov5647.d" -MT"src/ov5647.o" -o "src/ov5647.o" "../src/ov5647.c"
-000/cisp_lite_kv260/src/ov5647.c204-1-1'sensor_oe_disable' defined but not used [-Wunused-function]1sensor_oe_disable../src/ov5647.c:204:13: warning: 'sensor_oe_disable' defined but not used [-Wunused-function]
-000-  204 | static void sensor_oe_disable()
-000-      |             ^~~~~~~~~~~~~~~~~
-000/cisp_lite_kv260/src/ov5647.c185-1-1'read_cmos_sensor_2' defined but not used [-Wunused-function]1read_cmos_sensor_2../src/ov5647.c:185:12: warning: 'read_cmos_sensor_2' defined but not used [-Wunused-function]
-000-  185 | static u16 read_cmos_sensor_2(u16 addr)
-000-      |            ^~~~~~~~~~~~~~~~~~
-000/cisp_lite_kv260/src/ov5647.c179-1-1'write_cmos_sensor_2byte' defined but not used [-Wunused-function]1write_cmos_sensor_2byte../src/ov5647.c:179:13: warning: 'write_cmos_sensor_2byte' defined but not used [-Wunused-function]
-000-  179 | static void write_cmos_sensor_2byte(u16 addr , u16 data)
-000-      |             ^~~~~~~~~~~~~~~~~~~~~~~
-000-'Finished building: ../src/ov5647.c'
-000-' '
-000-'Building file: ../src/sys_intc.c'
-000-'Invoking: ARM v8 gcc compiler'
-000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/sys_intc.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/sys_intc.d" -MT"src/sys_intc.o" -o "src/sys_intc.o" "../src/sys_intc.c"
-000-'Finished building: ../src/sys_intc.c'
-000-' '
-000-'Building file: ../src/xdpdma_video_example.c'
-000-'Invoking: ARM v8 gcc compiler'
-000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/xdpdma_video_example.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/xdpdma_video_example.d" -MT"src/xdpdma_video_example.o" -o "src/xdpdma_video_example.o" "../src/xdpdma_video_example.c"
-000-'Finished building: ../src/xdpdma_video_example.c'
-000-' '
-000-'Building file: ../src/xdppsu_interrupt.c'
-000-'Invoking: ARM v8 gcc compiler'
-000-aarch64-none-elf-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/xdppsu_interrupt.o" -ID:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bspinclude/include -MMD -MP -MF"src/xdppsu_interrupt.d" -MT"src/xdppsu_interrupt.o" -o "src/xdppsu_interrupt.o" "../src/xdppsu_interrupt.c"
-000-In file included from ../src/xdppsu_interrupt.c:31:
-000/cisp_lite_kv260/src/xdpdma_video_example.h80-1-1'GraphicsOverlay' declared 'static' but never defined [-Wunused-function]1-../src/xdpdma_video_example.h:80:12: warning: 'GraphicsOverlay' declared 'static' but never defined [-Wunused-function]
-000-   80 | static u8* GraphicsOverlay(u8* Frame, Run_Config *RunCfgPtr);
-000-      |            ^~~~~~~~~~~~~~~
-000-'Finished building: ../src/xdppsu_interrupt.c'
-000-' '
-000-'Building target: cisp_lite_kv260.elf'
-000-'Invoking: ARM v8 gcc linker'
-000-aarch64-none-elf-gcc -Wl,-T -Wl,../src/lscript.ld -LD:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis/cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/sw/cisp_lite_kv260_wrapper/standalone_psu_cortexa53_0/bsplib/lib -o "cisp_lite_kv260.elf"  ./src/ar1335.o ./src/camif.o ./src/imx219.o ./src/isp_pipe.o ./src/main.o ./src/ov5647.o ./src/sys_intc.o ./src/xdpdma_video_example.o ./src/xdppsu_interrupt.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group -Wl,--start-group,-lxilffs,-lxil,-lgcc,-lc,--end-group
-000-'Finished building target: cisp_lite_kv260.elf'
-000-' '
-000-'Invoking: ARM v8 Print Size'
-000-aarch64-none-elf-size cisp_lite_kv260.elf  |tee "cisp_lite_kv260.elf.size"
-000-   text	   data	    bss	    dec	    hex	filename
-000- 346412	  10932	6255352	6612696	 64e6d8	cisp_lite_kv260.elf
-000-'Finished building: cisp_lite_kv260.elf.size'
-000-' '
+000-make: Nothing to be done for 'all'.
 00255-
-10:10:23 Build Finished (took 3s.915ms)
+00:37:56 Build Finished (took 165ms)
 

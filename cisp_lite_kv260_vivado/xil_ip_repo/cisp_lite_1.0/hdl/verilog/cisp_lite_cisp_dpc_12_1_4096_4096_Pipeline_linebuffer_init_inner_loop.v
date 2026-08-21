@@ -103,7 +103,7 @@ reg   [63:0] zext_ln126_reg_185;
 reg   [13:0] j_fu_62;
 wire   [13:0] add_ln126_fu_154_p2;
 wire    ap_loop_init;
-reg   [13:0] ap_sig_allocacmp_j_43;
+reg   [13:0] ap_sig_allocacmp_j_45;
 reg    ap_done_reg;
 wire    ap_continue_int;
 reg    ap_done_int;
@@ -224,9 +224,9 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
-        ap_sig_allocacmp_j_43 = 14'd0;
+        ap_sig_allocacmp_j_45 = 14'd0;
     end else begin
-        ap_sig_allocacmp_j_43 = j_fu_62;
+        ap_sig_allocacmp_j_45 = j_fu_62;
     end
 end
 
@@ -321,7 +321,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln126_fu_154_p2 = (ap_sig_allocacmp_j_43 + 14'd1);
+assign add_ln126_fu_154_p2 = (ap_sig_allocacmp_j_45 + 14'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
@@ -349,7 +349,7 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign i_cast_read_read_fu_66_p2 = i_cast;
 
-assign icmp_ln126_fu_148_p2 = ((ap_sig_allocacmp_j_43 == col_loop_cnt) ? 1'b1 : 1'b0);
+assign icmp_ln126_fu_148_p2 = ((ap_sig_allocacmp_j_45 == col_loop_cnt) ? 1'b1 : 1'b0);
 
 assign linebuffer_V_11_address0 = zext_ln126_fu_160_p1;
 
@@ -367,7 +367,7 @@ assign linebuffer_V_address0 = zext_ln126_fu_160_p1;
 
 assign linebuffer_V_d0 = 24'd0;
 
-assign zext_ln126_fu_160_p1 = ap_sig_allocacmp_j_43;
+assign zext_ln126_fu_160_p1 = ap_sig_allocacmp_j_45;
 
 always @ (posedge ap_clk) begin
     zext_ln126_reg_185[63:14] <= 50'b00000000000000000000000000000000000000000000000000;

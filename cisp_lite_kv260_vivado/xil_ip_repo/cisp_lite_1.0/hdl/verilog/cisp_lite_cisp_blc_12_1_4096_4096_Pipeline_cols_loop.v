@@ -98,7 +98,7 @@ reg   [11:0] select_ln414_reg_352;
 wire   [11:0] select_ln414_26_fu_266_p3;
 reg   [11:0] select_ln414_26_reg_357;
 reg   [13:0] j_08_fu_74;
-wire   [13:0] j_49_fu_143_p2;
+wire   [13:0] j_51_fu_143_p2;
 wire    ap_loop_init;
 reg   [13:0] ap_sig_allocacmp_j;
 reg    ap_block_pp0_stage0_01001;
@@ -285,7 +285,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln49_fu_137_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_08_fu_74 <= j_49_fu_143_p2;
+            j_08_fu_74 <= j_51_fu_143_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_08_fu_74 <= 14'd0;
         end
@@ -486,7 +486,7 @@ assign icmp_ln1073_fu_158_p2 = ((pix_in_V_fu_154_p1 < tmp_black_V) ? 1'b1 : 1'b0
 
 assign icmp_ln49_fu_137_p2 = ((ap_sig_allocacmp_j == lshr_ln45_cast) ? 1'b1 : 1'b0);
 
-assign j_49_fu_143_p2 = (ap_sig_allocacmp_j + 14'd1);
+assign j_51_fu_143_p2 = (ap_sig_allocacmp_j + 14'd1);
 
 assign pix_in_V_1_fu_176_p4 = {{strm_dpc_out_i5_dout[23:12]}};
 

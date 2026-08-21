@@ -126,7 +126,7 @@ reg   [9:0] ap_sig_allocacmp_indvar_flatten_load;
 wire   [0:0] icmp_ln37_fu_223_p2;
 wire   [1:0] add_ln36_fu_217_p2;
 wire   [9:0] p_mid2_fu_245_p3;
-wire   [9:0] zext_ln37_1_fu_253_p1;
+wire   [9:0] zext_ln37_96_fu_253_p1;
 wire   [9:0] add_ln39_fu_257_p2;
 reg    ap_done_reg;
 wire    ap_continue_int;
@@ -412,7 +412,7 @@ assign add_ln36_fu_217_p2 = (ap_sig_allocacmp_i_load + 2'd1);
 
 assign add_ln37_fu_268_p2 = (select_ln36_fu_229_p3 + 9'd1);
 
-assign add_ln39_fu_257_p2 = (p_mid2_fu_245_p3 + zext_ln37_1_fu_253_p1);
+assign add_ln39_fu_257_p2 = (p_mid2_fu_245_p3 + zext_ln37_96_fu_253_p1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
@@ -468,7 +468,7 @@ assign select_ln36_1_fu_237_p3 = ((icmp_ln37_fu_223_p2[0:0] == 1'b1) ? add_ln36_
 
 assign select_ln36_fu_229_p3 = ((icmp_ln37_fu_223_p2[0:0] == 1'b1) ? 9'd0 : ap_sig_allocacmp_j_load);
 
-assign zext_ln37_1_fu_253_p1 = select_ln36_fu_229_p3;
+assign zext_ln37_96_fu_253_p1 = select_ln36_fu_229_p3;
 
 assign zext_ln37_fu_289_p1 = select_ln36_reg_322;
 

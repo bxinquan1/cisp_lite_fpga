@@ -148,7 +148,7 @@ wire   [11:0] v2_V_24_fu_470_p3;
 wire   [0:0] icmp_ln1073_71_fu_482_p2;
 wire   [11:0] v1_V_18_fu_476_p3;
 wire   [11:0] v1_V_21_fu_487_p3;
-wire   [12:0] zext_ln232_87_fu_498_p1;
+wire   [12:0] zext_ln232_94_fu_498_p1;
 wire   [12:0] zext_ln232_fu_494_p1;
 wire   [12:0] ret_V_fu_502_p2;
 reg    ap_ce_reg;
@@ -299,7 +299,7 @@ assign icmp_ln1073_71_fu_482_p2 = ((v1_V_20_reg_708 < v2_V_24_fu_470_p3) ? 1'b1 
 
 assign icmp_ln1073_fu_72_p2 = ((p0_int_reg < p1_int_reg) ? 1'b1 : 1'b0);
 
-assign ret_V_fu_502_p2 = (zext_ln232_87_fu_498_p1 + zext_ln232_fu_494_p1);
+assign ret_V_fu_502_p2 = (zext_ln232_94_fu_498_p1 + zext_ln232_fu_494_p1);
 
 assign v1_V_10_fu_320_p3 = ((icmp_ln1073_58_fu_310_p2[0:0] == 1'b1) ? v1_V_9_reg_628 : v2_V_8_reg_608);
 
@@ -389,7 +389,7 @@ assign v2_V_9_fu_304_p3 = ((icmp_ln1073_53_fu_300_p2[0:0] == 1'b1) ? p7_read_reg
 
 assign v2_V_fu_78_p3 = ((icmp_ln1073_fu_72_p2[0:0] == 1'b1) ? p1_int_reg : p0_int_reg);
 
-assign zext_ln232_87_fu_498_p1 = v1_V_21_fu_487_p3;
+assign zext_ln232_94_fu_498_p1 = v1_V_21_fu_487_p3;
 
 assign zext_ln232_fu_494_p1 = v1_V_18_fu_476_p3;
 

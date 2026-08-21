@@ -24,12 +24,11 @@
 //          bit 1 - ap_ready (Read/COR)
 //          others - reserved
 // 0x0100 ~
-// 0x01ff : Memory 'ynr_color_weight_table' (256 * 5b)
-//          Word n : bit [ 4: 0] - ynr_color_weight_table[4n]
-//                   bit [12: 8] - ynr_color_weight_table[4n+1]
-//                   bit [20:16] - ynr_color_weight_table[4n+2]
-//                   bit [28:24] - ynr_color_weight_table[4n+3]
-//                   others      - reserved
+// 0x01ff : Memory 'drc_lut_table' (256 * 8b)
+//          Word n : bit [ 7: 0] - drc_lut_table[4n]
+//                   bit [15: 8] - drc_lut_table[4n+1]
+//                   bit [23:16] - drc_lut_table[4n+2]
+//                   bit [31:24] - drc_lut_table[4n+3]
 // 0x0200 ~
 // 0x03ff : Memory 'isp_cfg' (82 * 32b)
 //          Word n : bit [31:0] - isp_cfg[n]
@@ -45,7 +44,14 @@
 //                   bit [27:16] - lsc_grid_gain_table[2n+1]
 //                   others      - reserved
 // 0x1000 ~
-// 0x10ff : Memory 'stat_out' (36 * 32b)
+// 0x10ff : Memory 'ynr_color_weight_table' (256 * 5b)
+//          Word n : bit [ 4: 0] - ynr_color_weight_table[4n]
+//                   bit [12: 8] - ynr_color_weight_table[4n+1]
+//                   bit [20:16] - ynr_color_weight_table[4n+2]
+//                   bit [28:24] - ynr_color_weight_table[4n+3]
+//                   others      - reserved
+// 0x1100 ~
+// 0x11ff : Memory 'stat_out' (36 * 32b)
 //          Word n : bit [31:0] - stat_out[n]
 // 0x1800 ~
 // 0x1fff : Memory 'osd_ram' (2048 * 8b)
@@ -70,10 +76,10 @@
 #define XCISP_LITE_CTRL_ADDR_GIE                         0x0004
 #define XCISP_LITE_CTRL_ADDR_IER                         0x0008
 #define XCISP_LITE_CTRL_ADDR_ISR                         0x000c
-#define XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE 0x0100
-#define XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH 0x01ff
-#define XCISP_LITE_CTRL_WIDTH_YNR_COLOR_WEIGHT_TABLE     5
-#define XCISP_LITE_CTRL_DEPTH_YNR_COLOR_WEIGHT_TABLE     256
+#define XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_BASE          0x0100
+#define XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_HIGH          0x01ff
+#define XCISP_LITE_CTRL_WIDTH_DRC_LUT_TABLE              8
+#define XCISP_LITE_CTRL_DEPTH_DRC_LUT_TABLE              256
 #define XCISP_LITE_CTRL_ADDR_ISP_CFG_BASE                0x0200
 #define XCISP_LITE_CTRL_ADDR_ISP_CFG_HIGH                0x03ff
 #define XCISP_LITE_CTRL_WIDTH_ISP_CFG                    32
@@ -86,8 +92,12 @@
 #define XCISP_LITE_CTRL_ADDR_LSC_GRID_GAIN_TABLE_HIGH    0x0fff
 #define XCISP_LITE_CTRL_WIDTH_LSC_GRID_GAIN_TABLE        12
 #define XCISP_LITE_CTRL_DEPTH_LSC_GRID_GAIN_TABLE        768
-#define XCISP_LITE_CTRL_ADDR_STAT_OUT_BASE               0x1000
-#define XCISP_LITE_CTRL_ADDR_STAT_OUT_HIGH               0x10ff
+#define XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE 0x1000
+#define XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH 0x10ff
+#define XCISP_LITE_CTRL_WIDTH_YNR_COLOR_WEIGHT_TABLE     5
+#define XCISP_LITE_CTRL_DEPTH_YNR_COLOR_WEIGHT_TABLE     256
+#define XCISP_LITE_CTRL_ADDR_STAT_OUT_BASE               0x1100
+#define XCISP_LITE_CTRL_ADDR_STAT_OUT_HIGH               0x11ff
 #define XCISP_LITE_CTRL_WIDTH_STAT_OUT                   32
 #define XCISP_LITE_CTRL_DEPTH_STAT_OUT                   36
 #define XCISP_LITE_CTRL_ADDR_OSD_RAM_BASE                0x1800

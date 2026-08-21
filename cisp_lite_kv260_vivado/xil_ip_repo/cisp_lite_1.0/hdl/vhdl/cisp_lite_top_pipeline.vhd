@@ -35,7 +35,7 @@ port (
     bayer : IN STD_LOGIC_VECTOR (1 downto 0);
     width : IN STD_LOGIC_VECTOR (13 downto 0);
     height : IN STD_LOGIC_VECTOR (13 downto 0);
-    enable : IN STD_LOGIC_VECTOR (14 downto 0);
+    enable : IN STD_LOGIC_VECTOR (15 downto 0);
     dpc_threshold : IN STD_LOGIC_VECTOR (11 downto 0);
     blc_black_val_0 : IN STD_LOGIC_VECTOR (11 downto 0);
     blc_black_val_1 : IN STD_LOGIC_VECTOR (11 downto 0);
@@ -136,6 +136,11 @@ port (
     ccm_offset_0 : IN STD_LOGIC_VECTOR (11 downto 0);
     ccm_offset_1 : IN STD_LOGIC_VECTOR (11 downto 0);
     ccm_offset_2 : IN STD_LOGIC_VECTOR (11 downto 0);
+    drc_lut_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    drc_lut_table_ce0 : OUT STD_LOGIC;
+    drc_lut_table_d0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    drc_lut_table_q0 : IN STD_LOGIC_VECTOR (7 downto 0);
+    drc_lut_table_we0 : OUT STD_LOGIC;
     gamma_lut_table_address0 : OUT STD_LOGIC_VECTOR (9 downto 0);
     gamma_lut_table_ce0 : OUT STD_LOGIC;
     gamma_lut_table_d0 : OUT STD_LOGIC_VECTOR (7 downto 0);
@@ -461,21 +466,22 @@ architecture behav of cisp_lite_top_pipeline is
     constant ap_const_lv8_0 : STD_LOGIC_VECTOR (7 downto 0) := "00000000";
     constant ap_const_lv5_0 : STD_LOGIC_VECTOR (4 downto 0) := "00000";
     constant ap_const_logic_1 : STD_LOGIC := '1';
-    constant ap_const_lv15_0 : STD_LOGIC_VECTOR (14 downto 0) := "000000000000000";
-    constant ap_const_lv15_1 : STD_LOGIC_VECTOR (14 downto 0) := "000000000000001";
-    constant ap_const_lv15_2 : STD_LOGIC_VECTOR (14 downto 0) := "000000000000010";
-    constant ap_const_lv15_3 : STD_LOGIC_VECTOR (14 downto 0) := "000000000000011";
-    constant ap_const_lv15_4 : STD_LOGIC_VECTOR (14 downto 0) := "000000000000100";
-    constant ap_const_lv15_5 : STD_LOGIC_VECTOR (14 downto 0) := "000000000000101";
-    constant ap_const_lv15_D : STD_LOGIC_VECTOR (14 downto 0) := "000000000001101";
-    constant ap_const_lv15_6 : STD_LOGIC_VECTOR (14 downto 0) := "000000000000110";
-    constant ap_const_lv15_E : STD_LOGIC_VECTOR (14 downto 0) := "000000000001110";
-    constant ap_const_lv15_7 : STD_LOGIC_VECTOR (14 downto 0) := "000000000000111";
-    constant ap_const_lv15_8 : STD_LOGIC_VECTOR (14 downto 0) := "000000000001000";
-    constant ap_const_lv15_9 : STD_LOGIC_VECTOR (14 downto 0) := "000000000001001";
-    constant ap_const_lv15_A : STD_LOGIC_VECTOR (14 downto 0) := "000000000001010";
-    constant ap_const_lv15_B : STD_LOGIC_VECTOR (14 downto 0) := "000000000001011";
-    constant ap_const_lv15_C : STD_LOGIC_VECTOR (14 downto 0) := "000000000001100";
+    constant ap_const_lv16_0 : STD_LOGIC_VECTOR (15 downto 0) := "0000000000000000";
+    constant ap_const_lv16_1 : STD_LOGIC_VECTOR (15 downto 0) := "0000000000000001";
+    constant ap_const_lv16_2 : STD_LOGIC_VECTOR (15 downto 0) := "0000000000000010";
+    constant ap_const_lv16_3 : STD_LOGIC_VECTOR (15 downto 0) := "0000000000000011";
+    constant ap_const_lv16_4 : STD_LOGIC_VECTOR (15 downto 0) := "0000000000000100";
+    constant ap_const_lv16_5 : STD_LOGIC_VECTOR (15 downto 0) := "0000000000000101";
+    constant ap_const_lv16_D : STD_LOGIC_VECTOR (15 downto 0) := "0000000000001101";
+    constant ap_const_lv16_6 : STD_LOGIC_VECTOR (15 downto 0) := "0000000000000110";
+    constant ap_const_lv16_E : STD_LOGIC_VECTOR (15 downto 0) := "0000000000001110";
+    constant ap_const_lv16_7 : STD_LOGIC_VECTOR (15 downto 0) := "0000000000000111";
+    constant ap_const_lv16_8 : STD_LOGIC_VECTOR (15 downto 0) := "0000000000001000";
+    constant ap_const_lv16_9 : STD_LOGIC_VECTOR (15 downto 0) := "0000000000001001";
+    constant ap_const_lv16_A : STD_LOGIC_VECTOR (15 downto 0) := "0000000000001010";
+    constant ap_const_lv16_F : STD_LOGIC_VECTOR (15 downto 0) := "0000000000001111";
+    constant ap_const_lv16_B : STD_LOGIC_VECTOR (15 downto 0) := "0000000000001011";
+    constant ap_const_lv16_C : STD_LOGIC_VECTOR (15 downto 0) := "0000000000001100";
     constant ap_const_lv5_1 : STD_LOGIC_VECTOR (4 downto 0) := "00001";
     constant ap_const_lv5_2 : STD_LOGIC_VECTOR (4 downto 0) := "00010";
     constant ap_const_lv5_3 : STD_LOGIC_VECTOR (4 downto 0) := "00011";
@@ -669,16 +675,18 @@ attribute shreg_extract : string;
     signal top_ccm_i_U0_strm_wb_out_read : STD_LOGIC;
     signal top_ccm_i_U0_strm_ccm_out_din : STD_LOGIC_VECTOR (71 downto 0);
     signal top_ccm_i_U0_strm_ccm_out_write : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_start : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_done : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_continue : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_ready : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_start_out : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_start_write : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ccm_out_i16_read : STD_LOGIC;
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_din : STD_LOGIC_VECTOR (47 downto 0);
-    signal top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_write : STD_LOGIC;
+    signal top_drc_i_U0_ap_start : STD_LOGIC;
+    signal top_drc_i_U0_ap_done : STD_LOGIC;
+    signal top_drc_i_U0_ap_continue : STD_LOGIC;
+    signal top_drc_i_U0_ap_idle : STD_LOGIC;
+    signal top_drc_i_U0_ap_ready : STD_LOGIC;
+    signal top_drc_i_U0_start_out : STD_LOGIC;
+    signal top_drc_i_U0_start_write : STD_LOGIC;
+    signal top_drc_i_U0_strm_ccm_out_read : STD_LOGIC;
+    signal top_drc_i_U0_strm_ltm_out_din : STD_LOGIC_VECTOR (47 downto 0);
+    signal top_drc_i_U0_strm_ltm_out_write : STD_LOGIC;
+    signal top_drc_i_U0_drc_lut_table_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal top_drc_i_U0_drc_lut_table_ce0 : STD_LOGIC;
     signal top_gamma_i_U0_ap_start : STD_LOGIC;
     signal top_gamma_i_U0_ap_done : STD_LOGIC;
     signal top_gamma_i_U0_ap_continue : STD_LOGIC;
@@ -736,6 +744,7 @@ attribute shreg_extract : string;
     signal top_stat_af_i_U0_ap_continue : STD_LOGIC;
     signal top_stat_af_i_U0_ap_idle : STD_LOGIC;
     signal top_stat_af_i_U0_ap_ready : STD_LOGIC;
+    signal top_stat_af_i_U0_enable : STD_LOGIC_VECTOR (14 downto 0);
     signal top_stat_af_i_U0_strm_stat_af_in_read : STD_LOGIC;
     signal top_stat_af_i_U0_stat_af_out_fv_0 : STD_LOGIC_VECTOR (39 downto 0);
     signal top_stat_af_i_U0_stat_af_out_fv_0_ap_vld : STD_LOGIC;
@@ -1191,10 +1200,10 @@ attribute shreg_extract : string;
     signal start_for_top_ccm_i_U0_full_n : STD_LOGIC;
     signal start_for_top_ccm_i_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
     signal start_for_top_ccm_i_U0_empty_n : STD_LOGIC;
-    signal start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_din : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_full_n : STD_LOGIC;
-    signal start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_empty_n : STD_LOGIC;
+    signal start_for_top_drc_i_U0_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_top_drc_i_U0_full_n : STD_LOGIC;
+    signal start_for_top_drc_i_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_top_drc_i_U0_empty_n : STD_LOGIC;
     signal start_for_top_gamma_i_U0_din : STD_LOGIC_VECTOR (0 downto 0);
     signal start_for_top_gamma_i_U0_full_n : STD_LOGIC;
     signal start_for_top_gamma_i_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
@@ -1806,7 +1815,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_top_strm_chn_bits_cut_12_8_1_4096_4096_s IS
+    component cisp_lite_top_drc_i IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -1818,18 +1827,22 @@ attribute shreg_extract : string;
         ap_ready : OUT STD_LOGIC;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
-        strm_ccm_out_i16_dout : IN STD_LOGIC_VECTOR (71 downto 0);
-        strm_ccm_out_i16_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ccm_out_i16_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ccm_out_i16_empty_n : IN STD_LOGIC;
-        strm_ccm_out_i16_read : OUT STD_LOGIC;
-        strm_ltm_out_i17_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-        strm_ltm_out_i17_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ltm_out_i17_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_ltm_out_i17_full_n : IN STD_LOGIC;
-        strm_ltm_out_i17_write : OUT STD_LOGIC;
+        enable : IN STD_LOGIC_VECTOR (15 downto 0);
+        strm_ccm_out_dout : IN STD_LOGIC_VECTOR (71 downto 0);
+        strm_ccm_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ccm_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ccm_out_empty_n : IN STD_LOGIC;
+        strm_ccm_out_read : OUT STD_LOGIC;
+        strm_ltm_out_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+        strm_ltm_out_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ltm_out_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_ltm_out_full_n : IN STD_LOGIC;
+        strm_ltm_out_write : OUT STD_LOGIC;
         width : IN STD_LOGIC_VECTOR (13 downto 0);
-        height : IN STD_LOGIC_VECTOR (13 downto 0) );
+        height : IN STD_LOGIC_VECTOR (13 downto 0);
+        drc_lut_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        drc_lut_table_ce0 : OUT STD_LOGIC;
+        drc_lut_table_q0 : IN STD_LOGIC_VECTOR (7 downto 0) );
     end component;
 
 
@@ -2859,7 +2872,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0 IS
+    component cisp_lite_start_for_top_drc_i_U0 IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -3680,7 +3693,7 @@ begin
         ap_clk => ap_clk,
         ap_rst => ap_rst,
         ap_start => top_ccm_i_U0_ap_start,
-        start_full_n => start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_full_n,
+        start_full_n => start_for_top_drc_i_U0_full_n,
         ap_done => top_ccm_i_U0_ap_done,
         ap_continue => top_ccm_i_U0_ap_continue,
         ap_idle => top_ccm_i_U0_ap_idle,
@@ -3713,30 +3726,34 @@ begin
         ccm_offset_1 => ccm_offset_1,
         ccm_offset_2 => ccm_offset_2);
 
-    top_strm_chn_bits_cut_12_8_1_4096_4096_U0 : component cisp_lite_top_strm_chn_bits_cut_12_8_1_4096_4096_s
+    top_drc_i_U0 : component cisp_lite_top_drc_i
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_start,
+        ap_start => top_drc_i_U0_ap_start,
         start_full_n => start_for_top_gamma_i_U0_full_n,
-        ap_done => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_done,
-        ap_continue => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_continue,
-        ap_idle => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle,
-        ap_ready => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_ready,
-        start_out => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_start_out,
-        start_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_start_write,
-        strm_ccm_out_i16_dout => strm_ccm_out_dout,
-        strm_ccm_out_i16_num_data_valid => strm_ccm_out_num_data_valid,
-        strm_ccm_out_i16_fifo_cap => strm_ccm_out_fifo_cap,
-        strm_ccm_out_i16_empty_n => strm_ccm_out_empty_n,
-        strm_ccm_out_i16_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ccm_out_i16_read,
-        strm_ltm_out_i17_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_din,
-        strm_ltm_out_i17_num_data_valid => strm_ltm_out_num_data_valid,
-        strm_ltm_out_i17_fifo_cap => strm_ltm_out_fifo_cap,
-        strm_ltm_out_i17_full_n => strm_ltm_out_full_n,
-        strm_ltm_out_i17_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_write,
+        ap_done => top_drc_i_U0_ap_done,
+        ap_continue => top_drc_i_U0_ap_continue,
+        ap_idle => top_drc_i_U0_ap_idle,
+        ap_ready => top_drc_i_U0_ap_ready,
+        start_out => top_drc_i_U0_start_out,
+        start_write => top_drc_i_U0_start_write,
+        enable => enable,
+        strm_ccm_out_dout => strm_ccm_out_dout,
+        strm_ccm_out_num_data_valid => strm_ccm_out_num_data_valid,
+        strm_ccm_out_fifo_cap => strm_ccm_out_fifo_cap,
+        strm_ccm_out_empty_n => strm_ccm_out_empty_n,
+        strm_ccm_out_read => top_drc_i_U0_strm_ccm_out_read,
+        strm_ltm_out_din => top_drc_i_U0_strm_ltm_out_din,
+        strm_ltm_out_num_data_valid => strm_ltm_out_num_data_valid,
+        strm_ltm_out_fifo_cap => strm_ltm_out_fifo_cap,
+        strm_ltm_out_full_n => strm_ltm_out_full_n,
+        strm_ltm_out_write => top_drc_i_U0_strm_ltm_out_write,
         width => width,
-        height => height);
+        height => height,
+        drc_lut_table_address0 => top_drc_i_U0_drc_lut_table_address0,
+        drc_lut_table_ce0 => top_drc_i_U0_drc_lut_table_ce0,
+        drc_lut_table_q0 => drc_lut_table_q0);
 
     top_gamma_i_U0 : component cisp_lite_top_gamma_i
     port map (
@@ -3867,7 +3884,7 @@ begin
         ap_continue => top_stat_af_i_U0_ap_continue,
         ap_idle => top_stat_af_i_U0_ap_idle,
         ap_ready => top_stat_af_i_U0_ap_ready,
-        enable => enable,
+        enable => top_stat_af_i_U0_enable,
         strm_stat_af_in_dout => strm_stat_af_in_dout,
         strm_stat_af_in_num_data_valid => strm_stat_af_in_num_data_valid,
         strm_stat_af_in_fifo_cap => strm_stat_af_in_fifo_cap,
@@ -4646,7 +4663,7 @@ begin
         if_num_data_valid => strm_ccm_out_num_data_valid,
         if_fifo_cap => strm_ccm_out_fifo_cap,
         if_empty_n => strm_ccm_out_empty_n,
-        if_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ccm_out_i16_read);
+        if_read => top_drc_i_U0_strm_ccm_out_read);
 
     strm_ltm_out_U : component cisp_lite_fifo_w48_d2_S
     port map (
@@ -4654,9 +4671,9 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_din,
+        if_din => top_drc_i_U0_strm_ltm_out_din,
         if_full_n => strm_ltm_out_full_n,
-        if_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_strm_ltm_out_i17_write,
+        if_write => top_drc_i_U0_strm_ltm_out_write,
         if_dout => strm_ltm_out_dout,
         if_num_data_valid => strm_ltm_out_num_data_valid,
         if_fifo_cap => strm_ltm_out_fifo_cap,
@@ -5179,18 +5196,18 @@ begin
         if_empty_n => start_for_top_ccm_i_U0_empty_n,
         if_read => top_ccm_i_U0_ap_ready);
 
-    start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_U : component cisp_lite_start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0
+    start_for_top_drc_i_U0_U : component cisp_lite_start_for_top_drc_i_U0
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_din,
-        if_full_n => start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_full_n,
+        if_din => start_for_top_drc_i_U0_din,
+        if_full_n => start_for_top_drc_i_U0_full_n,
         if_write => top_ccm_i_U0_start_write,
-        if_dout => start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_dout,
-        if_empty_n => start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_empty_n,
-        if_read => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_ready);
+        if_dout => start_for_top_drc_i_U0_dout,
+        if_empty_n => start_for_top_drc_i_U0_empty_n,
+        if_read => top_drc_i_U0_ap_ready);
 
     start_for_top_gamma_i_U0_U : component cisp_lite_start_for_top_gamma_i_U0
     port map (
@@ -5200,7 +5217,7 @@ begin
         if_write_ce => ap_const_logic_1,
         if_din => start_for_top_gamma_i_U0_din,
         if_full_n => start_for_top_gamma_i_U0_full_n,
-        if_write => top_strm_chn_bits_cut_12_8_1_4096_4096_U0_start_write,
+        if_write => top_drc_i_U0_start_write,
         if_dout => start_for_top_gamma_i_U0_dout,
         if_empty_n => start_for_top_gamma_i_U0_empty_n,
         if_read => top_gamma_i_U0_ap_ready);
@@ -5495,10 +5512,14 @@ begin
 
 
     ap_done <= ap_sync_done;
-    ap_idle <= (top_yuv444to422_i_U0_ap_idle and top_yuv444to422_i_6_U0_ap_idle and top_yuv2rgb_i_U0_ap_idle and top_yuv2rgb_i_2_U0_ap_idle and top_ynr_i_U0_ap_idle and top_wb_i_U0_ap_idle and top_strm_to_axis_video_8_1_4096_4096_U0_ap_idle and top_strm_to_axis_video_8_1_4096_4096_7_U0_ap_idle and top_strm_copy2_8_1_4096_4096_U0_ap_idle and top_strm_copy2_36_1_4096_4096_U0_ap_idle and top_strm_copy2_24_1_4096_4096_U0_ap_idle and top_strm_copy2_12_1_4096_4096_U0_ap_idle and top_strm_chn_split3_8_1_4096_4096_U0_ap_idle and top_strm_chn_merge3_8_1_4096_4096_U0_ap_idle and top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_idle and top_stat_awb_i_U0_ap_idle and top_stat_af_i_U0_ap_idle and top_stat_ae_i_U0_ap_idle and top_osd_i_U0_ap_idle and top_osd_i_5_U0_ap_idle and top_lsc_i_U0_ap_idle and top_gamma_i_U0_ap_idle and top_ee_i_U0_ap_idle and top_dscale_i_U0_ap_idle and top_dscale_i_4_U0_ap_idle and top_dpc_i_U0_ap_idle and top_dgain_i_U0_ap_idle and top_demosaic_i_U0_ap_idle and top_csc_i_U0_ap_idle and top_crop_i_U0_ap_idle and top_crop_i_3_U0_ap_idle and top_cnr_i_U0_ap_idle and top_cnr_i_1_U0_ap_idle and top_ccm_i_U0_ap_idle and top_bnr_i_U0_ap_idle and top_blc_i_U0_ap_idle and top_axis_video_to_stream_12_1_4096_4096_U0_ap_idle);
+    ap_idle <= (top_yuv444to422_i_U0_ap_idle and top_yuv444to422_i_6_U0_ap_idle and top_yuv2rgb_i_U0_ap_idle and top_yuv2rgb_i_2_U0_ap_idle and top_ynr_i_U0_ap_idle and top_wb_i_U0_ap_idle and top_strm_to_axis_video_8_1_4096_4096_U0_ap_idle and top_strm_to_axis_video_8_1_4096_4096_7_U0_ap_idle and top_strm_copy2_8_1_4096_4096_U0_ap_idle and top_strm_copy2_36_1_4096_4096_U0_ap_idle and top_strm_copy2_24_1_4096_4096_U0_ap_idle and top_strm_copy2_12_1_4096_4096_U0_ap_idle and top_strm_chn_split3_8_1_4096_4096_U0_ap_idle and top_strm_chn_merge3_8_1_4096_4096_U0_ap_idle and top_stat_awb_i_U0_ap_idle and top_stat_af_i_U0_ap_idle and top_stat_ae_i_U0_ap_idle and top_osd_i_U0_ap_idle and top_osd_i_5_U0_ap_idle and top_lsc_i_U0_ap_idle and top_gamma_i_U0_ap_idle and top_ee_i_U0_ap_idle and top_dscale_i_U0_ap_idle and top_dscale_i_4_U0_ap_idle and top_drc_i_U0_ap_idle and top_dpc_i_U0_ap_idle and top_dgain_i_U0_ap_idle and top_demosaic_i_U0_ap_idle and top_csc_i_U0_ap_idle and top_crop_i_U0_ap_idle and top_crop_i_3_U0_ap_idle and top_cnr_i_U0_ap_idle and top_cnr_i_1_U0_ap_idle and top_ccm_i_U0_ap_idle and top_bnr_i_U0_ap_idle and top_blc_i_U0_ap_idle and top_axis_video_to_stream_12_1_4096_4096_U0_ap_idle);
     ap_ready <= top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready;
     ap_sync_continue <= (ap_sync_done and ap_continue);
     ap_sync_done <= (top_strm_to_axis_video_8_1_4096_4096_U0_ap_done and top_strm_to_axis_video_8_1_4096_4096_7_U0_ap_done and top_stat_awb_i_U0_ap_done and top_stat_af_i_U0_ap_done and top_stat_ae_i_U0_ap_done);
+    drc_lut_table_address0 <= top_drc_i_U0_drc_lut_table_address0;
+    drc_lut_table_ce0 <= top_drc_i_U0_drc_lut_table_ce0;
+    drc_lut_table_d0 <= ap_const_lv8_0;
+    drc_lut_table_we0 <= ap_const_logic_0;
     gamma_lut_table_address0 <= top_gamma_i_U0_gamma_lut_table_address0;
     gamma_lut_table_ce0 <= top_gamma_i_U0_gamma_lut_table_ce0;
     gamma_lut_table_d0 <= ap_const_lv8_0;
@@ -5543,6 +5564,7 @@ begin
     start_for_top_demosaic_i_U0_din <= (0=>ap_const_logic_1, others=>'-');
     start_for_top_dgain_i_U0_din <= (0=>ap_const_logic_1, others=>'-');
     start_for_top_dpc_i_U0_din <= (0=>ap_const_logic_1, others=>'-');
+    start_for_top_drc_i_U0_din <= (0=>ap_const_logic_1, others=>'-');
     start_for_top_dscale_i_4_U0_din <= (0=>ap_const_logic_1, others=>'-');
     start_for_top_dscale_i_U0_din <= (0=>ap_const_logic_1, others=>'-');
     start_for_top_ee_i_U0_din <= (0=>ap_const_logic_1, others=>'-');
@@ -5553,7 +5575,6 @@ begin
     start_for_top_stat_ae_i_U0_din <= (0=>ap_const_logic_1, others=>'-');
     start_for_top_stat_af_i_U0_din <= (0=>ap_const_logic_1, others=>'-');
     start_for_top_stat_awb_i_U0_din <= (0=>ap_const_logic_1, others=>'-');
-    start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_din <= (0=>ap_const_logic_1, others=>'-');
     start_for_top_strm_chn_merge3_8_1_4096_4096_U0_din <= (0=>ap_const_logic_1, others=>'-');
     start_for_top_strm_chn_split3_8_1_4096_4096_U0_din <= (0=>ap_const_logic_1, others=>'-');
     start_for_top_strm_copy2_12_1_4096_4096_U0_din <= (0=>ap_const_logic_1, others=>'-');
@@ -5614,24 +5635,24 @@ begin
     top_blc_i_U0_ap_start <= start_for_top_blc_i_U0_empty_n;
     
     top_blc_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_blc_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_2(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_2(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_2(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_blc_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_blc_i_U0_enable_i) := enable(15-1-top_blc_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_2(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_blc_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_blc_i_U0_enable_i) := enable(16-1-top_blc_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -5639,8 +5660,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_blc_i_U0_enable <= resvalue(2-1 downto 0);
     end process;
@@ -5649,24 +5670,24 @@ begin
     top_bnr_i_U0_ap_start <= start_for_top_bnr_i_U0_empty_n;
     
     top_bnr_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_bnr_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_3(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_3(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_3(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_bnr_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_bnr_i_U0_enable_i) := enable(15-1-top_bnr_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_3(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_bnr_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_bnr_i_U0_enable_i) := enable(16-1-top_bnr_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -5674,8 +5695,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_bnr_i_U0_enable <= resvalue(3-1 downto 0);
     end process;
@@ -5684,24 +5705,24 @@ begin
     top_ccm_i_U0_ap_start <= start_for_top_ccm_i_U0_empty_n;
     
     top_ccm_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_ccm_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_8(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_8(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_8(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_ccm_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_ccm_i_U0_enable_i) := enable(15-1-top_ccm_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_8(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_ccm_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_ccm_i_U0_enable_i) := enable(16-1-top_ccm_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -5709,8 +5730,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_ccm_i_U0_enable <= resvalue(8-1 downto 0);
     end process;
@@ -5719,24 +5740,24 @@ begin
     top_cnr_i_1_U0_ap_start <= start_for_top_cnr_i_1_U0_empty_n;
     
     top_cnr_i_1_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_cnr_i_1_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_B(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_B(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_B(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_cnr_i_1_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_cnr_i_1_U0_enable_i) := enable(15-1-top_cnr_i_1_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_B(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_cnr_i_1_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_cnr_i_1_U0_enable_i) := enable(16-1-top_cnr_i_1_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -5744,8 +5765,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_cnr_i_1_U0_enable <= resvalue(11-1 downto 0);
     end process;
@@ -5754,24 +5775,24 @@ begin
     top_cnr_i_U0_ap_start <= start_for_top_cnr_i_U0_empty_n;
     
     top_cnr_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_cnr_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_B(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_B(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_B(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_cnr_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_cnr_i_U0_enable_i) := enable(15-1-top_cnr_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_B(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_cnr_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_cnr_i_U0_enable_i) := enable(16-1-top_cnr_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -5779,8 +5800,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_cnr_i_U0_enable <= resvalue(11-1 downto 0);
     end process;
@@ -5859,24 +5880,24 @@ begin
     top_csc_i_U0_ap_start <= start_for_top_csc_i_U0_empty_n;
     
     top_csc_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_csc_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_A(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_A(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_A(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_csc_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_csc_i_U0_enable_i) := enable(15-1-top_csc_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_A(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_csc_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_csc_i_U0_enable_i) := enable(16-1-top_csc_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -5884,8 +5905,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_csc_i_U0_enable <= resvalue(10-1 downto 0);
     end process;
@@ -5894,24 +5915,24 @@ begin
     top_demosaic_i_U0_ap_start <= start_for_top_demosaic_i_U0_empty_n;
     
     top_demosaic_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_demosaic_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_6(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_6(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_6(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_demosaic_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_demosaic_i_U0_enable_i) := enable(15-1-top_demosaic_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_6(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_demosaic_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_demosaic_i_U0_enable_i) := enable(16-1-top_demosaic_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -5919,8 +5940,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_demosaic_i_U0_enable <= resvalue(6-1 downto 0);
     end process;
@@ -5929,24 +5950,24 @@ begin
     top_dgain_i_U0_ap_start <= start_for_top_dgain_i_U0_empty_n;
     
     top_dgain_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_dgain_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_4(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_4(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_4(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_dgain_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_dgain_i_U0_enable_i) := enable(15-1-top_dgain_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_4(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_dgain_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_dgain_i_U0_enable_i) := enable(16-1-top_dgain_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -5954,8 +5975,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_dgain_i_U0_enable <= resvalue(4-1 downto 0);
     end process;
@@ -5964,24 +5985,24 @@ begin
     top_dpc_i_U0_ap_start <= start_for_top_dpc_i_U0_empty_n;
     
     top_dpc_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_dpc_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_1(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_1(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_1(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_dpc_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_dpc_i_U0_enable_i) := enable(15-1-top_dpc_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_1(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_dpc_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_dpc_i_U0_enable_i) := enable(16-1-top_dpc_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -5989,12 +6010,14 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_dpc_i_U0_enable <= resvalue(1-1 downto 0);
     end process;
 
+    top_drc_i_U0_ap_continue <= ap_const_logic_1;
+    top_drc_i_U0_ap_start <= start_for_top_drc_i_U0_empty_n;
     top_dscale_i_4_U0_ap_continue <= ap_const_logic_1;
     top_dscale_i_4_U0_ap_start <= start_for_top_dscale_i_4_U0_empty_n;
     
@@ -6069,24 +6092,24 @@ begin
     top_ee_i_U0_ap_start <= start_for_top_ee_i_U0_empty_n;
     
     top_ee_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_ee_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_C(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_C(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_C(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_ee_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_ee_i_U0_enable_i) := enable(15-1-top_ee_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_C(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_ee_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_ee_i_U0_enable_i) := enable(16-1-top_ee_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -6094,8 +6117,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_ee_i_U0_enable <= resvalue(12-1 downto 0);
     end process;
@@ -6104,24 +6127,24 @@ begin
     top_gamma_i_U0_ap_start <= start_for_top_gamma_i_U0_empty_n;
     
     top_gamma_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_gamma_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_9(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_9(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_9(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_gamma_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_gamma_i_U0_enable_i) := enable(15-1-top_gamma_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_9(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_gamma_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_gamma_i_U0_enable_i) := enable(16-1-top_gamma_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -6129,8 +6152,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_gamma_i_U0_enable <= resvalue(9-1 downto 0);
     end process;
@@ -6139,24 +6162,24 @@ begin
     top_lsc_i_U0_ap_start <= start_for_top_lsc_i_U0_empty_n;
     
     top_lsc_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_lsc_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_5(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_5(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_5(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_lsc_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_lsc_i_U0_enable_i) := enable(15-1-top_lsc_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_5(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_lsc_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_lsc_i_U0_enable_i) := enable(16-1-top_lsc_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -6164,8 +6187,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_lsc_i_U0_enable <= resvalue(5-1 downto 0);
     end process;
@@ -6244,24 +6267,24 @@ begin
     top_stat_ae_i_U0_ap_start <= start_for_top_stat_ae_i_U0_empty_n;
     
     top_stat_ae_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_stat_ae_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_D(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_D(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_D(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_stat_ae_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_stat_ae_i_U0_enable_i) := enable(15-1-top_stat_ae_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_D(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_stat_ae_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_stat_ae_i_U0_enable_i) := enable(16-1-top_stat_ae_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -6269,36 +6292,34 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_stat_ae_i_U0_enable <= resvalue(13-1 downto 0);
     end process;
 
     top_stat_af_i_U0_ap_continue <= ap_sync_continue;
     top_stat_af_i_U0_ap_start <= start_for_top_stat_af_i_U0_empty_n;
-    top_stat_awb_i_U0_ap_continue <= ap_sync_continue;
-    top_stat_awb_i_U0_ap_start <= start_for_top_stat_awb_i_U0_empty_n;
     
-    top_stat_awb_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable top_stat_awb_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    top_stat_af_i_U0_enable_proc : process(enable)
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable top_stat_af_i_U0_enable_i : integer;
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_E(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_F(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_E(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_stat_awb_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_stat_awb_i_U0_enable_i) := enable(15-1-top_stat_awb_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_F(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_stat_af_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_stat_af_i_U0_enable_i) := enable(16-1-top_stat_af_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -6306,14 +6327,47 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
+        resvalue := res_value and not res_mask;
+        top_stat_af_i_U0_enable <= resvalue(15-1 downto 0);
+    end process;
+
+    top_stat_awb_i_U0_ap_continue <= ap_sync_continue;
+    top_stat_awb_i_U0_ap_start <= start_for_top_stat_awb_i_U0_empty_n;
+    
+    top_stat_awb_i_U0_enable_proc : process(enable)
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable top_stat_awb_i_U0_enable_i : integer;
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    begin
+        vlo_cpy := (others => '0');
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
+        vhi_cpy := (others => '0');
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_E(4 - 1 downto 0);
+        v0_cpy := enable;
+        if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_E(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_stat_awb_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_stat_awb_i_U0_enable_i) := enable(16-1-top_stat_awb_i_U0_enable_i);
+            end loop;
+        end if;
+        res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
+
+        section := (others=>'0');
+        section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
+        tmp_mask := (others => '1');
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_stat_awb_i_U0_enable <= resvalue(14-1 downto 0);
     end process;
 
-    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_continue <= ap_const_logic_1;
-    top_strm_chn_bits_cut_12_8_1_4096_4096_U0_ap_start <= start_for_top_strm_chn_bits_cut_12_8_1_4096_4096_U0_empty_n;
     top_strm_chn_merge3_8_1_4096_4096_U0_ap_continue <= ap_const_logic_1;
     top_strm_chn_merge3_8_1_4096_4096_U0_ap_start <= start_for_top_strm_chn_merge3_8_1_4096_4096_U0_empty_n;
     top_strm_chn_split3_8_1_4096_4096_U0_ap_continue <= ap_const_logic_1;
@@ -6339,24 +6393,24 @@ begin
     top_wb_i_U0_ap_start <= start_for_top_wb_i_U0_empty_n;
     
     top_wb_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_wb_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_7(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_7(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_7(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_wb_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_wb_i_U0_enable_i) := enable(15-1-top_wb_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_7(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_wb_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_wb_i_U0_enable_i) := enable(16-1-top_wb_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -6364,8 +6418,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_wb_i_U0_enable <= resvalue(7-1 downto 0);
     end process;
@@ -6374,24 +6428,24 @@ begin
     top_ynr_i_U0_ap_start <= start_for_top_ynr_i_U0_empty_n;
     
     top_ynr_i_U0_enable_proc : process(enable)
-    variable vlo_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable vhi_cpy : STD_LOGIC_VECTOR(15+15 - 1 downto 0);
-    variable v0_cpy : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable vlo_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable vhi_cpy : STD_LOGIC_VECTOR(16+16 - 1 downto 0);
+    variable v0_cpy : STD_LOGIC_VECTOR(16 - 1 downto 0);
     variable top_ynr_i_U0_enable_i : integer;
-    variable section : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable tmp_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
-    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(15 - 1 downto 0);
+    variable section : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable tmp_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
+    variable resvalue, res_value, res_mask : STD_LOGIC_VECTOR(16 - 1 downto 0);
     begin
         vlo_cpy := (others => '0');
-        vlo_cpy(4 - 1 downto 0) := ap_const_lv15_0(4 - 1 downto 0);
+        vlo_cpy(4 - 1 downto 0) := ap_const_lv16_0(4 - 1 downto 0);
         vhi_cpy := (others => '0');
-        vhi_cpy(4 - 1 downto 0) := ap_const_lv15_B(4 - 1 downto 0);
+        vhi_cpy(4 - 1 downto 0) := ap_const_lv16_B(4 - 1 downto 0);
         v0_cpy := enable;
         if (vlo_cpy(4 - 1 downto 0) > vhi_cpy(4 - 1 downto 0)) then
-            vhi_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_B(4-1 downto 0)));
-            vlo_cpy(4-1 downto 0) := std_logic_vector(15-1-unsigned(ap_const_lv15_0(4-1 downto 0)));
-            for top_ynr_i_U0_enable_i in 0 to 15-1 loop
-                v0_cpy(top_ynr_i_U0_enable_i) := enable(15-1-top_ynr_i_U0_enable_i);
+            vhi_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_B(4-1 downto 0)));
+            vlo_cpy(4-1 downto 0) := std_logic_vector(16-1-unsigned(ap_const_lv16_0(4-1 downto 0)));
+            for top_ynr_i_U0_enable_i in 0 to 16-1 loop
+                v0_cpy(top_ynr_i_U0_enable_i) := enable(16-1-top_ynr_i_U0_enable_i);
             end loop;
         end if;
         res_value := std_logic_vector(shift_right(unsigned(v0_cpy), to_integer(unsigned('0' & vlo_cpy(4-1 downto 0)))));
@@ -6399,8 +6453,8 @@ begin
         section := (others=>'0');
         section(4-1 downto 0) := std_logic_vector(unsigned(vhi_cpy(4-1 downto 0)) - unsigned(vlo_cpy(4-1 downto 0)));
         tmp_mask := (others => '1');
-        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(15-1 downto 0)))));
-        res_mask := res_mask(15-2 downto 0) & '0';
+        res_mask := std_logic_vector(shift_left(unsigned(tmp_mask),to_integer(unsigned('0' & section(16-1 downto 0)))));
+        res_mask := res_mask(16-2 downto 0) & '0';
         resvalue := res_value and not res_mask;
         top_ynr_i_U0_enable <= resvalue(11-1 downto 0);
     end process;

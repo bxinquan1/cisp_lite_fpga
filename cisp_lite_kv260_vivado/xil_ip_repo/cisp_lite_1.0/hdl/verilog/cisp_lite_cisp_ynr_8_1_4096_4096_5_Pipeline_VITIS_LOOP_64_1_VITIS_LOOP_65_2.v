@@ -520,7 +520,7 @@ cisp_lite_mux_4964_5_1_1 #(
     .din48_WIDTH( 5 ),
     .din49_WIDTH( 64 ),
     .dout_WIDTH( 5 ))
-mux_4964_5_1_1_U1476(
+mux_4964_5_1_1_U1508(
     .din0(space_kernel_0_load),
     .din1(space_kernel_1_load),
     .din2(space_kernel_2_load),
