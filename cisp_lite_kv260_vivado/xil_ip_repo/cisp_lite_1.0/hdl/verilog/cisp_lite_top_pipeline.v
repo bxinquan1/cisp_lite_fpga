@@ -210,8 +210,6 @@ module cisp_lite_top_pipeline (
         crop_rect_3,
         crop_width,
         crop_height,
-        dscale_h,
-        dscale_v,
         dscale_width,
         dscale_height,
         osd_rect_0,
@@ -234,8 +232,6 @@ module cisp_lite_top_pipeline (
         crop_rect_1_3,
         crop_width_1,
         crop_height_1,
-        dscale_h_1,
-        dscale_v_1,
         dscale_width_1,
         dscale_height_1,
         osd_rect_1_0,
@@ -418,8 +414,6 @@ module cisp_lite_top_pipeline (
         crop_rect_3_ap_vld,
         crop_width_ap_vld,
         crop_height_ap_vld,
-        dscale_h_ap_vld,
-        dscale_v_ap_vld,
         dscale_width_ap_vld,
         dscale_height_ap_vld,
         osd_rect_0_ap_vld,
@@ -437,8 +431,6 @@ module cisp_lite_top_pipeline (
         crop_rect_1_3_ap_vld,
         crop_width_1_ap_vld,
         crop_height_1_ap_vld,
-        dscale_h_1_ap_vld,
-        dscale_v_1_ap_vld,
         dscale_width_1_ap_vld,
         dscale_height_1_ap_vld,
         osd_rect_1_0_ap_vld,
@@ -661,8 +653,6 @@ input  [13:0] crop_rect_2;
 input  [13:0] crop_rect_3;
 input  [13:0] crop_width;
 input  [13:0] crop_height;
-input  [1:0] dscale_h;
-input  [1:0] dscale_v;
 input  [13:0] dscale_width;
 input  [13:0] dscale_height;
 input  [13:0] osd_rect_0;
@@ -685,8 +675,6 @@ input  [13:0] crop_rect_1_2;
 input  [13:0] crop_rect_1_3;
 input  [13:0] crop_width_1;
 input  [13:0] crop_height_1;
-input  [1:0] dscale_h_1;
-input  [1:0] dscale_v_1;
 input  [13:0] dscale_width_1;
 input  [13:0] dscale_height_1;
 input  [13:0] osd_rect_1_0;
@@ -869,8 +857,6 @@ input   crop_rect_2_ap_vld;
 input   crop_rect_3_ap_vld;
 input   crop_width_ap_vld;
 input   crop_height_ap_vld;
-input   dscale_h_ap_vld;
-input   dscale_v_ap_vld;
 input   dscale_width_ap_vld;
 input   dscale_height_ap_vld;
 input   osd_rect_0_ap_vld;
@@ -888,8 +874,6 @@ input   crop_rect_1_2_ap_vld;
 input   crop_rect_1_3_ap_vld;
 input   crop_width_1_ap_vld;
 input   crop_height_1_ap_vld;
-input   dscale_h_1_ap_vld;
-input   dscale_v_1_ap_vld;
 input   dscale_width_1_ap_vld;
 input   dscale_height_1_ap_vld;
 input   osd_rect_1_0_ap_vld;
@@ -2680,8 +2664,8 @@ cisp_lite_top_dscale_i top_dscale_i_U0(
     .strm_dscale_out_write(top_dscale_i_U0_strm_dscale_out_write),
     .crop_width(crop_width),
     .crop_height(crop_height),
-    .dscale_h(dscale_h),
-    .dscale_v(dscale_v)
+    .dscale_width(dscale_width),
+    .dscale_height(dscale_height)
 );
 
 cisp_lite_top_osd_i top_osd_i_U0(
@@ -2827,8 +2811,8 @@ cisp_lite_top_dscale_i_4 top_dscale_i_4_U0(
     .strm_dscale_out_1_write(top_dscale_i_4_U0_strm_dscale_out_1_write),
     .crop_width_1(crop_width_1),
     .crop_height_1(crop_height_1),
-    .dscale_h_1(dscale_h_1),
-    .dscale_v_1(dscale_v_1)
+    .dscale_width_1(dscale_width_1),
+    .dscale_height_1(dscale_height_1)
 );
 
 cisp_lite_top_osd_i_5 top_osd_i_5_U0(

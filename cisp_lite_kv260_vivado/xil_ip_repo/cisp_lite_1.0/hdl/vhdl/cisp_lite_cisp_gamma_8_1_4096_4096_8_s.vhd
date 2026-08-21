@@ -144,8 +144,8 @@ attribute shreg_extract : string;
     signal icmp_ln1073_fu_167_p2 : STD_LOGIC_VECTOR (0 downto 0);
     signal ap_CS_fsm_state4 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state4 : signal is "none";
-    signal i_26_fu_66 : STD_LOGIC_VECTOR (13 downto 0);
-    signal i_44_fu_172_p2 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_25_fu_66 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_43_fu_172_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal zext_ln52_fu_144_p1 : STD_LOGIC_VECTOR (14 downto 0);
     signal add_ln52_fu_148_p2 : STD_LOGIC_VECTOR (14 downto 0);
     signal ap_NS_fsm : STD_LOGIC_VECTOR (3 downto 0);
@@ -457,13 +457,13 @@ begin
     end process;
 
 
-    i_26_fu_66_assign_proc : process (ap_clk)
+    i_25_fu_66_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_start = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-                i_26_fu_66 <= ap_const_lv14_0;
+                i_25_fu_66 <= ap_const_lv14_0;
             elsif (((ap_const_logic_1 = ap_CS_fsm_state3) and (icmp_ln1073_fu_167_p2 = ap_const_lv1_0))) then 
-                i_26_fu_66 <= i_44_fu_172_p2;
+                i_25_fu_66 <= i_43_fu_172_p2;
             end if; 
         end if;
     end process;
@@ -570,8 +570,8 @@ begin
     grp_cisp_gamma_8_1_4096_4096_8_Pipeline_cols_loop_fu_124_ap_start <= grp_cisp_gamma_8_1_4096_4096_8_Pipeline_cols_loop_fu_124_ap_start_reg;
     grp_cisp_gamma_8_1_4096_4096_8_Pipeline_cols_loop_fu_124_lshr_ln52_cast <= add_ln52_fu_148_p2(14 downto 1);
     grp_cisp_gamma_8_1_4096_4096_8_Pipeline_lut_copy_loop_VITIS_LOOP_37_1_fu_106_ap_start <= grp_cisp_gamma_8_1_4096_4096_8_Pipeline_lut_copy_loop_VITIS_LOOP_37_1_fu_106_ap_start_reg;
-    i_44_fu_172_p2 <= std_logic_vector(unsigned(i_26_fu_66) + unsigned(ap_const_lv14_1));
-    icmp_ln1073_fu_167_p2 <= "1" when (i_26_fu_66 = rows) else "0";
+    i_43_fu_172_p2 <= std_logic_vector(unsigned(i_25_fu_66) + unsigned(ap_const_lv14_1));
+    icmp_ln1073_fu_167_p2 <= "1" when (i_25_fu_66 = rows) else "0";
 
     p_lut_table_V_1_address0_assign_proc : process(ap_CS_fsm_state2, grp_cisp_gamma_8_1_4096_4096_8_Pipeline_lut_copy_loop_VITIS_LOOP_37_1_fu_106_p_lut_table_V_1_address0, grp_cisp_gamma_8_1_4096_4096_8_Pipeline_cols_loop_fu_124_p_lut_table_V_1_address0, ap_CS_fsm_state4)
     begin

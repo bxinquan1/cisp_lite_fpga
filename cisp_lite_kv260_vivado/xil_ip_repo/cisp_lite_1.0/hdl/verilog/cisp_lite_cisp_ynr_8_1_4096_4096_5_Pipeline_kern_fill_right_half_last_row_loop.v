@@ -27,14 +27,6 @@ module cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_kern_fill_right_half_last_row
         linebuffer_V_ce0,
         linebuffer_V_we0,
         linebuffer_V_d0,
-        linebuffer_V_1_address0,
-        linebuffer_V_1_ce0,
-        linebuffer_V_1_we0,
-        linebuffer_V_1_d0,
-        linebuffer_V_2_address0,
-        linebuffer_V_2_ce0,
-        linebuffer_V_2_we0,
-        linebuffer_V_2_d0,
         linebuffer_V_3_address0,
         linebuffer_V_3_ce0,
         linebuffer_V_3_we0,
@@ -47,6 +39,14 @@ module cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_kern_fill_right_half_last_row
         linebuffer_V_5_ce0,
         linebuffer_V_5_we0,
         linebuffer_V_5_d0,
+        linebuffer_V_6_address0,
+        linebuffer_V_6_ce0,
+        linebuffer_V_6_we0,
+        linebuffer_V_6_d0,
+        linebuffer_V_7_address0,
+        linebuffer_V_7_ce0,
+        linebuffer_V_7_we0,
+        linebuffer_V_7_d0,
         trunc_ln,
         cmp_i_i127,
         kernwindow_V_27_1_out,
@@ -80,14 +80,6 @@ output  [10:0] linebuffer_V_address0;
 output   linebuffer_V_ce0;
 output   linebuffer_V_we0;
 output  [15:0] linebuffer_V_d0;
-output  [10:0] linebuffer_V_1_address0;
-output   linebuffer_V_1_ce0;
-output   linebuffer_V_1_we0;
-output  [15:0] linebuffer_V_1_d0;
-output  [10:0] linebuffer_V_2_address0;
-output   linebuffer_V_2_ce0;
-output   linebuffer_V_2_we0;
-output  [15:0] linebuffer_V_2_d0;
 output  [10:0] linebuffer_V_3_address0;
 output   linebuffer_V_3_ce0;
 output   linebuffer_V_3_we0;
@@ -100,6 +92,14 @@ output  [10:0] linebuffer_V_5_address0;
 output   linebuffer_V_5_ce0;
 output   linebuffer_V_5_we0;
 output  [15:0] linebuffer_V_5_d0;
+output  [10:0] linebuffer_V_6_address0;
+output   linebuffer_V_6_ce0;
+output   linebuffer_V_6_we0;
+output  [15:0] linebuffer_V_6_d0;
+output  [10:0] linebuffer_V_7_address0;
+output   linebuffer_V_7_ce0;
+output   linebuffer_V_7_we0;
+output  [15:0] linebuffer_V_7_d0;
 input  [2:0] trunc_ln;
 input  [0:0] cmp_i_i127;
 output  [7:0] kernwindow_V_27_1_out;
@@ -115,16 +115,16 @@ reg ap_idle;
 reg strm_csc_out_y_copy_i21_read;
 reg linebuffer_V_ce0;
 reg linebuffer_V_we0;
-reg linebuffer_V_1_ce0;
-reg linebuffer_V_1_we0;
-reg linebuffer_V_2_ce0;
-reg linebuffer_V_2_we0;
 reg linebuffer_V_3_ce0;
 reg linebuffer_V_3_we0;
 reg linebuffer_V_4_ce0;
 reg linebuffer_V_4_we0;
 reg linebuffer_V_5_ce0;
 reg linebuffer_V_5_we0;
+reg linebuffer_V_6_ce0;
+reg linebuffer_V_6_we0;
+reg linebuffer_V_7_ce0;
+reg linebuffer_V_7_we0;
 reg kernwindow_V_27_1_out_ap_vld;
 reg kernwindow_V_26_1_out_ap_vld;
 reg kernwindow_V_25_1_out_ap_vld;
@@ -154,7 +154,7 @@ reg   [15:0] ap_phi_mux_p_Val2_s_phi_fu_272_p4;
 reg   [15:0] ap_phi_reg_pp0_iter1_p_Val2_s_reg_268;
 wire   [15:0] ap_phi_reg_pp0_iter0_p_Val2_s_reg_268;
 wire   [63:0] zext_ln147_fu_331_p1;
-reg   [1:0] j_16_fu_100;
+reg   [1:0] j_17_fu_100;
 wire   [1:0] add_ln147_fu_320_p2;
 wire    ap_loop_init;
 reg   [1:0] ap_sig_allocacmp_j;
@@ -246,9 +246,9 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln147_fu_314_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_16_fu_100 <= add_ln147_fu_320_p2;
+            j_17_fu_100 <= add_ln147_fu_320_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            j_16_fu_100 <= 2'd0;
+            j_17_fu_100 <= 2'd0;
         end
     end
 end
@@ -352,7 +352,7 @@ always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
         ap_sig_allocacmp_j = 2'd0;
     end else begin
-        ap_sig_allocacmp_j = j_16_fu_100;
+        ap_sig_allocacmp_j = j_17_fu_100;
     end
 end
 
@@ -390,38 +390,6 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        linebuffer_V_1_ce0 = 1'b1;
-    end else begin
-        linebuffer_V_1_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (trunc_ln_read_reg_480 == 3'd1))) begin
-        linebuffer_V_1_we0 = 1'b1;
-    end else begin
-        linebuffer_V_1_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        linebuffer_V_2_ce0 = 1'b1;
-    end else begin
-        linebuffer_V_2_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (trunc_ln_read_reg_480 == 3'd2))) begin
-        linebuffer_V_2_we0 = 1'b1;
-    end else begin
-        linebuffer_V_2_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         linebuffer_V_3_ce0 = 1'b1;
     end else begin
         linebuffer_V_3_ce0 = 1'b0;
@@ -429,7 +397,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (trunc_ln_read_reg_480 == 3'd3))) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (trunc_ln_read_reg_480 == 3'd1))) begin
         linebuffer_V_3_we0 = 1'b1;
     end else begin
         linebuffer_V_3_we0 = 1'b0;
@@ -445,7 +413,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (trunc_ln_read_reg_480 == 3'd4))) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (trunc_ln_read_reg_480 == 3'd2))) begin
         linebuffer_V_4_we0 = 1'b1;
     end else begin
         linebuffer_V_4_we0 = 1'b0;
@@ -461,10 +429,42 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & ((trunc_ln_read_reg_480 == 3'd5) | ((trunc_ln_read_reg_480 == 3'd6) | (trunc_ln_read_reg_480 == 3'd7))))) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (trunc_ln_read_reg_480 == 3'd3))) begin
         linebuffer_V_5_we0 = 1'b1;
     end else begin
         linebuffer_V_5_we0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        linebuffer_V_6_ce0 = 1'b1;
+    end else begin
+        linebuffer_V_6_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (trunc_ln_read_reg_480 == 3'd4))) begin
+        linebuffer_V_6_we0 = 1'b1;
+    end else begin
+        linebuffer_V_6_we0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        linebuffer_V_7_ce0 = 1'b1;
+    end else begin
+        linebuffer_V_7_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & ((trunc_ln_read_reg_480 == 3'd5) | ((trunc_ln_read_reg_480 == 3'd6) | (trunc_ln_read_reg_480 == 3'd7))))) begin
+        linebuffer_V_7_we0 = 1'b1;
+    end else begin
+        linebuffer_V_7_we0 = 1'b0;
     end
 end
 
@@ -569,14 +569,6 @@ assign kernwindow_V_27_1_out = kernwindow_V_27_1_fu_116;
 
 assign kernwindow_V_fu_355_p1 = ap_phi_mux_p_Val2_s_phi_fu_272_p4[7:0];
 
-assign linebuffer_V_1_address0 = zext_ln147_fu_331_p1;
-
-assign linebuffer_V_1_d0 = ap_phi_mux_p_Val2_s_phi_fu_272_p4;
-
-assign linebuffer_V_2_address0 = zext_ln147_fu_331_p1;
-
-assign linebuffer_V_2_d0 = ap_phi_mux_p_Val2_s_phi_fu_272_p4;
-
 assign linebuffer_V_3_address0 = zext_ln147_fu_331_p1;
 
 assign linebuffer_V_3_d0 = ap_phi_mux_p_Val2_s_phi_fu_272_p4;
@@ -588,6 +580,14 @@ assign linebuffer_V_4_d0 = ap_phi_mux_p_Val2_s_phi_fu_272_p4;
 assign linebuffer_V_5_address0 = zext_ln147_fu_331_p1;
 
 assign linebuffer_V_5_d0 = ap_phi_mux_p_Val2_s_phi_fu_272_p4;
+
+assign linebuffer_V_6_address0 = zext_ln147_fu_331_p1;
+
+assign linebuffer_V_6_d0 = ap_phi_mux_p_Val2_s_phi_fu_272_p4;
+
+assign linebuffer_V_7_address0 = zext_ln147_fu_331_p1;
+
+assign linebuffer_V_7_d0 = ap_phi_mux_p_Val2_s_phi_fu_272_p4;
 
 assign linebuffer_V_address0 = zext_ln147_fu_331_p1;
 

@@ -432,8 +432,8 @@ wire    ap_CS_fsm_state4;
 reg    grp_cisp_stat_ae_12_1_4096_4096_36_8_Pipeline_VITIS_LOOP_116_5_fu_527_ap_start_reg;
 wire    ap_CS_fsm_state5;
 reg    grp_cisp_stat_ae_12_1_4096_4096_36_8_Pipeline_store_hist_loop_fu_579_ap_start_reg;
-reg   [13:0] i_20_fu_120;
-wire   [13:0] i_41_fu_670_p2;
+reg   [13:0] i_19_fu_120;
+wire   [13:0] i_40_fu_670_p2;
 wire    ap_CS_fsm_state6;
 reg    ap_block_state2_on_subcall_done;
 wire   [14:0] zext_ln1541_fu_638_p1;
@@ -443,7 +443,7 @@ wire   [1:0] tmp_s_fu_680_p3;
 wire   [0:0] ult_fu_694_p2;
 wire   [0:0] notrhs_fu_705_p2;
 wire   [0:0] rev142_fu_699_p2;
-wire   [1:0] empty_156_fu_717_p2;
+wire   [1:0] empty_166_fu_717_p2;
 wire   [14:0] add_ln76_fu_783_p2;
 wire   [13:0] tmp_fu_788_p4;
 wire   [35:0] select_ln136_fu_988_p3;
@@ -941,9 +941,9 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        i_20_fu_120 <= 14'd0;
+        i_19_fu_120 <= 14'd0;
     end else if (((1'b1 == ap_CS_fsm_state3) & (icmp_ln1073_fu_665_p2 == 1'd0))) begin
-        i_20_fu_120 <= i_41_fu_670_p2;
+        i_19_fu_120 <= i_40_fu_670_p2;
     end
 end
 
@@ -1560,7 +1560,7 @@ assign ap_return_6 = select_ln136_6_fu_1030_p3;
 
 assign ap_return_7 = select_ln136_7_fu_1037_p3;
 
-assign bformat_a_V_1_fu_723_p2 = (empty_156_fu_717_p2 ^ bayer);
+assign bformat_a_V_1_fu_723_p2 = (empty_166_fu_717_p2 ^ bayer);
 
 assign bformat_a_V_fu_688_p2 = (tmp_s_fu_680_p3 ^ bayer);
 
@@ -1570,9 +1570,9 @@ assign col_loop_cnt_V_cast_fu_658_p1 = col_loop_cnt_V_fu_648_p4;
 
 assign col_loop_cnt_V_fu_648_p4 = {{ret_V_fu_642_p2[14:1]}};
 
-assign empty_156_fu_717_p2 = (tmp_s_fu_680_p3 | 2'd1);
+assign empty_166_fu_717_p2 = (tmp_s_fu_680_p3 | 2'd1);
 
-assign empty_fu_676_p1 = i_20_fu_120[0:0];
+assign empty_fu_676_p1 = i_19_fu_120[0:0];
 
 assign grp_cisp_stat_ae_12_1_4096_4096_36_8_Pipeline_VITIS_LOOP_116_5_fu_527_ap_start = grp_cisp_stat_ae_12_1_4096_4096_36_8_Pipeline_VITIS_LOOP_116_5_fu_527_ap_start_reg;
 
@@ -1590,15 +1590,15 @@ assign grp_cisp_stat_ae_12_1_4096_4096_36_8_Pipeline_init_hist_loop_fu_458_ap_st
 
 assign grp_cisp_stat_ae_12_1_4096_4096_36_8_Pipeline_store_hist_loop_fu_579_ap_start = grp_cisp_stat_ae_12_1_4096_4096_36_8_Pipeline_store_hist_loop_fu_579_ap_start_reg;
 
-assign i_41_fu_670_p2 = (i_20_fu_120 + 14'd1);
+assign i_40_fu_670_p2 = (i_19_fu_120 + 14'd1);
 
-assign icmp_ln1073_fu_665_p2 = ((i_20_fu_120 == rows) ? 1'b1 : 1'b0);
+assign icmp_ln1073_fu_665_p2 = ((i_19_fu_120 == rows) ? 1'b1 : 1'b0);
 
 assign icmp_ln886_1_fu_735_p2 = ((bformat_a_V_fu_688_p2 == 2'd1) ? 1'b1 : 1'b0);
 
 assign icmp_ln886_2_fu_742_p2 = ((bformat_a_V_fu_688_p2 == 2'd2) ? 1'b1 : 1'b0);
 
-assign icmp_ln886_3_fu_756_p2 = ((empty_156_fu_717_p2 == bayer) ? 1'b1 : 1'b0);
+assign icmp_ln886_3_fu_756_p2 = ((empty_166_fu_717_p2 == bayer) ? 1'b1 : 1'b0);
 
 assign icmp_ln886_4_fu_762_p2 = ((bformat_a_V_1_fu_723_p2 == 2'd1) ? 1'b1 : 1'b0);
 
@@ -1606,7 +1606,7 @@ assign icmp_ln886_5_fu_769_p2 = ((bformat_a_V_1_fu_723_p2 == 2'd2) ? 1'b1 : 1'b0
 
 assign icmp_ln886_fu_729_p2 = ((tmp_s_fu_680_p3 == bayer) ? 1'b1 : 1'b0);
 
-assign notrhs_fu_705_p2 = ((i_20_fu_120 < rect_y_end_V_fu_632_p2) ? 1'b1 : 1'b0);
+assign notrhs_fu_705_p2 = ((i_19_fu_120 < rect_y_end_V_fu_632_p2) ? 1'b1 : 1'b0);
 
 assign or_ln886_1_fu_749_p2 = (icmp_ln886_fu_729_p2 | icmp_ln886_2_fu_742_p2);
 
@@ -1662,7 +1662,7 @@ assign tmp_fu_788_p4 = {{add_ln76_fu_783_p2[14:1]}};
 
 assign tmp_s_fu_680_p3 = {{empty_fu_676_p1}, {1'd0}};
 
-assign ult_fu_694_p2 = ((i_20_fu_120 < rect_1) ? 1'b1 : 1'b0);
+assign ult_fu_694_p2 = ((i_19_fu_120 < rect_1) ? 1'b1 : 1'b0);
 
 assign zext_ln1541_fu_638_p1 = cols;
 

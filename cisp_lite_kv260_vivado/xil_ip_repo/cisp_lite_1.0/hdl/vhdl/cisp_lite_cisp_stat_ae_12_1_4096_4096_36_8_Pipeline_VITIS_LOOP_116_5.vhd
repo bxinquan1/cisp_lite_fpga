@@ -111,7 +111,7 @@ attribute shreg_extract : string;
     signal ap_condition_exit_pp0_iter0_stage0 : STD_LOGIC;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
-    signal i_21_fu_138 : STD_LOGIC_VECTOR (2 downto 0);
+    signal i_20_fu_138 : STD_LOGIC_VECTOR (2 downto 0);
     signal add_ln116_fu_564_p2 : STD_LOGIC_VECTOR (2 downto 0);
     signal ap_loop_init : STD_LOGIC;
     signal ap_sig_allocacmp_i : STD_LOGIC_VECTOR (2 downto 0);
@@ -384,14 +384,14 @@ begin
     end process;
 
 
-    i_21_fu_138_assign_proc : process (ap_clk)
+    i_20_fu_138_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_start_int = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
                 if ((icmp_ln116_fu_558_p2 = ap_const_lv1_0)) then 
-                    i_21_fu_138 <= add_ln116_fu_564_p2;
+                    i_20_fu_138 <= add_ln116_fu_564_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    i_21_fu_138 <= ap_const_lv3_0;
+                    i_20_fu_138 <= ap_const_lv3_0;
                 end if;
             end if; 
         end if;
@@ -610,12 +610,12 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_i_assign_proc : process(ap_CS_fsm_state1, i_21_fu_138, ap_loop_init)
+    ap_sig_allocacmp_i_assign_proc : process(ap_CS_fsm_state1, i_20_fu_138, ap_loop_init)
     begin
         if (((ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ap_sig_allocacmp_i <= ap_const_lv3_0;
         else 
-            ap_sig_allocacmp_i <= i_21_fu_138;
+            ap_sig_allocacmp_i <= i_20_fu_138;
         end if; 
     end process;
 

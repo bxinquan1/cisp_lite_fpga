@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <section name="Workbench">
 	<section name="org.eclipse.ui.texteditor.FindReplaceDialog">
-		<item key="selection" value="af"/>
+		<item key="selection" value="error"/>
 		<item key="wrap" value="true"/>
 		<item key="casesensitive" value="false"/>
 		<item key="wholeword" value="false"/>
 		<item key="incremental" value="false"/>
 		<item key="isRegEx" value="false"/>
 		<list key="findhistory">
+			<item value="error"/>
 			<item value="af"/>
 			<item value="Get_out"/>
 			<item value="af_stat"/>
@@ -22,7 +23,6 @@
 			<item value="fg"/>
 			<item value="osd_fg"/>
 			<item value="osd_fb"/>
-			<item value="osd_rect"/>
 		</list>
 		<list key="replacehistory">
 			<item value="&amp;cisp_inst"/>

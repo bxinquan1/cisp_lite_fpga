@@ -89,7 +89,7 @@ module cisp_lite_CTRL_s_axi
 //                   bit [28:24] - ynr_color_weight_table[4n+3]
 //                   others      - reserved
 // 0x0200 ~
-// 0x03ff : Memory 'isp_cfg' (84 * 32b)
+// 0x03ff : Memory 'isp_cfg' (82 * 32b)
 //          Word n : bit [31:0] - isp_cfg[n]
 // 0x0400 ~
 // 0x07ff : Memory 'gamma_lut_table' (768 * 8b)
@@ -300,7 +300,7 @@ cisp_lite_CTRL_s_axi_ram #(
     .MEM_STYLE ( "auto" ),
     .MEM_TYPE  ( "2P" ),
     .BYTES     ( 4 ),
-    .DEPTH     ( 84 )
+    .DEPTH     ( 82 )
 ) int_isp_cfg (
     .clk0      ( ACLK ),
     .address0  ( int_isp_cfg_address0 ),

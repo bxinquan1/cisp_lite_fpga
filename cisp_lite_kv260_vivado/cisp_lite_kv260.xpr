@@ -66,13 +66,13 @@
     <Option Name="WTVcsLaunchSim" Val="0"/>
     <Option Name="WTRivieraLaunchSim" Val="0"/>
     <Option Name="WTActivehdlLaunchSim" Val="0"/>
-    <Option Name="WTXSimExportSim" Val="58"/>
-    <Option Name="WTModelSimExportSim" Val="58"/>
-    <Option Name="WTQuestaExportSim" Val="58"/>
+    <Option Name="WTXSimExportSim" Val="59"/>
+    <Option Name="WTModelSimExportSim" Val="59"/>
+    <Option Name="WTQuestaExportSim" Val="59"/>
     <Option Name="WTIesExportSim" Val="18"/>
-    <Option Name="WTVcsExportSim" Val="58"/>
-    <Option Name="WTRivieraExportSim" Val="58"/>
-    <Option Name="WTActivehdlExportSim" Val="58"/>
+    <Option Name="WTVcsExportSim" Val="59"/>
+    <Option Name="WTRivieraExportSim" Val="59"/>
+    <Option Name="WTActivehdlExportSim" Val="59"/>
     <Option Name="GenerateIPUpgradeLog" Val="TRUE"/>
     <Option Name="XSimRadix" Val="hex"/>
     <Option Name="XSimTimeUnit" Val="ns"/>
@@ -96,29 +96,41 @@
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_v_frm_wr_0/cisp_lite_kv260_v_frm_wr_0.xci">
+          <Proxy FileSetName="cisp_lite_kv260_v_frm_wr_0"/>
+        </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_axis_subset_converter_0/cisp_lite_kv260_axis_subset_converter_0.xci">
           <Proxy FileSetName="cisp_lite_kv260_axis_subset_converter_0"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_axi_gpio_0/cisp_lite_kv260_axi_gpio_0.xci">
-          <Proxy FileSetName="cisp_lite_kv260_axi_gpio_0"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_xbar_0/cisp_lite_kv260_xbar_0.xci">
-          <Proxy FileSetName="cisp_lite_kv260_xbar_0"/>
         </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_video_to_axis_0/cisp_lite_kv260_video_to_axis_0.xci">
           <Proxy FileSetName="cisp_lite_kv260_video_to_axis_0"/>
         </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_mipi_rx_to_video_0/cisp_lite_kv260_mipi_rx_to_video_0.xci">
-          <Proxy FileSetName="cisp_lite_kv260_mipi_rx_to_video_0"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_v_frm_wr_0/cisp_lite_kv260_v_frm_wr_0.xci">
-          <Proxy FileSetName="cisp_lite_kv260_v_frm_wr_0"/>
-        </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_axi_intc_0/cisp_lite_kv260_axi_intc_0.xci">
           <Proxy FileSetName="cisp_lite_kv260_axi_intc_0"/>
         </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_mipi_rx_to_video_0/cisp_lite_kv260_mipi_rx_to_video_0.xci">
+          <Proxy FileSetName="cisp_lite_kv260_mipi_rx_to_video_0"/>
+        </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_v_frm_wr_1/cisp_lite_kv260_v_frm_wr_1.xci">
+          <Proxy FileSetName="cisp_lite_kv260_v_frm_wr_1"/>
+        </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_axis_subset_converter_1/cisp_lite_kv260_axis_subset_converter_1.xci">
+          <Proxy FileSetName="cisp_lite_kv260_axis_subset_converter_1"/>
+        </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_axi_iic_0/cisp_lite_kv260_axi_iic_0.xci">
+          <Proxy FileSetName="cisp_lite_kv260_axi_iic_0"/>
+        </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_clk_wiz_0/cisp_lite_kv260_clk_wiz_0.xci">
+          <Proxy FileSetName="cisp_lite_kv260_clk_wiz_0"/>
+        </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_video_to_axis_1/cisp_lite_kv260_video_to_axis_1.xci">
+          <Proxy FileSetName="cisp_lite_kv260_video_to_axis_1"/>
+        </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_rst_clk_wiz_ctrl_0/cisp_lite_kv260_rst_clk_wiz_ctrl_0.xci">
           <Proxy FileSetName="cisp_lite_kv260_rst_clk_wiz_ctrl_0"/>
+        </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_rst_clk_wiz_vcu_0/cisp_lite_kv260_rst_clk_wiz_vcu_0.xci">
+          <Proxy FileSetName="cisp_lite_kv260_rst_clk_wiz_vcu_0"/>
         </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_rst_clk_wiz_cam_0/cisp_lite_kv260_rst_clk_wiz_cam_0.xci">
           <Proxy FileSetName="cisp_lite_kv260_rst_clk_wiz_cam_0"/>
@@ -126,44 +138,32 @@
         <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_zynq_ultra_ps_e_0_0/cisp_lite_kv260_zynq_ultra_ps_e_0_0.xci">
           <Proxy FileSetName="cisp_lite_kv260_zynq_ultra_ps_e_0_0"/>
         </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_rst_clk_wiz_vcu_0/cisp_lite_kv260_rst_clk_wiz_vcu_0.xci">
-          <Proxy FileSetName="cisp_lite_kv260_rst_clk_wiz_vcu_0"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_clk_wiz_0/cisp_lite_kv260_clk_wiz_0.xci">
-          <Proxy FileSetName="cisp_lite_kv260_clk_wiz_0"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_axi_iic_0/cisp_lite_kv260_axi_iic_0.xci">
-          <Proxy FileSetName="cisp_lite_kv260_axi_iic_0"/>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_mipi_rx_to_video_1/cisp_lite_kv260_mipi_rx_to_video_1.xci">
+          <Proxy FileSetName="cisp_lite_kv260_mipi_rx_to_video_1"/>
         </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_vcu_0_0/cisp_lite_kv260_vcu_0_0.xci">
           <Proxy FileSetName="cisp_lite_kv260_vcu_0_0"/>
         </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_axis_subset_converter_1/cisp_lite_kv260_axis_subset_converter_1.xci">
-          <Proxy FileSetName="cisp_lite_kv260_axis_subset_converter_1"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_mipi_rx_to_video_1/cisp_lite_kv260_mipi_rx_to_video_1.xci">
-          <Proxy FileSetName="cisp_lite_kv260_mipi_rx_to_video_1"/>
-        </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_cisp_lite_0/cisp_lite_kv260_cisp_lite_0.xci">
           <Proxy FileSetName="cisp_lite_kv260_cisp_lite_0"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_video_to_axis_1/cisp_lite_kv260_video_to_axis_1.xci">
-          <Proxy FileSetName="cisp_lite_kv260_video_to_axis_1"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_v_frm_wr_1/cisp_lite_kv260_v_frm_wr_1.xci">
-          <Proxy FileSetName="cisp_lite_kv260_v_frm_wr_1"/>
         </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_cisp_wr_0/cisp_lite_kv260_cisp_wr_0.xci">
           <Proxy FileSetName="cisp_lite_kv260_cisp_wr_0"/>
         </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_cisp_rd_0/cisp_lite_kv260_cisp_rd_0.xci">
-          <Proxy FileSetName="cisp_lite_kv260_cisp_rd_0"/>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_cisp_wr_1_0/cisp_lite_kv260_cisp_wr_1_0.xci">
+          <Proxy FileSetName="cisp_lite_kv260_cisp_wr_1_0"/>
+        </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_xbar_0/cisp_lite_kv260_xbar_0.xci">
+          <Proxy FileSetName="cisp_lite_kv260_xbar_0"/>
+        </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_axi_gpio_0/cisp_lite_kv260_axi_gpio_0.xci">
+          <Proxy FileSetName="cisp_lite_kv260_axi_gpio_0"/>
         </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_xbar_1/cisp_lite_kv260_xbar_1.xci">
           <Proxy FileSetName="cisp_lite_kv260_xbar_1"/>
         </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_cisp_wr_1_0/cisp_lite_kv260_cisp_wr_1_0.xci">
-          <Proxy FileSetName="cisp_lite_kv260_cisp_wr_1_0"/>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_cisp_rd_0/cisp_lite_kv260_cisp_rd_0.xci">
+          <Proxy FileSetName="cisp_lite_kv260_cisp_rd_0"/>
         </CompFileExtendedInfo>
       </File>
       <File Path="$PGENDIR/sources_1/bd/cisp_lite_kv260/hdl/cisp_lite_kv260_wrapper.v">

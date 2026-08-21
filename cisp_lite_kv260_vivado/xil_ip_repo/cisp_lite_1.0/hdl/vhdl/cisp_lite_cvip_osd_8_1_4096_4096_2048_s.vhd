@@ -262,7 +262,7 @@ begin
         tmp_data_V_5_out_o => grp_cvip_osd_8_1_4096_4096_2048_Pipeline_cols_loop_fu_190_tmp_data_V_5_out_o,
         tmp_data_V_5_out_o_ap_vld => grp_cvip_osd_8_1_4096_4096_2048_Pipeline_cols_loop_fu_190_tmp_data_V_5_out_o_ap_vld);
 
-    mul_8ns_8ns_16_1_1_U2693 : component cisp_lite_mul_8ns_8ns_16_1_1
+    mul_8ns_8ns_16_1_1_U2854 : component cisp_lite_mul_8ns_8ns_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -274,7 +274,7 @@ begin
         din1 => ret_V_fu_332_p1,
         dout => ret_V_fu_332_p2);
 
-    mul_8ns_8ns_16_1_1_U2694 : component cisp_lite_mul_8ns_8ns_16_1_1
+    mul_8ns_8ns_16_1_1_U2855 : component cisp_lite_mul_8ns_8ns_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -286,7 +286,7 @@ begin
         din1 => ret_V_16_fu_342_p1,
         dout => ret_V_16_fu_342_p2);
 
-    mul_8ns_8ns_16_1_1_U2695 : component cisp_lite_mul_8ns_8ns_16_1_1
+    mul_8ns_8ns_16_1_1_U2856 : component cisp_lite_mul_8ns_8ns_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -298,7 +298,7 @@ begin
         din1 => ret_V_18_fu_352_p1,
         dout => ret_V_18_fu_352_p2);
 
-    mul_8ns_8ns_16_1_1_U2696 : component cisp_lite_mul_8ns_8ns_16_1_1
+    mul_8ns_8ns_16_1_1_U2857 : component cisp_lite_mul_8ns_8ns_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -310,7 +310,7 @@ begin
         din1 => ret_V_20_fu_362_p1,
         dout => ret_V_20_fu_362_p2);
 
-    mul_8ns_8ns_16_1_1_U2697 : component cisp_lite_mul_8ns_8ns_16_1_1
+    mul_8ns_8ns_16_1_1_U2858 : component cisp_lite_mul_8ns_8ns_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -322,7 +322,7 @@ begin
         din1 => ret_V_21_fu_372_p1,
         dout => ret_V_21_fu_372_p2);
 
-    mul_8ns_8ns_16_1_1_U2698 : component cisp_lite_mul_8ns_8ns_16_1_1
+    mul_8ns_8ns_16_1_1_U2859 : component cisp_lite_mul_8ns_8ns_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,

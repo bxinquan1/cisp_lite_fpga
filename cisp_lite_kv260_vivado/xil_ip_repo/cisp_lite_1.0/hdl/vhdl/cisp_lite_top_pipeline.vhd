@@ -213,8 +213,6 @@ port (
     crop_rect_3 : IN STD_LOGIC_VECTOR (13 downto 0);
     crop_width : IN STD_LOGIC_VECTOR (13 downto 0);
     crop_height : IN STD_LOGIC_VECTOR (13 downto 0);
-    dscale_h : IN STD_LOGIC_VECTOR (1 downto 0);
-    dscale_v : IN STD_LOGIC_VECTOR (1 downto 0);
     dscale_width : IN STD_LOGIC_VECTOR (13 downto 0);
     dscale_height : IN STD_LOGIC_VECTOR (13 downto 0);
     osd_rect_0 : IN STD_LOGIC_VECTOR (13 downto 0);
@@ -237,8 +235,6 @@ port (
     crop_rect_1_3 : IN STD_LOGIC_VECTOR (13 downto 0);
     crop_width_1 : IN STD_LOGIC_VECTOR (13 downto 0);
     crop_height_1 : IN STD_LOGIC_VECTOR (13 downto 0);
-    dscale_h_1 : IN STD_LOGIC_VECTOR (1 downto 0);
-    dscale_v_1 : IN STD_LOGIC_VECTOR (1 downto 0);
     dscale_width_1 : IN STD_LOGIC_VECTOR (13 downto 0);
     dscale_height_1 : IN STD_LOGIC_VECTOR (13 downto 0);
     osd_rect_1_0 : IN STD_LOGIC_VECTOR (13 downto 0);
@@ -421,8 +417,6 @@ port (
     crop_rect_3_ap_vld : IN STD_LOGIC;
     crop_width_ap_vld : IN STD_LOGIC;
     crop_height_ap_vld : IN STD_LOGIC;
-    dscale_h_ap_vld : IN STD_LOGIC;
-    dscale_v_ap_vld : IN STD_LOGIC;
     dscale_width_ap_vld : IN STD_LOGIC;
     dscale_height_ap_vld : IN STD_LOGIC;
     osd_rect_0_ap_vld : IN STD_LOGIC;
@@ -440,8 +434,6 @@ port (
     crop_rect_1_3_ap_vld : IN STD_LOGIC;
     crop_width_1_ap_vld : IN STD_LOGIC;
     crop_height_1_ap_vld : IN STD_LOGIC;
-    dscale_h_1_ap_vld : IN STD_LOGIC;
-    dscale_v_1_ap_vld : IN STD_LOGIC;
     dscale_width_1_ap_vld : IN STD_LOGIC;
     dscale_height_1_ap_vld : IN STD_LOGIC;
     osd_rect_1_0_ap_vld : IN STD_LOGIC;
@@ -2317,8 +2309,8 @@ attribute shreg_extract : string;
         strm_dscale_out_write : OUT STD_LOGIC;
         crop_width : IN STD_LOGIC_VECTOR (13 downto 0);
         crop_height : IN STD_LOGIC_VECTOR (13 downto 0);
-        dscale_h : IN STD_LOGIC_VECTOR (1 downto 0);
-        dscale_v : IN STD_LOGIC_VECTOR (1 downto 0) );
+        dscale_width : IN STD_LOGIC_VECTOR (13 downto 0);
+        dscale_height : IN STD_LOGIC_VECTOR (13 downto 0) );
     end component;
 
 
@@ -2474,8 +2466,8 @@ attribute shreg_extract : string;
         strm_dscale_out_1_write : OUT STD_LOGIC;
         crop_width_1 : IN STD_LOGIC_VECTOR (13 downto 0);
         crop_height_1 : IN STD_LOGIC_VECTOR (13 downto 0);
-        dscale_h_1 : IN STD_LOGIC_VECTOR (1 downto 0);
-        dscale_v_1 : IN STD_LOGIC_VECTOR (1 downto 0) );
+        dscale_width_1 : IN STD_LOGIC_VECTOR (13 downto 0);
+        dscale_height_1 : IN STD_LOGIC_VECTOR (13 downto 0) );
     end component;
 
 
@@ -4196,8 +4188,8 @@ begin
         strm_dscale_out_write => top_dscale_i_U0_strm_dscale_out_write,
         crop_width => crop_width,
         crop_height => crop_height,
-        dscale_h => dscale_h,
-        dscale_v => dscale_v);
+        dscale_width => dscale_width,
+        dscale_height => dscale_height);
 
     top_osd_i_U0 : component cisp_lite_top_osd_i
     port map (
@@ -4343,8 +4335,8 @@ begin
         strm_dscale_out_1_write => top_dscale_i_4_U0_strm_dscale_out_1_write,
         crop_width_1 => crop_width_1,
         crop_height_1 => crop_height_1,
-        dscale_h_1 => dscale_h_1,
-        dscale_v_1 => dscale_v_1);
+        dscale_width_1 => dscale_width_1,
+        dscale_height_1 => dscale_height_1);
 
     top_osd_i_5_U0 : component cisp_lite_top_osd_i_5
     port map (

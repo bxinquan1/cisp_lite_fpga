@@ -383,7 +383,7 @@ wire    ap_loop_init;
 reg   [2:0] ap_sig_allocacmp_j_load;
 reg   [2:0] i_fu_248;
 wire   [2:0] select_ln64_3_fu_1197_p3;
-reg   [2:0] ap_sig_allocacmp_i_32;
+reg   [2:0] ap_sig_allocacmp_i_31;
 reg   [5:0] indvar_flatten_fu_252;
 wire   [5:0] add_ln64_1_fu_1138_p2;
 reg   [5:0] ap_sig_allocacmp_indvar_flatten_load;
@@ -975,9 +975,9 @@ end
 
 always @ (*) begin
     if (((1'b1 == ap_CS_fsm_state1) & (ap_loop_init == 1'b1))) begin
-        ap_sig_allocacmp_i_32 = 3'd0;
+        ap_sig_allocacmp_i_31 = 3'd0;
     end else begin
-        ap_sig_allocacmp_i_32 = i_fu_248;
+        ap_sig_allocacmp_i_31 = i_fu_248;
     end
 end
 
@@ -1402,7 +1402,7 @@ end
 
 assign add_ln64_1_fu_1138_p2 = (ap_sig_allocacmp_indvar_flatten_load + 6'd1);
 
-assign add_ln64_fu_1147_p2 = (ap_sig_allocacmp_i_32 + 3'd1);
+assign add_ln64_fu_1147_p2 = (ap_sig_allocacmp_i_31 + 3'd1);
 
 assign add_ln65_fu_1568_p2 = (select_ln64_fu_1159_p3 + 3'd1);
 
@@ -1430,7 +1430,7 @@ assign p_shl_cast_fu_1122_p1 = p_shl_fu_1114_p3;
 
 assign p_shl_cast_mid1_fu_1179_p1 = p_shl_mid1_fu_1171_p3;
 
-assign p_shl_fu_1114_p3 = {{ap_sig_allocacmp_i_32}, {3'd0}};
+assign p_shl_fu_1114_p3 = {{ap_sig_allocacmp_i_31}, {3'd0}};
 
 assign p_shl_mid1_fu_1171_p3 = {{add_ln64_fu_1147_p2}, {3'd0}};
 
@@ -1536,12 +1536,12 @@ assign p_space_kernel_V_out = p_space_kernel_V_fu_256;
 
 assign select_ln64_2_fu_1189_p3 = ((icmp_ln65_fu_1153_p2[0:0] == 1'b1) ? p_mid1_fu_1183_p2 : empty_fu_1126_p2);
 
-assign select_ln64_3_fu_1197_p3 = ((icmp_ln65_fu_1153_p2[0:0] == 1'b1) ? add_ln64_fu_1147_p2 : ap_sig_allocacmp_i_32);
+assign select_ln64_3_fu_1197_p3 = ((icmp_ln65_fu_1153_p2[0:0] == 1'b1) ? add_ln64_fu_1147_p2 : ap_sig_allocacmp_i_31);
 
 assign select_ln64_fu_1159_p3 = ((icmp_ln65_fu_1153_p2[0:0] == 1'b1) ? 3'd0 : ap_sig_allocacmp_j_load);
 
 assign zext_ln64_1_fu_1167_p1 = add_ln64_fu_1147_p2;
 
-assign zext_ln64_fu_1110_p1 = ap_sig_allocacmp_i_32;
+assign zext_ln64_fu_1110_p1 = ap_sig_allocacmp_i_31;
 
 endmodule //cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_VITIS_LOOP_64_1_VITIS_LOOP_65_2

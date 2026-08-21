@@ -146,8 +146,8 @@ reg    grp_cisp_gamma_8_1_4096_4096_8_Pipeline_cols_loop_fu_124_ap_start_reg;
 wire    ap_CS_fsm_state3;
 wire   [0:0] icmp_ln1073_fu_167_p2;
 wire    ap_CS_fsm_state4;
-reg   [13:0] i_26_fu_66;
-wire   [13:0] i_44_fu_172_p2;
+reg   [13:0] i_25_fu_66;
+wire   [13:0] i_43_fu_172_p2;
 wire   [14:0] zext_ln52_fu_144_p1;
 wire   [14:0] add_ln52_fu_148_p2;
 reg   [3:0] ap_NS_fsm;
@@ -356,9 +356,9 @@ end
 
 always @ (posedge ap_clk) begin
     if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
-        i_26_fu_66 <= 14'd0;
+        i_25_fu_66 <= 14'd0;
     end else if (((1'b1 == ap_CS_fsm_state3) & (icmp_ln1073_fu_167_p2 == 1'd0))) begin
-        i_26_fu_66 <= i_44_fu_172_p2;
+        i_25_fu_66 <= i_43_fu_172_p2;
     end
 end
 
@@ -652,9 +652,9 @@ assign grp_cisp_gamma_8_1_4096_4096_8_Pipeline_cols_loop_fu_124_lshr_ln52_cast =
 
 assign grp_cisp_gamma_8_1_4096_4096_8_Pipeline_lut_copy_loop_VITIS_LOOP_37_1_fu_106_ap_start = grp_cisp_gamma_8_1_4096_4096_8_Pipeline_lut_copy_loop_VITIS_LOOP_37_1_fu_106_ap_start_reg;
 
-assign i_44_fu_172_p2 = (i_26_fu_66 + 14'd1);
+assign i_43_fu_172_p2 = (i_25_fu_66 + 14'd1);
 
-assign icmp_ln1073_fu_167_p2 = ((i_26_fu_66 == rows) ? 1'b1 : 1'b0);
+assign icmp_ln1073_fu_167_p2 = ((i_25_fu_66 == rows) ? 1'b1 : 1'b0);
 
 assign strm_gamma_out_i18_din = grp_cisp_gamma_8_1_4096_4096_8_Pipeline_cols_loop_fu_124_strm_gamma_out_i18_din;
 

@@ -386,8 +386,8 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	isp_enable |= 1 << ISP_EN_BIT_STAT_AF ;
 
 	vip_enable |= 1 << VIP_EN_BIT_YUV2RGB    ;
-	vip_enable |= 1 << VIP_EN_BIT_CROP       ;
-	// vip_enable |= 1 << VIP_EN_BIT_DSCALE     ;
+	// vip_enable |= 1 << VIP_EN_BIT_CROP       ;
+	vip_enable |= 1 << VIP_EN_BIT_DSCALE     ;
 	vip_enable |= 1 << VIP_EN_BIT_OSD       ;
 	// vip_enable |= 1 << VIP_EN_BIT_YUV444TO422;
 
@@ -429,19 +429,20 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	stat_af_rect[2] = width/2;
 	stat_af_rect[3] = height/2;
 	
-	unsigned short crop_rect[4] = {0};
-	crop_rect[0] = (width - out_width) / 2 / 4 * 4;
-	crop_rect[1] = (height - out_height) / 2 / 4 * 4;
-	crop_rect[2] = out_width;
-	crop_rect[3] = out_height;
-
-	if (out_width <= width / 2 && out_height <= height / 2) {
-		vip_enable |= 1 << VIP_EN_BIT_DSCALE;
-		crop_rect[0] = (width - out_width * 2) / 2 / 4 * 4;
-		crop_rect[1] = (height - out_height * 2) / 2 / 4 * 4;
-		crop_rect[2] = out_width * 2;
-		crop_rect[3] = out_height * 2;
-	}
+	// unsigned short crop_rect[4] = {0};
+	// crop_rect[0] = (width - out_width) / 2 / 4 * 4;
+	// crop_rect[1] = (height - out_height) / 2 / 4 * 4;
+	// crop_rect[2] = out_width;
+	// crop_rect[3] = out_height;
+	// 
+	// if (out_width <= width / 2 && out_height <= height / 2) {
+	// 	vip_enable |= 1 << VIP_EN_BIT_DSCALE;
+	// 	crop_rect[0] = (width - out_width * 2) / 2 / 4 * 4;
+	// 	crop_rect[1] = (height - out_height * 2) / 2 / 4 * 4;
+	// 	crop_rect[2] = out_width * 2;
+	// 	crop_rect[3] = out_height * 2;
+	// }
+	u32 dscale_resolution = (out_height << 16) | out_width;
 
 	unsigned short osd_rect[4] = {0, 0, 288, 32};
 	unsigned osd_color_fg = 0x8080ff;
@@ -465,9 +466,9 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 		isp_cfg_set_u(isp_cfg, TOP_CFG_STAT_AE_RECT + i * 2, 16, stat_ae_rect[i]);
 		isp_cfg_set_u(isp_cfg, TOP_CFG_STAT_AWB_RECT + i * 2, 16, stat_awb_rect[i]);
 		isp_cfg_set_u(isp_cfg, TOP_CFG_STAT_AF_RECT + i * 2, 16, stat_af_rect[i]);
-		isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_CROP_RECT + i * 2, 16, crop_rect[i]);
+		// isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_CROP_RECT + i * 2, 16, crop_rect[i]);
 		isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_OSD_RECT + i * 2, 16, osd_rect[i]);
-		isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_CROP_RECT + i * 2, 16, crop_rect_1[i]);
+		// isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_CROP_RECT + i * 2, 16, crop_rect_1[i]);
 		isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_OSD_RECT + i * 2, 16, osd_rect[i]);
 	}
 	for (i = 0; i < 9; i++) {
@@ -490,18 +491,17 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	isp_cfg_set_u(isp_cfg, TOP_CFG_LSC_GRID_HEIGHT_MUL, 16, grid_height_mul);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_LSC_GRID_HEIGHT_RSHIFT, 8, grid_height_rshift);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_STAT_AF_THRESHOLD, 8, 5);
-	for (i = 0; i < 49; i++)
+	for (i = 0; i < 49; i++) {
 		isp_cfg_set_u(isp_cfg, TOP_CFG_YNR_SPACE_KERNEL + i * 1, 8, ynr_space_kernel[i]);
+	}
 	isp_cfg_set_u(isp_cfg, TOP_CFG_YNR_CNR_LEVEL, 8, ynr_cnr_level);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_EE_STRENGTH, 8, ee_strength);
-	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_DSCALE_H, 8, 0);
-	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_DSCALE_V, 8, 0);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_DSCALE_RESOLUTION, 32, dscale_resolution);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_OSD_COLOR_FG, 32, osd_color_fg);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_OSD_COLOR_BG, 32, osd_color_bg);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_OSD_BLEND, 8, osd_blend);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_YUV444TO422_MODE, 8, 0);
-	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_DSCALE_H, 8, 0);
-	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_DSCALE_V, 8, 0);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_DSCALE_RESOLUTION, 32, dscale_resolution);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_OSD_COLOR_FG, 32, osd_color_fg);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_OSD_COLOR_BG, 32, osd_color_bg);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_OSD_BLEND, 8, osd_blend);
