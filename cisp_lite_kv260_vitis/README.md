@@ -81,6 +81,27 @@ platform generate
 
 也可编 System 工程 `cisp_lite_kv260_system`（会带上应用）。
 
+## 下载运行（Launch Hardware）
+
+板卡上电、JTAG（KV260 上为 USB 线 `X-MLCC-01`）连好后：
+
+1. 确认应用已编译出 `Debug/cisp_lite_kv260.elf`。
+2. 右键 **`cisp_lite_kv260` → Run As → Launch Hardware (Single Application Debug)**。
+3. Debug Configuration 中确认：
+   - Target 为板卡 JTAG，不要用本机 **Local**
+   - **Reset entire system** 勾选
+   - **Program FPGA** 勾选，bitstream 为 `_ide/bitstream/cisp_lite_kv260_wrapper.bit`（Generate Platform 后会自动拷贝）
+   - **Run psu_init** / PS initialization 勾选，脚本为 `_ide/psinit/psu_init.tcl`
+   - **不要**在未初始化 PS 的情况下直接 Download ELF
+
+ZynqMP 在 `rst -system` 之后必须先跑 **psu_init**（或先跑 FSBL）初始化 DDR，再 `dow` 应用。否则会出现：
+
+```text
+Memory write error at 0x0. Cortex-A53 #0: EDITR not ready
+```
+
+`Debugger_cisp_lite_kv260-Default.launch` 和 `psu_init.tcl` 已纳入仓库；bitstream 仍忽略，Generate Platform 后会重新生成。
+
 硬件更新后：在 Vivado 重新 Export Hardware（含 bitstream），覆盖本目录的 `cisp_lite_kv260_wrapper.xsa`，再 Update Hardware Specification 并 Generate Platform，然后重新编译应用。
 
 ## 常见问题
@@ -93,6 +114,7 @@ platform generate
 | 找不到 `.xpfm` | 尚未 Generate Platform，或 Generate 失败 |
 | 右键没有 Generate Platform | 要点 Platform 工程 `cisp_lite_kv260_wrapper`，不要点应用 |
 | 换盘符 / 换路径后 Platform 红叉 | `.prj` 里曾写绝对路径；对 wrapper 再做一次 Update Hardware 指向当前 XSA |
+| `EDITR not ready` / Launch Hardware 失败 | 须先 psu_init（或 FSBL）再下载 ELF；见上文「下载运行」 |
 | 工作区被占用 | 同时只能有一个 Vitis/XSCT 打开该目录 |
 
 Generate / Build 产生的文件由 `.gitignore` 忽略，无需提交。

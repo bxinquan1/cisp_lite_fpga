@@ -8,7 +8,7 @@ _xsct_verify.tcl
 # Application / system build outputs
 **/Debug/
 **/Release/
-**/_ide/
+**/_ide/bitstream/
 
 # Platform generated trees (regenerate from XSA + platform.spr)
 cisp_lite_kv260_wrapper/export/

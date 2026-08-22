@@ -45,7 +45,6 @@ static int (*_buffer_done_func)(void) = NULL;
 
 static void _v_frmbuf_wr_callback(void *data)
 {
-	// printf("_v_frmbuf_wr_callback\r\n");
 	_vfrmwr_int_num ++;
 	XVFrmbufWr_Start(&v_frmbuf_wr);
 	if (_buffer_done_func) {

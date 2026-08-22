@@ -154,7 +154,8 @@ int main()
 				XTime_GetTime(&now_time);
 				isp_pipe_get_int_num(NULL, &now_isp_int, NULL);
 			}
-			if (now_isp_int % 2 == 0) {
+			/* _isp_int_num==0 is even; skip AE/AWB/AF until ISP has interrupted */
+			if (now_isp_int != 0 && (now_isp_int % 2 == 0)) {
 				isp_pipe_handler();
 			}
 		} while (now_time < prev_time + COUNTS_PER_SECOND / 2);

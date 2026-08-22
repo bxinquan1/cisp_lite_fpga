@@ -18,10 +18,12 @@
 #define V_FRM_WR_ID	    XPAR_ISP_PPL_CISP_WR_DEVICE_ID
 #define V_FRM_WR1_ID	XPAR_ISP_PPL_CISP_WR_1_DEVICE_ID
 
-#define ISP_IRQ_INTR    XPAR_INTC_0_CISP_LITE_0_VEC_ID
-#define RD_IRQ_INTR	    XPAR_INTC_0_V_FRMBUF_RD_0_VEC_ID
-#define WR_IRQ_INTR	    XPAR_INTC_0_V_FRMBUF_WR_1_VEC_ID
-#define WR1_IRQ_INTR    XPAR_INTC_0_V_FRMBUF_WR_2_VEC_ID
+/* Use instance-named INTC IDs. Canonical XPAR_INTC_0_V_FRMBUF_WR_N_VEC_ID
+ * order changes when Platform is regenerated (4 identical v_frmbuf_wr IPs). */
+#define ISP_IRQ_INTR    XPAR_AXI_INTC_ISP_PPL_CISP_LITE_INTERRUPT_INTR
+#define RD_IRQ_INTR	    XPAR_AXI_INTC_ISP_PPL_CISP_RD_INTERRUPT_INTR
+#define WR_IRQ_INTR	    XPAR_AXI_INTC_ISP_PPL_CISP_WR_INTERRUPT_INTR
+#define WR1_IRQ_INTR    XPAR_AXI_INTC_ISP_PPL_CISP_WR_1_INTERRUPT_INTR
 
 static volatile unsigned _rd_int_num;
 static volatile unsigned _wr_int_num;
