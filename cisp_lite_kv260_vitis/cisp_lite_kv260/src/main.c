@@ -149,7 +149,7 @@ int main()
 			isp_pipe_get_int_num(NULL, &cur_isp_int, NULL);
 			now_isp_int = cur_isp_int;
 			XTime_GetTime(&now_time);
-			while (cur_isp_int == now_isp_int && now_time < prev_time + COUNTS_PER_SECOND / 2)
+			while (cur_isp_int == now_isp_int && now_time < prev_time + COUNTS_PER_SECOND)
 			{
 				XTime_GetTime(&now_time);
 				isp_pipe_get_int_num(NULL, &now_isp_int, NULL);
@@ -158,7 +158,7 @@ int main()
 			if (now_isp_int != 0 && (now_isp_int % 2 == 0)) {
 				isp_pipe_handler();
 			}
-		} while (now_time < prev_time + COUNTS_PER_SECOND / 2);
+		} while (now_time < prev_time + COUNTS_PER_SECOND);
 		prev_time = now_time;
 
 
