@@ -15,8 +15,11 @@ cisp_lite_kv260_wrapper/export/
 cisp_lite_kv260_wrapper/hw/
 cisp_lite_kv260_wrapper/tempdsa/
 cisp_lite_kv260_wrapper/psu_cortexa53_0/
-cisp_lite_kv260_wrapper/zynqmp_fsbl/
-cisp_lite_kv260_wrapper/zynqmp_pmufw/
+# Keep FSBL/PMUFW application sources; ignore BSP and XSA-generated init
+cisp_lite_kv260_wrapper/zynqmp_fsbl/zynqmp_fsbl_bsp/
+cisp_lite_kv260_wrapper/zynqmp_fsbl/psu_init.c
+cisp_lite_kv260_wrapper/zynqmp_fsbl/psu_init.h
+cisp_lite_kv260_wrapper/zynqmp_pmufw/zynqmp_pmufw_bsp/
 cisp_lite_kv260_wrapper/.log/
 cisp_lite_kv260_wrapper/logs/
 

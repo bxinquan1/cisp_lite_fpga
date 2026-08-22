@@ -14,7 +14,9 @@ cisp_lite_kv260_vitis/
 ├── cisp_lite_kv260_wrapper/      # Platform
 │   ├── platform.spr
 │   ├── platform.tcl
-│   └── resources/                # QEMU 参数，Generate 时需要
+│   ├── resources/                # QEMU 参数，Generate 时需要
+│   ├── zynqmp_fsbl/              # FSBL 应用源（不含 BSP）
+│   └── zynqmp_pmufw/             # PMUFW 应用源（不含 BSP）
 ├── cisp_lite_kv260_wrapper.xsa   # 硬件交接（含 bitstream）
 ├── .gitignore
 ├── readme.md                     # 本文件
@@ -60,7 +62,7 @@ importprojects {D:/CISP_Lite_Root/cisp_lite_fpga/cisp_lite_kv260_vitis}
 成功标志：Console 无 error，并生成：
 
 - `cisp_lite_kv260_wrapper/export/cisp_lite_kv260_wrapper/cisp_lite_kv260_wrapper.xpfm`
-- `zynqmp_fsbl/`、`zynqmp_pmufw/`、`psu_cortexa53_0/`（BSP，已忽略）
+- `zynqmp_fsbl/zynqmp_fsbl_bsp/`、`zynqmp_pmufw/zynqmp_pmufw_bsp/`、`psu_cortexa53_0/`（BSP，已忽略）
 
 XSCT：
 
@@ -87,6 +89,7 @@ platform generate
 |------|------|
 | Explorer 为空 | 未 Import；按上面步骤导入，不要指望自动扫描 |
 | `qemu_args.txt do not exist` | `resources/` 必须在仓库中；不要删除 |
+| `cannot open linker script file lscript.ld` | FSBL/PMUFW 应用源（含 `lscript.ld`）必须在仓库中；只忽略 `*_bsp/` |
 | 找不到 `.xpfm` | 尚未 Generate Platform，或 Generate 失败 |
 | 右键没有 Generate Platform | 要点 Platform 工程 `cisp_lite_kv260_wrapper`，不要点应用 |
 | 换盘符 / 换路径后 Platform 红叉 | `.prj` 里曾写绝对路径；对 wrapper 再做一次 Update Hardware 指向当前 XSA |
