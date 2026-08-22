@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<section name="Workbench">
-	<item key="scw_hwspec" value="D:\CISP_Lite_Root\cisp_lite_fpga\cisp_lite_kv260_vitis.bak\cisp_lite_kv260_wrapper\hw"/>
-	<item key="scw_hwspec_file_selection" value="D:\CISP_Lite_Root\cisp_lite_fpga\cisp_lite_kv260_vitis"/>
-	<item key="hwspec_file_selection" value="D:\CISP_Lite_Root\cisp_lite_fpga\cisp_lite_kv260_vitis\tmp"/>
-	<item key="dtoutput" value="D:\CISP_Lite_Root\cisp_lite_fpga\cisp_lite_kv260_vitis\tmp"/>
-</section>

@@ -1,0 +1,34 @@
+# Eclipse / Vitis workspace (recreated on first open or import)
+.metadata/
+.analytics
+IDE.log
+RemoteSystemsTempFiles/
+_xsct_verify.tcl
+
+# Application / system build outputs
+**/Debug/
+**/Release/
+**/_ide/
+
+# Platform generated trees (regenerate from XSA + platform.spr)
+cisp_lite_kv260_wrapper/export/
+cisp_lite_kv260_wrapper/hw/
+cisp_lite_kv260_wrapper/tempdsa/
+cisp_lite_kv260_wrapper/psu_cortexa53_0/
+cisp_lite_kv260_wrapper/zynqmp_fsbl/
+cisp_lite_kv260_wrapper/zynqmp_pmufw/
+cisp_lite_kv260_wrapper/.log/
+cisp_lite_kv260_wrapper/logs/
+
+# Compiled / bitstream artifacts (keep the workspace-root XSA)
+*.elf
+!cisp_lite_kv260_wrapper/resources/**/*.elf
+*.elf.size
+*.o
+*.d
+*.a
+*.bit
+*.bin
+*.mmi
+*.log
+sd_card/

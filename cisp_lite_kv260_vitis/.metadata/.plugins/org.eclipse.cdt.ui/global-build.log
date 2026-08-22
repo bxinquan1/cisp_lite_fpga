@@ -1,5 +1,0 @@
-Nothing to build in platform 'cisp_lite_kv260_wrapper'
-
-00:37:56 **** Incremental Build of configuration Debug for project cisp_lite_kv260 ****
-make all 
-make: Nothing to be done for 'all'.
