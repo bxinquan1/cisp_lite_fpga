@@ -14,16 +14,16 @@ module cisp_lite_top_strm_copy_8_1_4096_4096_s (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_csc_out_v_i24_dout,
-        strm_csc_out_v_i24_num_data_valid,
-        strm_csc_out_v_i24_fifo_cap,
-        strm_csc_out_v_i24_empty_n,
-        strm_csc_out_v_i24_read,
-        strm_cnr_out_v_i27_din,
-        strm_cnr_out_v_i27_num_data_valid,
-        strm_cnr_out_v_i27_fifo_cap,
-        strm_cnr_out_v_i27_full_n,
-        strm_cnr_out_v_i27_write,
+        strm_csc_out_v_i23_dout,
+        strm_csc_out_v_i23_num_data_valid,
+        strm_csc_out_v_i23_fifo_cap,
+        strm_csc_out_v_i23_empty_n,
+        strm_csc_out_v_i23_read,
+        strm_cnr_out_v_i26_din,
+        strm_cnr_out_v_i26_num_data_valid,
+        strm_cnr_out_v_i26_fifo_cap,
+        strm_cnr_out_v_i26_full_n,
+        strm_cnr_out_v_i26_write,
         width,
         height
 );
@@ -38,24 +38,24 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [15:0] strm_csc_out_v_i24_dout;
-input  [1:0] strm_csc_out_v_i24_num_data_valid;
-input  [1:0] strm_csc_out_v_i24_fifo_cap;
-input   strm_csc_out_v_i24_empty_n;
-output   strm_csc_out_v_i24_read;
-output  [15:0] strm_cnr_out_v_i27_din;
-input  [12:0] strm_cnr_out_v_i27_num_data_valid;
-input  [12:0] strm_cnr_out_v_i27_fifo_cap;
-input   strm_cnr_out_v_i27_full_n;
-output   strm_cnr_out_v_i27_write;
+input  [15:0] strm_csc_out_v_i23_dout;
+input  [1:0] strm_csc_out_v_i23_num_data_valid;
+input  [1:0] strm_csc_out_v_i23_fifo_cap;
+input   strm_csc_out_v_i23_empty_n;
+output   strm_csc_out_v_i23_read;
+output  [15:0] strm_cnr_out_v_i26_din;
+input  [12:0] strm_cnr_out_v_i26_num_data_valid;
+input  [12:0] strm_cnr_out_v_i26_fifo_cap;
+input   strm_cnr_out_v_i26_full_n;
+output   strm_cnr_out_v_i26_write;
 input  [13:0] width;
 input  [13:0] height;
 
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg strm_csc_out_v_i24_read;
-reg strm_cnr_out_v_i27_write;
+reg strm_csc_out_v_i23_read;
+reg strm_cnr_out_v_i26_write;
 
 (* fsm_encoding = "none" *) reg   [2:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
@@ -63,9 +63,9 @@ wire    grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_start;
 wire    grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_done;
 wire    grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_idle;
 wire    grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_ready;
-wire    grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_csc_out_v_i24_read;
-wire   [15:0] grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_cnr_out_v_i27_din;
-wire    grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_cnr_out_v_i27_write;
+wire    grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_csc_out_v_i23_read;
+wire   [15:0] grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_cnr_out_v_i26_din;
+wire    grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_cnr_out_v_i26_write;
 wire   [13:0] grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln103_cast;
 reg    grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_start_reg;
 wire    ap_CS_fsm_state2;
@@ -94,16 +94,16 @@ cisp_lite_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop grp_top_strm_copy_8_1_4
     .ap_done(grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_done),
     .ap_idle(grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_idle),
     .ap_ready(grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_ready),
-    .strm_csc_out_v_i24_dout(strm_csc_out_v_i24_dout),
-    .strm_csc_out_v_i24_num_data_valid(2'd0),
-    .strm_csc_out_v_i24_fifo_cap(2'd0),
-    .strm_csc_out_v_i24_empty_n(strm_csc_out_v_i24_empty_n),
-    .strm_csc_out_v_i24_read(grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_csc_out_v_i24_read),
-    .strm_cnr_out_v_i27_din(grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_cnr_out_v_i27_din),
-    .strm_cnr_out_v_i27_num_data_valid(13'd0),
-    .strm_cnr_out_v_i27_fifo_cap(13'd0),
-    .strm_cnr_out_v_i27_full_n(strm_cnr_out_v_i27_full_n),
-    .strm_cnr_out_v_i27_write(grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_cnr_out_v_i27_write),
+    .strm_csc_out_v_i23_dout(strm_csc_out_v_i23_dout),
+    .strm_csc_out_v_i23_num_data_valid(2'd0),
+    .strm_csc_out_v_i23_fifo_cap(2'd0),
+    .strm_csc_out_v_i23_empty_n(strm_csc_out_v_i23_empty_n),
+    .strm_csc_out_v_i23_read(grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_csc_out_v_i23_read),
+    .strm_cnr_out_v_i26_din(grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_cnr_out_v_i26_din),
+    .strm_cnr_out_v_i26_num_data_valid(13'd0),
+    .strm_cnr_out_v_i26_fifo_cap(13'd0),
+    .strm_cnr_out_v_i26_full_n(strm_cnr_out_v_i26_full_n),
+    .strm_cnr_out_v_i26_write(grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_cnr_out_v_i26_write),
     .lshr_ln103_cast(grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln103_cast)
 );
 
@@ -179,17 +179,17 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        strm_cnr_out_v_i27_write = grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_cnr_out_v_i27_write;
+        strm_cnr_out_v_i26_write = grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_cnr_out_v_i26_write;
     end else begin
-        strm_cnr_out_v_i27_write = 1'b0;
+        strm_cnr_out_v_i26_write = 1'b0;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        strm_csc_out_v_i24_read = grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_csc_out_v_i24_read;
+        strm_csc_out_v_i23_read = grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_csc_out_v_i23_read;
     end else begin
-        strm_csc_out_v_i24_read = 1'b0;
+        strm_csc_out_v_i23_read = 1'b0;
     end
 end
 
@@ -238,7 +238,7 @@ assign i_9_fu_110_p2 = (i_05_fu_52 + 14'd1);
 
 assign icmp_ln1073_fu_105_p2 = ((i_05_fu_52 == height) ? 1'b1 : 1'b0);
 
-assign strm_cnr_out_v_i27_din = grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_cnr_out_v_i27_din;
+assign strm_cnr_out_v_i26_din = grp_top_strm_copy_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_cnr_out_v_i26_din;
 
 assign zext_ln103_fu_77_p1 = width;
 

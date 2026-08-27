@@ -93,7 +93,7 @@ reg    ap_ready_int;
 reg   [2:0] i_fu_68;
 wire   [2:0] add_ln37_fu_222_p2;
 wire    ap_loop_init;
-reg   [2:0] ap_sig_allocacmp_i_64;
+reg   [2:0] ap_sig_allocacmp_i_69;
 reg   [11:0] p_black_val_V_fu_72;
 wire   [11:0] p_black_val_V_4_fu_228_p6;
 wire   [1:0] trunc_ln38_fu_242_p1;
@@ -128,12 +128,12 @@ cisp_lite_mux_43_12_1_1 #(
     .din3_WIDTH( 12 ),
     .din4_WIDTH( 3 ),
     .dout_WIDTH( 12 ))
-mux_43_12_1_1_U101(
+mux_43_12_1_1_U129(
     .din0(black_val_0_load),
     .din1(black_val_1_load),
     .din2(black_val_2_load),
     .din3(black_val_3_load),
-    .din4(ap_sig_allocacmp_i_64),
+    .din4(ap_sig_allocacmp_i_69),
     .dout(p_black_val_V_4_fu_228_p6)
 );
 
@@ -146,12 +146,12 @@ cisp_lite_mux_43_12_1_1 #(
     .din3_WIDTH( 12 ),
     .din4_WIDTH( 3 ),
     .dout_WIDTH( 12 ))
-mux_43_12_1_1_U102(
+mux_43_12_1_1_U130(
     .din0(mul_coeff_0_load),
     .din1(mul_coeff_1_load),
     .din2(mul_coeff_2_load),
     .din3(mul_coeff_3_load),
-    .din4(ap_sig_allocacmp_i_64),
+    .din4(ap_sig_allocacmp_i_69),
     .dout(p_mul_coeff_V_4_fu_246_p6)
 );
 
@@ -270,9 +270,9 @@ end
 
 always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
-        ap_sig_allocacmp_i_64 = 3'd0;
+        ap_sig_allocacmp_i_69 = 3'd0;
     end else begin
-        ap_sig_allocacmp_i_64 = i_fu_68;
+        ap_sig_allocacmp_i_69 = i_fu_68;
     end
 end
 
@@ -351,7 +351,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln37_fu_222_p2 = (ap_sig_allocacmp_i_64 + 3'd1);
+assign add_ln37_fu_222_p2 = (ap_sig_allocacmp_i_69 + 3'd1);
 
 assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
 
@@ -361,7 +361,7 @@ end
 
 assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
-assign icmp_ln37_fu_216_p2 = ((ap_sig_allocacmp_i_64 == 3'd4) ? 1'b1 : 1'b0);
+assign icmp_ln37_fu_216_p2 = ((ap_sig_allocacmp_i_69 == 3'd4) ? 1'b1 : 1'b0);
 
 assign p_black_val_V_1_out = p_black_val_V_1_fu_76;
 
@@ -379,6 +379,6 @@ assign p_mul_coeff_V_3_out = p_mul_coeff_V_3_fu_100;
 
 assign p_mul_coeff_V_out = p_mul_coeff_V_fu_88;
 
-assign trunc_ln38_fu_242_p1 = ap_sig_allocacmp_i_64[1:0];
+assign trunc_ln38_fu_242_p1 = ap_sig_allocacmp_i_69[1:0];
 
 endmodule //cisp_lite_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1

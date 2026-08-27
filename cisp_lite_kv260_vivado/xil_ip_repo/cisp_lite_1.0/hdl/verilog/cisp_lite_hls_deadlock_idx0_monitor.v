@@ -3,9 +3,9 @@
 module cisp_lite_hls_deadlock_idx0_monitor ( // for module cisp_lite_cisp_lite_inst
     input wire clock,
     input wire reset,
-    input wire [2:0] axis_block_sigs,
-    input wire [48:0] inst_idle_sigs,
-    input wire [40:0] inst_block_sigs,
+    input wire [3:0] axis_block_sigs,
+    input wire [54:0] inst_idle_sigs,
+    input wire [44:0] inst_block_sigs,
     output wire block
 );
 
@@ -20,7 +20,7 @@ wire seq_is_axis_block;
 
 assign block = monitor_find_block;
 assign all_sub_parallel_has_block = 1'b0;
-assign all_sub_single_has_block = 1'b0 | (idx1_block & (axis_block_sigs[-1] | axis_block_sigs[-1] | axis_block_sigs[-1]));
+assign all_sub_single_has_block = 1'b0 | (idx1_block & (axis_block_sigs[-1] | axis_block_sigs[-1] | axis_block_sigs[-1] | axis_block_sigs[-1]));
 assign cur_axis_has_block = 1'b0;
 assign seq_is_axis_block = all_sub_parallel_has_block | all_sub_single_has_block | cur_axis_has_block;
 

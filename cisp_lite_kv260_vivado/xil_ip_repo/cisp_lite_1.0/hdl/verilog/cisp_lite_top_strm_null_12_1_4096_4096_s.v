@@ -14,11 +14,11 @@ module cisp_lite_top_strm_null_12_1_4096_4096_s (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_stat_ae_in_i11_dout,
-        strm_stat_ae_in_i11_num_data_valid,
-        strm_stat_ae_in_i11_fifo_cap,
-        strm_stat_ae_in_i11_empty_n,
-        strm_stat_ae_in_i11_read,
+        strm_stat_ae_in_i6_dout,
+        strm_stat_ae_in_i6_num_data_valid,
+        strm_stat_ae_in_i6_fifo_cap,
+        strm_stat_ae_in_i6_empty_n,
+        strm_stat_ae_in_i6_read,
         width,
         height
 );
@@ -33,18 +33,18 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [23:0] strm_stat_ae_in_i11_dout;
-input  [1:0] strm_stat_ae_in_i11_num_data_valid;
-input  [1:0] strm_stat_ae_in_i11_fifo_cap;
-input   strm_stat_ae_in_i11_empty_n;
-output   strm_stat_ae_in_i11_read;
+input  [23:0] strm_stat_ae_in_i6_dout;
+input  [1:0] strm_stat_ae_in_i6_num_data_valid;
+input  [1:0] strm_stat_ae_in_i6_fifo_cap;
+input   strm_stat_ae_in_i6_empty_n;
+output   strm_stat_ae_in_i6_read;
 input  [13:0] width;
 input  [13:0] height;
 
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg strm_stat_ae_in_i11_read;
+reg strm_stat_ae_in_i6_read;
 
 (* fsm_encoding = "none" *) reg   [2:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
@@ -52,7 +52,7 @@ wire    grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_start;
 wire    grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_done;
 wire    grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_idle;
 wire    grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_ready;
-wire    grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i11_read;
+wire    grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i6_read;
 wire   [13:0] grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_lshr_ln148_cast;
 reg    grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_start_reg;
 wire    ap_CS_fsm_state2;
@@ -81,11 +81,11 @@ cisp_lite_top_strm_null_12_1_4096_4096_Pipeline_cols_loop grp_top_strm_null_12_1
     .ap_done(grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_done),
     .ap_idle(grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_idle),
     .ap_ready(grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_ready),
-    .strm_stat_ae_in_i11_dout(strm_stat_ae_in_i11_dout),
-    .strm_stat_ae_in_i11_num_data_valid(2'd0),
-    .strm_stat_ae_in_i11_fifo_cap(2'd0),
-    .strm_stat_ae_in_i11_empty_n(strm_stat_ae_in_i11_empty_n),
-    .strm_stat_ae_in_i11_read(grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i11_read),
+    .strm_stat_ae_in_i6_dout(strm_stat_ae_in_i6_dout),
+    .strm_stat_ae_in_i6_num_data_valid(2'd0),
+    .strm_stat_ae_in_i6_fifo_cap(2'd0),
+    .strm_stat_ae_in_i6_empty_n(strm_stat_ae_in_i6_empty_n),
+    .strm_stat_ae_in_i6_read(grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i6_read),
     .lshr_ln148_cast(grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_lshr_ln148_cast)
 );
 
@@ -161,9 +161,9 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        strm_stat_ae_in_i11_read = grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i11_read;
+        strm_stat_ae_in_i6_read = grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i6_read;
     end else begin
-        strm_stat_ae_in_i11_read = 1'b0;
+        strm_stat_ae_in_i6_read = 1'b0;
     end
 end
 

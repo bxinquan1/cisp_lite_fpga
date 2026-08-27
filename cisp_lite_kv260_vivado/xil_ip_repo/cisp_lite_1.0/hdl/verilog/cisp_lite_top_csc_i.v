@@ -46,7 +46,7 @@ output   ap_idle;
 output   ap_ready;
 output   start_out;
 output   start_write;
-input  [9:0] enable;
+input  [13:0] enable;
 input  [47:0] strm_gamma_out_dout;
 input  [1:0] strm_gamma_out_num_data_valid;
 input  [1:0] strm_gamma_out_fifo_cap;
@@ -73,25 +73,25 @@ reg    ap_done_reg;
 (* fsm_encoding = "none" *) reg   [1:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
 reg    internal_ap_ready;
-wire   [0:0] tmp_fu_78_p3;
-wire    grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start;
-wire    grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_done;
-wire    grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_idle;
-wire    grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_ready;
-wire    grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_osd_out_i319_read;
-wire   [47:0] grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_din;
-wire    grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_write;
-wire    grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start;
-wire    grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_done;
-wire    grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_idle;
-wire    grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_ready;
-wire    grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_gamma_out_i18_read;
-wire   [47:0] grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_din;
-wire    grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_write;
-reg    grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start_reg;
+wire   [0:0] tmp_fu_76_p3;
+wire    grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_start;
+wire    grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_done;
+wire    grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_idle;
+wire    grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_ready;
+wire    grp_top_strm_copy_24_1_4096_4096_s_fu_52_strm_osd_out_i349_read;
+wire   [47:0] grp_top_strm_copy_24_1_4096_4096_s_fu_52_strm_vip_out_142_din;
+wire    grp_top_strm_copy_24_1_4096_4096_s_fu_52_strm_vip_out_142_write;
+wire    grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_start;
+wire    grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_done;
+wire    grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_idle;
+wire    grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_ready;
+wire    grp_cisp_csc_8_1_4096_4096_s_fu_64_strm_gamma_out_i17_read;
+wire   [47:0] grp_cisp_csc_8_1_4096_4096_s_fu_64_strm_csc_out_i18_din;
+wire    grp_cisp_csc_8_1_4096_4096_s_fu_64_strm_csc_out_i18_write;
+reg    grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_start_reg;
 reg    ap_block_state1_ignore_call0;
 wire    ap_CS_fsm_state2;
-reg    grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start_reg;
+reg    grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_start_reg;
 reg    ap_block_state1;
 reg    ap_block_state2_on_subcall_done;
 reg   [1:0] ap_NS_fsm;
@@ -104,48 +104,48 @@ initial begin
 #0 start_once_reg = 1'b0;
 #0 ap_done_reg = 1'b0;
 #0 ap_CS_fsm = 2'd1;
-#0 grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start_reg = 1'b0;
-#0 grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start_reg = 1'b0;
+#0 grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_start_reg = 1'b0;
+#0 grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_start_reg = 1'b0;
 end
 
-cisp_lite_top_strm_copy_24_1_4096_4096_s grp_top_strm_copy_24_1_4096_4096_s_fu_54(
+cisp_lite_top_strm_copy_24_1_4096_4096_s grp_top_strm_copy_24_1_4096_4096_s_fu_52(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start),
-    .ap_done(grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_done),
-    .ap_idle(grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_idle),
-    .ap_ready(grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_ready),
-    .strm_osd_out_i319_dout(strm_gamma_out_dout),
-    .strm_osd_out_i319_num_data_valid(2'd0),
-    .strm_osd_out_i319_fifo_cap(2'd0),
-    .strm_osd_out_i319_empty_n(strm_gamma_out_empty_n),
-    .strm_osd_out_i319_read(grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_osd_out_i319_read),
-    .strm_vip_out_138_din(grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_din),
-    .strm_vip_out_138_num_data_valid(2'd0),
-    .strm_vip_out_138_fifo_cap(2'd0),
-    .strm_vip_out_138_full_n(strm_csc_out_full_n),
-    .strm_vip_out_138_write(grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_write),
+    .ap_start(grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_start),
+    .ap_done(grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_done),
+    .ap_idle(grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_idle),
+    .ap_ready(grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_ready),
+    .strm_osd_out_i349_dout(strm_gamma_out_dout),
+    .strm_osd_out_i349_num_data_valid(2'd0),
+    .strm_osd_out_i349_fifo_cap(2'd0),
+    .strm_osd_out_i349_empty_n(strm_gamma_out_empty_n),
+    .strm_osd_out_i349_read(grp_top_strm_copy_24_1_4096_4096_s_fu_52_strm_osd_out_i349_read),
+    .strm_vip_out_142_din(grp_top_strm_copy_24_1_4096_4096_s_fu_52_strm_vip_out_142_din),
+    .strm_vip_out_142_num_data_valid(2'd0),
+    .strm_vip_out_142_fifo_cap(2'd0),
+    .strm_vip_out_142_full_n(strm_csc_out_full_n),
+    .strm_vip_out_142_write(grp_top_strm_copy_24_1_4096_4096_s_fu_52_strm_vip_out_142_write),
     .width(width),
     .height(height)
 );
 
-cisp_lite_cisp_csc_8_1_4096_4096_s grp_cisp_csc_8_1_4096_4096_s_fu_66(
+cisp_lite_cisp_csc_8_1_4096_4096_s grp_cisp_csc_8_1_4096_4096_s_fu_64(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start),
-    .ap_done(grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_done),
-    .ap_idle(grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_idle),
-    .ap_ready(grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_ready),
-    .strm_gamma_out_i18_dout(strm_gamma_out_dout),
-    .strm_gamma_out_i18_num_data_valid(2'd0),
-    .strm_gamma_out_i18_fifo_cap(2'd0),
-    .strm_gamma_out_i18_empty_n(strm_gamma_out_empty_n),
-    .strm_gamma_out_i18_read(grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_gamma_out_i18_read),
-    .strm_csc_out_i19_din(grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_din),
-    .strm_csc_out_i19_num_data_valid(2'd0),
-    .strm_csc_out_i19_fifo_cap(2'd0),
-    .strm_csc_out_i19_full_n(strm_csc_out_full_n),
-    .strm_csc_out_i19_write(grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_write),
+    .ap_start(grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_start),
+    .ap_done(grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_done),
+    .ap_idle(grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_idle),
+    .ap_ready(grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_ready),
+    .strm_gamma_out_i17_dout(strm_gamma_out_dout),
+    .strm_gamma_out_i17_num_data_valid(2'd0),
+    .strm_gamma_out_i17_fifo_cap(2'd0),
+    .strm_gamma_out_i17_empty_n(strm_gamma_out_empty_n),
+    .strm_gamma_out_i17_read(grp_cisp_csc_8_1_4096_4096_s_fu_64_strm_gamma_out_i17_read),
+    .strm_csc_out_i18_din(grp_cisp_csc_8_1_4096_4096_s_fu_64_strm_csc_out_i18_din),
+    .strm_csc_out_i18_num_data_valid(2'd0),
+    .strm_csc_out_i18_fifo_cap(2'd0),
+    .strm_csc_out_i18_full_n(strm_csc_out_full_n),
+    .strm_csc_out_i18_write(grp_cisp_csc_8_1_4096_4096_s_fu_64_strm_csc_out_i18_write),
     .cols(width),
     .rows(height)
 );
@@ -172,24 +172,24 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start_reg <= 1'b0;
+        grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_start_reg <= 1'b0;
     end else begin
-        if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (tmp_fu_78_p3 == 1'd1) & (1'b1 == ap_CS_fsm_state1))) begin
-            grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start_reg <= 1'b1;
-        end else if ((grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_ready == 1'b1)) begin
-            grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start_reg <= 1'b0;
+        if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (tmp_fu_76_p3 == 1'd1) & (1'b1 == ap_CS_fsm_state1))) begin
+            grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_start_reg <= 1'b1;
+        end else if ((grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_ready == 1'b1)) begin
+            grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start_reg <= 1'b0;
+        grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_start_reg <= 1'b0;
     end else begin
-        if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (tmp_fu_78_p3 == 1'd0) & (1'b1 == ap_CS_fsm_state1))) begin
-            grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start_reg <= 1'b1;
-        end else if ((grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_ready == 1'b1)) begin
-            grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start_reg <= 1'b0;
+        if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (tmp_fu_76_p3 == 1'd0) & (1'b1 == ap_CS_fsm_state1))) begin
+            grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_start_reg <= 1'b1;
+        end else if ((grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_ready == 1'b1)) begin
+            grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_start_reg <= 1'b0;
         end
     end
 end
@@ -264,24 +264,24 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
-        if ((tmp_fu_78_p3 == 1'd1)) begin
-            strm_csc_out_din = grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_din;
-        end else if ((tmp_fu_78_p3 == 1'd0)) begin
-            strm_csc_out_din = grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_din;
+        if ((tmp_fu_76_p3 == 1'd1)) begin
+            strm_csc_out_din = grp_cisp_csc_8_1_4096_4096_s_fu_64_strm_csc_out_i18_din;
+        end else if ((tmp_fu_76_p3 == 1'd0)) begin
+            strm_csc_out_din = grp_top_strm_copy_24_1_4096_4096_s_fu_52_strm_vip_out_142_din;
         end else begin
-            strm_csc_out_din = grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_din;
+            strm_csc_out_din = grp_cisp_csc_8_1_4096_4096_s_fu_64_strm_csc_out_i18_din;
         end
     end else begin
-        strm_csc_out_din = grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_din;
+        strm_csc_out_din = grp_cisp_csc_8_1_4096_4096_s_fu_64_strm_csc_out_i18_din;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
-        if ((tmp_fu_78_p3 == 1'd1)) begin
-            strm_csc_out_write = grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_csc_out_i19_write;
-        end else if ((tmp_fu_78_p3 == 1'd0)) begin
-            strm_csc_out_write = grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_vip_out_138_write;
+        if ((tmp_fu_76_p3 == 1'd1)) begin
+            strm_csc_out_write = grp_cisp_csc_8_1_4096_4096_s_fu_64_strm_csc_out_i18_write;
+        end else if ((tmp_fu_76_p3 == 1'd0)) begin
+            strm_csc_out_write = grp_top_strm_copy_24_1_4096_4096_s_fu_52_strm_vip_out_142_write;
         end else begin
             strm_csc_out_write = 1'b0;
         end
@@ -292,10 +292,10 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state2)) begin
-        if ((tmp_fu_78_p3 == 1'd1)) begin
-            strm_gamma_out_read = grp_cisp_csc_8_1_4096_4096_s_fu_66_strm_gamma_out_i18_read;
-        end else if ((tmp_fu_78_p3 == 1'd0)) begin
-            strm_gamma_out_read = grp_top_strm_copy_24_1_4096_4096_s_fu_54_strm_osd_out_i319_read;
+        if ((tmp_fu_76_p3 == 1'd1)) begin
+            strm_gamma_out_read = grp_cisp_csc_8_1_4096_4096_s_fu_64_strm_gamma_out_i17_read;
+        end else if ((tmp_fu_76_p3 == 1'd0)) begin
+            strm_gamma_out_read = grp_top_strm_copy_24_1_4096_4096_s_fu_52_strm_osd_out_i349_read;
         end else begin
             strm_gamma_out_read = 1'b0;
         end
@@ -339,17 +339,17 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    ap_block_state2_on_subcall_done = (((grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_done == 1'b0) & (tmp_fu_78_p3 == 1'd1)) | ((grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_done == 1'b0) & (tmp_fu_78_p3 == 1'd0)));
+    ap_block_state2_on_subcall_done = (((grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_done == 1'b0) & (tmp_fu_76_p3 == 1'd1)) | ((grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_done == 1'b0) & (tmp_fu_76_p3 == 1'd0)));
 end
 
 assign ap_ready = internal_ap_ready;
 
-assign grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start = grp_cisp_csc_8_1_4096_4096_s_fu_66_ap_start_reg;
+assign grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_start = grp_cisp_csc_8_1_4096_4096_s_fu_64_ap_start_reg;
 
-assign grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start = grp_top_strm_copy_24_1_4096_4096_s_fu_54_ap_start_reg;
+assign grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_start = grp_top_strm_copy_24_1_4096_4096_s_fu_52_ap_start_reg;
 
 assign start_out = real_start;
 
-assign tmp_fu_78_p3 = enable[32'd9];
+assign tmp_fu_76_p3 = enable[32'd13];
 
 endmodule //cisp_lite_top_csc_i

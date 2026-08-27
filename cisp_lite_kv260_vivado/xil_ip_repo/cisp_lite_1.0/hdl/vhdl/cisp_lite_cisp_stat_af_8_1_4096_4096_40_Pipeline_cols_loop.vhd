@@ -17,11 +17,11 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    strm_stat_af_in_i22_dout : IN STD_LOGIC_VECTOR (15 downto 0);
-    strm_stat_af_in_i22_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_stat_af_in_i22_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_stat_af_in_i22_empty_n : IN STD_LOGIC;
-    strm_stat_af_in_i22_read : OUT STD_LOGIC;
+    strm_stat_af_in_i21_dout : IN STD_LOGIC_VECTOR (15 downto 0);
+    strm_stat_af_in_i21_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_stat_af_in_i21_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_stat_af_in_i21_empty_n : IN STD_LOGIC;
+    strm_stat_af_in_i21_read : OUT STD_LOGIC;
     lshr_ln64_cast : IN STD_LOGIC_VECTOR (13 downto 0);
     linebuffer_V_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
     linebuffer_V_ce0 : OUT STD_LOGIC;
@@ -101,7 +101,7 @@ attribute shreg_extract : string;
     signal ap_condition_exit_pp0_iter0_stage0 : STD_LOGIC;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
-    signal strm_stat_af_in_i22_blk_n : STD_LOGIC;
+    signal strm_stat_af_in_i21_blk_n : STD_LOGIC;
     signal ap_block_pp0_stage0 : BOOLEAN;
     signal ap_block_pp0_stage0_11001 : BOOLEAN;
     signal linebuffer_V_addr_reg_756 : STD_LOGIC_VECTOR (10 downto 0);
@@ -167,7 +167,7 @@ attribute shreg_extract : string;
     signal ap_loop_init : STD_LOGIC;
     signal j_fu_106 : STD_LOGIC_VECTOR (13 downto 0);
     signal add_ln69_fu_192_p2 : STD_LOGIC_VECTOR (13 downto 0);
-    signal ap_sig_allocacmp_j_36 : STD_LOGIC_VECTOR (13 downto 0);
+    signal ap_sig_allocacmp_j_40 : STD_LOGIC_VECTOR (13 downto 0);
     signal tmp_fu_203_p3 : STD_LOGIC_VECTOR (14 downto 0);
     signal rect_x_V_cast_cast_fu_169_p1 : STD_LOGIC_VECTOR (14 downto 0);
     signal icmp_ln1077_fu_211_p2 : STD_LOGIC_VECTOR (0 downto 0);
@@ -282,7 +282,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mac_muladd_8ns_8ns_40ns_40_4_1_U1458 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
+    mac_muladd_8ns_8ns_40ns_40_4_1_U1582 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -299,7 +299,7 @@ begin
         ce => grp_fu_688_ce,
         dout => grp_fu_688_p3);
 
-    mac_muladd_8ns_8ns_40ns_40_4_1_U1459 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
+    mac_muladd_8ns_8ns_40ns_40_4_1_U1583 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -316,7 +316,7 @@ begin
         ce => grp_fu_697_ce,
         dout => grp_fu_697_p3);
 
-    mac_muladd_8ns_8ns_40ns_40_4_1_U1460 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
+    mac_muladd_8ns_8ns_40ns_40_4_1_U1584 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -333,7 +333,7 @@ begin
         ce => grp_fu_706_ce,
         dout => grp_fu_706_p3);
 
-    mac_muladd_8ns_8ns_40ns_40_4_1_U1461 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
+    mac_muladd_8ns_8ns_40ns_40_4_1_U1585 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -547,7 +547,7 @@ begin
                 ap_loop_exit_ready_pp0_iter2_reg <= ap_loop_exit_ready_pp0_iter1_reg;
                 icmp_ln1081_35_reg_768_pp0_iter1_reg <= icmp_ln1081_35_reg_768;
                 icmp_ln1081_38_reg_780_pp0_iter1_reg <= icmp_ln1081_38_reg_780;
-                pix_cur_V_1_reg_798 <= strm_stat_af_in_i22_dout(15 downto 8);
+                pix_cur_V_1_reg_798 <= strm_stat_af_in_i21_dout(15 downto 8);
                 pix_cur_V_reg_785 <= pix_cur_V_fu_294_p1;
             end if;
         end if;
@@ -722,7 +722,7 @@ begin
         end if; 
     end process;
 
-    add_ln69_fu_192_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_j_36) + unsigned(ap_const_lv14_1));
+    add_ln69_fu_192_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_j_40) + unsigned(ap_const_lv14_1));
     add_ln886_204_fu_366_p2 <= std_logic_vector(unsigned(add_i_i11032_out_i) + unsigned(ap_const_lv40_1));
     add_ln886_206_fu_578_p2 <= std_logic_vector(unsigned(add_i_i40_out_i) + unsigned(ap_const_lv40_1));
     add_ln886_208_fu_485_p2 <= std_logic_vector(unsigned(add_i_i110_146_out_i) + unsigned(ap_const_lv40_1));
@@ -740,22 +740,22 @@ begin
     ap_CS_fsm_pp0_stage0 <= ap_CS_fsm(0);
         ap_block_pp0_stage0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
 
-    ap_block_pp0_stage0_11001_assign_proc : process(ap_enable_reg_pp0_iter1, strm_stat_af_in_i22_empty_n)
+    ap_block_pp0_stage0_11001_assign_proc : process(ap_enable_reg_pp0_iter1, strm_stat_af_in_i21_empty_n)
     begin
-                ap_block_pp0_stage0_11001 <= ((strm_stat_af_in_i22_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1));
+                ap_block_pp0_stage0_11001 <= ((strm_stat_af_in_i21_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1));
     end process;
 
 
-    ap_block_pp0_stage0_subdone_assign_proc : process(ap_enable_reg_pp0_iter1, strm_stat_af_in_i22_empty_n)
+    ap_block_pp0_stage0_subdone_assign_proc : process(ap_enable_reg_pp0_iter1, strm_stat_af_in_i21_empty_n)
     begin
-                ap_block_pp0_stage0_subdone <= ((strm_stat_af_in_i22_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1));
+                ap_block_pp0_stage0_subdone <= ((strm_stat_af_in_i21_empty_n = ap_const_logic_0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1));
     end process;
 
         ap_block_state1_pp0_stage0_iter0 <= not((ap_const_boolean_1 = ap_const_boolean_1));
 
-    ap_block_state2_pp0_stage0_iter1_assign_proc : process(strm_stat_af_in_i22_empty_n)
+    ap_block_state2_pp0_stage0_iter1_assign_proc : process(strm_stat_af_in_i21_empty_n)
     begin
-                ap_block_state2_pp0_stage0_iter1 <= (strm_stat_af_in_i22_empty_n = ap_const_logic_0);
+                ap_block_state2_pp0_stage0_iter1 <= (strm_stat_af_in_i21_empty_n = ap_const_logic_0);
     end process;
 
         ap_block_state3_pp0_stage0_iter2 <= not((ap_const_boolean_1 = ap_const_boolean_1));
@@ -856,12 +856,12 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_j_36_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, ap_loop_init, j_fu_106)
+    ap_sig_allocacmp_j_40_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, ap_loop_init, j_fu_106)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            ap_sig_allocacmp_j_36 <= ap_const_lv14_0;
+            ap_sig_allocacmp_j_40 <= ap_const_lv14_0;
         else 
-            ap_sig_allocacmp_j_36 <= j_fu_106;
+            ap_sig_allocacmp_j_40 <= j_fu_106;
         end if; 
     end process;
 
@@ -947,7 +947,7 @@ begin
     icmp_ln1081_38_fu_283_p2 <= "1" when (unsigned(or_ln80_fu_247_p2) > unsigned(rect_x_V_cast_cast_fu_169_p1)) else "0";
     icmp_ln1081_39_fu_499_p2 <= "1" when (unsigned(pix_cur_V_1_reg_798) > unsigned(pix_up_V_1_fu_435_p4)) else "0";
     icmp_ln1081_fu_323_p2 <= "1" when (unsigned(pix_cur_V_reg_785) > unsigned(prev_pix_V_fu_102)) else "0";
-    icmp_ln69_fu_186_p2 <= "1" when (ap_sig_allocacmp_j_36 = lshr_ln64_cast) else "0";
+    icmp_ln69_fu_186_p2 <= "1" when (ap_sig_allocacmp_j_40 = lshr_ln64_cast) else "0";
     linebuffer_V_address0 <= linebuffer_V_addr_reg_756;
 
     linebuffer_V_ce0_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, ap_block_pp0_stage0_11001)
@@ -959,7 +959,7 @@ begin
         end if; 
     end process;
 
-    linebuffer_V_d0 <= strm_stat_af_in_i22_dout;
+    linebuffer_V_d0 <= strm_stat_af_in_i21_dout;
 
     linebuffer_V_we0_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, ap_block_pp0_stage0_11001)
     begin
@@ -971,7 +971,7 @@ begin
     end process;
 
     or_ln80_fu_247_p2 <= (tmp_fu_203_p3 or ap_const_lv15_1);
-    pix_cur_V_fu_294_p1 <= strm_stat_af_in_i22_dout(8 - 1 downto 0);
+    pix_cur_V_fu_294_p1 <= strm_stat_af_in_i21_dout(8 - 1 downto 0);
     pix_up_V_1_fu_435_p4 <= linebuffer_V_q0(15 downto 8);
     pix_up_V_fu_319_p1 <= linebuffer_V_q0(8 - 1 downto 0);
     rect_x_V_cast_cast_fu_169_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(rect_x_V_cast),15));
@@ -1012,26 +1012,26 @@ begin
         add_ln886_204_fu_366_p2 when (and_ln86_fu_357_p2(0) = '1') else 
         add_i_i11032_out_i;
 
-    strm_stat_af_in_i22_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, strm_stat_af_in_i22_empty_n, ap_block_pp0_stage0)
+    strm_stat_af_in_i21_blk_n_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, strm_stat_af_in_i21_empty_n, ap_block_pp0_stage0)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            strm_stat_af_in_i22_blk_n <= strm_stat_af_in_i22_empty_n;
+            strm_stat_af_in_i21_blk_n <= strm_stat_af_in_i21_empty_n;
         else 
-            strm_stat_af_in_i22_blk_n <= ap_const_logic_1;
+            strm_stat_af_in_i21_blk_n <= ap_const_logic_1;
         end if; 
     end process;
 
 
-    strm_stat_af_in_i22_read_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, ap_block_pp0_stage0_11001)
+    strm_stat_af_in_i21_read_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, ap_block_pp0_stage0_11001)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_enable_reg_pp0_iter1 = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
-            strm_stat_af_in_i22_read <= ap_const_logic_1;
+            strm_stat_af_in_i21_read <= ap_const_logic_1;
         else 
-            strm_stat_af_in_i22_read <= ap_const_logic_0;
+            strm_stat_af_in_i21_read <= ap_const_logic_0;
         end if; 
     end process;
 
-    tmp_fu_203_p3 <= (ap_sig_allocacmp_j_36 & ap_const_lv1_0);
+    tmp_fu_203_p3 <= (ap_sig_allocacmp_j_40 & ap_const_lv1_0);
     xor_ln1077_10_fu_412_p2 <= (icmp_ln1077_12_fu_407_p2 xor ap_const_lv1_1);
     xor_ln1077_11_fu_259_p2 <= (icmp_ln1077_13_fu_253_p2 xor ap_const_lv1_1);
     xor_ln1077_12_fu_470_p2 <= (icmp_ln1077_14_fu_465_p2 xor ap_const_lv1_1);
@@ -1043,5 +1043,5 @@ begin
     zext_ln1540_330_fu_522_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(grad_v_V_5_fu_514_p3),16));
     zext_ln1540_fu_362_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(grad_h_V_2_fu_338_p3),16));
     zext_ln64_cast_fu_165_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(zext_ln64),15));
-    zext_ln69_fu_198_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(ap_sig_allocacmp_j_36),64));
+    zext_ln69_fu_198_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(ap_sig_allocacmp_j_40),64));
 end behav;

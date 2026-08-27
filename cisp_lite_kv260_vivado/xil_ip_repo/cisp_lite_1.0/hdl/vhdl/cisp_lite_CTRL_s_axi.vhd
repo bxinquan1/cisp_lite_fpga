@@ -96,7 +96,7 @@ end entity cisp_lite_CTRL_s_axi;
 --                   bit [23:16] - drc_lut_table[4n+2]
 --                   bit [31:24] - drc_lut_table[4n+3]
 -- 0x0200 ~
--- 0x03ff : Memory 'isp_cfg' (82 * 32b)
+-- 0x03ff : Memory 'isp_cfg' (91 * 32b)
 --          Word n : bit [31:0] - isp_cfg[n]
 -- 0x0400 ~
 -- 0x07ff : Memory 'gamma_lut_table' (768 * 8b)
@@ -360,8 +360,8 @@ generic map (
      MEM_STYLE => "auto",
      MEM_TYPE  => "2P",
      BYTES     => 4,
-     DEPTH     => 82,
-     AWIDTH    => log2(82))
+     DEPTH     => 91,
+     AWIDTH    => log2(91))
 port map (
      clk0      => ACLK,
      address0  => int_isp_cfg_address0,

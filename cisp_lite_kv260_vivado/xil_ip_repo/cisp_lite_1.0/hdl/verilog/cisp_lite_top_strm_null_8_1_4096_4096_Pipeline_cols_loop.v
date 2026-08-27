@@ -14,11 +14,11 @@ module cisp_lite_top_strm_null_8_1_4096_4096_Pipeline_cols_loop (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_stat_af_in_i22_dout,
-        strm_stat_af_in_i22_num_data_valid,
-        strm_stat_af_in_i22_fifo_cap,
-        strm_stat_af_in_i22_empty_n,
-        strm_stat_af_in_i22_read,
+        strm_stat_af_in_i21_dout,
+        strm_stat_af_in_i21_num_data_valid,
+        strm_stat_af_in_i21_fifo_cap,
+        strm_stat_af_in_i21_empty_n,
+        strm_stat_af_in_i21_read,
         lshr_ln148_cast
 );
 
@@ -30,15 +30,15 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [15:0] strm_stat_af_in_i22_dout;
-input  [1:0] strm_stat_af_in_i22_num_data_valid;
-input  [1:0] strm_stat_af_in_i22_fifo_cap;
-input   strm_stat_af_in_i22_empty_n;
-output   strm_stat_af_in_i22_read;
+input  [15:0] strm_stat_af_in_i21_dout;
+input  [1:0] strm_stat_af_in_i21_num_data_valid;
+input  [1:0] strm_stat_af_in_i21_fifo_cap;
+input   strm_stat_af_in_i21_empty_n;
+output   strm_stat_af_in_i21_read;
 input  [13:0] lshr_ln148_cast;
 
 reg ap_idle;
-reg strm_stat_af_in_i22_read;
+reg strm_stat_af_in_i21_read;
 
 (* fsm_encoding = "none" *) reg   [0:0] ap_CS_fsm;
 wire    ap_CS_fsm_pp0_stage0;
@@ -52,7 +52,7 @@ wire   [0:0] icmp_ln152_fu_62_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-reg    strm_stat_af_in_i22_blk_n;
+reg    strm_stat_af_in_i21_blk_n;
 wire    ap_block_pp0_stage0;
 reg   [13:0] j_fu_38;
 wire   [13:0] j_6_fu_68_p2;
@@ -181,17 +181,17 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_stat_af_in_i22_blk_n = strm_stat_af_in_i22_empty_n;
+        strm_stat_af_in_i21_blk_n = strm_stat_af_in_i21_empty_n;
     end else begin
-        strm_stat_af_in_i22_blk_n = 1'b1;
+        strm_stat_af_in_i21_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_stat_af_in_i22_read = 1'b1;
+        strm_stat_af_in_i21_read = 1'b1;
     end else begin
-        strm_stat_af_in_i22_read = 1'b0;
+        strm_stat_af_in_i21_read = 1'b0;
     end
 end
 
@@ -211,17 +211,17 @@ assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((strm_stat_af_in_i22_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_block_pp0_stage0_11001 = ((strm_stat_af_in_i21_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((strm_stat_af_in_i22_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_block_pp0_stage0_subdone = ((strm_stat_af_in_i21_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 assign ap_block_state1_pp0_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1 = (strm_stat_af_in_i22_empty_n == 1'b0);
+    ap_block_state2_pp0_stage0_iter1 = (strm_stat_af_in_i21_empty_n == 1'b0);
 end
 
 assign ap_enable_pp0 = (ap_idle_pp0 ^ 1'b1);

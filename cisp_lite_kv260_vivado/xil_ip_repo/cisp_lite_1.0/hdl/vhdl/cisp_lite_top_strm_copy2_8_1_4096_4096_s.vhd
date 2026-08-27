@@ -21,21 +21,21 @@ port (
     ap_ready : OUT STD_LOGIC;
     start_out : OUT STD_LOGIC;
     start_write : OUT STD_LOGIC;
-    strm_csc_out_y_i20_dout : IN STD_LOGIC_VECTOR (15 downto 0);
-    strm_csc_out_y_i20_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_csc_out_y_i20_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_csc_out_y_i20_empty_n : IN STD_LOGIC;
-    strm_csc_out_y_i20_read : OUT STD_LOGIC;
-    strm_csc_out_y_copy_i21_din : OUT STD_LOGIC_VECTOR (15 downto 0);
-    strm_csc_out_y_copy_i21_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_csc_out_y_copy_i21_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_csc_out_y_copy_i21_full_n : IN STD_LOGIC;
-    strm_csc_out_y_copy_i21_write : OUT STD_LOGIC;
-    strm_stat_af_in_i22_din : OUT STD_LOGIC_VECTOR (15 downto 0);
-    strm_stat_af_in_i22_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_stat_af_in_i22_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_stat_af_in_i22_full_n : IN STD_LOGIC;
-    strm_stat_af_in_i22_write : OUT STD_LOGIC;
+    strm_csc_out_y_i19_dout : IN STD_LOGIC_VECTOR (15 downto 0);
+    strm_csc_out_y_i19_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_csc_out_y_i19_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_csc_out_y_i19_empty_n : IN STD_LOGIC;
+    strm_csc_out_y_i19_read : OUT STD_LOGIC;
+    strm_csc_out_y_copy_i20_din : OUT STD_LOGIC_VECTOR (15 downto 0);
+    strm_csc_out_y_copy_i20_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_csc_out_y_copy_i20_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_csc_out_y_copy_i20_full_n : IN STD_LOGIC;
+    strm_csc_out_y_copy_i20_write : OUT STD_LOGIC;
+    strm_stat_af_in_i21_din : OUT STD_LOGIC_VECTOR (15 downto 0);
+    strm_stat_af_in_i21_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_stat_af_in_i21_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_stat_af_in_i21_full_n : IN STD_LOGIC;
+    strm_stat_af_in_i21_write : OUT STD_LOGIC;
     width : IN STD_LOGIC_VECTOR (13 downto 0);
     height : IN STD_LOGIC_VECTOR (13 downto 0) );
 end;
@@ -73,11 +73,11 @@ attribute shreg_extract : string;
     signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_done : STD_LOGIC;
     signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_idle : STD_LOGIC;
     signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_ready : STD_LOGIC;
-    signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i20_read : STD_LOGIC;
-    signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i21_din : STD_LOGIC_VECTOR (15 downto 0);
-    signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i21_write : STD_LOGIC;
-    signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i22_din : STD_LOGIC_VECTOR (15 downto 0);
-    signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i22_write : STD_LOGIC;
+    signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i19_read : STD_LOGIC;
+    signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i20_din : STD_LOGIC_VECTOR (15 downto 0);
+    signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i20_write : STD_LOGIC;
+    signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i21_din : STD_LOGIC_VECTOR (15 downto 0);
+    signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i21_write : STD_LOGIC;
     signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_lshr_ln126_cast : STD_LOGIC_VECTOR (13 downto 0);
     signal grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state2 : STD_LOGIC;
@@ -86,7 +86,7 @@ attribute shreg_extract : string;
     signal ap_CS_fsm_state3 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state3 : signal is "none";
     signal i_05_fu_54 : STD_LOGIC_VECTOR (13 downto 0);
-    signal i_14_fu_114_p2 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_15_fu_114_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal ap_block_state1 : BOOLEAN;
     signal zext_ln126_fu_81_p1 : STD_LOGIC_VECTOR (14 downto 0);
     signal add_ln126_fu_85_p2 : STD_LOGIC_VECTOR (14 downto 0);
@@ -104,21 +104,21 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_csc_out_y_i20_dout : IN STD_LOGIC_VECTOR (15 downto 0);
-        strm_csc_out_y_i20_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_csc_out_y_i20_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_csc_out_y_i20_empty_n : IN STD_LOGIC;
-        strm_csc_out_y_i20_read : OUT STD_LOGIC;
-        strm_csc_out_y_copy_i21_din : OUT STD_LOGIC_VECTOR (15 downto 0);
-        strm_csc_out_y_copy_i21_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_csc_out_y_copy_i21_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_csc_out_y_copy_i21_full_n : IN STD_LOGIC;
-        strm_csc_out_y_copy_i21_write : OUT STD_LOGIC;
-        strm_stat_af_in_i22_din : OUT STD_LOGIC_VECTOR (15 downto 0);
-        strm_stat_af_in_i22_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_af_in_i22_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_af_in_i22_full_n : IN STD_LOGIC;
-        strm_stat_af_in_i22_write : OUT STD_LOGIC;
+        strm_csc_out_y_i19_dout : IN STD_LOGIC_VECTOR (15 downto 0);
+        strm_csc_out_y_i19_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_y_i19_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_y_i19_empty_n : IN STD_LOGIC;
+        strm_csc_out_y_i19_read : OUT STD_LOGIC;
+        strm_csc_out_y_copy_i20_din : OUT STD_LOGIC_VECTOR (15 downto 0);
+        strm_csc_out_y_copy_i20_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_y_copy_i20_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_y_copy_i20_full_n : IN STD_LOGIC;
+        strm_csc_out_y_copy_i20_write : OUT STD_LOGIC;
+        strm_stat_af_in_i21_din : OUT STD_LOGIC_VECTOR (15 downto 0);
+        strm_stat_af_in_i21_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_af_in_i21_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_af_in_i21_full_n : IN STD_LOGIC;
+        strm_stat_af_in_i21_write : OUT STD_LOGIC;
         lshr_ln126_cast : IN STD_LOGIC_VECTOR (13 downto 0) );
     end component;
 
@@ -133,21 +133,21 @@ begin
         ap_done => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_done,
         ap_idle => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_idle,
         ap_ready => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_ready,
-        strm_csc_out_y_i20_dout => strm_csc_out_y_i20_dout,
-        strm_csc_out_y_i20_num_data_valid => ap_const_lv2_0,
-        strm_csc_out_y_i20_fifo_cap => ap_const_lv2_0,
-        strm_csc_out_y_i20_empty_n => strm_csc_out_y_i20_empty_n,
-        strm_csc_out_y_i20_read => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i20_read,
-        strm_csc_out_y_copy_i21_din => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i21_din,
-        strm_csc_out_y_copy_i21_num_data_valid => ap_const_lv2_0,
-        strm_csc_out_y_copy_i21_fifo_cap => ap_const_lv2_0,
-        strm_csc_out_y_copy_i21_full_n => strm_csc_out_y_copy_i21_full_n,
-        strm_csc_out_y_copy_i21_write => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i21_write,
-        strm_stat_af_in_i22_din => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i22_din,
-        strm_stat_af_in_i22_num_data_valid => ap_const_lv2_0,
-        strm_stat_af_in_i22_fifo_cap => ap_const_lv2_0,
-        strm_stat_af_in_i22_full_n => strm_stat_af_in_i22_full_n,
-        strm_stat_af_in_i22_write => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i22_write,
+        strm_csc_out_y_i19_dout => strm_csc_out_y_i19_dout,
+        strm_csc_out_y_i19_num_data_valid => ap_const_lv2_0,
+        strm_csc_out_y_i19_fifo_cap => ap_const_lv2_0,
+        strm_csc_out_y_i19_empty_n => strm_csc_out_y_i19_empty_n,
+        strm_csc_out_y_i19_read => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i19_read,
+        strm_csc_out_y_copy_i20_din => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i20_din,
+        strm_csc_out_y_copy_i20_num_data_valid => ap_const_lv2_0,
+        strm_csc_out_y_copy_i20_fifo_cap => ap_const_lv2_0,
+        strm_csc_out_y_copy_i20_full_n => strm_csc_out_y_copy_i20_full_n,
+        strm_csc_out_y_copy_i20_write => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i20_write,
+        strm_stat_af_in_i21_din => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i21_din,
+        strm_stat_af_in_i21_num_data_valid => ap_const_lv2_0,
+        strm_stat_af_in_i21_fifo_cap => ap_const_lv2_0,
+        strm_stat_af_in_i21_full_n => strm_stat_af_in_i21_full_n,
+        strm_stat_af_in_i21_write => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i21_write,
         lshr_ln126_cast => grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_lshr_ln126_cast);
 
 
@@ -220,7 +220,7 @@ begin
             if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
                 i_05_fu_54 <= ap_const_lv14_0;
             elsif (((icmp_ln1073_fu_109_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
-                i_05_fu_54 <= i_14_fu_114_p2;
+                i_05_fu_54 <= i_15_fu_114_p2;
             end if; 
         end if;
     end process;
@@ -304,7 +304,7 @@ begin
     ap_ready <= internal_ap_ready;
     grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start <= grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start_reg;
     grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_lshr_ln126_cast <= add_ln126_fu_85_p2(14 downto 1);
-    i_14_fu_114_p2 <= std_logic_vector(unsigned(i_05_fu_54) + unsigned(ap_const_lv14_1));
+    i_15_fu_114_p2 <= std_logic_vector(unsigned(i_05_fu_54) + unsigned(ap_const_lv14_1));
     icmp_ln1073_fu_109_p2 <= "1" when (i_05_fu_54 = height) else "0";
 
     internal_ap_ready_assign_proc : process(ap_CS_fsm_state2, icmp_ln1073_fu_109_p2)
@@ -337,35 +337,35 @@ begin
         end if; 
     end process;
 
-    strm_csc_out_y_copy_i21_din <= grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i21_din;
+    strm_csc_out_y_copy_i20_din <= grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i20_din;
 
-    strm_csc_out_y_copy_i21_write_assign_proc : process(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i21_write, ap_CS_fsm_state3)
+    strm_csc_out_y_copy_i20_write_assign_proc : process(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i20_write, ap_CS_fsm_state3)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_csc_out_y_copy_i21_write <= grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i21_write;
+            strm_csc_out_y_copy_i20_write <= grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i20_write;
         else 
-            strm_csc_out_y_copy_i21_write <= ap_const_logic_0;
+            strm_csc_out_y_copy_i20_write <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    strm_csc_out_y_i20_read_assign_proc : process(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i20_read, ap_CS_fsm_state3)
+    strm_csc_out_y_i19_read_assign_proc : process(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i19_read, ap_CS_fsm_state3)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_csc_out_y_i20_read <= grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i20_read;
+            strm_csc_out_y_i19_read <= grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i19_read;
         else 
-            strm_csc_out_y_i20_read <= ap_const_logic_0;
+            strm_csc_out_y_i19_read <= ap_const_logic_0;
         end if; 
     end process;
 
-    strm_stat_af_in_i22_din <= grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i22_din;
+    strm_stat_af_in_i21_din <= grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i21_din;
 
-    strm_stat_af_in_i22_write_assign_proc : process(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i22_write, ap_CS_fsm_state3)
+    strm_stat_af_in_i21_write_assign_proc : process(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i21_write, ap_CS_fsm_state3)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_stat_af_in_i22_write <= grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i22_write;
+            strm_stat_af_in_i21_write <= grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i21_write;
         else 
-            strm_stat_af_in_i22_write <= ap_const_logic_0;
+            strm_stat_af_in_i21_write <= ap_const_logic_0;
         end if; 
     end process;
 

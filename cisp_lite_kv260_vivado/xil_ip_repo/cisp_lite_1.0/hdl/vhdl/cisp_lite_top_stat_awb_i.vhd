@@ -18,8 +18,8 @@ port (
     ap_continue : IN STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    enable : IN STD_LOGIC_VECTOR (13 downto 0);
-    strm_stat_awb_in_dout : IN STD_LOGIC_VECTOR (71 downto 0);
+    enable : IN STD_LOGIC_VECTOR (17 downto 0);
+    strm_stat_awb_in_dout : IN STD_LOGIC_VECTOR (95 downto 0);
     strm_stat_awb_in_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
     strm_stat_awb_in_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
     strm_stat_awb_in_empty_n : IN STD_LOGIC;
@@ -30,41 +30,41 @@ port (
     stat_awb_rect_1 : IN STD_LOGIC_VECTOR (13 downto 0);
     stat_awb_rect_2 : IN STD_LOGIC_VECTOR (13 downto 0);
     stat_awb_rect_3 : IN STD_LOGIC_VECTOR (13 downto 0);
-    stat_awb_min_val_0 : IN STD_LOGIC_VECTOR (11 downto 0);
-    stat_awb_min_val_1 : IN STD_LOGIC_VECTOR (11 downto 0);
-    stat_awb_min_val_2 : IN STD_LOGIC_VECTOR (11 downto 0);
-    stat_awb_max_val_0 : IN STD_LOGIC_VECTOR (11 downto 0);
-    stat_awb_max_val_1 : IN STD_LOGIC_VECTOR (11 downto 0);
-    stat_awb_max_val_2 : IN STD_LOGIC_VECTOR (11 downto 0);
+    stat_awb_min_val_0 : IN STD_LOGIC_VECTOR (15 downto 0);
+    stat_awb_min_val_1 : IN STD_LOGIC_VECTOR (15 downto 0);
+    stat_awb_min_val_2 : IN STD_LOGIC_VECTOR (15 downto 0);
+    stat_awb_max_val_0 : IN STD_LOGIC_VECTOR (15 downto 0);
+    stat_awb_max_val_1 : IN STD_LOGIC_VECTOR (15 downto 0);
+    stat_awb_max_val_2 : IN STD_LOGIC_VECTOR (15 downto 0);
     stat_awb_out_cnt_0_in_c_dout : IN STD_LOGIC_VECTOR (0 downto 0);
     stat_awb_out_cnt_0_in_c_empty_n : IN STD_LOGIC;
     stat_awb_out_cnt_0_in_c_read : OUT STD_LOGIC;
-    stat_awb_out_cnt_0_out : OUT STD_LOGIC_VECTOR (35 downto 0);
+    stat_awb_out_cnt_0_out : OUT STD_LOGIC_VECTOR (39 downto 0);
     stat_awb_out_cnt_0_out_ap_vld : OUT STD_LOGIC;
     stat_awb_out_cnt_1_in_c_dout : IN STD_LOGIC_VECTOR (0 downto 0);
     stat_awb_out_cnt_1_in_c_empty_n : IN STD_LOGIC;
     stat_awb_out_cnt_1_in_c_read : OUT STD_LOGIC;
-    stat_awb_out_cnt_1_out : OUT STD_LOGIC_VECTOR (35 downto 0);
+    stat_awb_out_cnt_1_out : OUT STD_LOGIC_VECTOR (39 downto 0);
     stat_awb_out_cnt_1_out_ap_vld : OUT STD_LOGIC;
     stat_awb_out_cnt_2_in_c_dout : IN STD_LOGIC_VECTOR (0 downto 0);
     stat_awb_out_cnt_2_in_c_empty_n : IN STD_LOGIC;
     stat_awb_out_cnt_2_in_c_read : OUT STD_LOGIC;
-    stat_awb_out_cnt_2_out : OUT STD_LOGIC_VECTOR (35 downto 0);
+    stat_awb_out_cnt_2_out : OUT STD_LOGIC_VECTOR (39 downto 0);
     stat_awb_out_cnt_2_out_ap_vld : OUT STD_LOGIC;
     stat_awb_out_sum_0_in_c_dout : IN STD_LOGIC_VECTOR (0 downto 0);
     stat_awb_out_sum_0_in_c_empty_n : IN STD_LOGIC;
     stat_awb_out_sum_0_in_c_read : OUT STD_LOGIC;
-    stat_awb_out_sum_0_out : OUT STD_LOGIC_VECTOR (35 downto 0);
+    stat_awb_out_sum_0_out : OUT STD_LOGIC_VECTOR (39 downto 0);
     stat_awb_out_sum_0_out_ap_vld : OUT STD_LOGIC;
     stat_awb_out_sum_1_in_c_dout : IN STD_LOGIC_VECTOR (0 downto 0);
     stat_awb_out_sum_1_in_c_empty_n : IN STD_LOGIC;
     stat_awb_out_sum_1_in_c_read : OUT STD_LOGIC;
-    stat_awb_out_sum_1_out : OUT STD_LOGIC_VECTOR (35 downto 0);
+    stat_awb_out_sum_1_out : OUT STD_LOGIC_VECTOR (39 downto 0);
     stat_awb_out_sum_1_out_ap_vld : OUT STD_LOGIC;
     stat_awb_out_sum_2_in_c_dout : IN STD_LOGIC_VECTOR (0 downto 0);
     stat_awb_out_sum_2_in_c_empty_n : IN STD_LOGIC;
     stat_awb_out_sum_2_in_c_read : OUT STD_LOGIC;
-    stat_awb_out_sum_2_out : OUT STD_LOGIC_VECTOR (35 downto 0);
+    stat_awb_out_sum_2_out : OUT STD_LOGIC_VECTOR (39 downto 0);
     stat_awb_out_sum_2_out_ap_vld : OUT STD_LOGIC );
 end;
 
@@ -80,8 +80,8 @@ architecture behav of cisp_lite_top_stat_awb_i is
     constant ap_const_lv1_0 : STD_LOGIC_VECTOR (0 downto 0) := "0";
     constant ap_const_lv1_1 : STD_LOGIC_VECTOR (0 downto 0) := "1";
     constant ap_const_boolean_0 : BOOLEAN := false;
-    constant ap_const_lv36_0 : STD_LOGIC_VECTOR (35 downto 0) := "000000000000000000000000000000000000";
-    constant ap_const_lv32_D : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001101";
+    constant ap_const_lv40_0 : STD_LOGIC_VECTOR (39 downto 0) := "0000000000000000000000000000000000000000";
+    constant ap_const_lv32_11 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000010001";
     constant ap_const_lv2_0 : STD_LOGIC_VECTOR (1 downto 0) := "00";
 
 attribute shreg_extract : string;
@@ -97,66 +97,66 @@ attribute shreg_extract : string;
     signal stat_awb_out_sum_0_in_c_blk_n : STD_LOGIC;
     signal stat_awb_out_sum_1_in_c_blk_n : STD_LOGIC;
     signal stat_awb_out_sum_2_in_c_blk_n : STD_LOGIC;
-    signal stat_awb_out_sum_2_in_c_read_reg_372 : STD_LOGIC_VECTOR (0 downto 0);
-    signal stat_awb_out_sum_2_in_load_cast_i_fu_298_p1 : STD_LOGIC_VECTOR (35 downto 0);
-    signal stat_awb_out_sum_2_in_load_cast_i_reg_377 : STD_LOGIC_VECTOR (35 downto 0);
-    signal stat_awb_out_sum_1_in_c_read_reg_382 : STD_LOGIC_VECTOR (0 downto 0);
-    signal stat_awb_out_sum_1_in_load_cast_i_fu_302_p1 : STD_LOGIC_VECTOR (35 downto 0);
-    signal stat_awb_out_sum_1_in_load_cast_i_reg_387 : STD_LOGIC_VECTOR (35 downto 0);
-    signal stat_awb_out_sum_0_in_c_read_reg_392 : STD_LOGIC_VECTOR (0 downto 0);
-    signal stat_awb_out_sum_0_in_load_cast_i_fu_306_p1 : STD_LOGIC_VECTOR (35 downto 0);
-    signal stat_awb_out_sum_0_in_load_cast_i_reg_397 : STD_LOGIC_VECTOR (35 downto 0);
-    signal stat_awb_out_cnt_2_in_c_read_reg_402 : STD_LOGIC_VECTOR (0 downto 0);
-    signal stat_awb_out_cnt_2_in_load_cast_i_fu_310_p1 : STD_LOGIC_VECTOR (35 downto 0);
-    signal stat_awb_out_cnt_2_in_load_cast_i_reg_407 : STD_LOGIC_VECTOR (35 downto 0);
-    signal stat_awb_out_cnt_1_in_c_read_reg_412 : STD_LOGIC_VECTOR (0 downto 0);
-    signal stat_awb_out_cnt_1_in_load_cast_i_fu_314_p1 : STD_LOGIC_VECTOR (35 downto 0);
-    signal stat_awb_out_cnt_1_in_load_cast_i_reg_417 : STD_LOGIC_VECTOR (35 downto 0);
-    signal stat_awb_out_cnt_0_in_c_read_reg_422 : STD_LOGIC_VECTOR (0 downto 0);
-    signal stat_awb_out_cnt_0_in_load_cast_i_fu_318_p1 : STD_LOGIC_VECTOR (35 downto 0);
-    signal stat_awb_out_cnt_0_in_load_cast_i_reg_427 : STD_LOGIC_VECTOR (35 downto 0);
-    signal tmp_fu_322_p3 : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_start : STD_LOGIC;
-    signal grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_done : STD_LOGIC;
-    signal grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_idle : STD_LOGIC;
-    signal grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_ready : STD_LOGIC;
-    signal grp_top_strm_null_36_1_4096_4096_s_fu_246_strm_stat_awb_in_i14_read : STD_LOGIC;
-    signal grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_start : STD_LOGIC;
-    signal grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_done : STD_LOGIC;
-    signal grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_idle : STD_LOGIC;
-    signal grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_ready : STD_LOGIC;
-    signal grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_strm_stat_awb_in_i14_read : STD_LOGIC;
-    signal grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_0 : STD_LOGIC_VECTOR (35 downto 0);
-    signal grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_1 : STD_LOGIC_VECTOR (35 downto 0);
-    signal grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_2 : STD_LOGIC_VECTOR (35 downto 0);
-    signal grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_3 : STD_LOGIC_VECTOR (35 downto 0);
-    signal grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_4 : STD_LOGIC_VECTOR (35 downto 0);
-    signal grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_5 : STD_LOGIC_VECTOR (35 downto 0);
-    signal ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_189_p4 : STD_LOGIC_VECTOR (35 downto 0);
+    signal stat_awb_out_sum_2_in_c_read_reg_374 : STD_LOGIC_VECTOR (0 downto 0);
+    signal stat_awb_out_sum_2_in_load_cast_i_fu_300_p1 : STD_LOGIC_VECTOR (39 downto 0);
+    signal stat_awb_out_sum_2_in_load_cast_i_reg_379 : STD_LOGIC_VECTOR (39 downto 0);
+    signal stat_awb_out_sum_1_in_c_read_reg_384 : STD_LOGIC_VECTOR (0 downto 0);
+    signal stat_awb_out_sum_1_in_load_cast_i_fu_304_p1 : STD_LOGIC_VECTOR (39 downto 0);
+    signal stat_awb_out_sum_1_in_load_cast_i_reg_389 : STD_LOGIC_VECTOR (39 downto 0);
+    signal stat_awb_out_sum_0_in_c_read_reg_394 : STD_LOGIC_VECTOR (0 downto 0);
+    signal stat_awb_out_sum_0_in_load_cast_i_fu_308_p1 : STD_LOGIC_VECTOR (39 downto 0);
+    signal stat_awb_out_sum_0_in_load_cast_i_reg_399 : STD_LOGIC_VECTOR (39 downto 0);
+    signal stat_awb_out_cnt_2_in_c_read_reg_404 : STD_LOGIC_VECTOR (0 downto 0);
+    signal stat_awb_out_cnt_2_in_load_cast_i_fu_312_p1 : STD_LOGIC_VECTOR (39 downto 0);
+    signal stat_awb_out_cnt_2_in_load_cast_i_reg_409 : STD_LOGIC_VECTOR (39 downto 0);
+    signal stat_awb_out_cnt_1_in_c_read_reg_414 : STD_LOGIC_VECTOR (0 downto 0);
+    signal stat_awb_out_cnt_1_in_load_cast_i_fu_316_p1 : STD_LOGIC_VECTOR (39 downto 0);
+    signal stat_awb_out_cnt_1_in_load_cast_i_reg_419 : STD_LOGIC_VECTOR (39 downto 0);
+    signal stat_awb_out_cnt_0_in_c_read_reg_424 : STD_LOGIC_VECTOR (0 downto 0);
+    signal stat_awb_out_cnt_0_in_load_cast_i_fu_320_p1 : STD_LOGIC_VECTOR (39 downto 0);
+    signal stat_awb_out_cnt_0_in_load_cast_i_reg_429 : STD_LOGIC_VECTOR (39 downto 0);
+    signal tmp_fu_324_p3 : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_start : STD_LOGIC;
+    signal grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_done : STD_LOGIC;
+    signal grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_idle : STD_LOGIC;
+    signal grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_ready : STD_LOGIC;
+    signal grp_top_strm_null_48_1_4096_4096_s_fu_248_strm_stat_awb_in_i13_read : STD_LOGIC;
+    signal grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_start : STD_LOGIC;
+    signal grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_done : STD_LOGIC;
+    signal grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_idle : STD_LOGIC;
+    signal grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_ready : STD_LOGIC;
+    signal grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_strm_stat_awb_in_i13_read : STD_LOGIC;
+    signal grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_0 : STD_LOGIC_VECTOR (39 downto 0);
+    signal grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_1 : STD_LOGIC_VECTOR (39 downto 0);
+    signal grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_2 : STD_LOGIC_VECTOR (39 downto 0);
+    signal grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_3 : STD_LOGIC_VECTOR (39 downto 0);
+    signal grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_4 : STD_LOGIC_VECTOR (39 downto 0);
+    signal grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_5 : STD_LOGIC_VECTOR (39 downto 0);
+    signal ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_191_p4 : STD_LOGIC_VECTOR (39 downto 0);
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
     signal ap_block_state2_on_subcall_done : BOOLEAN;
-    signal ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_199_p4 : STD_LOGIC_VECTOR (35 downto 0);
-    signal ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_209_p4 : STD_LOGIC_VECTOR (35 downto 0);
-    signal ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_219_p4 : STD_LOGIC_VECTOR (35 downto 0);
-    signal ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_229_p4 : STD_LOGIC_VECTOR (35 downto 0);
-    signal ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_239_p4 : STD_LOGIC_VECTOR (35 downto 0);
-    signal grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_start_reg : STD_LOGIC := '0';
+    signal ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_201_p4 : STD_LOGIC_VECTOR (39 downto 0);
+    signal ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_211_p4 : STD_LOGIC_VECTOR (39 downto 0);
+    signal ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_221_p4 : STD_LOGIC_VECTOR (39 downto 0);
+    signal ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_231_p4 : STD_LOGIC_VECTOR (39 downto 0);
+    signal ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_241_p4 : STD_LOGIC_VECTOR (39 downto 0);
+    signal grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_start_reg : STD_LOGIC := '0';
     signal ap_block_state1_ignore_call0 : BOOLEAN;
-    signal grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_start_reg : STD_LOGIC := '0';
+    signal grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_start_reg : STD_LOGIC := '0';
     signal ap_block_state1 : BOOLEAN;
-    signal stat_awb_out_cnt_0_out_preg : STD_LOGIC_VECTOR (35 downto 0) := "000000000000000000000000000000000000";
-    signal stat_awb_out_cnt_1_out_preg : STD_LOGIC_VECTOR (35 downto 0) := "000000000000000000000000000000000000";
-    signal stat_awb_out_cnt_2_out_preg : STD_LOGIC_VECTOR (35 downto 0) := "000000000000000000000000000000000000";
-    signal stat_awb_out_sum_0_out_preg : STD_LOGIC_VECTOR (35 downto 0) := "000000000000000000000000000000000000";
-    signal stat_awb_out_sum_1_out_preg : STD_LOGIC_VECTOR (35 downto 0) := "000000000000000000000000000000000000";
-    signal stat_awb_out_sum_2_out_preg : STD_LOGIC_VECTOR (35 downto 0) := "000000000000000000000000000000000000";
+    signal stat_awb_out_cnt_0_out_preg : STD_LOGIC_VECTOR (39 downto 0) := "0000000000000000000000000000000000000000";
+    signal stat_awb_out_cnt_1_out_preg : STD_LOGIC_VECTOR (39 downto 0) := "0000000000000000000000000000000000000000";
+    signal stat_awb_out_cnt_2_out_preg : STD_LOGIC_VECTOR (39 downto 0) := "0000000000000000000000000000000000000000";
+    signal stat_awb_out_sum_0_out_preg : STD_LOGIC_VECTOR (39 downto 0) := "0000000000000000000000000000000000000000";
+    signal stat_awb_out_sum_1_out_preg : STD_LOGIC_VECTOR (39 downto 0) := "0000000000000000000000000000000000000000";
+    signal stat_awb_out_sum_2_out_preg : STD_LOGIC_VECTOR (39 downto 0) := "0000000000000000000000000000000000000000";
     signal ap_NS_fsm : STD_LOGIC_VECTOR (1 downto 0);
     signal ap_ST_fsm_state1_blk : STD_LOGIC;
     signal ap_ST_fsm_state2_blk : STD_LOGIC;
     signal ap_ce_reg : STD_LOGIC;
 
-    component cisp_lite_top_strm_null_36_1_4096_4096_s IS
+    component cisp_lite_top_strm_null_48_1_4096_4096_s IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -164,17 +164,17 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_stat_awb_in_i14_dout : IN STD_LOGIC_VECTOR (71 downto 0);
-        strm_stat_awb_in_i14_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_awb_in_i14_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_awb_in_i14_empty_n : IN STD_LOGIC;
-        strm_stat_awb_in_i14_read : OUT STD_LOGIC;
+        strm_stat_awb_in_i13_dout : IN STD_LOGIC_VECTOR (95 downto 0);
+        strm_stat_awb_in_i13_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_awb_in_i13_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_awb_in_i13_empty_n : IN STD_LOGIC;
+        strm_stat_awb_in_i13_read : OUT STD_LOGIC;
         width : IN STD_LOGIC_VECTOR (13 downto 0);
         height : IN STD_LOGIC_VECTOR (13 downto 0) );
     end component;
 
 
-    component cisp_lite_cisp_stat_awb_12_1_4096_4096_36_s IS
+    component cisp_lite_cisp_stat_awb_16_1_4096_4096_40_s IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -182,69 +182,69 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_stat_awb_in_i14_dout : IN STD_LOGIC_VECTOR (71 downto 0);
-        strm_stat_awb_in_i14_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_awb_in_i14_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_awb_in_i14_empty_n : IN STD_LOGIC;
-        strm_stat_awb_in_i14_read : OUT STD_LOGIC;
+        strm_stat_awb_in_i13_dout : IN STD_LOGIC_VECTOR (95 downto 0);
+        strm_stat_awb_in_i13_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_awb_in_i13_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_awb_in_i13_empty_n : IN STD_LOGIC;
+        strm_stat_awb_in_i13_read : OUT STD_LOGIC;
         cols : IN STD_LOGIC_VECTOR (13 downto 0);
         rows : IN STD_LOGIC_VECTOR (13 downto 0);
         rect_0 : IN STD_LOGIC_VECTOR (13 downto 0);
         rect_1 : IN STD_LOGIC_VECTOR (13 downto 0);
         rect_2 : IN STD_LOGIC_VECTOR (13 downto 0);
         rect_3 : IN STD_LOGIC_VECTOR (13 downto 0);
-        min_val_0 : IN STD_LOGIC_VECTOR (11 downto 0);
-        min_val_1 : IN STD_LOGIC_VECTOR (11 downto 0);
-        min_val_2 : IN STD_LOGIC_VECTOR (11 downto 0);
-        max_val_0 : IN STD_LOGIC_VECTOR (11 downto 0);
-        max_val_1 : IN STD_LOGIC_VECTOR (11 downto 0);
-        max_val_2 : IN STD_LOGIC_VECTOR (11 downto 0);
+        min_val_0 : IN STD_LOGIC_VECTOR (15 downto 0);
+        min_val_1 : IN STD_LOGIC_VECTOR (15 downto 0);
+        min_val_2 : IN STD_LOGIC_VECTOR (15 downto 0);
+        max_val_0 : IN STD_LOGIC_VECTOR (15 downto 0);
+        max_val_1 : IN STD_LOGIC_VECTOR (15 downto 0);
+        max_val_2 : IN STD_LOGIC_VECTOR (15 downto 0);
         p_read : IN STD_LOGIC_VECTOR (0 downto 0);
         p_read1 : IN STD_LOGIC_VECTOR (0 downto 0);
         p_read2 : IN STD_LOGIC_VECTOR (0 downto 0);
         p_read3 : IN STD_LOGIC_VECTOR (0 downto 0);
         p_read4 : IN STD_LOGIC_VECTOR (0 downto 0);
         p_read5 : IN STD_LOGIC_VECTOR (0 downto 0);
-        ap_return_0 : OUT STD_LOGIC_VECTOR (35 downto 0);
-        ap_return_1 : OUT STD_LOGIC_VECTOR (35 downto 0);
-        ap_return_2 : OUT STD_LOGIC_VECTOR (35 downto 0);
-        ap_return_3 : OUT STD_LOGIC_VECTOR (35 downto 0);
-        ap_return_4 : OUT STD_LOGIC_VECTOR (35 downto 0);
-        ap_return_5 : OUT STD_LOGIC_VECTOR (35 downto 0) );
+        ap_return_0 : OUT STD_LOGIC_VECTOR (39 downto 0);
+        ap_return_1 : OUT STD_LOGIC_VECTOR (39 downto 0);
+        ap_return_2 : OUT STD_LOGIC_VECTOR (39 downto 0);
+        ap_return_3 : OUT STD_LOGIC_VECTOR (39 downto 0);
+        ap_return_4 : OUT STD_LOGIC_VECTOR (39 downto 0);
+        ap_return_5 : OUT STD_LOGIC_VECTOR (39 downto 0) );
     end component;
 
 
 
 begin
-    grp_top_strm_null_36_1_4096_4096_s_fu_246 : component cisp_lite_top_strm_null_36_1_4096_4096_s
+    grp_top_strm_null_48_1_4096_4096_s_fu_248 : component cisp_lite_top_strm_null_48_1_4096_4096_s
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_start,
-        ap_done => grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_done,
-        ap_idle => grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_idle,
-        ap_ready => grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_ready,
-        strm_stat_awb_in_i14_dout => strm_stat_awb_in_dout,
-        strm_stat_awb_in_i14_num_data_valid => ap_const_lv2_0,
-        strm_stat_awb_in_i14_fifo_cap => ap_const_lv2_0,
-        strm_stat_awb_in_i14_empty_n => strm_stat_awb_in_empty_n,
-        strm_stat_awb_in_i14_read => grp_top_strm_null_36_1_4096_4096_s_fu_246_strm_stat_awb_in_i14_read,
+        ap_start => grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_start,
+        ap_done => grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_done,
+        ap_idle => grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_idle,
+        ap_ready => grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_ready,
+        strm_stat_awb_in_i13_dout => strm_stat_awb_in_dout,
+        strm_stat_awb_in_i13_num_data_valid => ap_const_lv2_0,
+        strm_stat_awb_in_i13_fifo_cap => ap_const_lv2_0,
+        strm_stat_awb_in_i13_empty_n => strm_stat_awb_in_empty_n,
+        strm_stat_awb_in_i13_read => grp_top_strm_null_48_1_4096_4096_s_fu_248_strm_stat_awb_in_i13_read,
         width => width,
         height => height);
 
-    grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256 : component cisp_lite_cisp_stat_awb_12_1_4096_4096_36_s
+    grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258 : component cisp_lite_cisp_stat_awb_16_1_4096_4096_40_s
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_start,
-        ap_done => grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_done,
-        ap_idle => grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_idle,
-        ap_ready => grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_ready,
-        strm_stat_awb_in_i14_dout => strm_stat_awb_in_dout,
-        strm_stat_awb_in_i14_num_data_valid => ap_const_lv2_0,
-        strm_stat_awb_in_i14_fifo_cap => ap_const_lv2_0,
-        strm_stat_awb_in_i14_empty_n => strm_stat_awb_in_empty_n,
-        strm_stat_awb_in_i14_read => grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_strm_stat_awb_in_i14_read,
+        ap_start => grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_start,
+        ap_done => grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_done,
+        ap_idle => grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_idle,
+        ap_ready => grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_ready,
+        strm_stat_awb_in_i13_dout => strm_stat_awb_in_dout,
+        strm_stat_awb_in_i13_num_data_valid => ap_const_lv2_0,
+        strm_stat_awb_in_i13_fifo_cap => ap_const_lv2_0,
+        strm_stat_awb_in_i13_empty_n => strm_stat_awb_in_empty_n,
+        strm_stat_awb_in_i13_read => grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_strm_stat_awb_in_i13_read,
         cols => width,
         rows => height,
         rect_0 => stat_awb_rect_0,
@@ -257,18 +257,18 @@ begin
         max_val_0 => stat_awb_max_val_0,
         max_val_1 => stat_awb_max_val_1,
         max_val_2 => stat_awb_max_val_2,
-        p_read => stat_awb_out_cnt_0_in_c_read_reg_422,
-        p_read1 => stat_awb_out_cnt_1_in_c_read_reg_412,
-        p_read2 => stat_awb_out_cnt_2_in_c_read_reg_402,
-        p_read3 => stat_awb_out_sum_0_in_c_read_reg_392,
-        p_read4 => stat_awb_out_sum_1_in_c_read_reg_382,
-        p_read5 => stat_awb_out_sum_2_in_c_read_reg_372,
-        ap_return_0 => grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_0,
-        ap_return_1 => grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_1,
-        ap_return_2 => grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_2,
-        ap_return_3 => grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_3,
-        ap_return_4 => grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_4,
-        ap_return_5 => grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_5);
+        p_read => stat_awb_out_cnt_0_in_c_read_reg_424,
+        p_read1 => stat_awb_out_cnt_1_in_c_read_reg_414,
+        p_read2 => stat_awb_out_cnt_2_in_c_read_reg_404,
+        p_read3 => stat_awb_out_sum_0_in_c_read_reg_394,
+        p_read4 => stat_awb_out_sum_1_in_c_read_reg_384,
+        p_read5 => stat_awb_out_sum_2_in_c_read_reg_374,
+        ap_return_0 => grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_0,
+        ap_return_1 => grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_1,
+        ap_return_2 => grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_2,
+        ap_return_3 => grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_3,
+        ap_return_4 => grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_4,
+        ap_return_5 => grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_5);
 
 
 
@@ -302,32 +302,32 @@ begin
     end process;
 
 
-    grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_start_reg_assign_proc : process(ap_clk)
+    grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_start_reg <= ap_const_logic_0;
+                grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_start_reg <= ap_const_logic_0;
             else
-                if ((not(((ap_start = ap_const_logic_0) or (stat_awb_out_sum_2_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_sum_1_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_sum_0_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_cnt_2_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_cnt_1_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_cnt_0_in_c_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1) and (tmp_fu_322_p3 = ap_const_lv1_1))) then 
-                    grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_ready = ap_const_logic_1)) then 
-                    grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_start_reg <= ap_const_logic_0;
+                if ((not(((ap_start = ap_const_logic_0) or (stat_awb_out_sum_2_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_sum_1_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_sum_0_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_cnt_2_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_cnt_1_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_cnt_0_in_c_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1) and (tmp_fu_324_p3 = ap_const_lv1_1))) then 
+                    grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_ready = ap_const_logic_1)) then 
+                    grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_start_reg_assign_proc : process(ap_clk)
+    grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_start_reg <= ap_const_logic_0;
+                grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_start_reg <= ap_const_logic_0;
             else
-                if ((not(((ap_start = ap_const_logic_0) or (stat_awb_out_sum_2_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_sum_1_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_sum_0_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_cnt_2_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_cnt_1_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_cnt_0_in_c_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1) and (tmp_fu_322_p3 = ap_const_lv1_0))) then 
-                    grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_ready = ap_const_logic_1)) then 
-                    grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_start_reg <= ap_const_logic_0;
+                if ((not(((ap_start = ap_const_logic_0) or (stat_awb_out_sum_2_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_sum_1_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_sum_0_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_cnt_2_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_cnt_1_in_c_empty_n = ap_const_logic_0) or (stat_awb_out_cnt_0_in_c_empty_n = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1) and (tmp_fu_324_p3 = ap_const_lv1_0))) then 
+                    grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_ready = ap_const_logic_1)) then 
+                    grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
@@ -338,10 +338,10 @@ begin
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                stat_awb_out_cnt_0_out_preg <= ap_const_lv36_0;
+                stat_awb_out_cnt_0_out_preg <= ap_const_lv40_0;
             else
                 if (((ap_const_logic_1 = ap_CS_fsm_state2) and (ap_const_boolean_0 = ap_block_state2_on_subcall_done))) then 
-                    stat_awb_out_cnt_0_out_preg <= ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_239_p4;
+                    stat_awb_out_cnt_0_out_preg <= ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_241_p4;
                 end if; 
             end if;
         end if;
@@ -352,10 +352,10 @@ begin
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                stat_awb_out_cnt_1_out_preg <= ap_const_lv36_0;
+                stat_awb_out_cnt_1_out_preg <= ap_const_lv40_0;
             else
                 if (((ap_const_logic_1 = ap_CS_fsm_state2) and (ap_const_boolean_0 = ap_block_state2_on_subcall_done))) then 
-                    stat_awb_out_cnt_1_out_preg <= ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_229_p4;
+                    stat_awb_out_cnt_1_out_preg <= ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_231_p4;
                 end if; 
             end if;
         end if;
@@ -366,10 +366,10 @@ begin
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                stat_awb_out_cnt_2_out_preg <= ap_const_lv36_0;
+                stat_awb_out_cnt_2_out_preg <= ap_const_lv40_0;
             else
                 if (((ap_const_logic_1 = ap_CS_fsm_state2) and (ap_const_boolean_0 = ap_block_state2_on_subcall_done))) then 
-                    stat_awb_out_cnt_2_out_preg <= ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_219_p4;
+                    stat_awb_out_cnt_2_out_preg <= ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_221_p4;
                 end if; 
             end if;
         end if;
@@ -380,10 +380,10 @@ begin
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                stat_awb_out_sum_0_out_preg <= ap_const_lv36_0;
+                stat_awb_out_sum_0_out_preg <= ap_const_lv40_0;
             else
                 if (((ap_const_logic_1 = ap_CS_fsm_state2) and (ap_const_boolean_0 = ap_block_state2_on_subcall_done))) then 
-                    stat_awb_out_sum_0_out_preg <= ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_209_p4;
+                    stat_awb_out_sum_0_out_preg <= ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_211_p4;
                 end if; 
             end if;
         end if;
@@ -394,10 +394,10 @@ begin
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                stat_awb_out_sum_1_out_preg <= ap_const_lv36_0;
+                stat_awb_out_sum_1_out_preg <= ap_const_lv40_0;
             else
                 if (((ap_const_logic_1 = ap_CS_fsm_state2) and (ap_const_boolean_0 = ap_block_state2_on_subcall_done))) then 
-                    stat_awb_out_sum_1_out_preg <= ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_199_p4;
+                    stat_awb_out_sum_1_out_preg <= ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_201_p4;
                 end if; 
             end if;
         end if;
@@ -408,10 +408,10 @@ begin
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                stat_awb_out_sum_2_out_preg <= ap_const_lv36_0;
+                stat_awb_out_sum_2_out_preg <= ap_const_lv40_0;
             else
                 if (((ap_const_logic_1 = ap_CS_fsm_state2) and (ap_const_boolean_0 = ap_block_state2_on_subcall_done))) then 
-                    stat_awb_out_sum_2_out_preg <= ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_189_p4;
+                    stat_awb_out_sum_2_out_preg <= ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_191_p4;
                 end if; 
             end if;
         end if;
@@ -421,27 +421,27 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state1)) then
-                stat_awb_out_cnt_0_in_c_read_reg_422 <= stat_awb_out_cnt_0_in_c_dout;
-                    stat_awb_out_cnt_0_in_load_cast_i_reg_427(0) <= stat_awb_out_cnt_0_in_load_cast_i_fu_318_p1(0);
-                stat_awb_out_cnt_1_in_c_read_reg_412 <= stat_awb_out_cnt_1_in_c_dout;
-                    stat_awb_out_cnt_1_in_load_cast_i_reg_417(0) <= stat_awb_out_cnt_1_in_load_cast_i_fu_314_p1(0);
-                stat_awb_out_cnt_2_in_c_read_reg_402 <= stat_awb_out_cnt_2_in_c_dout;
-                    stat_awb_out_cnt_2_in_load_cast_i_reg_407(0) <= stat_awb_out_cnt_2_in_load_cast_i_fu_310_p1(0);
-                stat_awb_out_sum_0_in_c_read_reg_392 <= stat_awb_out_sum_0_in_c_dout;
-                    stat_awb_out_sum_0_in_load_cast_i_reg_397(0) <= stat_awb_out_sum_0_in_load_cast_i_fu_306_p1(0);
-                stat_awb_out_sum_1_in_c_read_reg_382 <= stat_awb_out_sum_1_in_c_dout;
-                    stat_awb_out_sum_1_in_load_cast_i_reg_387(0) <= stat_awb_out_sum_1_in_load_cast_i_fu_302_p1(0);
-                stat_awb_out_sum_2_in_c_read_reg_372 <= stat_awb_out_sum_2_in_c_dout;
-                    stat_awb_out_sum_2_in_load_cast_i_reg_377(0) <= stat_awb_out_sum_2_in_load_cast_i_fu_298_p1(0);
+                stat_awb_out_cnt_0_in_c_read_reg_424 <= stat_awb_out_cnt_0_in_c_dout;
+                    stat_awb_out_cnt_0_in_load_cast_i_reg_429(0) <= stat_awb_out_cnt_0_in_load_cast_i_fu_320_p1(0);
+                stat_awb_out_cnt_1_in_c_read_reg_414 <= stat_awb_out_cnt_1_in_c_dout;
+                    stat_awb_out_cnt_1_in_load_cast_i_reg_419(0) <= stat_awb_out_cnt_1_in_load_cast_i_fu_316_p1(0);
+                stat_awb_out_cnt_2_in_c_read_reg_404 <= stat_awb_out_cnt_2_in_c_dout;
+                    stat_awb_out_cnt_2_in_load_cast_i_reg_409(0) <= stat_awb_out_cnt_2_in_load_cast_i_fu_312_p1(0);
+                stat_awb_out_sum_0_in_c_read_reg_394 <= stat_awb_out_sum_0_in_c_dout;
+                    stat_awb_out_sum_0_in_load_cast_i_reg_399(0) <= stat_awb_out_sum_0_in_load_cast_i_fu_308_p1(0);
+                stat_awb_out_sum_1_in_c_read_reg_384 <= stat_awb_out_sum_1_in_c_dout;
+                    stat_awb_out_sum_1_in_load_cast_i_reg_389(0) <= stat_awb_out_sum_1_in_load_cast_i_fu_304_p1(0);
+                stat_awb_out_sum_2_in_c_read_reg_374 <= stat_awb_out_sum_2_in_c_dout;
+                    stat_awb_out_sum_2_in_load_cast_i_reg_379(0) <= stat_awb_out_sum_2_in_load_cast_i_fu_300_p1(0);
             end if;
         end if;
     end process;
-    stat_awb_out_sum_2_in_load_cast_i_reg_377(35 downto 1) <= "00000000000000000000000000000000000";
-    stat_awb_out_sum_1_in_load_cast_i_reg_387(35 downto 1) <= "00000000000000000000000000000000000";
-    stat_awb_out_sum_0_in_load_cast_i_reg_397(35 downto 1) <= "00000000000000000000000000000000000";
-    stat_awb_out_cnt_2_in_load_cast_i_reg_407(35 downto 1) <= "00000000000000000000000000000000000";
-    stat_awb_out_cnt_1_in_load_cast_i_reg_417(35 downto 1) <= "00000000000000000000000000000000000";
-    stat_awb_out_cnt_0_in_load_cast_i_reg_427(35 downto 1) <= "00000000000000000000000000000000000";
+    stat_awb_out_sum_2_in_load_cast_i_reg_379(39 downto 1) <= "000000000000000000000000000000000000000";
+    stat_awb_out_sum_1_in_load_cast_i_reg_389(39 downto 1) <= "000000000000000000000000000000000000000";
+    stat_awb_out_sum_0_in_load_cast_i_reg_399(39 downto 1) <= "000000000000000000000000000000000000000";
+    stat_awb_out_cnt_2_in_load_cast_i_reg_409(39 downto 1) <= "000000000000000000000000000000000000000";
+    stat_awb_out_cnt_1_in_load_cast_i_reg_419(39 downto 1) <= "000000000000000000000000000000000000000";
+    stat_awb_out_cnt_0_in_load_cast_i_reg_429(39 downto 1) <= "000000000000000000000000000000000000000";
 
     ap_NS_fsm_assign_proc : process (ap_start, ap_done_reg, ap_CS_fsm, ap_CS_fsm_state1, stat_awb_out_cnt_0_in_c_empty_n, stat_awb_out_cnt_1_in_c_empty_n, stat_awb_out_cnt_2_in_c_empty_n, stat_awb_out_sum_0_in_c_empty_n, stat_awb_out_sum_1_in_c_empty_n, stat_awb_out_sum_2_in_c_empty_n, ap_CS_fsm_state2, ap_block_state2_on_subcall_done)
     begin
@@ -497,9 +497,9 @@ begin
     end process;
 
 
-    ap_block_state2_on_subcall_done_assign_proc : process(tmp_fu_322_p3, grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_done, grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_done)
+    ap_block_state2_on_subcall_done_assign_proc : process(tmp_fu_324_p3, grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_done, grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_done)
     begin
-                ap_block_state2_on_subcall_done <= (((grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_done = ap_const_logic_0) and (tmp_fu_322_p3 = ap_const_lv1_1)) or ((grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_done = ap_const_logic_0) and (tmp_fu_322_p3 = ap_const_lv1_0)));
+                ap_block_state2_on_subcall_done <= (((grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_done = ap_const_logic_0) and (tmp_fu_324_p3 = ap_const_lv1_1)) or ((grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_done = ap_const_logic_0) and (tmp_fu_324_p3 = ap_const_lv1_0)));
     end process;
 
 
@@ -523,98 +523,98 @@ begin
     end process;
 
 
-    ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_239_p4_assign_proc : process(stat_awb_out_cnt_0_in_load_cast_i_reg_427, tmp_fu_322_p3, grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_0, ap_CS_fsm_state2)
+    ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_241_p4_assign_proc : process(stat_awb_out_cnt_0_in_load_cast_i_reg_429, tmp_fu_324_p3, grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then
-            if ((tmp_fu_322_p3 = ap_const_lv1_0)) then 
-                ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_239_p4 <= stat_awb_out_cnt_0_in_load_cast_i_reg_427;
-            elsif ((tmp_fu_322_p3 = ap_const_lv1_1)) then 
-                ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_239_p4 <= grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_0;
+            if ((tmp_fu_324_p3 = ap_const_lv1_0)) then 
+                ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_241_p4 <= stat_awb_out_cnt_0_in_load_cast_i_reg_429;
+            elsif ((tmp_fu_324_p3 = ap_const_lv1_1)) then 
+                ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_241_p4 <= grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_0;
             else 
-                ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_239_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+                ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_241_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
             end if;
         else 
-            ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_239_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+            ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_241_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_229_p4_assign_proc : process(stat_awb_out_cnt_1_in_load_cast_i_reg_417, tmp_fu_322_p3, grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_1, ap_CS_fsm_state2)
+    ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_231_p4_assign_proc : process(stat_awb_out_cnt_1_in_load_cast_i_reg_419, tmp_fu_324_p3, grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_1, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then
-            if ((tmp_fu_322_p3 = ap_const_lv1_0)) then 
-                ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_229_p4 <= stat_awb_out_cnt_1_in_load_cast_i_reg_417;
-            elsif ((tmp_fu_322_p3 = ap_const_lv1_1)) then 
-                ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_229_p4 <= grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_1;
+            if ((tmp_fu_324_p3 = ap_const_lv1_0)) then 
+                ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_231_p4 <= stat_awb_out_cnt_1_in_load_cast_i_reg_419;
+            elsif ((tmp_fu_324_p3 = ap_const_lv1_1)) then 
+                ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_231_p4 <= grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_1;
             else 
-                ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_229_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+                ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_231_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
             end if;
         else 
-            ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_229_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+            ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_231_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_219_p4_assign_proc : process(stat_awb_out_cnt_2_in_load_cast_i_reg_407, tmp_fu_322_p3, grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_2, ap_CS_fsm_state2)
+    ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_221_p4_assign_proc : process(stat_awb_out_cnt_2_in_load_cast_i_reg_409, tmp_fu_324_p3, grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_2, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then
-            if ((tmp_fu_322_p3 = ap_const_lv1_0)) then 
-                ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_219_p4 <= stat_awb_out_cnt_2_in_load_cast_i_reg_407;
-            elsif ((tmp_fu_322_p3 = ap_const_lv1_1)) then 
-                ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_219_p4 <= grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_2;
+            if ((tmp_fu_324_p3 = ap_const_lv1_0)) then 
+                ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_221_p4 <= stat_awb_out_cnt_2_in_load_cast_i_reg_409;
+            elsif ((tmp_fu_324_p3 = ap_const_lv1_1)) then 
+                ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_221_p4 <= grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_2;
             else 
-                ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_219_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+                ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_221_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
             end if;
         else 
-            ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_219_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+            ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_221_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_209_p4_assign_proc : process(stat_awb_out_sum_0_in_load_cast_i_reg_397, tmp_fu_322_p3, grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_3, ap_CS_fsm_state2)
+    ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_211_p4_assign_proc : process(stat_awb_out_sum_0_in_load_cast_i_reg_399, tmp_fu_324_p3, grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_3, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then
-            if ((tmp_fu_322_p3 = ap_const_lv1_0)) then 
-                ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_209_p4 <= stat_awb_out_sum_0_in_load_cast_i_reg_397;
-            elsif ((tmp_fu_322_p3 = ap_const_lv1_1)) then 
-                ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_209_p4 <= grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_3;
+            if ((tmp_fu_324_p3 = ap_const_lv1_0)) then 
+                ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_211_p4 <= stat_awb_out_sum_0_in_load_cast_i_reg_399;
+            elsif ((tmp_fu_324_p3 = ap_const_lv1_1)) then 
+                ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_211_p4 <= grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_3;
             else 
-                ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_209_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+                ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_211_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
             end if;
         else 
-            ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_209_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+            ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_211_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_199_p4_assign_proc : process(stat_awb_out_sum_1_in_load_cast_i_reg_387, tmp_fu_322_p3, grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_4, ap_CS_fsm_state2)
+    ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_201_p4_assign_proc : process(stat_awb_out_sum_1_in_load_cast_i_reg_389, tmp_fu_324_p3, grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_4, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then
-            if ((tmp_fu_322_p3 = ap_const_lv1_0)) then 
-                ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_199_p4 <= stat_awb_out_sum_1_in_load_cast_i_reg_387;
-            elsif ((tmp_fu_322_p3 = ap_const_lv1_1)) then 
-                ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_199_p4 <= grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_4;
+            if ((tmp_fu_324_p3 = ap_const_lv1_0)) then 
+                ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_201_p4 <= stat_awb_out_sum_1_in_load_cast_i_reg_389;
+            elsif ((tmp_fu_324_p3 = ap_const_lv1_1)) then 
+                ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_201_p4 <= grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_4;
             else 
-                ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_199_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+                ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_201_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
             end if;
         else 
-            ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_199_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+            ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_201_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_189_p4_assign_proc : process(stat_awb_out_sum_2_in_load_cast_i_reg_377, tmp_fu_322_p3, grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_5, ap_CS_fsm_state2)
+    ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_191_p4_assign_proc : process(stat_awb_out_sum_2_in_load_cast_i_reg_379, tmp_fu_324_p3, grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_5, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then
-            if ((tmp_fu_322_p3 = ap_const_lv1_0)) then 
-                ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_189_p4 <= stat_awb_out_sum_2_in_load_cast_i_reg_377;
-            elsif ((tmp_fu_322_p3 = ap_const_lv1_1)) then 
-                ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_189_p4 <= grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_return_5;
+            if ((tmp_fu_324_p3 = ap_const_lv1_0)) then 
+                ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_191_p4 <= stat_awb_out_sum_2_in_load_cast_i_reg_379;
+            elsif ((tmp_fu_324_p3 = ap_const_lv1_1)) then 
+                ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_191_p4 <= grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_return_5;
             else 
-                ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_189_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+                ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_191_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
             end if;
         else 
-            ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_189_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+            ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_191_p4 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
         end if; 
     end process;
 
@@ -628,8 +628,8 @@ begin
         end if; 
     end process;
 
-    grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_start <= grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_ap_start_reg;
-    grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_start <= grp_top_strm_null_36_1_4096_4096_s_fu_246_ap_start_reg;
+    grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_start <= grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_ap_start_reg;
+    grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_start <= grp_top_strm_null_48_1_4096_4096_s_fu_248_ap_start_reg;
 
     stat_awb_out_cnt_0_in_c_blk_n_assign_proc : process(ap_start, ap_done_reg, ap_CS_fsm_state1, stat_awb_out_cnt_0_in_c_empty_n)
     begin
@@ -650,12 +650,12 @@ begin
         end if; 
     end process;
 
-    stat_awb_out_cnt_0_in_load_cast_i_fu_318_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(stat_awb_out_cnt_0_in_c_dout),36));
+    stat_awb_out_cnt_0_in_load_cast_i_fu_320_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(stat_awb_out_cnt_0_in_c_dout),40));
 
-    stat_awb_out_cnt_0_out_assign_proc : process(ap_CS_fsm_state2, ap_block_state2_on_subcall_done, ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_239_p4, stat_awb_out_cnt_0_out_preg)
+    stat_awb_out_cnt_0_out_assign_proc : process(ap_CS_fsm_state2, ap_block_state2_on_subcall_done, ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_241_p4, stat_awb_out_cnt_0_out_preg)
     begin
         if (((ap_const_logic_1 = ap_CS_fsm_state2) and (ap_const_boolean_0 = ap_block_state2_on_subcall_done))) then 
-            stat_awb_out_cnt_0_out <= ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_239_p4;
+            stat_awb_out_cnt_0_out <= ap_phi_mux_stat_awb_out_cnt_0_copy_0_i_phi_fu_241_p4;
         else 
             stat_awb_out_cnt_0_out <= stat_awb_out_cnt_0_out_preg;
         end if; 
@@ -691,12 +691,12 @@ begin
         end if; 
     end process;
 
-    stat_awb_out_cnt_1_in_load_cast_i_fu_314_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(stat_awb_out_cnt_1_in_c_dout),36));
+    stat_awb_out_cnt_1_in_load_cast_i_fu_316_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(stat_awb_out_cnt_1_in_c_dout),40));
 
-    stat_awb_out_cnt_1_out_assign_proc : process(ap_CS_fsm_state2, ap_block_state2_on_subcall_done, ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_229_p4, stat_awb_out_cnt_1_out_preg)
+    stat_awb_out_cnt_1_out_assign_proc : process(ap_CS_fsm_state2, ap_block_state2_on_subcall_done, ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_231_p4, stat_awb_out_cnt_1_out_preg)
     begin
         if (((ap_const_logic_1 = ap_CS_fsm_state2) and (ap_const_boolean_0 = ap_block_state2_on_subcall_done))) then 
-            stat_awb_out_cnt_1_out <= ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_229_p4;
+            stat_awb_out_cnt_1_out <= ap_phi_mux_stat_awb_out_cnt_1_copy_0_i_phi_fu_231_p4;
         else 
             stat_awb_out_cnt_1_out <= stat_awb_out_cnt_1_out_preg;
         end if; 
@@ -732,12 +732,12 @@ begin
         end if; 
     end process;
 
-    stat_awb_out_cnt_2_in_load_cast_i_fu_310_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(stat_awb_out_cnt_2_in_c_dout),36));
+    stat_awb_out_cnt_2_in_load_cast_i_fu_312_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(stat_awb_out_cnt_2_in_c_dout),40));
 
-    stat_awb_out_cnt_2_out_assign_proc : process(ap_CS_fsm_state2, ap_block_state2_on_subcall_done, ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_219_p4, stat_awb_out_cnt_2_out_preg)
+    stat_awb_out_cnt_2_out_assign_proc : process(ap_CS_fsm_state2, ap_block_state2_on_subcall_done, ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_221_p4, stat_awb_out_cnt_2_out_preg)
     begin
         if (((ap_const_logic_1 = ap_CS_fsm_state2) and (ap_const_boolean_0 = ap_block_state2_on_subcall_done))) then 
-            stat_awb_out_cnt_2_out <= ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_219_p4;
+            stat_awb_out_cnt_2_out <= ap_phi_mux_stat_awb_out_cnt_2_copy_0_i_phi_fu_221_p4;
         else 
             stat_awb_out_cnt_2_out <= stat_awb_out_cnt_2_out_preg;
         end if; 
@@ -773,12 +773,12 @@ begin
         end if; 
     end process;
 
-    stat_awb_out_sum_0_in_load_cast_i_fu_306_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(stat_awb_out_sum_0_in_c_dout),36));
+    stat_awb_out_sum_0_in_load_cast_i_fu_308_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(stat_awb_out_sum_0_in_c_dout),40));
 
-    stat_awb_out_sum_0_out_assign_proc : process(ap_CS_fsm_state2, ap_block_state2_on_subcall_done, ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_209_p4, stat_awb_out_sum_0_out_preg)
+    stat_awb_out_sum_0_out_assign_proc : process(ap_CS_fsm_state2, ap_block_state2_on_subcall_done, ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_211_p4, stat_awb_out_sum_0_out_preg)
     begin
         if (((ap_const_logic_1 = ap_CS_fsm_state2) and (ap_const_boolean_0 = ap_block_state2_on_subcall_done))) then 
-            stat_awb_out_sum_0_out <= ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_209_p4;
+            stat_awb_out_sum_0_out <= ap_phi_mux_stat_awb_out_sum_0_copy_0_i_phi_fu_211_p4;
         else 
             stat_awb_out_sum_0_out <= stat_awb_out_sum_0_out_preg;
         end if; 
@@ -814,12 +814,12 @@ begin
         end if; 
     end process;
 
-    stat_awb_out_sum_1_in_load_cast_i_fu_302_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(stat_awb_out_sum_1_in_c_dout),36));
+    stat_awb_out_sum_1_in_load_cast_i_fu_304_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(stat_awb_out_sum_1_in_c_dout),40));
 
-    stat_awb_out_sum_1_out_assign_proc : process(ap_CS_fsm_state2, ap_block_state2_on_subcall_done, ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_199_p4, stat_awb_out_sum_1_out_preg)
+    stat_awb_out_sum_1_out_assign_proc : process(ap_CS_fsm_state2, ap_block_state2_on_subcall_done, ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_201_p4, stat_awb_out_sum_1_out_preg)
     begin
         if (((ap_const_logic_1 = ap_CS_fsm_state2) and (ap_const_boolean_0 = ap_block_state2_on_subcall_done))) then 
-            stat_awb_out_sum_1_out <= ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_199_p4;
+            stat_awb_out_sum_1_out <= ap_phi_mux_stat_awb_out_sum_1_copy_0_i_phi_fu_201_p4;
         else 
             stat_awb_out_sum_1_out <= stat_awb_out_sum_1_out_preg;
         end if; 
@@ -855,12 +855,12 @@ begin
         end if; 
     end process;
 
-    stat_awb_out_sum_2_in_load_cast_i_fu_298_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(stat_awb_out_sum_2_in_c_dout),36));
+    stat_awb_out_sum_2_in_load_cast_i_fu_300_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(stat_awb_out_sum_2_in_c_dout),40));
 
-    stat_awb_out_sum_2_out_assign_proc : process(ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_189_p4, ap_CS_fsm_state2, ap_block_state2_on_subcall_done, stat_awb_out_sum_2_out_preg)
+    stat_awb_out_sum_2_out_assign_proc : process(ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_191_p4, ap_CS_fsm_state2, ap_block_state2_on_subcall_done, stat_awb_out_sum_2_out_preg)
     begin
         if (((ap_const_logic_1 = ap_CS_fsm_state2) and (ap_const_boolean_0 = ap_block_state2_on_subcall_done))) then 
-            stat_awb_out_sum_2_out <= ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_189_p4;
+            stat_awb_out_sum_2_out <= ap_phi_mux_stat_awb_out_sum_2_copy_0_i_phi_fu_191_p4;
         else 
             stat_awb_out_sum_2_out <= stat_awb_out_sum_2_out_preg;
         end if; 
@@ -877,13 +877,13 @@ begin
     end process;
 
 
-    strm_stat_awb_in_read_assign_proc : process(tmp_fu_322_p3, grp_top_strm_null_36_1_4096_4096_s_fu_246_strm_stat_awb_in_i14_read, grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_strm_stat_awb_in_i14_read, ap_CS_fsm_state2)
+    strm_stat_awb_in_read_assign_proc : process(tmp_fu_324_p3, grp_top_strm_null_48_1_4096_4096_s_fu_248_strm_stat_awb_in_i13_read, grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_strm_stat_awb_in_i13_read, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then
-            if ((tmp_fu_322_p3 = ap_const_lv1_1)) then 
-                strm_stat_awb_in_read <= grp_cisp_stat_awb_12_1_4096_4096_36_s_fu_256_strm_stat_awb_in_i14_read;
-            elsif ((tmp_fu_322_p3 = ap_const_lv1_0)) then 
-                strm_stat_awb_in_read <= grp_top_strm_null_36_1_4096_4096_s_fu_246_strm_stat_awb_in_i14_read;
+            if ((tmp_fu_324_p3 = ap_const_lv1_1)) then 
+                strm_stat_awb_in_read <= grp_cisp_stat_awb_16_1_4096_4096_40_s_fu_258_strm_stat_awb_in_i13_read;
+            elsif ((tmp_fu_324_p3 = ap_const_lv1_0)) then 
+                strm_stat_awb_in_read <= grp_top_strm_null_48_1_4096_4096_s_fu_248_strm_stat_awb_in_i13_read;
             else 
                 strm_stat_awb_in_read <= ap_const_logic_0;
             end if;
@@ -892,5 +892,5 @@ begin
         end if; 
     end process;
 
-    tmp_fu_322_p3 <= enable(13 downto 13);
+    tmp_fu_324_p3 <= enable(17 downto 17);
 end behav;

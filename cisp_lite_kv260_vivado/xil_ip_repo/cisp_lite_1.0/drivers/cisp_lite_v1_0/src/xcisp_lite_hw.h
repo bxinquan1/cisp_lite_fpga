@@ -30,7 +30,7 @@
 //                   bit [23:16] - drc_lut_table[4n+2]
 //                   bit [31:24] - drc_lut_table[4n+3]
 // 0x0200 ~
-// 0x03ff : Memory 'isp_cfg' (82 * 32b)
+// 0x03ff : Memory 'isp_cfg' (91 * 32b)
 //          Word n : bit [31:0] - isp_cfg[n]
 // 0x0400 ~
 // 0x07ff : Memory 'gamma_lut_table' (768 * 8b)
@@ -83,7 +83,7 @@
 #define XCISP_LITE_CTRL_ADDR_ISP_CFG_BASE                0x0200
 #define XCISP_LITE_CTRL_ADDR_ISP_CFG_HIGH                0x03ff
 #define XCISP_LITE_CTRL_WIDTH_ISP_CFG                    32
-#define XCISP_LITE_CTRL_DEPTH_ISP_CFG                    82
+#define XCISP_LITE_CTRL_DEPTH_ISP_CFG                    91
 #define XCISP_LITE_CTRL_ADDR_GAMMA_LUT_TABLE_BASE        0x0400
 #define XCISP_LITE_CTRL_ADDR_GAMMA_LUT_TABLE_HIGH        0x07ff
 #define XCISP_LITE_CTRL_WIDTH_GAMMA_LUT_TABLE            8

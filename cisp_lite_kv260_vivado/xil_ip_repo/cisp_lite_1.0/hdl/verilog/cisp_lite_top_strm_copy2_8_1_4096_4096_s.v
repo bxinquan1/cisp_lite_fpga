@@ -18,21 +18,21 @@ module cisp_lite_top_strm_copy2_8_1_4096_4096_s (
         ap_ready,
         start_out,
         start_write,
-        strm_csc_out_y_i20_dout,
-        strm_csc_out_y_i20_num_data_valid,
-        strm_csc_out_y_i20_fifo_cap,
-        strm_csc_out_y_i20_empty_n,
-        strm_csc_out_y_i20_read,
-        strm_csc_out_y_copy_i21_din,
-        strm_csc_out_y_copy_i21_num_data_valid,
-        strm_csc_out_y_copy_i21_fifo_cap,
-        strm_csc_out_y_copy_i21_full_n,
-        strm_csc_out_y_copy_i21_write,
-        strm_stat_af_in_i22_din,
-        strm_stat_af_in_i22_num_data_valid,
-        strm_stat_af_in_i22_fifo_cap,
-        strm_stat_af_in_i22_full_n,
-        strm_stat_af_in_i22_write,
+        strm_csc_out_y_i19_dout,
+        strm_csc_out_y_i19_num_data_valid,
+        strm_csc_out_y_i19_fifo_cap,
+        strm_csc_out_y_i19_empty_n,
+        strm_csc_out_y_i19_read,
+        strm_csc_out_y_copy_i20_din,
+        strm_csc_out_y_copy_i20_num_data_valid,
+        strm_csc_out_y_copy_i20_fifo_cap,
+        strm_csc_out_y_copy_i20_full_n,
+        strm_csc_out_y_copy_i20_write,
+        strm_stat_af_in_i21_din,
+        strm_stat_af_in_i21_num_data_valid,
+        strm_stat_af_in_i21_fifo_cap,
+        strm_stat_af_in_i21_full_n,
+        strm_stat_af_in_i21_write,
         width,
         height
 );
@@ -51,30 +51,30 @@ output   ap_idle;
 output   ap_ready;
 output   start_out;
 output   start_write;
-input  [15:0] strm_csc_out_y_i20_dout;
-input  [1:0] strm_csc_out_y_i20_num_data_valid;
-input  [1:0] strm_csc_out_y_i20_fifo_cap;
-input   strm_csc_out_y_i20_empty_n;
-output   strm_csc_out_y_i20_read;
-output  [15:0] strm_csc_out_y_copy_i21_din;
-input  [1:0] strm_csc_out_y_copy_i21_num_data_valid;
-input  [1:0] strm_csc_out_y_copy_i21_fifo_cap;
-input   strm_csc_out_y_copy_i21_full_n;
-output   strm_csc_out_y_copy_i21_write;
-output  [15:0] strm_stat_af_in_i22_din;
-input  [1:0] strm_stat_af_in_i22_num_data_valid;
-input  [1:0] strm_stat_af_in_i22_fifo_cap;
-input   strm_stat_af_in_i22_full_n;
-output   strm_stat_af_in_i22_write;
+input  [15:0] strm_csc_out_y_i19_dout;
+input  [1:0] strm_csc_out_y_i19_num_data_valid;
+input  [1:0] strm_csc_out_y_i19_fifo_cap;
+input   strm_csc_out_y_i19_empty_n;
+output   strm_csc_out_y_i19_read;
+output  [15:0] strm_csc_out_y_copy_i20_din;
+input  [1:0] strm_csc_out_y_copy_i20_num_data_valid;
+input  [1:0] strm_csc_out_y_copy_i20_fifo_cap;
+input   strm_csc_out_y_copy_i20_full_n;
+output   strm_csc_out_y_copy_i20_write;
+output  [15:0] strm_stat_af_in_i21_din;
+input  [1:0] strm_stat_af_in_i21_num_data_valid;
+input  [1:0] strm_stat_af_in_i21_fifo_cap;
+input   strm_stat_af_in_i21_full_n;
+output   strm_stat_af_in_i21_write;
 input  [13:0] width;
 input  [13:0] height;
 
 reg ap_done;
 reg ap_idle;
 reg start_write;
-reg strm_csc_out_y_i20_read;
-reg strm_csc_out_y_copy_i21_write;
-reg strm_stat_af_in_i22_write;
+reg strm_csc_out_y_i19_read;
+reg strm_csc_out_y_copy_i20_write;
+reg strm_stat_af_in_i21_write;
 
 reg    real_start;
 reg    start_once_reg;
@@ -86,18 +86,18 @@ wire    grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start;
 wire    grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_done;
 wire    grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_idle;
 wire    grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_ready;
-wire    grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i20_read;
-wire   [15:0] grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i21_din;
-wire    grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i21_write;
-wire   [15:0] grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i22_din;
-wire    grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i22_write;
+wire    grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i19_read;
+wire   [15:0] grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i20_din;
+wire    grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i20_write;
+wire   [15:0] grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i21_din;
+wire    grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i21_write;
 wire   [13:0] grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_lshr_ln126_cast;
 reg    grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start_reg;
 wire    ap_CS_fsm_state2;
 wire   [0:0] icmp_ln1073_fu_109_p2;
 wire    ap_CS_fsm_state3;
 reg   [13:0] i_05_fu_54;
-wire   [13:0] i_14_fu_114_p2;
+wire   [13:0] i_15_fu_114_p2;
 reg    ap_block_state1;
 wire   [14:0] zext_ln126_fu_81_p1;
 wire   [14:0] add_ln126_fu_85_p2;
@@ -122,21 +122,21 @@ cisp_lite_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop grp_top_strm_copy2_8_1
     .ap_done(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_done),
     .ap_idle(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_idle),
     .ap_ready(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_ready),
-    .strm_csc_out_y_i20_dout(strm_csc_out_y_i20_dout),
-    .strm_csc_out_y_i20_num_data_valid(2'd0),
-    .strm_csc_out_y_i20_fifo_cap(2'd0),
-    .strm_csc_out_y_i20_empty_n(strm_csc_out_y_i20_empty_n),
-    .strm_csc_out_y_i20_read(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i20_read),
-    .strm_csc_out_y_copy_i21_din(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i21_din),
-    .strm_csc_out_y_copy_i21_num_data_valid(2'd0),
-    .strm_csc_out_y_copy_i21_fifo_cap(2'd0),
-    .strm_csc_out_y_copy_i21_full_n(strm_csc_out_y_copy_i21_full_n),
-    .strm_csc_out_y_copy_i21_write(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i21_write),
-    .strm_stat_af_in_i22_din(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i22_din),
-    .strm_stat_af_in_i22_num_data_valid(2'd0),
-    .strm_stat_af_in_i22_fifo_cap(2'd0),
-    .strm_stat_af_in_i22_full_n(strm_stat_af_in_i22_full_n),
-    .strm_stat_af_in_i22_write(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i22_write),
+    .strm_csc_out_y_i19_dout(strm_csc_out_y_i19_dout),
+    .strm_csc_out_y_i19_num_data_valid(2'd0),
+    .strm_csc_out_y_i19_fifo_cap(2'd0),
+    .strm_csc_out_y_i19_empty_n(strm_csc_out_y_i19_empty_n),
+    .strm_csc_out_y_i19_read(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i19_read),
+    .strm_csc_out_y_copy_i20_din(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i20_din),
+    .strm_csc_out_y_copy_i20_num_data_valid(2'd0),
+    .strm_csc_out_y_copy_i20_fifo_cap(2'd0),
+    .strm_csc_out_y_copy_i20_full_n(strm_csc_out_y_copy_i20_full_n),
+    .strm_csc_out_y_copy_i20_write(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i20_write),
+    .strm_stat_af_in_i21_din(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i21_din),
+    .strm_stat_af_in_i21_num_data_valid(2'd0),
+    .strm_stat_af_in_i21_fifo_cap(2'd0),
+    .strm_stat_af_in_i21_full_n(strm_stat_af_in_i21_full_n),
+    .strm_stat_af_in_i21_write(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i21_write),
     .lshr_ln126_cast(grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_lshr_ln126_cast)
 );
 
@@ -188,7 +188,7 @@ always @ (posedge ap_clk) begin
     if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
         i_05_fu_54 <= 14'd0;
     end else if (((icmp_ln1073_fu_109_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2))) begin
-        i_05_fu_54 <= i_14_fu_114_p2;
+        i_05_fu_54 <= i_15_fu_114_p2;
     end
 end
 
@@ -252,25 +252,25 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        strm_csc_out_y_copy_i21_write = grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i21_write;
+        strm_csc_out_y_copy_i20_write = grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i20_write;
     end else begin
-        strm_csc_out_y_copy_i21_write = 1'b0;
+        strm_csc_out_y_copy_i20_write = 1'b0;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        strm_csc_out_y_i20_read = grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i20_read;
+        strm_csc_out_y_i19_read = grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_i19_read;
     end else begin
-        strm_csc_out_y_i20_read = 1'b0;
+        strm_csc_out_y_i19_read = 1'b0;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        strm_stat_af_in_i22_write = grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i22_write;
+        strm_stat_af_in_i21_write = grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i21_write;
     end else begin
-        strm_stat_af_in_i22_write = 1'b0;
+        strm_stat_af_in_i21_write = 1'b0;
     end
 end
 
@@ -321,15 +321,15 @@ assign grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start = grp_
 
 assign grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_lshr_ln126_cast = {{add_ln126_fu_85_p2[14:1]}};
 
-assign i_14_fu_114_p2 = (i_05_fu_54 + 14'd1);
+assign i_15_fu_114_p2 = (i_05_fu_54 + 14'd1);
 
 assign icmp_ln1073_fu_109_p2 = ((i_05_fu_54 == height) ? 1'b1 : 1'b0);
 
 assign start_out = real_start;
 
-assign strm_csc_out_y_copy_i21_din = grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i21_din;
+assign strm_csc_out_y_copy_i20_din = grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_y_copy_i20_din;
 
-assign strm_stat_af_in_i22_din = grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i22_din;
+assign strm_stat_af_in_i21_din = grp_top_strm_copy2_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_stat_af_in_i21_din;
 
 assign zext_ln126_fu_81_p1 = width;
 

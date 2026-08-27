@@ -5,7 +5,7 @@
 // ==============================================================
 `timescale 1 ns / 1 ps
 
-(* use_dsp = "yes" *) module cisp_lite_mac_muladd_8ns_8ns_13s_17_4_1_DSP48_41(
+(* use_dsp = "yes" *) module cisp_lite_mac_muladd_8ns_8ns_13s_17_4_1_DSP48_47(
     input clk,
     input rst,
     input ce,
@@ -69,7 +69,7 @@ output[dout_WIDTH - 1:0] dout;
 
 
 
-cisp_lite_mac_muladd_8ns_8ns_13s_17_4_1_DSP48_41 cisp_lite_mac_muladd_8ns_8ns_13s_17_4_1_DSP48_41_U(
+cisp_lite_mac_muladd_8ns_8ns_13s_17_4_1_DSP48_47 cisp_lite_mac_muladd_8ns_8ns_13s_17_4_1_DSP48_47_U(
     .clk( clk ),
     .rst( reset ),
     .ce( ce ),

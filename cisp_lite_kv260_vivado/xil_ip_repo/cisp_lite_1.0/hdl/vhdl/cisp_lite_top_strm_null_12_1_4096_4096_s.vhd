@@ -17,11 +17,11 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    strm_stat_ae_in_i11_dout : IN STD_LOGIC_VECTOR (23 downto 0);
-    strm_stat_ae_in_i11_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_stat_ae_in_i11_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_stat_ae_in_i11_empty_n : IN STD_LOGIC;
-    strm_stat_ae_in_i11_read : OUT STD_LOGIC;
+    strm_stat_ae_in_i6_dout : IN STD_LOGIC_VECTOR (23 downto 0);
+    strm_stat_ae_in_i6_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_stat_ae_in_i6_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_stat_ae_in_i6_empty_n : IN STD_LOGIC;
+    strm_stat_ae_in_i6_read : OUT STD_LOGIC;
     width : IN STD_LOGIC_VECTOR (13 downto 0);
     height : IN STD_LOGIC_VECTOR (13 downto 0) );
 end;
@@ -55,7 +55,7 @@ attribute shreg_extract : string;
     signal grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_done : STD_LOGIC;
     signal grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_idle : STD_LOGIC;
     signal grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_ready : STD_LOGIC;
-    signal grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i11_read : STD_LOGIC;
+    signal grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i6_read : STD_LOGIC;
     signal grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_lshr_ln148_cast : STD_LOGIC_VECTOR (13 downto 0);
     signal grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state2 : STD_LOGIC;
@@ -81,11 +81,11 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_stat_ae_in_i11_dout : IN STD_LOGIC_VECTOR (23 downto 0);
-        strm_stat_ae_in_i11_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_ae_in_i11_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_stat_ae_in_i11_empty_n : IN STD_LOGIC;
-        strm_stat_ae_in_i11_read : OUT STD_LOGIC;
+        strm_stat_ae_in_i6_dout : IN STD_LOGIC_VECTOR (23 downto 0);
+        strm_stat_ae_in_i6_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_ae_in_i6_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_stat_ae_in_i6_empty_n : IN STD_LOGIC;
+        strm_stat_ae_in_i6_read : OUT STD_LOGIC;
         lshr_ln148_cast : IN STD_LOGIC_VECTOR (13 downto 0) );
     end component;
 
@@ -100,11 +100,11 @@ begin
         ap_done => grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_done,
         ap_idle => grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_idle,
         ap_ready => grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_ap_ready,
-        strm_stat_ae_in_i11_dout => strm_stat_ae_in_i11_dout,
-        strm_stat_ae_in_i11_num_data_valid => ap_const_lv2_0,
-        strm_stat_ae_in_i11_fifo_cap => ap_const_lv2_0,
-        strm_stat_ae_in_i11_empty_n => strm_stat_ae_in_i11_empty_n,
-        strm_stat_ae_in_i11_read => grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i11_read,
+        strm_stat_ae_in_i6_dout => strm_stat_ae_in_i6_dout,
+        strm_stat_ae_in_i6_num_data_valid => ap_const_lv2_0,
+        strm_stat_ae_in_i6_fifo_cap => ap_const_lv2_0,
+        strm_stat_ae_in_i6_empty_n => strm_stat_ae_in_i6_empty_n,
+        strm_stat_ae_in_i6_read => grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i6_read,
         lshr_ln148_cast => grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_lshr_ln148_cast);
 
 
@@ -235,12 +235,12 @@ begin
     i_8_fu_106_p2 <= std_logic_vector(unsigned(i_5_fu_50) + unsigned(ap_const_lv14_1));
     icmp_ln1073_fu_101_p2 <= "1" when (i_5_fu_50 = height) else "0";
 
-    strm_stat_ae_in_i11_read_assign_proc : process(grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i11_read, ap_CS_fsm_state3)
+    strm_stat_ae_in_i6_read_assign_proc : process(grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i6_read, ap_CS_fsm_state3)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_stat_ae_in_i11_read <= grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i11_read;
+            strm_stat_ae_in_i6_read <= grp_top_strm_null_12_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_ae_in_i6_read;
         else 
-            strm_stat_ae_in_i11_read <= ap_const_logic_0;
+            strm_stat_ae_in_i6_read <= ap_const_logic_0;
         end if; 
     end process;
 

@@ -74,7 +74,7 @@ attribute shreg_extract : string;
     signal i_fu_68 : STD_LOGIC_VECTOR (2 downto 0);
     signal add_ln37_fu_222_p2 : STD_LOGIC_VECTOR (2 downto 0);
     signal ap_loop_init : STD_LOGIC;
-    signal ap_sig_allocacmp_i_64 : STD_LOGIC_VECTOR (2 downto 0);
+    signal ap_sig_allocacmp_i_69 : STD_LOGIC_VECTOR (2 downto 0);
     signal p_black_val_V_fu_72 : STD_LOGIC_VECTOR (11 downto 0);
     signal p_black_val_V_4_fu_228_p6 : STD_LOGIC_VECTOR (11 downto 0);
     signal trunc_ln38_fu_242_p1 : STD_LOGIC_VECTOR (1 downto 0);
@@ -133,7 +133,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mux_43_12_1_1_U101 : component cisp_lite_mux_43_12_1_1
+    mux_43_12_1_1_U129 : component cisp_lite_mux_43_12_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -148,10 +148,10 @@ begin
         din1 => black_val_1_load,
         din2 => black_val_2_load,
         din3 => black_val_3_load,
-        din4 => ap_sig_allocacmp_i_64,
+        din4 => ap_sig_allocacmp_i_69,
         dout => p_black_val_V_4_fu_228_p6);
 
-    mux_43_12_1_1_U102 : component cisp_lite_mux_43_12_1_1
+    mux_43_12_1_1_U130 : component cisp_lite_mux_43_12_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -166,7 +166,7 @@ begin
         din1 => mul_coeff_1_load,
         din2 => mul_coeff_2_load,
         din3 => mul_coeff_3_load,
-        din4 => ap_sig_allocacmp_i_64,
+        din4 => ap_sig_allocacmp_i_69,
         dout => p_mul_coeff_V_4_fu_246_p6);
 
     flow_control_loop_pipe_sequential_init_U : component cisp_lite_flow_control_loop_pipe_sequential_init
@@ -274,7 +274,7 @@ begin
                 ap_NS_fsm <= "X";
         end case;
     end process;
-    add_ln37_fu_222_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_i_64) + unsigned(ap_const_lv3_1));
+    add_ln37_fu_222_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_i_69) + unsigned(ap_const_lv3_1));
     ap_CS_fsm_state1 <= ap_CS_fsm(0);
 
     ap_ST_fsm_state1_blk_assign_proc : process(ap_start_int)
@@ -334,16 +334,16 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_i_64_assign_proc : process(ap_CS_fsm_state1, i_fu_68, ap_loop_init)
+    ap_sig_allocacmp_i_69_assign_proc : process(ap_CS_fsm_state1, i_fu_68, ap_loop_init)
     begin
         if (((ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            ap_sig_allocacmp_i_64 <= ap_const_lv3_0;
+            ap_sig_allocacmp_i_69 <= ap_const_lv3_0;
         else 
-            ap_sig_allocacmp_i_64 <= i_fu_68;
+            ap_sig_allocacmp_i_69 <= i_fu_68;
         end if; 
     end process;
 
-    icmp_ln37_fu_216_p2 <= "1" when (ap_sig_allocacmp_i_64 = ap_const_lv3_4) else "0";
+    icmp_ln37_fu_216_p2 <= "1" when (ap_sig_allocacmp_i_69 = ap_const_lv3_4) else "0";
     p_black_val_V_1_out <= p_black_val_V_1_fu_76;
 
     p_black_val_V_1_out_ap_vld_assign_proc : process(ap_CS_fsm_state1, icmp_ln37_fu_216_p2, ap_start_int)
@@ -432,5 +432,5 @@ begin
         end if; 
     end process;
 
-    trunc_ln38_fu_242_p1 <= ap_sig_allocacmp_i_64(2 - 1 downto 0);
+    trunc_ln38_fu_242_p1 <= ap_sig_allocacmp_i_69(2 - 1 downto 0);
 end behav;

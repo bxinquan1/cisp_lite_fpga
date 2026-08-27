@@ -14,11 +14,11 @@ module cisp_lite_cisp_dpc_12_1_4096_4096_Pipeline_linebuffer_init_inner_loop (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_top_in33_dout,
-        strm_top_in33_num_data_valid,
-        strm_top_in33_fifo_cap,
-        strm_top_in33_empty_n,
-        strm_top_in33_read,
+        strm_top_in_s37_dout,
+        strm_top_in_s37_num_data_valid,
+        strm_top_in_s37_fifo_cap,
+        strm_top_in_s37_empty_n,
+        strm_top_in_s37_read,
         col_loop_cnt,
         linebuffer_V_12_address0,
         linebuffer_V_12_ce0,
@@ -47,11 +47,11 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [23:0] strm_top_in33_dout;
-input  [1:0] strm_top_in33_num_data_valid;
-input  [1:0] strm_top_in33_fifo_cap;
-input   strm_top_in33_empty_n;
-output   strm_top_in33_read;
+input  [23:0] strm_top_in_s37_dout;
+input  [1:0] strm_top_in_s37_num_data_valid;
+input  [1:0] strm_top_in_s37_fifo_cap;
+input   strm_top_in_s37_empty_n;
+output   strm_top_in_s37_read;
 input  [13:0] col_loop_cnt;
 output  [10:0] linebuffer_V_12_address0;
 output   linebuffer_V_12_ce0;
@@ -72,7 +72,7 @@ output  [23:0] linebuffer_V_d0;
 input  [0:0] i_cast;
 
 reg ap_idle;
-reg strm_top_in33_read;
+reg strm_top_in_s37_read;
 reg linebuffer_V_12_ce0;
 reg linebuffer_V_12_we0;
 reg linebuffer_V_13_ce0;
@@ -94,7 +94,7 @@ wire   [0:0] icmp_ln126_fu_148_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-reg    strm_top_in33_blk_n;
+reg    strm_top_in_s37_blk_n;
 wire    ap_block_pp0_stage0;
 wire   [0:0] i_cast_read_read_fu_66_p2;
 reg    ap_block_pp0_stage0_11001;
@@ -103,7 +103,7 @@ reg   [63:0] zext_ln126_reg_185;
 reg   [13:0] j_fu_62;
 wire   [13:0] add_ln126_fu_154_p2;
 wire    ap_loop_init;
-reg   [13:0] ap_sig_allocacmp_j_45;
+reg   [13:0] ap_sig_allocacmp_j_50;
 reg    ap_done_reg;
 wire    ap_continue_int;
 reg    ap_done_int;
@@ -224,9 +224,9 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
-        ap_sig_allocacmp_j_45 = 14'd0;
+        ap_sig_allocacmp_j_50 = 14'd0;
     end else begin
-        ap_sig_allocacmp_j_45 = j_fu_62;
+        ap_sig_allocacmp_j_50 = j_fu_62;
     end
 end
 
@@ -296,17 +296,17 @@ end
 
 always @ (*) begin
     if ((((1'b0 == ap_block_pp0_stage0) & (i_cast == 1'd1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0)) | ((1'b0 == ap_block_pp0_stage0) & (i_cast == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0)))) begin
-        strm_top_in33_blk_n = strm_top_in33_empty_n;
+        strm_top_in_s37_blk_n = strm_top_in_s37_empty_n;
     end else begin
-        strm_top_in33_blk_n = 1'b1;
+        strm_top_in_s37_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if ((((1'b0 == ap_block_pp0_stage0_11001) & (i_cast == 1'd1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0)) | ((1'b0 == ap_block_pp0_stage0_11001) & (i_cast == 1'd0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0)))) begin
-        strm_top_in33_read = 1'b1;
+        strm_top_in_s37_read = 1'b1;
     end else begin
-        strm_top_in33_read = 1'b0;
+        strm_top_in_s37_read = 1'b0;
     end
 end
 
@@ -321,24 +321,24 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln126_fu_154_p2 = (ap_sig_allocacmp_j_45 + 14'd1);
+assign add_ln126_fu_154_p2 = (ap_sig_allocacmp_j_50 + 14'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((i_cast == 1'd1) & (strm_top_in33_empty_n == 1'b0)) | ((i_cast == 1'd0) & (strm_top_in33_empty_n == 1'b0))));
+    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((i_cast == 1'd1) & (strm_top_in_s37_empty_n == 1'b0)) | ((i_cast == 1'd0) & (strm_top_in_s37_empty_n == 1'b0))));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((i_cast == 1'd1) & (strm_top_in33_empty_n == 1'b0)) | ((i_cast == 1'd0) & (strm_top_in33_empty_n == 1'b0))));
+    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & (((i_cast == 1'd1) & (strm_top_in_s37_empty_n == 1'b0)) | ((i_cast == 1'd0) & (strm_top_in_s37_empty_n == 1'b0))));
 end
 
 assign ap_block_state1_pp0_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1 = (((i_cast == 1'd1) & (strm_top_in33_empty_n == 1'b0)) | ((i_cast == 1'd0) & (strm_top_in33_empty_n == 1'b0)));
+    ap_block_state2_pp0_stage0_iter1 = (((i_cast == 1'd1) & (strm_top_in_s37_empty_n == 1'b0)) | ((i_cast == 1'd0) & (strm_top_in_s37_empty_n == 1'b0)));
 end
 
 assign ap_enable_pp0 = (ap_idle_pp0 ^ 1'b1);
@@ -349,7 +349,7 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign i_cast_read_read_fu_66_p2 = i_cast;
 
-assign icmp_ln126_fu_148_p2 = ((ap_sig_allocacmp_j_45 == col_loop_cnt) ? 1'b1 : 1'b0);
+assign icmp_ln126_fu_148_p2 = ((ap_sig_allocacmp_j_50 == col_loop_cnt) ? 1'b1 : 1'b0);
 
 assign linebuffer_V_11_address0 = zext_ln126_fu_160_p1;
 
@@ -357,17 +357,17 @@ assign linebuffer_V_11_d0 = 24'd0;
 
 assign linebuffer_V_12_address0 = zext_ln126_reg_185;
 
-assign linebuffer_V_12_d0 = strm_top_in33_dout;
+assign linebuffer_V_12_d0 = strm_top_in_s37_dout;
 
 assign linebuffer_V_13_address0 = zext_ln126_reg_185;
 
-assign linebuffer_V_13_d0 = strm_top_in33_dout;
+assign linebuffer_V_13_d0 = strm_top_in_s37_dout;
 
 assign linebuffer_V_address0 = zext_ln126_fu_160_p1;
 
 assign linebuffer_V_d0 = 24'd0;
 
-assign zext_ln126_fu_160_p1 = ap_sig_allocacmp_j_45;
+assign zext_ln126_fu_160_p1 = ap_sig_allocacmp_j_50;
 
 always @ (posedge ap_clk) begin
     zext_ln126_reg_185[63:14] <= 50'b00000000000000000000000000000000000000000000000000;

@@ -11,12 +11,12 @@ use IEEE.numeric_std.all;
 
 entity cisp_lite_cvip_dscale_8_1_4096_4096_3_s is
 port (
-    strm_crop_out_i30_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-    strm_crop_out_i30_empty_n : IN STD_LOGIC;
-    strm_crop_out_i30_read : OUT STD_LOGIC;
-    strm_dscale_out_i32_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-    strm_dscale_out_i32_full_n : IN STD_LOGIC;
-    strm_dscale_out_i32_write : OUT STD_LOGIC;
+    strm_crop_out_i33_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+    strm_crop_out_i33_empty_n : IN STD_LOGIC;
+    strm_crop_out_i33_read : OUT STD_LOGIC;
+    strm_dscale_out_i35_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+    strm_dscale_out_i35_full_n : IN STD_LOGIC;
+    strm_dscale_out_i35_write : OUT STD_LOGIC;
     cols : IN STD_LOGIC_VECTOR (13 downto 0);
     rows : IN STD_LOGIC_VECTOR (13 downto 0);
     out_cols : IN STD_LOGIC_VECTOR (13 downto 0);
@@ -41,35 +41,35 @@ architecture behav of cisp_lite_cvip_dscale_8_1_4096_4096_3_s is
     constant ap_const_logic_0 : STD_LOGIC := '0';
 
 attribute shreg_extract : string;
-    signal cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_start : STD_LOGIC;
-    signal cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_done : STD_LOGIC;
-    signal cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_continue : STD_LOGIC;
-    signal cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_idle : STD_LOGIC;
-    signal cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_ready : STD_LOGIC;
-    signal cvip_dscale_h_8_1_4096_4096_3_119123128_U0_start_out : STD_LOGIC;
-    signal cvip_dscale_h_8_1_4096_4096_3_119123128_U0_start_write : STD_LOGIC;
-    signal cvip_dscale_h_8_1_4096_4096_3_119123128_U0_strm_crop_out_i762_read : STD_LOGIC;
-    signal cvip_dscale_h_8_1_4096_4096_3_119123128_U0_mid1_din : STD_LOGIC_VECTOR (47 downto 0);
-    signal cvip_dscale_h_8_1_4096_4096_3_119123128_U0_mid1_write : STD_LOGIC;
-    signal cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_start : STD_LOGIC;
-    signal cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_done : STD_LOGIC;
-    signal cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_continue : STD_LOGIC;
-    signal cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_idle : STD_LOGIC;
-    signal cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_ready : STD_LOGIC;
-    signal cvip_dscale_v_8_1_4096_4096_3_122127133_U0_mid1_read : STD_LOGIC;
-    signal cvip_dscale_v_8_1_4096_4096_3_122127133_U0_strm_dscale_out_i784_din : STD_LOGIC_VECTOR (47 downto 0);
-    signal cvip_dscale_v_8_1_4096_4096_3_122127133_U0_strm_dscale_out_i784_write : STD_LOGIC;
+    signal cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_start : STD_LOGIC;
+    signal cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_done : STD_LOGIC;
+    signal cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_continue : STD_LOGIC;
+    signal cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_idle : STD_LOGIC;
+    signal cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_ready : STD_LOGIC;
+    signal cvip_dscale_h_8_1_4096_4096_3_155159164_U0_start_out : STD_LOGIC;
+    signal cvip_dscale_h_8_1_4096_4096_3_155159164_U0_start_write : STD_LOGIC;
+    signal cvip_dscale_h_8_1_4096_4096_3_155159164_U0_strm_crop_out_i3529_read : STD_LOGIC;
+    signal cvip_dscale_h_8_1_4096_4096_3_155159164_U0_mid1_din : STD_LOGIC_VECTOR (47 downto 0);
+    signal cvip_dscale_h_8_1_4096_4096_3_155159164_U0_mid1_write : STD_LOGIC;
+    signal cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_start : STD_LOGIC;
+    signal cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_done : STD_LOGIC;
+    signal cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_continue : STD_LOGIC;
+    signal cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_idle : STD_LOGIC;
+    signal cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_ready : STD_LOGIC;
+    signal cvip_dscale_v_8_1_4096_4096_3_158163169_U0_mid1_read : STD_LOGIC;
+    signal cvip_dscale_v_8_1_4096_4096_3_158163169_U0_strm_dscale_out_i3731_din : STD_LOGIC_VECTOR (47 downto 0);
+    signal cvip_dscale_v_8_1_4096_4096_3_158163169_U0_strm_dscale_out_i3731_write : STD_LOGIC;
     signal mid_full_n : STD_LOGIC;
     signal mid_dout : STD_LOGIC_VECTOR (47 downto 0);
     signal mid_num_data_valid : STD_LOGIC_VECTOR (4 downto 0);
     signal mid_fifo_cap : STD_LOGIC_VECTOR (4 downto 0);
     signal mid_empty_n : STD_LOGIC;
-    signal start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0_din : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0_full_n : STD_LOGIC;
-    signal start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
-    signal start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0_empty_n : STD_LOGIC;
+    signal start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0_din : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0_full_n : STD_LOGIC;
+    signal start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0_dout : STD_LOGIC_VECTOR (0 downto 0);
+    signal start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0_empty_n : STD_LOGIC;
 
-    component cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128 IS
+    component cisp_lite_cvip_dscale_h_8_1_4096_4096_3_155159164 IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -81,11 +81,11 @@ attribute shreg_extract : string;
         ap_ready : OUT STD_LOGIC;
         start_out : OUT STD_LOGIC;
         start_write : OUT STD_LOGIC;
-        strm_crop_out_i762_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-        strm_crop_out_i762_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_crop_out_i762_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_crop_out_i762_empty_n : IN STD_LOGIC;
-        strm_crop_out_i762_read : OUT STD_LOGIC;
+        strm_crop_out_i3529_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+        strm_crop_out_i3529_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_crop_out_i3529_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_crop_out_i3529_empty_n : IN STD_LOGIC;
+        strm_crop_out_i3529_read : OUT STD_LOGIC;
         mid1_din : OUT STD_LOGIC_VECTOR (47 downto 0);
         mid1_num_data_valid : IN STD_LOGIC_VECTOR (4 downto 0);
         mid1_fifo_cap : IN STD_LOGIC_VECTOR (4 downto 0);
@@ -97,7 +97,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133 IS
+    component cisp_lite_cvip_dscale_v_8_1_4096_4096_3_158163169 IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -111,11 +111,11 @@ attribute shreg_extract : string;
         mid1_fifo_cap : IN STD_LOGIC_VECTOR (4 downto 0);
         mid1_empty_n : IN STD_LOGIC;
         mid1_read : OUT STD_LOGIC;
-        strm_dscale_out_i784_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-        strm_dscale_out_i784_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dscale_out_i784_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_dscale_out_i784_full_n : IN STD_LOGIC;
-        strm_dscale_out_i784_write : OUT STD_LOGIC;
+        strm_dscale_out_i3731_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+        strm_dscale_out_i3731_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_dscale_out_i3731_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_dscale_out_i3731_full_n : IN STD_LOGIC;
+        strm_dscale_out_i3731_write : OUT STD_LOGIC;
         cols : IN STD_LOGIC_VECTOR (13 downto 0);
         rows : IN STD_LOGIC_VECTOR (13 downto 0);
         out_rows : IN STD_LOGIC_VECTOR (13 downto 0) );
@@ -139,7 +139,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0 IS
+    component cisp_lite_start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0 IS
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
@@ -156,51 +156,51 @@ attribute shreg_extract : string;
 
 
 begin
-    cvip_dscale_h_8_1_4096_4096_3_119123128_U0 : component cisp_lite_cvip_dscale_h_8_1_4096_4096_3_119123128
+    cvip_dscale_h_8_1_4096_4096_3_155159164_U0 : component cisp_lite_cvip_dscale_h_8_1_4096_4096_3_155159164
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_start,
-        start_full_n => start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0_full_n,
-        ap_done => cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_done,
-        ap_continue => cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_continue,
-        ap_idle => cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_idle,
-        ap_ready => cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_ready,
-        start_out => cvip_dscale_h_8_1_4096_4096_3_119123128_U0_start_out,
-        start_write => cvip_dscale_h_8_1_4096_4096_3_119123128_U0_start_write,
-        strm_crop_out_i762_dout => strm_crop_out_i30_dout,
-        strm_crop_out_i762_num_data_valid => ap_const_lv2_0,
-        strm_crop_out_i762_fifo_cap => ap_const_lv2_0,
-        strm_crop_out_i762_empty_n => strm_crop_out_i30_empty_n,
-        strm_crop_out_i762_read => cvip_dscale_h_8_1_4096_4096_3_119123128_U0_strm_crop_out_i762_read,
-        mid1_din => cvip_dscale_h_8_1_4096_4096_3_119123128_U0_mid1_din,
+        ap_start => cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_start,
+        start_full_n => start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0_full_n,
+        ap_done => cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_done,
+        ap_continue => cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_continue,
+        ap_idle => cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_idle,
+        ap_ready => cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_ready,
+        start_out => cvip_dscale_h_8_1_4096_4096_3_155159164_U0_start_out,
+        start_write => cvip_dscale_h_8_1_4096_4096_3_155159164_U0_start_write,
+        strm_crop_out_i3529_dout => strm_crop_out_i33_dout,
+        strm_crop_out_i3529_num_data_valid => ap_const_lv2_0,
+        strm_crop_out_i3529_fifo_cap => ap_const_lv2_0,
+        strm_crop_out_i3529_empty_n => strm_crop_out_i33_empty_n,
+        strm_crop_out_i3529_read => cvip_dscale_h_8_1_4096_4096_3_155159164_U0_strm_crop_out_i3529_read,
+        mid1_din => cvip_dscale_h_8_1_4096_4096_3_155159164_U0_mid1_din,
         mid1_num_data_valid => mid_num_data_valid,
         mid1_fifo_cap => mid_fifo_cap,
         mid1_full_n => mid_full_n,
-        mid1_write => cvip_dscale_h_8_1_4096_4096_3_119123128_U0_mid1_write,
+        mid1_write => cvip_dscale_h_8_1_4096_4096_3_155159164_U0_mid1_write,
         cols => cols,
         rows => rows,
         out_cols => out_cols);
 
-    cvip_dscale_v_8_1_4096_4096_3_122127133_U0 : component cisp_lite_cvip_dscale_v_8_1_4096_4096_3_122127133
+    cvip_dscale_v_8_1_4096_4096_3_158163169_U0 : component cisp_lite_cvip_dscale_v_8_1_4096_4096_3_158163169
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_start,
-        ap_done => cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_done,
-        ap_continue => cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_continue,
-        ap_idle => cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_idle,
-        ap_ready => cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_ready,
+        ap_start => cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_start,
+        ap_done => cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_done,
+        ap_continue => cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_continue,
+        ap_idle => cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_idle,
+        ap_ready => cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_ready,
         mid1_dout => mid_dout,
         mid1_num_data_valid => mid_num_data_valid,
         mid1_fifo_cap => mid_fifo_cap,
         mid1_empty_n => mid_empty_n,
-        mid1_read => cvip_dscale_v_8_1_4096_4096_3_122127133_U0_mid1_read,
-        strm_dscale_out_i784_din => cvip_dscale_v_8_1_4096_4096_3_122127133_U0_strm_dscale_out_i784_din,
-        strm_dscale_out_i784_num_data_valid => ap_const_lv2_0,
-        strm_dscale_out_i784_fifo_cap => ap_const_lv2_0,
-        strm_dscale_out_i784_full_n => strm_dscale_out_i32_full_n,
-        strm_dscale_out_i784_write => cvip_dscale_v_8_1_4096_4096_3_122127133_U0_strm_dscale_out_i784_write,
+        mid1_read => cvip_dscale_v_8_1_4096_4096_3_158163169_U0_mid1_read,
+        strm_dscale_out_i3731_din => cvip_dscale_v_8_1_4096_4096_3_158163169_U0_strm_dscale_out_i3731_din,
+        strm_dscale_out_i3731_num_data_valid => ap_const_lv2_0,
+        strm_dscale_out_i3731_fifo_cap => ap_const_lv2_0,
+        strm_dscale_out_i3731_full_n => strm_dscale_out_i35_full_n,
+        strm_dscale_out_i3731_write => cvip_dscale_v_8_1_4096_4096_3_158163169_U0_strm_dscale_out_i3731_write,
         cols => out_cols,
         rows => rows,
         out_rows => out_rows);
@@ -211,40 +211,40 @@ begin
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => cvip_dscale_h_8_1_4096_4096_3_119123128_U0_mid1_din,
+        if_din => cvip_dscale_h_8_1_4096_4096_3_155159164_U0_mid1_din,
         if_full_n => mid_full_n,
-        if_write => cvip_dscale_h_8_1_4096_4096_3_119123128_U0_mid1_write,
+        if_write => cvip_dscale_h_8_1_4096_4096_3_155159164_U0_mid1_write,
         if_dout => mid_dout,
         if_num_data_valid => mid_num_data_valid,
         if_fifo_cap => mid_fifo_cap,
         if_empty_n => mid_empty_n,
-        if_read => cvip_dscale_v_8_1_4096_4096_3_122127133_U0_mid1_read);
+        if_read => cvip_dscale_v_8_1_4096_4096_3_158163169_U0_mid1_read);
 
-    start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0_U : component cisp_lite_start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0
+    start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0_U : component cisp_lite_start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0
     port map (
         clk => ap_clk,
         reset => ap_rst,
         if_read_ce => ap_const_logic_1,
         if_write_ce => ap_const_logic_1,
-        if_din => start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0_din,
-        if_full_n => start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0_full_n,
-        if_write => cvip_dscale_h_8_1_4096_4096_3_119123128_U0_start_write,
-        if_dout => start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0_dout,
-        if_empty_n => start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0_empty_n,
-        if_read => cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_ready);
+        if_din => start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0_din,
+        if_full_n => start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0_full_n,
+        if_write => cvip_dscale_h_8_1_4096_4096_3_155159164_U0_start_write,
+        if_dout => start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0_dout,
+        if_empty_n => start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0_empty_n,
+        if_read => cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_ready);
 
 
 
 
-    ap_done <= cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_done;
-    ap_idle <= (cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_idle and cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_idle);
-    ap_ready <= cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_ready;
-    cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_continue <= ap_const_logic_1;
-    cvip_dscale_h_8_1_4096_4096_3_119123128_U0_ap_start <= ap_start;
-    cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_continue <= ap_continue;
-    cvip_dscale_v_8_1_4096_4096_3_122127133_U0_ap_start <= start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0_empty_n;
-    start_for_cvip_dscale_v_8_1_4096_4096_3_122127133_U0_din <= (0=>ap_const_logic_1, others=>'-');
-    strm_crop_out_i30_read <= cvip_dscale_h_8_1_4096_4096_3_119123128_U0_strm_crop_out_i762_read;
-    strm_dscale_out_i32_din <= cvip_dscale_v_8_1_4096_4096_3_122127133_U0_strm_dscale_out_i784_din;
-    strm_dscale_out_i32_write <= cvip_dscale_v_8_1_4096_4096_3_122127133_U0_strm_dscale_out_i784_write;
+    ap_done <= cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_done;
+    ap_idle <= (cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_idle and cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_idle);
+    ap_ready <= cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_ready;
+    cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_continue <= ap_const_logic_1;
+    cvip_dscale_h_8_1_4096_4096_3_155159164_U0_ap_start <= ap_start;
+    cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_continue <= ap_continue;
+    cvip_dscale_v_8_1_4096_4096_3_158163169_U0_ap_start <= start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0_empty_n;
+    start_for_cvip_dscale_v_8_1_4096_4096_3_158163169_U0_din <= (0=>ap_const_logic_1, others=>'-');
+    strm_crop_out_i33_read <= cvip_dscale_h_8_1_4096_4096_3_155159164_U0_strm_crop_out_i3529_read;
+    strm_dscale_out_i35_din <= cvip_dscale_v_8_1_4096_4096_3_158163169_U0_strm_dscale_out_i3731_din;
+    strm_dscale_out_i35_write <= cvip_dscale_v_8_1_4096_4096_3_158163169_U0_strm_dscale_out_i3731_write;
 end behav;
