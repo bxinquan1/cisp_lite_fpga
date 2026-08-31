@@ -1201,10 +1201,17 @@ static void ar1335_mode_2048x1536_30fps_raw10_48Mxclk()
 	printf("Initialize 2104x1560 30FPS RAW10 \n");
 }
 
-
+#define MAX_EXPOSURE 3012
+#define MIN_EXPOSURE 8
 int ar1335_set_exposure(unsigned exposure)
 {
-	write_cmos_sensor_2byte(0x0202, exposure & 0x0ffff); // COARSE_INTEGRATION_TIME
+	if (exposure < MIN_EXPOSURE) {
+		exposure = MIN_EXPOSURE;
+	}
+	if (exposure > MAX_EXPOSURE) {
+		exposure = MAX_EXPOSURE;
+	}
+	write_cmos_sensor_2byte(0x0202, exposure); // COARSE_INTEGRATION_TIME
 	return 0;
 }
 
@@ -1235,7 +1242,7 @@ static const unsigned _gainTable[][2] = {
 	{0x06C0, 0x203B},
 	{0x0700, 0x203C},
 	{0x0740, 0x203D},
-	{0x0750, 0x203E},
+	{0x0780, 0x203E},
 	{0x07C0, 0x203F},
 	{0x0800, 0x213F},
 	{0x0840, 0x223F},
@@ -1329,7 +1336,7 @@ int ar1335_init(unsigned width, unsigned height, unsigned *p_max_exposure, unsig
 
 	u32 sns_id = return_sensor_id();
 	printf("Sensor ID %04X (expect %04X)\n", sns_id, AR1335_SENSOR_ID);
-	
+
 	//sensor_init();
 	//normal_video_setting();
 	if (width == 1920 && height == 1080) {
@@ -1342,7 +1349,7 @@ int ar1335_init(unsigned width, unsigned height, unsigned *p_max_exposure, unsig
 		printf("Not support mode\n");
 		return -1;
 	}
-	
+
     //write_cmos_sensor_2byte(0x305E, 0x833F); // GLOBAL_GAIN
     //write_cmos_sensor_2byte(0x0202, 0x0C4E); // COARSE_INTEGRATION_TIME
 
@@ -1350,7 +1357,7 @@ int ar1335_init(unsigned width, unsigned height, unsigned *p_max_exposure, unsig
     ar1335_set_gain(1<<8);
 
     if (p_max_exposure) {
-    	*p_max_exposure = 3120;
+        *p_max_exposure = MAX_EXPOSURE; //3120
     }
     if (p_max_gain) {
     	*p_max_gain = 24<<8;

@@ -42,13 +42,26 @@ static XV_FrmbufWr_l2     v_frmbuf_wr;
 static volatile unsigned _vfrmwr_int_num = 0;
 
 static int (*_buffer_done_func)(void) = NULL;
+static int _hdr_en = 0;
+
+static UINTPTR _wr_buf_ptr[2] = {NULL, NULL};
 
 static void _v_frmbuf_wr_callback(void *data)
 {
 	_vfrmwr_int_num ++;
+	if (_hdr_en) {
+		/* Ping-pong: odd complete -> long in raw_buf; even complete -> short in raw_s_buf. */
+		int Status = XVFrmbufWr_SetBufferAddr(&v_frmbuf_wr, _wr_buf_ptr[_vfrmwr_int_num % 2]);
+		if (Status != XST_SUCCESS) {
+			xil_printf("ERROR:: Unable to configure Frame Buffer Write buffer address %d(%04X)\r\n", Status, Status);
+			return;
+		}
+	}
 	XVFrmbufWr_Start(&v_frmbuf_wr);
 	if (_buffer_done_func) {
-		_buffer_done_func();
+		if (!_hdr_en || (_vfrmwr_int_num & 1) == 0) {
+			_buffer_done_func();
+		}
 	}
 }
 
@@ -114,9 +127,13 @@ static int v_frmbuf_wr_init(UINTPTR yptr, UINTPTR cptr)
 	return(Status);
 }
 
-void camif_init(UINTPTR bufptr, int (*buffer_done_func)(void))
+void camif_init(UINTPTR bufptr, UINTPTR bufptr_s, int (*buffer_done_func)(void), int hdr_en)
 {
 	_buffer_done_func = buffer_done_func;
+	_hdr_en = hdr_en;
+
+	_wr_buf_ptr[0] = bufptr;
+	_wr_buf_ptr[1] = bufptr_s;
 
 	v_frmbuf_wr_init(bufptr, 0);
 

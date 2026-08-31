@@ -16,6 +16,7 @@ static XGpio axi_gpio;
 #define GPIO_CAMIF_IAS1_WR_RSTN	(0)
 #define GPIO_CAMIF_RPI_WR_RSTN	(1)
 #define GPIO_ISP_PIPE_RD_RSTN	(2)
+#define GPIO_ISP_PIPE_RD_S_RSTN	(7)
 #define GPIO_ISP_PIPE_PPL_RSTN	(3)
 #define GPIO_ISP_PIPE_WR_RSTN	(4)
 #define GPIO_ISP_PIPE_WR1_RSTN	(5)
@@ -34,6 +35,7 @@ static void gpio_init()
 			(1<<GPIO_CAMIF_IAS1_WR_RSTN) |
 			(1<<GPIO_CAMIF_RPI_WR_RSTN) |
 			(1<<GPIO_ISP_PIPE_RD_RSTN) |
+			(1<<GPIO_ISP_PIPE_RD_S_RSTN) |
 			(1<<GPIO_ISP_PIPE_PPL_RSTN) |
 			(1<<GPIO_ISP_PIPE_WR_RSTN) |
 			(1<<GPIO_ISP_PIPE_WR1_RSTN) |
@@ -46,6 +48,7 @@ static void gpio_init()
 }
 
 static int raw_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x4000000;
+static int raw_s_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x5000000;
 static int rgb_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x6000000;
 static int tmp_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x8000000;
 
@@ -102,12 +105,30 @@ static int sd_write_data(char *file_name,u32 src_addr,u32 byte_len)
     f_close(&fil);
     return 0;
 }
-#endif
 
-extern void vcm_set_value(u16 code);
+static int sd_read_data(char *file_name,u32 dst_addr,u32 byte_len)
+{
+    FIL fil;         //文件对象
+    UINT br;         //f_write函数返回已写入的字节数
+
+    //打开一个文件,如果不存在，则创建一个文件
+    f_open(&fil,file_name,FA_OPEN_EXISTING | FA_READ);
+    //移动打开的文件对象的文件读/写指针     0:指向文件开头
+    f_lseek(&fil, 0);
+    f_read(&fil, (void*)dst_addr, byte_len, &br);
+    if (byte_len != br) {
+    	printf("f_read fail\n\r");
+    }
+    //关闭文件
+    f_close(&fil);
+    return br;
+}
+
+#endif
 
 int main()
 {
+	int hdr_en = 0;
 
     print("Hello World\n\r");
 
@@ -125,17 +146,24 @@ int main()
 	DpdmaVideoExample(rgb_buf);
     printf(">>> %s:%d\n", __FUNCTION__, __LINE__);
 
-	isp_pipe_init(raw_buf, rgb_buf);
+	isp_pipe_init(raw_buf, raw_s_buf, rgb_buf, hdr_en);
 
 	printf(">>> %s:%d\n", __FUNCTION__, __LINE__);
 
-	camif_init(raw_buf, isp_pipe_trigger);
+//	sd_read_data("ar1335_3_long_xyyy10.bin", raw_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
+//	sd_read_data("ar1335_3_short_xyyy10.bin", raw_s_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
+//	Xil_DCacheInvalidateRange(raw_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
+//	Xil_DCacheInvalidateRange(raw_s_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
+//	isp_pipe_trigger();
+
+	camif_init(raw_buf, raw_s_buf, isp_pipe_trigger, hdr_en);
 
 	printf("initialize ok\r\n");
 
 	unsigned prev_camif_mipirx_int = 0;
 	unsigned prev_camif_vfrmwr_int = 0;
 	unsigned prev_isp_pipe_rd_int = 0;
+	unsigned prev_isp_pipe_rd_s_int = 0;
 	unsigned prev_isp_pipe_isp_int = 0;
 	unsigned prev_isp_pipe_wr_int = 0;
 	unsigned count = 0;
@@ -145,34 +173,41 @@ int main()
 	while(1) {
 		u64 now_time = 0;
 		do {
+			unsigned cur_mipirx_int, now_mipirx_int;
+			camif_get_int_num(&cur_mipirx_int, NULL);
+			now_mipirx_int = cur_mipirx_int;
 			unsigned cur_isp_int = 0, now_isp_int = 0;
-			isp_pipe_get_int_num(NULL, &cur_isp_int, NULL);
+			isp_pipe_get_int_num(NULL, NULL, &cur_isp_int, NULL);
 			now_isp_int = cur_isp_int;
 			XTime_GetTime(&now_time);
-			while (cur_isp_int == now_isp_int && now_time < prev_time + COUNTS_PER_SECOND)
+			while (now_mipirx_int == cur_mipirx_int && cur_isp_int == now_isp_int && now_time < prev_time + COUNTS_PER_SECOND)
 			{
 				XTime_GetTime(&now_time);
-				isp_pipe_get_int_num(NULL, &now_isp_int, NULL);
+				camif_get_int_num(&now_mipirx_int, NULL);
+				isp_pipe_get_int_num(NULL, NULL, &now_isp_int, NULL);
 			}
-			/* _isp_int_num==0 is even; skip AE/AWB/AF until ISP has interrupted */
-			if (now_isp_int != 0 && (now_isp_int % 2 == 0)) {
+			if (now_mipirx_int != cur_mipirx_int) {
+				isp_pipe_on_frame_start(now_mipirx_int);
+			}
+			/* One ISP done == one L+S pair processed */
+			if (cur_isp_int != now_isp_int && now_isp_int != 0) {
 				isp_pipe_handler();
 			}
 		} while (now_time < prev_time + COUNTS_PER_SECOND);
 		prev_time = now_time;
 
+		isp_pipe_update_ae_hist_osd();
 
-		count ++;
-		if (count == 10) {
-			printf("writing dump_cam_raw.bin ... ");
-			Xil_DCacheInvalidateRange(raw_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
-			//sd_write_data("dump_cam_raw.bin", raw_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
-			printf("OK\n");
-			printf("writing dump_out_rgb.bin ... ");
-			Xil_DCacheInvalidateRange(rgb_buf, ALIGN(DISP_WIDTH * 3, 256) * DISP_HEIGHT);
-			//sd_write_data("dump_out_rgb.bin", rgb_buf, ALIGN(DISP_WIDTH * 3, 256) * DISP_HEIGHT);
-			printf("OK\n");
-		}
+//		count ++;
+//		if (count == 10) {
+//			Xil_DCacheInvalidateRange(raw_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
+//			//sd_write_data("dump_cam_raw.bin", raw_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
+//			printf("OK\n");
+//			printf("writing dump_out_rgb.bin ... ");
+//			Xil_DCacheInvalidateRange(rgb_buf, ALIGN(DISP_WIDTH * 3, 256) * DISP_HEIGHT);
+//			//sd_write_data("dump_out_rgb.bin", rgb_buf, ALIGN(DISP_WIDTH * 3, 256) * DISP_HEIGHT);
+//			printf("OK\n");
+//		}
 
 		unsigned mipi_width, mipi_height, mipi_di;
 		camif_get_mipi_info(&mipi_width, &mipi_height, &mipi_di);
@@ -180,19 +215,21 @@ int main()
 		unsigned now_camif_mipirx_int, now_camif_vfrmwr_int;
 		camif_get_int_num(&now_camif_mipirx_int, &now_camif_vfrmwr_int);
 
-		unsigned now_isp_pipe_rd_int, now_isp_pipe_isp_int, now_isp_pipe_wr_int;
-		isp_pipe_get_int_num(&now_isp_pipe_rd_int, &now_isp_pipe_isp_int, &now_isp_pipe_wr_int);
+		unsigned now_isp_pipe_rd_int, now_isp_pipe_rd_s_int, now_isp_pipe_isp_int, now_isp_pipe_wr_int;
+		isp_pipe_get_int_num(&now_isp_pipe_rd_int, &now_isp_pipe_rd_s_int, &now_isp_pipe_isp_int, &now_isp_pipe_wr_int);
 
-		printf("camif mipirx %u x %u di %02X, int %u, vfrmwr %u, isp_pipe rd %u, isp %u, wr %u\n",
+		printf("camif mipirx %u x %u di %02X, int %u, vfrmwr %u, isp_pipe rd %u, rd_s %u, isp %u, wr %u\n",
 				mipi_width, mipi_height, mipi_di,
 				now_camif_mipirx_int - prev_camif_mipirx_int,
 				now_camif_vfrmwr_int - prev_camif_vfrmwr_int,
 				now_isp_pipe_rd_int - prev_isp_pipe_rd_int,
+				now_isp_pipe_rd_s_int - prev_isp_pipe_rd_s_int,
 				now_isp_pipe_isp_int - prev_isp_pipe_isp_int,
 				now_isp_pipe_wr_int - prev_isp_pipe_wr_int);
 		prev_camif_mipirx_int = now_camif_mipirx_int;
 		prev_camif_vfrmwr_int = now_camif_vfrmwr_int;
 		prev_isp_pipe_rd_int = now_isp_pipe_rd_int;
+		prev_isp_pipe_rd_s_int = now_isp_pipe_rd_s_int;
 		prev_isp_pipe_isp_int = now_isp_pipe_isp_int;
 		prev_isp_pipe_wr_int = now_isp_pipe_wr_int;
 
