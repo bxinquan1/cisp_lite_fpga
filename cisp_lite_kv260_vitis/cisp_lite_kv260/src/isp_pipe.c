@@ -38,7 +38,7 @@ static XV_FrmbufRd_l2     v_frmbuf_rd;
 static XV_FrmbufRd_l2     v_frmbuf_rd_s;
 static XV_FrmbufWr_l2     v_frmbuf_wr;
 static XV_FrmbufWr_l2     v_frmbuf_wr1;
-static XCisp_lite          cisp_inst = {0};
+static XCisp_lite         cisp_inst = {0};
 
 static void isp_cfg_set_u(u32 mem[], int byte_off, int bit_w, u32 val)
 {
@@ -205,7 +205,14 @@ static unsigned short wb_gain[3] = {0x1e8,0x100,0x191};
 //static unsigned short ccm_matrix[3*3] = { 0,256,0,0,256,0,0,256,0 };
 static unsigned short ccm_matrix[3*3] = { 416,-160,0,-48,336,-32,16,-192,432 };
 static unsigned short ccm_offset[3] = {0, 0, 0};
-static unsigned char  drc_lut_table[256] = {0,65,83,95,106,116,124,132,138,144,147,149,151,153,155,157,159,160,161,163,164,165,167,168,169,170,171,172,173,174,174,175,176,177,178,179,180,181,182,183,184,185,186,187,187,188,189,190,190,191,192,193,193,194,195,195,196,196,197,198,198,199,199,200,200,201,202,202,203,203,204,204,205,205,205,206,206,207,207,208,208,209,209,210,210,210,211,211,212,212,212,213,213,213,214,214,215,215,215,216,216,216,217,217,217,218,218,218,219,219,219,220,220,220,221,221,221,222,222,222,223,223,223,223,224,224,224,225,225,225,225,226,226,226,227,227,227,227,228,228,228,228,229,229,229,229,230,230,230,230,231,231,231,231,232,232,232,232,232,233,233,233,233,234,234,234,234,234,235,235,235,235,236,236,236,236,236,237,237,237,237,237,238,238,238,238,238,239,239,239,239,239,239,240,240,240,240,241,241,241,241,242,242,242,243,243,243,243,244,244,244,244,245,245,245,245,246,246,246,246,247,247,247,247,248,248,248,248,249,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,252,253,253,253,253,254,254,254,254,254,255,255};
+
+/* 1: auto DRC from AE hist; 0: fixed drc_lut_table only */
+#define DRC_AUTO 1
+
+/* Linear-light 16->8 tone compress for HDR (Y>>8 index). Inverse-gamma of the
+ * former display curve so GAMMA (1/2.2) does the OETF. Lifts 12-bit long range
+ * (idx 0..15) and compresses short*ratio highlights (idx 16..255). */
+static unsigned char drc_lut_table[256] = {0,13,22,29,37,45,52,60,66,73,76,78,81,83,85,88,90,91,93,95,97,98,100,102,103,105,106,107,109,110,110,111,113,114,116,117,119,120,121,123,124,126,127,129,129,130,132,133,133,135,137,138,138,140,141,141,143,143,145,146,146,148,148,149,149,151,153,153,154,154,156,156,158,158,158,159,159,161,161,163,163,165,165,166,166,166,168,168,170,170,170,172,172,172,173,173,175,175,175,177,177,177,179,179,179,181,181,181,182,182,182,184,184,184,186,186,186,188,188,188,190,190,190,190,192,192,192,194,194,194,194,196,196,196,197,197,197,197,199,199,199,199,201,201,201,201,203,203,203,203,205,205,205,205,207,207,207,207,207,209,209,209,209,211,211,211,211,211,213,213,213,213,215,215,215,215,215,217,217,217,217,217,219,219,219,219,219,221,221,221,221,221,221,223,223,223,223,225,225,225,225,227,227,227,229,229,229,229,231,231,231,231,234,234,234,234,236,236,236,236,238,238,238,238,240,240,240,240,242,242,242,242,244,244,244,244,246,246,246,246,248,248,248,248,248,251,251,251,251,253,253,253,253,253,255,255};
 static unsigned char  gamma_lut_table[(1 << 8)*3] = {0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255,0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255,0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255};
 static unsigned char  ynr_space_kernel[7*7] = {28,29,29,30,29,29,28,29,30,30,30,30,30,29,29,30,31,31,31,30,29,30,30,31,31,31,30,30,29,30,31,31,31,30,29,29,30,30,30,30,30,29,28,29,29,30,29,29,28};
 static unsigned char  ynr_color_weight_table[256] = {31,31,31,31,31,31,25,25,25,25,25,25,20,20,20,20,20,20,16,16,16,16,16,16,12,12,12,12,12,12,8,8,8,8,8,8,5,5,5,5,5,5,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1};
@@ -264,9 +271,8 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	if (hdr_en) {
 		isp_enable |= 1 << TOP_ISP_EN_BIT_HDR     ;
 		isp_enable |= 1 << TOP_ISP_EN_BIT_DRC     ;
-	} else {
-		isp_enable |= 1 << TOP_ISP_EN_BIT_GAMMA   ;
 	}
+	isp_enable |= 1 << TOP_ISP_EN_BIT_GAMMA   ;
 	// isp_enable |= 1 << TOP_ISP_EN_BIT_BNR     ;
 	isp_enable |= 1 << TOP_ISP_EN_BIT_DGAIN   ;
 	// isp_enable |= 1 << TOP_ISP_EN_BIT_LSC     ;
@@ -324,11 +330,11 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	stat_af_rect[2] = width/2;
 	stat_af_rect[3] = height/2;
 	
-	 unsigned short crop_rect[4] = {0};
-	 crop_rect[0] = (width - out_width) / 2 / 4 * 4;
-	 crop_rect[1] = (height - out_height) / 2 / 4 * 4;
-	 crop_rect[2] = out_width;
-	 crop_rect[3] = out_height;
+	unsigned short crop_rect[4] = {0};
+	crop_rect[0] = (width - out_width) / 2 / 4 * 4;
+	crop_rect[1] = (height - out_height) / 2 / 4 * 4;
+	crop_rect[2] = out_width;
+	crop_rect[3] = out_height;
 
 	// if (out_width <= width / 2 && out_height <= height / 2) {
 	// 	vip_enable |= 1 << TOP_VIP_EN_BIT_DSCALE;
@@ -420,7 +426,6 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	XCisp_lite_Write_ynr_color_weight_table_Bytes(&cisp_inst, 0, (char *)ynr_color_weight_table, sizeof(ynr_color_weight_table));
 	{
 		unsigned char osd_ram_zero[OSD_HIST_RAM_BYTES];
-
 		memset(osd_ram_zero, 0, sizeof(osd_ram_zero));
 		XCisp_lite_Write_osd_ram_Bytes(&cisp_inst, 0, (char *)osd_ram_zero, sizeof(osd_ram_zero));
 		XCisp_lite_Write_osd_ram_1_Bytes(&cisp_inst, 0, (char *)osd_ram_zero, sizeof(osd_ram_zero));
@@ -472,6 +477,22 @@ enum {
 	AF_STATE_LOCKED
 };
 
+#define AE_HIST_BINS     256
+#define AE_HIST_ENTRIES  (AE_HIST_BINS * 4)
+#define AE_HIST_WORDS    (AE_HIST_ENTRIES * 2) /* 36b/entry: lo32 + hi4 */
+#define AE_PERCENTILE    55
+#define AE_SAT_RATIO_MAX 5
+
+typedef struct {
+	u64 ae_cnt[4];
+	u64 ae_sum[4];
+	u64 awb_cnt[3];
+	u64 awb_sum[3];
+	u64 af_fv[2];
+	u64 af_cnt[2];
+	u64 ae_hist_g[AE_HIST_BINS];
+} IspStat;
+
 typedef struct {
 	XCisp_lite* pinst;
 	//CMOS I/F
@@ -480,12 +501,14 @@ typedef struct {
 	void (*pfn_set_focus)(unsigned focus_pos, void* priv_data);
 	void *priv_data;
 
+	IspStat stat;
+
 	//AE config
 	unsigned ae_target_luminance;
 	unsigned ae_max_exposure;
 	unsigned ae_max_gain;
 
-	//AE runtime
+	//AE runtime (pending next-frame config)
 	int hdr_en;
 	unsigned ae_cur_exposure; /* long exposure when hdr_en */
 	unsigned ae_cur_gain;
@@ -493,7 +516,12 @@ typedef struct {
 	unsigned hdr_short_exposure;
 	unsigned hdr_ratio; /* U8.8, matches TOP_CFG_HDR_RATIO */
 
-	//AWB runtime
+	/* DRC: blend 0=fixed lut .. 256=extra highlight compress */
+	unsigned drc_blend_w;
+	unsigned drc_lut_w;
+	unsigned char drc_lut[256];
+
+	//AWB runtime (pending)
 	unsigned awb_cur_rgain;
 	unsigned awb_cur_bgain;
 
@@ -506,7 +534,7 @@ typedef struct {
 	float    af_relock_low;  // fv/locked_fv below this -> scene change / defocus
 	float    af_relock_high; // fv/locked_fv above this -> scene change (FV may rise)
 
-	//AF runtime
+	//AF runtime (af_cur_pos is pending VCM)
 	unsigned af_state;
 	unsigned af_cur_pos;
 	unsigned af_best_pos;
@@ -516,13 +544,18 @@ typedef struct {
 	unsigned af_fine_max;
 	unsigned af_settle_cnt;
 	unsigned af_unstable_cnt; // consecutive frames out of band before relock
+
+	// last values written to HW (skip apply when unchanged)
+	unsigned sns_applied_exposure;
+	unsigned sns_applied_gain;
+	unsigned isp_applied_dgain;
+	unsigned isp_applied_rgain;
+	unsigned isp_applied_bgain;
+	unsigned isp_applied_drc_w;
+	unsigned vcm_applied_pos;
 } IspContext;
 
-#define AE_HIST_BINS     256
-#define AE_HIST_ENTRIES  (AE_HIST_BINS * 4)
-#define AE_HIST_WORDS    (AE_HIST_ENTRIES * 2) /* 36b/entry: lo32 + hi4 */
-#define AE_PERCENTILE    55
-#define AE_SAT_RATIO_MAX 5
+static IspContext isp_context = {0};
 
 static int long_hold_cnt = 0;
 static void hdr_update_short_exposure(IspContext *ctx)
@@ -550,9 +583,9 @@ static u64 ae_hist_entry(const u32 *words, int idx)
 	return lo | (hi << 32);
 }
 
-static void ae_read_hist_grgb(XCisp_lite *pinst, u32 hist_raw[AE_HIST_WORDS],
-		unsigned long long hist_g[AE_HIST_BINS])
+static void ae_fill_hist_g(XCisp_lite *pinst, u64 hist_g[AE_HIST_BINS])
 {
+	u32 hist_raw[AE_HIST_WORDS];
 	int b;
 
 	XCisp_lite_Read_stat_ae_out_hist_Words(pinst, 0, hist_raw, AE_HIST_WORDS);
@@ -560,6 +593,84 @@ static void ae_read_hist_grgb(XCisp_lite *pinst, u32 hist_raw[AE_HIST_WORDS],
 		hist_g[b] = ae_hist_entry(hist_raw, 1 * AE_HIST_BINS + b);
 		hist_g[b] += ae_hist_entry(hist_raw, 2 * AE_HIST_BINS + b);
 	}
+}
+
+static void isp_read_stats(IspContext *ctx)
+{
+	XCisp_lite *pinst = ctx->pinst;
+
+	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AE_OUT_CNT,
+			(char *)ctx->stat.ae_cnt, sizeof(ctx->stat.ae_cnt));
+	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AE_OUT_SUM,
+			(char *)ctx->stat.ae_sum, sizeof(ctx->stat.ae_sum));
+	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AWB_OUT_CNT,
+			(char *)ctx->stat.awb_cnt, sizeof(ctx->stat.awb_cnt));
+	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AWB_OUT_SUM,
+			(char *)ctx->stat.awb_sum, sizeof(ctx->stat.awb_sum));
+	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AF_OUT_FV,
+			(char *)ctx->stat.af_fv, sizeof(ctx->stat.af_fv));
+	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AF_OUT_CNT,
+			(char *)ctx->stat.af_cnt, sizeof(ctx->stat.af_cnt));
+	ae_fill_hist_g(pinst, ctx->stat.ae_hist_g);
+}
+
+static void isp_apply_sensor(IspContext *ctx, unsigned mipi_frame_idx)
+{
+	unsigned exp = ctx->ae_cur_exposure;
+	unsigned gain = ctx->ae_cur_gain;
+
+	if (ctx->hdr_en) {
+		exp = hdr_frame_is_long(mipi_frame_idx)
+			? ctx->ae_cur_exposure : ctx->hdr_short_exposure;
+	}
+	if (ctx->pfn_set_exposure && exp != ctx->sns_applied_exposure) {
+		ctx->pfn_set_exposure(exp, ctx->priv_data);
+		ctx->sns_applied_exposure = exp;
+	}
+	if (ctx->pfn_set_gain && gain != ctx->sns_applied_gain) {
+		ctx->pfn_set_gain(gain, ctx->priv_data);
+		ctx->sns_applied_gain = gain;
+	}
+}
+
+static void isp_apply_isp_cfg(IspContext *ctx)
+{
+	XCisp_lite *pinst = ctx->pinst;
+
+	if (ctx->ae_cur_isp_dgain != ctx->isp_applied_dgain) {
+		u32 word = ctx->ae_cur_isp_dgain;
+
+		XCisp_lite_Write_isp_cfg_Words(pinst, TOP_CFG_DGAIN_GAIN / 4, &word, 1);
+		ctx->isp_applied_dgain = ctx->ae_cur_isp_dgain;
+	}
+	if (ctx->awb_cur_rgain != ctx->isp_applied_rgain
+			|| ctx->awb_cur_bgain != ctx->isp_applied_bgain) {
+		u16 wb[3] = {ctx->awb_cur_rgain, 0x100, ctx->awb_cur_bgain};
+
+		XCisp_lite_Write_isp_cfg_Bytes(pinst, TOP_CFG_WB_GAIN, (char *)wb, sizeof(wb));
+		ctx->isp_applied_rgain = ctx->awb_cur_rgain;
+		ctx->isp_applied_bgain = ctx->awb_cur_bgain;
+	}
+#if DRC_AUTO
+	if (ctx->drc_lut_w != ctx->isp_applied_drc_w) {
+		XCisp_lite_Write_drc_lut_table_Bytes(pinst, 0, (char *)ctx->drc_lut, sizeof(ctx->drc_lut));
+		ctx->isp_applied_drc_w = ctx->drc_lut_w;
+//		printf("\nDRC_LUT: [");
+//		for (int i = 0; i < 256; i++) {
+//			printf("%u, ", ctx->drc_lut[i]);
+//		}
+//		printf("]\n");
+	}
+#endif
+}
+
+static void isp_apply_vcm(IspContext *ctx)
+{
+	if (!ctx->pfn_set_focus || ctx->af_cur_pos == ctx->vcm_applied_pos) {
+		return;
+	}
+	ctx->pfn_set_focus(ctx->af_cur_pos, ctx->priv_data);
+	ctx->vcm_applied_pos = ctx->af_cur_pos;
 }
 
 static void osd_hist_set_pixel(unsigned char *bmp, int x, int y)
@@ -571,14 +682,13 @@ static void osd_hist_set_pixel(unsigned char *bmp, int x, int y)
 
 void isp_pipe_update_ae_hist_osd(void)
 {
-	u32 hist_raw[AE_HIST_WORDS];
-	unsigned long long hist256[AE_HIST_BINS];
-	unsigned long long hist128[OSD_HIST_BINS];
+	IspContext *pcontext = &isp_context;
+	const u64 *hist256 = pcontext->stat.ae_hist_g;
+	u64 hist128[OSD_HIST_BINS];
 	unsigned char bmp[OSD_HIST_RAM_BYTES];
-	unsigned long long max_val = 1;
+	u64 max_val = 1;
 	int b, x, y;
 
-	ae_read_hist_grgb(&cisp_inst, hist_raw, hist256);
 	for (b = 0; b < OSD_HIST_BINS; b++) {
 		hist128[b] = hist256[b * 2] + hist256[b * 2 + 1];
 	}
@@ -601,41 +711,55 @@ void isp_pipe_update_ae_hist_osd(void)
 	XCisp_lite_Write_osd_ram_Bytes(&cisp_inst, 0, (char *)bmp, OSD_HIST_RAM_BYTES);
 }
 
-#if 0
-static void isp_ae_handler(IspContext *context)
+/* 0: mean luma (AE cnt/sum), 1: histogram P55 */
+#define AE_USE_HIST 1
+
+static void isp_ae_commit(IspContext *context,
+		unsigned cur_exposure, unsigned cur_gain, unsigned cur_isp_dgain,
+		unsigned tar_exposure, unsigned tar_gain, unsigned tar_isp_dgain)
 {
-	XCisp_lite* pinst = context->pinst;
+	context->ae_cur_exposure = tar_exposure;
+	context->ae_cur_gain = tar_gain;
+	context->ae_cur_isp_dgain = tar_isp_dgain;
+	if (context->hdr_en) {
+		hdr_update_short_exposure(context);
+	}
+	if (cur_exposure != tar_exposure || cur_gain != tar_gain) {
+		long_hold_cnt = 2;
+	}
+}
+
+/* Mean luma on Gr/Gb (AE cnt/sum). Step: expo -> again -> dgain (up), reverse when darkening. */
+static void isp_ae_handler_avg(IspContext *context)
+{
+	const u64 *stat_ae_cnt = context->stat.ae_cnt;
+	const u64 *stat_ae_sum = context->stat.ae_sum;
 	unsigned cur_exposure = context->ae_cur_exposure;
 	unsigned cur_gain = context->ae_cur_gain;
 	unsigned cur_isp_dgain = context->ae_cur_isp_dgain;
 	unsigned tar_luma = context->ae_target_luminance;
 	unsigned max_exposure = context->ae_max_exposure;
 	unsigned max_gain = context->ae_max_gain;
-
-	u64 stat_ae_cnt[4];
-	u64 stat_ae_sum[4];
-	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AE_OUT_CNT, (char *)stat_ae_cnt, sizeof(stat_ae_cnt));
-	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AE_OUT_SUM, (char *)stat_ae_sum, sizeof(stat_ae_sum));
-	u32 ae_avg_luma[4] = {0};
-	ae_avg_luma[0] = (stat_ae_sum[0] + stat_ae_cnt[0] / 2) / stat_ae_cnt[0];
-	ae_avg_luma[1] = (stat_ae_sum[1] + stat_ae_cnt[1] / 2) / stat_ae_cnt[1];
-	ae_avg_luma[2] = (stat_ae_sum[2] + stat_ae_cnt[2] / 2) / stat_ae_cnt[2];
-	ae_avg_luma[3] = (stat_ae_sum[3] + stat_ae_cnt[3] / 2) / stat_ae_cnt[3];
-//	printf("%llu,%llu,%lu %llu,%llu,%lu %llu,%llu,%lu %llu,%llu,%lu\n",
-//			stat_ae_sum[0], stat_ae_cnt[0], ae_avg_luma[0],
-//			stat_ae_sum[1], stat_ae_cnt[1], ae_avg_luma[1],
-//			stat_ae_sum[2], stat_ae_cnt[2], ae_avg_luma[2],
-//			stat_ae_sum[3], stat_ae_cnt[3], ae_avg_luma[3]);
-	unsigned long long pix_cnt = stat_ae_cnt[1] + stat_ae_cnt[2]; //use gr,gb
-	unsigned long long luma_sum = (stat_ae_sum[1] + stat_ae_sum[2]) * cur_isp_dgain / 256;
-	unsigned tar_factor = (pix_cnt * tar_luma * 256 + luma_sum / 2) / luma_sum;
-	tar_factor = tar_factor > 2*256 ? 2*256 : tar_factor;
-
 	unsigned tar_exposure = cur_exposure;
 	unsigned tar_gain = cur_gain;
 	unsigned tar_isp_dgain = cur_isp_dgain;
-	unsigned expo_diff, gain_diff, isp_dgain_diff;
-	if (tar_factor > 18*16) {
+	unsigned tar_factor, expo_diff, gain_diff, isp_dgain_diff;
+	u64 pix_cnt = stat_ae_cnt[1] + stat_ae_cnt[2];
+	u64 luma_sum;
+
+	if (pix_cnt == 0) {
+		return;
+	}
+	luma_sum = (stat_ae_sum[1] + stat_ae_sum[2]) * cur_isp_dgain / 256;
+	if (luma_sum == 0) {
+		return;
+	}
+	tar_factor = (unsigned)((pix_cnt * tar_luma * 256 + luma_sum / 2) / luma_sum);
+	if (tar_factor > 2 * 256) {
+		tar_factor = 2 * 256;
+	}
+
+	if (tar_factor > 18 * 16) {
 		expo_diff = (((cur_exposure * tar_factor) >> 8) - cur_exposure) >> 1;
 		expo_diff = expo_diff > 0 ? expo_diff : 1;
 		gain_diff = (((cur_gain * tar_factor) >> 8) - cur_gain) >> 1;
@@ -643,83 +767,68 @@ static void isp_ae_handler(IspContext *context)
 		isp_dgain_diff = (((cur_isp_dgain * tar_factor) >> 8) - cur_isp_dgain) >> 1;
 		isp_dgain_diff = isp_dgain_diff > 0 ? isp_dgain_diff : 1;
 		if (cur_exposure < max_exposure) {
-			if (cur_exposure + expo_diff > max_exposure)
+			if (cur_exposure + expo_diff > max_exposure) {
 				tar_exposure = max_exposure;
-			else
+			} else {
 				tar_exposure = cur_exposure + expo_diff;
-		}
-		else if (cur_gain < max_gain) {
-			if (cur_gain + gain_diff > max_gain)
+			}
+		} else if (cur_gain < max_gain) {
+			if (cur_gain + gain_diff > max_gain) {
 				tar_gain = max_gain;
-			else
+			} else {
 				tar_gain = cur_gain + gain_diff;
-		}
-		else if (cur_isp_dgain < 0x0fff) {
-			if (cur_isp_dgain + isp_dgain_diff > 0x0fff)
+			}
+		} else if (cur_isp_dgain < 0x0fff) {
+			if (cur_isp_dgain + isp_dgain_diff > 0x0fff) {
 				tar_isp_dgain = 0xfff;
-			else
+			} else {
 				tar_isp_dgain = cur_isp_dgain + isp_dgain_diff;
+			}
 		}
-	}
-	else if (tar_factor < 14*16) {
+	} else if (tar_factor < 14 * 16) {
 		expo_diff = (cur_exposure - ((cur_exposure * tar_factor) >> 8)) >> 1;
 		expo_diff = expo_diff > 0 ? expo_diff : 1;
 		gain_diff = (cur_gain - ((cur_gain * tar_factor) >> 8)) >> 1;
 		gain_diff = gain_diff > 0 ? gain_diff : 1;
 		isp_dgain_diff = (cur_isp_dgain - ((cur_isp_dgain * tar_factor) >> 8)) >> 1;
 		isp_dgain_diff = isp_dgain_diff > 0 ? isp_dgain_diff : 1;
-		if (cur_isp_dgain > 16*16) {
-			if (cur_isp_dgain < 16*16 + isp_dgain_diff)
-				tar_isp_dgain = 16*16;
-			else
+		if (cur_isp_dgain > 16 * 16) {
+			if (cur_isp_dgain < 16 * 16 + isp_dgain_diff) {
+				tar_isp_dgain = 16 * 16;
+			} else {
 				tar_isp_dgain = cur_isp_dgain - isp_dgain_diff;
-		}
-		else if (cur_gain > 16*16) {
-			if (cur_gain < 16*16 + gain_diff)
-				tar_gain = 16*16;
-			else
+			}
+		} else if (cur_gain > 16 * 16) {
+			if (cur_gain < 16 * 16 + gain_diff) {
+				tar_gain = 16 * 16;
+			} else {
 				tar_gain = cur_gain - gain_diff;
-		}
-		else if (cur_exposure > 1) {
-			if (cur_exposure < 1 + expo_diff)
+			}
+		} else if (cur_exposure > 1) {
+			if (cur_exposure < 1 + expo_diff) {
 				tar_exposure = 1;
-			else
+			} else {
 				tar_exposure = cur_exposure - expo_diff;
+			}
 		}
 	}
+
 	if (cur_exposure != tar_exposure || cur_gain != tar_gain || cur_isp_dgain != tar_isp_dgain) {
-		printf("ALG_AEC: Exposure:%u Gain:0x%05X ISP_DGain:0x%03X (pixcnt:%llu sum_luma:%llu, avg_luma:%llu, target_luma:%u)\n",
-				tar_exposure, tar_gain, tar_isp_dgain, pix_cnt, luma_sum, (luma_sum+pix_cnt/2)/pix_cnt, tar_luma);
-		if (cur_exposure != tar_exposure) {
-			context->ae_cur_exposure = tar_exposure;
-			if (context->hdr_en) {
-				hdr_update_short_exposure(context);
-			} else {
-				context->pfn_set_exposure(tar_exposure, context->priv_data);
-			}
-			long_hold_cnt = 2;
-		}
-		if (cur_gain != tar_gain) {
-			context->ae_cur_gain = tar_gain;
-			context->pfn_set_gain(tar_gain, context->priv_data);
-			long_hold_cnt = 2;
-		}
-		if (cur_isp_dgain != tar_isp_dgain) {
-			u32 word = tar_isp_dgain;
-			context->ae_cur_isp_dgain = tar_isp_dgain;
-			XCisp_lite_Write_isp_cfg_Words(pinst, TOP_CFG_DGAIN_GAIN / 4, &word, 1);
-		}
+		printf("ALG_AEC: Exposure:%u Gain:0x%05X ISP_DGain:0x%03X (pixcnt:%lu sum_luma:%lu, avg_luma:%lu, target_luma:%u)\n",
+				tar_exposure, tar_gain, tar_isp_dgain, pix_cnt, luma_sum, (luma_sum + pix_cnt / 2) / pix_cnt, tar_luma);
+		isp_ae_commit(context, cur_exposure, cur_gain, cur_isp_dgain,
+				tar_exposure, tar_gain, tar_isp_dgain);
 	}
 }
-#else
+
 /*
  * AE on long BLC (before HDR/DGAIN). P55 + highlight clamp; fold isp_dgain
  * into feedback since hist has no DGAIN. Step: expo -> again -> dgain (up),
  * reverse when darkening.
  */
-static void isp_ae_handler(IspContext *context)
+static void isp_ae_handler_hist(IspContext *context)
 {
-	XCisp_lite *pinst = context->pinst;
+	const u64 *hist_g = context->stat.ae_hist_g;
 	unsigned cur_exposure = context->ae_cur_exposure;
 	unsigned cur_gain = context->ae_cur_gain;
 	unsigned cur_isp_dgain = context->ae_cur_isp_dgain;
@@ -732,8 +841,6 @@ static void isp_ae_handler(IspContext *context)
 	unsigned measured_luma = 0, effective_luma, tar_factor, err, shift, step, ideal;
 	unsigned long long valid_cnt = 0, sat_cnt = 0, target, acc;
 	unsigned exclude_bin, sat_bin;
-	u32 hist_raw[AE_HIST_WORDS];
-	unsigned long long hist_g[AE_HIST_BINS];
 	int b;
 
 	if (context->hdr_en) {
@@ -747,7 +854,6 @@ static void isp_ae_handler(IspContext *context)
 		sat_bin = 254;
 	}
 
-	ae_read_hist_grgb(pinst, hist_raw, hist_g);
 	for (b = 0; b < AE_HIST_BINS; b++) {
 		if (b < (int)exclude_bin) {
 			valid_cnt += hist_g[b];
@@ -851,56 +957,135 @@ static void isp_ae_handler(IspContext *context)
 				"(valid:%llu sat:%llu luma:%u/%u target:%u tf:%u)\n",
 				tar_exposure, tar_gain, tar_isp_dgain,
 				valid_cnt, sat_cnt, measured_luma, effective_luma, tar_luma, tar_factor);
-		if (cur_gain != tar_gain) {
-			context->pfn_set_gain(tar_gain, context->priv_data);
-			long_hold_cnt = 2;
-		}
-		if (cur_isp_dgain != tar_isp_dgain) {
-			u32 word = tar_isp_dgain;
-			XCisp_lite_Write_isp_cfg_Words(pinst, TOP_CFG_DGAIN_GAIN / 4, &word, 1);
-		}
-		context->ae_cur_exposure = tar_exposure;
-		context->ae_cur_gain = tar_gain;
-		context->ae_cur_isp_dgain = tar_isp_dgain;
-		if (cur_exposure != tar_exposure) {
-			if (context->hdr_en) {
-				hdr_update_short_exposure(context);
-			} else {
-				context->pfn_set_exposure(tar_exposure, context->priv_data);
-			}
-			long_hold_cnt = 2;
+		isp_ae_commit(context, cur_exposure, cur_gain, cur_isp_dgain,
+				tar_exposure, tar_gain, tar_isp_dgain);
+	}
+}
+
+static void isp_ae_handler(IspContext *context)
+{
+#if AE_USE_HIST
+	isp_ae_handler_hist(context);
+#else
+	isp_ae_handler_avg(context);
+#endif
+}
+
+#if DRC_AUTO
+/*
+ * HDR merge is 12->16 linear: H = Long*w + Short*ratio*(1-w). DRC compresses
+ * that to linear 8-bit; GAMMA then applies the 1/2.2 OETF. Never use identity:
+ * mid-grey lives in the 12-bit long range (LUT idx 0..15). Blend fixed lut (lo)
+ * vs extra highlight compress (hi) from long-frame highlight ratio.
+ */
+#define DRC_LONG_IDX    16    /* Y_16>>8 == 4096, end of 12-bit long range */
+#define DRC_HI_BIN      212   /* ~3400/4095, near long-frame knee */
+#define DRC_W_LO        5     /* hi_ratio < ~2%  → fixed lut */
+#define DRC_W_HI        51    /* hi_ratio > ~20% → extra compress */
+#define DRC_IIR_NUM     1
+#define DRC_IIR_DEN     8
+
+static unsigned drc_lut_hi_at(unsigned i)
+{
+	unsigned base;
+	unsigned span;
+	unsigned x, y;
+
+	if (i < DRC_LONG_IDX) {
+		return drc_lut_table[i];
+	}
+	/* Square remap of idx 16..255: flatten short*ratio highlights, still 255. */
+	base = drc_lut_table[DRC_LONG_IDX];
+	span = 255 - DRC_LONG_IDX;
+	x = i - DRC_LONG_IDX;
+	y = (x * x) / span;
+	return base + (255 - base) * y / span;
+}
+
+static void isp_drc_handler(IspContext *context)
+{
+	const u64 *hist_g = context->stat.ae_hist_g;
+	unsigned i;
+	u64 total = 0;
+	u64 hi_cnt = 0;
+	unsigned hi_q8, w_tgt, w;
+
+	if (!context->hdr_en) {
+		return;
+	}
+	for (i = 0; i < AE_HIST_BINS; i++) {
+		total += hist_g[i];
+		if (i >= DRC_HI_BIN) {
+			hi_cnt += hist_g[i];
 		}
 	}
+	if (total == 0) {
+		return;
+	}
+
+	hi_q8 = (unsigned)((hi_cnt * 256ull + total / 2) / total);
+	if (hi_q8 <= DRC_W_LO) {
+		w_tgt = 0;
+	} else if (hi_q8 >= DRC_W_HI) {
+		w_tgt = 256;
+	} else {
+		w_tgt = (hi_q8 - DRC_W_LO) * 256 / (DRC_W_HI - DRC_W_LO);
+	}
+
+	context->drc_blend_w = (context->drc_blend_w * (DRC_IIR_DEN - DRC_IIR_NUM)
+			+ w_tgt * DRC_IIR_NUM) / DRC_IIR_DEN;
+
+	w = context->drc_blend_w;
+	if (w == context->drc_lut_w) {
+		return;
+	}
+	if (w > context->drc_lut_w) {
+		if (w - context->drc_lut_w < 4 && w != 256) {
+			return;
+		}
+	} else if (context->drc_lut_w - w < 4 && w != 0) {
+		return;
+	}
+
+	for (i = 0; i < 256; i++) {
+		unsigned lo = drc_lut_table[i];
+		unsigned hi = drc_lut_hi_at(i);
+		unsigned v = (lo * (256 - w) + hi * w + 128) >> 8;
+
+		if (v > 255) {
+			v = 255;
+		}
+		context->drc_lut[i] = (unsigned char)v;
+	}
+	context->drc_lut[0] = 0;
+	context->drc_lut[255] = 255;
+	context->drc_lut_w = w;
+	printf("ALG_DRC: w=%u/%u hi_q8=%u hi_cnt=%lu total=%lu\n",
+			w, 256, hi_q8, hi_cnt, total);
 }
 #endif
 
 static void isp_awb_handler(IspContext *context)
 {
-	XCisp_lite* pinst = context->pinst;
+	const u64 *stat_awb_cnt = context->stat.awb_cnt;
+	const u64 *stat_awb_sum = context->stat.awb_sum;
 	unsigned cur_rgain = context->awb_cur_rgain;
 	unsigned cur_bgain = context->awb_cur_bgain;
+	u64 awb_avg_luma[3] = {0};
+	unsigned tar_rgain, tar_bgain;
 
-	u64 stat_awb_cnt[3];
-	u64 stat_awb_sum[3];
-	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AWB_OUT_CNT, (char *)stat_awb_cnt, sizeof(stat_awb_cnt));
-	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AWB_OUT_SUM, (char *)stat_awb_sum, sizeof(stat_awb_sum));
-	u32 awb_avg_luma[3] = {0};
+	if (stat_awb_cnt[0] == 0 || stat_awb_cnt[1] == 0 || stat_awb_cnt[2] == 0) {
+		return;
+	}
 	awb_avg_luma[0] = (stat_awb_sum[0] + stat_awb_cnt[0] / 2) / stat_awb_cnt[0];
 	awb_avg_luma[1] = (stat_awb_sum[1] + stat_awb_cnt[1] / 2) / stat_awb_cnt[1];
 	awb_avg_luma[2] = (stat_awb_sum[2] + stat_awb_cnt[2] / 2) / stat_awb_cnt[2];
+	if (awb_avg_luma[0] == 0 || awb_avg_luma[2] == 0) {
+		return;
+	}
 
-	u64 stat_ae_cnt[4];
-	u64 stat_ae_sum[4];
-	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AE_OUT_CNT, (char *)stat_ae_cnt, sizeof(stat_ae_cnt));
-	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AE_OUT_SUM, (char *)stat_ae_sum, sizeof(stat_ae_sum));
-	u32 ae_avg_luma[4] = {0};
-	ae_avg_luma[0] = (stat_ae_sum[0] + stat_ae_cnt[0] / 2) / stat_ae_cnt[0];
-	ae_avg_luma[1] = (stat_ae_sum[1] + stat_ae_cnt[1] / 2) / stat_ae_cnt[1];
-	ae_avg_luma[2] = (stat_ae_sum[2] + stat_ae_cnt[2] / 2) / stat_ae_cnt[2];
-	ae_avg_luma[3] = (stat_ae_sum[3] + stat_ae_cnt[3] / 2) / stat_ae_cnt[3];
-
-	unsigned tar_rgain = ((awb_avg_luma[1] << 8) + awb_avg_luma[0] / 2) / awb_avg_luma[0];
-	unsigned tar_bgain = ((awb_avg_luma[1] << 8) + awb_avg_luma[2] / 2) / awb_avg_luma[2];
+	tar_rgain = ((awb_avg_luma[1] << 8) + awb_avg_luma[0] / 2) / awb_avg_luma[0];
+	tar_bgain = ((awb_avg_luma[1] << 8) + awb_avg_luma[2] / 2) / awb_avg_luma[2];
 
 	if (cur_rgain < tar_rgain) {
 		if (tar_rgain - cur_rgain >= 10*16) {
@@ -922,11 +1107,8 @@ static void isp_awb_handler(IspContext *context)
 	}
 
 	if (abs((int)cur_rgain - (int)tar_rgain) > 0x1 || abs((int)cur_bgain - (int)tar_bgain) > 0x1) {
-		printf("ALG_AWB RGain:0x%03X BGain:0x%03X (avg_rgb:%llu,%llu,%llu) avg_ae:%llu,%llu,%llu,%llu\n",
-				tar_rgain, tar_bgain, awb_avg_luma[0], awb_avg_luma[1], awb_avg_luma[2],
-				ae_avg_luma[0], ae_avg_luma[1], ae_avg_luma[2], ae_avg_luma[3]);
-		u16 wb_gain[3] = {tar_rgain, 0x100, tar_bgain};
-		XCisp_lite_Write_isp_cfg_Bytes(pinst, TOP_CFG_WB_GAIN, (char *)wb_gain, sizeof(wb_gain));
+		printf("ALG_AWB RGain:0x%03X BGain:0x%03X (avg_rgb:%lu,%lu,%lu)\n",
+				tar_rgain, tar_bgain, awb_avg_luma[0], awb_avg_luma[1], awb_avg_luma[2]);
 		context->awb_cur_rgain = tar_rgain;
 		context->awb_cur_bgain = tar_bgain;
 	}
@@ -941,9 +1123,6 @@ static void af_move_focus(IspContext *context, unsigned pos)
 		pos = context->af_max_pos;
 	}
 	context->af_cur_pos = pos;
-	if (context->pfn_set_focus) {
-		context->pfn_set_focus(pos, context->priv_data);
-	}
 	context->af_settle_cnt = context->af_settle_frames;
 }
 
@@ -965,23 +1144,10 @@ static void af_restart(IspContext *context)
  */
 static void isp_af_handler(IspContext *context)
 {
-	XCisp_lite* pinst = context->pinst;
-/*
- * CISP - Auto Focus Statistics
- * 统计指定ROI内Y通道水平/垂直梯度差分平方和(对焦评价值)
- * FV_H = Σ (Y(i,j) - Y(i,j-1))^2
- * FV_V = Σ (Y(i,j) - Y(i-1,j))^2
- * CNT_H/CNT_V: 实际计入FV的像素个数(|grad| >= threshold)
- * 可选 threshold: |grad| < threshold 时不累计,用于抑制噪声
- */
-	u64 out_fv[2];
-	u64 out_cnt[2];
-	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AF_OUT_FV, (char *)out_fv, sizeof(out_fv));
-	XCisp_lite_Read_stat_out_Bytes(pinst, TOP_STAT_AF_OUT_CNT, (char *)out_cnt, sizeof(out_cnt));
-	u64 fv_h = out_fv[0];
-	u64 fv_v = out_fv[1];
-	u64 cnt_h = out_cnt[0];
-	u64 cnt_v = out_cnt[1];
+	u64 fv_h = context->stat.af_fv[0];
+	u64 fv_v = context->stat.af_fv[1];
+	u64 cnt_h = context->stat.af_cnt[0];
+	u64 cnt_v = context->stat.af_cnt[1];
 	float avg_h = (cnt_h > 0) ? ((float)fv_h / (float)cnt_h) : 0.0f;
 	float avg_v = (cnt_v > 0) ? ((float)fv_v / (float)cnt_v) : 0.0f;
 	float fv = avg_h + avg_v;
@@ -1029,7 +1195,7 @@ static void isp_af_handler(IspContext *context)
 	}
 
 	printf("ALG_AF: state %u pos %u fv %.2f best_pos %u best_fv %.2f "
-			"(fv_h %llu cnt_h %llu avg_h %.2f fv_v %llu cnt_v %llu avg_v %.2f)\n",
+			"(fv_h %lu cnt_h %lu avg_h %.2f fv_v %lu cnt_v %lu avg_v %.2f)\n",
 			context->af_state, cur, fv, context->af_best_pos, context->af_best_fv,
 			fv_h, cnt_h, avg_h, fv_v, cnt_v, avg_v);
 
@@ -1069,23 +1235,16 @@ static void isp_af_handler(IspContext *context)
 }
 
 
-static IspContext isp_context = {0};
-
 void isp_pipe_on_frame_start(unsigned mipi_frame_idx)
 {
-	unsigned exp;
+	IspContext *pcontext = &isp_context;
 
-	if (!isp_context.hdr_en) {
-		return;
-	}
-	exp = hdr_frame_is_long(mipi_frame_idx)
-		? isp_context.ae_cur_exposure : isp_context.hdr_short_exposure;
-	_set_exposure(exp, NULL);
-	// printf("%u\n", exp);
+	isp_apply_sensor(pcontext, mipi_frame_idx);
 }
 
 int isp_pipe_init(UINTPTR rawptr, UINTPTR rawptr_s, UINTPTR rgbptr, int hdr_en)
 {
+	IspContext *pcontext = &isp_context;
 	unsigned max_exposure = 0, max_gain = 0;
 #if SNS_TYPE == SNS_TYPE_AR1335
 	ar1335_init(SNS_WIDTH, SNS_HEIGHT, &max_exposure, &max_gain);
@@ -1097,44 +1256,56 @@ int isp_pipe_init(UINTPTR rawptr, UINTPTR rawptr_s, UINTPTR rgbptr, int hdr_en)
 	ov5647_init(SNS_WIDTH, SNS_HEIGHT, &max_exposure, &max_gain);
 #endif
 
-	isp_context.pinst = &cisp_inst;
-	isp_context.pfn_set_exposure = _set_exposure;
-	isp_context.pfn_set_gain = _set_gain;
-	isp_context.pfn_set_focus = _set_focus;
-	isp_context.priv_data = NULL;
-	isp_context.hdr_en = hdr_en;
-	isp_context.ae_target_luminance = 4095U * 18U / 100U; //FIXME hdr_en ? (4095U * 15U / 100U) : (4095U * 18U / 100U);
-	isp_context.ae_max_exposure = max_exposure;
-	isp_context.ae_max_gain = max_gain;
-	isp_context.ae_cur_gain = 0x0100;
-	isp_context.ae_cur_isp_dgain = 0x0100;
-	isp_context.ae_cur_exposure = max_exposure;
+	pcontext->pinst = &cisp_inst;
+	pcontext->pfn_set_exposure = _set_exposure;
+	pcontext->pfn_set_gain = _set_gain;
+	pcontext->pfn_set_focus = _set_focus;
+	pcontext->priv_data = NULL;
+	pcontext->hdr_en = hdr_en;
+	pcontext->ae_target_luminance = hdr_en ? (4095U * 15U / 100U) : (4095U * 18U / 100U);
+	pcontext->ae_max_exposure = max_exposure;
+	pcontext->ae_max_gain = max_gain;
+	pcontext->ae_cur_gain = 0x0100;
+	pcontext->ae_cur_isp_dgain = 0x0100;
+	pcontext->ae_cur_exposure = max_exposure;
 	if (hdr_en) {
-		isp_context.hdr_ratio = hdr_ratio ? hdr_ratio : 4096;
-		hdr_update_short_exposure(&isp_context);
+		pcontext->hdr_ratio = hdr_ratio ? hdr_ratio : 4096;
+		hdr_update_short_exposure(pcontext);
 	}
-	_set_exposure(isp_context.ae_cur_exposure, NULL);
-	_set_gain(isp_context.ae_cur_gain, NULL);
+	_set_exposure(pcontext->ae_cur_exposure, NULL);
+	_set_gain(pcontext->ae_cur_gain, NULL);
 	_set_focus(180, NULL);
+	pcontext->sns_applied_exposure = pcontext->ae_cur_exposure;
+	pcontext->sns_applied_gain = pcontext->ae_cur_gain;
+	pcontext->vcm_applied_pos = 180;
+	pcontext->isp_applied_dgain = pcontext->ae_cur_isp_dgain;
+	pcontext->isp_applied_rgain = wb_gain[0];
+	pcontext->isp_applied_bgain = wb_gain[2];
+#if DRC_AUTO
+	pcontext->drc_blend_w = 0;
+	pcontext->drc_lut_w = 0;
+	pcontext->isp_applied_drc_w = 0;
+	memcpy(pcontext->drc_lut, drc_lut_table, sizeof(pcontext->drc_lut));
+#endif
 
-	isp_context.awb_cur_rgain = 0x0100;
-	isp_context.awb_cur_bgain = 0x0100;
-	isp_context.af_min_pos = 0;
-	isp_context.af_max_pos = 1023;
-	isp_context.af_coarse_step = 64;
-	isp_context.af_fine_step = 8;
-	isp_context.af_settle_frames = 2;
-	isp_context.af_relock_low = 0.90f;
-	isp_context.af_relock_high = 1.10f;
-	isp_context.af_state = AF_STATE_INIT;
-	isp_context.af_cur_pos = 0;
-	isp_context.af_best_pos = 0;
-	isp_context.af_best_fv = 0.0f;
-	isp_context.af_locked_fv = 0.0f;
-	isp_context.af_fine_min = 0;
-	isp_context.af_fine_max = 0;
-	isp_context.af_settle_cnt = 0;
-	isp_context.af_unstable_cnt = 0;
+	pcontext->awb_cur_rgain = wb_gain[0];
+	pcontext->awb_cur_bgain = wb_gain[2];
+	pcontext->af_min_pos = 0;
+	pcontext->af_max_pos = 1023;
+	pcontext->af_coarse_step = 64;
+	pcontext->af_fine_step = 8;
+	pcontext->af_settle_frames = 2;
+	pcontext->af_relock_low = 0.90f;
+	pcontext->af_relock_high = 1.10f;
+	pcontext->af_state = AF_STATE_INIT;
+	pcontext->af_cur_pos = 180;
+	pcontext->af_best_pos = 0;
+	pcontext->af_best_fv = 0.0f;
+	pcontext->af_locked_fv = 0.0f;
+	pcontext->af_fine_min = 0;
+	pcontext->af_fine_max = 0;
+	pcontext->af_settle_cnt = 0;
+	pcontext->af_unstable_cnt = 0;
 
 	XIntc_Connect(&AxiIntc, RD_IRQ_INTR, (XInterruptHandler)XVFrmbufRd_InterruptHandler, &v_frmbuf_rd);
 	XIntc_Connect(&AxiIntc, RD_S_IRQ_INTR, (XInterruptHandler)XVFrmbufRd_InterruptHandler, &v_frmbuf_rd_s);
@@ -1160,23 +1331,30 @@ int isp_pipe_init(UINTPTR rawptr, UINTPTR rawptr_s, UINTPTR rgbptr, int hdr_en)
 
 int isp_pipe_handler(void)
 {
-	isp_ae_handler(&isp_context);
-	isp_awb_handler(&isp_context);
-	// isp_af_handler(&isp_context);
+	IspContext *pcontext = &isp_context;
 
-	//unsigned long long pix_cnt = XIL_ISP_LITE_mReadReg(ISP_BASE, ISP_REG_STAT_AE_PIX_CNT_L) | ((unsigned long long)XIL_ISP_LITE_mReadReg(ISP_BASE, ISP_REG_STAT_AE_PIX_CNT_H) << 32);
-	//unsigned long long luma_sum = XIL_ISP_LITE_mReadReg(ISP_BASE, ISP_REG_STAT_AE_SUM_L) | ((unsigned long long)XIL_ISP_LITE_mReadReg(ISP_BASE, ISP_REG_STAT_AE_SUM_H) << 32);
-	//printf("%llu, %llu\n", pix_cnt, luma_sum);
+	isp_read_stats(pcontext);
+	isp_ae_handler(pcontext);
+#if DRC_AUTO
+	isp_drc_handler(pcontext);
+#endif
+	isp_awb_handler(pcontext);
+	// isp_af_handler(pcontext);
+	isp_apply_vcm(pcontext);
+
 	return 0;
 }
 
 int isp_pipe_trigger(void)
 {
+	IspContext *pcontext = &isp_context;
+
+	isp_apply_isp_cfg(pcontext);
 	XVFrmbufWr_Start(&v_frmbuf_wr);
 	XVFrmbufWr_Start(&v_frmbuf_wr1);
 	XCisp_lite_Start(&cisp_inst);
 	XVFrmbufRd_Start(&v_frmbuf_rd);
-	if (isp_context.hdr_en) {
+	if (pcontext->hdr_en) {
 		XVFrmbufRd_Start(&v_frmbuf_rd_s);
 	}
 	return 0;

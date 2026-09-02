@@ -41,7 +41,6 @@ static XV_FrmbufWr_l2     v_frmbuf_wr;
 
 static volatile unsigned _vfrmwr_int_num = 0;
 
-static int (*_buffer_done_func)(void) = NULL;
 static int _hdr_en = 0;
 
 static UINTPTR _wr_buf_ptr[2] = {NULL, NULL};
@@ -58,11 +57,6 @@ static void _v_frmbuf_wr_callback(void *data)
 		}
 	}
 	XVFrmbufWr_Start(&v_frmbuf_wr);
-	if (_buffer_done_func) {
-		if (!_hdr_en || (_vfrmwr_int_num & 1) == 0) {
-			_buffer_done_func();
-		}
-	}
 }
 
 static int v_frmbuf_wr_init(UINTPTR yptr, UINTPTR cptr)
@@ -127,9 +121,8 @@ static int v_frmbuf_wr_init(UINTPTR yptr, UINTPTR cptr)
 	return(Status);
 }
 
-void camif_init(UINTPTR bufptr, UINTPTR bufptr_s, int (*buffer_done_func)(void), int hdr_en)
+void camif_init(UINTPTR bufptr, UINTPTR bufptr_s, int hdr_en)
 {
-	_buffer_done_func = buffer_done_func;
 	_hdr_en = hdr_en;
 
 	_wr_buf_ptr[0] = bufptr;

@@ -126,6 +126,32 @@ static int sd_read_data(char *file_name,u32 dst_addr,u32 byte_len)
 
 #endif
 
+static void camera_task_loop(int hdr_en)
+{
+	static unsigned mipirx_int_last = 0;
+	static unsigned rawbuf_int_last = 0;
+	static unsigned ispdone_int_last = 0;
+	unsigned mipirx_int_cur = 0;
+	unsigned rawbuf_int_cur = 0;
+	unsigned ispdone_int_cur = 0;
+	camif_get_int_num(&mipirx_int_cur, &rawbuf_int_cur);
+	isp_pipe_get_int_num(NULL, NULL, &ispdone_int_cur, NULL);
+	if (mipirx_int_cur != mipirx_int_last) {
+		isp_pipe_on_frame_start(mipirx_int_cur);
+	}
+	if (rawbuf_int_cur != rawbuf_int_last) {
+		if (!hdr_en || (rawbuf_int_cur & 1) == 0) {
+			isp_pipe_trigger();
+		}
+	}
+	if (ispdone_int_cur != ispdone_int_last) {
+		isp_pipe_handler();
+	}
+	mipirx_int_last = mipirx_int_cur;
+	rawbuf_int_last = rawbuf_int_cur;
+	ispdone_int_last = ispdone_int_cur;
+}
+
 int main()
 {
 	int hdr_en = 0;
@@ -156,7 +182,7 @@ int main()
 //	Xil_DCacheInvalidateRange(raw_s_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
 //	isp_pipe_trigger();
 
-	camif_init(raw_buf, raw_s_buf, isp_pipe_trigger, hdr_en);
+	camif_init(raw_buf, raw_s_buf, hdr_en);
 
 	printf("initialize ok\r\n");
 
@@ -166,33 +192,15 @@ int main()
 	unsigned prev_isp_pipe_rd_s_int = 0;
 	unsigned prev_isp_pipe_isp_int = 0;
 	unsigned prev_isp_pipe_wr_int = 0;
-	unsigned count = 0;
+//	unsigned count = 0;
 
 	u64 prev_time = 0;
 	XTime_GetTime(&prev_time);
 	while(1) {
 		u64 now_time = 0;
 		do {
-			unsigned cur_mipirx_int, now_mipirx_int;
-			camif_get_int_num(&cur_mipirx_int, NULL);
-			now_mipirx_int = cur_mipirx_int;
-			unsigned cur_isp_int = 0, now_isp_int = 0;
-			isp_pipe_get_int_num(NULL, NULL, &cur_isp_int, NULL);
-			now_isp_int = cur_isp_int;
 			XTime_GetTime(&now_time);
-			while (now_mipirx_int == cur_mipirx_int && cur_isp_int == now_isp_int && now_time < prev_time + COUNTS_PER_SECOND)
-			{
-				XTime_GetTime(&now_time);
-				camif_get_int_num(&now_mipirx_int, NULL);
-				isp_pipe_get_int_num(NULL, NULL, &now_isp_int, NULL);
-			}
-			if (now_mipirx_int != cur_mipirx_int) {
-				isp_pipe_on_frame_start(now_mipirx_int);
-			}
-			/* One ISP done == one L+S pair processed */
-			if (cur_isp_int != now_isp_int && now_isp_int != 0) {
-				isp_pipe_handler();
-			}
+			camera_task_loop(hdr_en);
 		} while (now_time < prev_time + COUNTS_PER_SECOND);
 		prev_time = now_time;
 
