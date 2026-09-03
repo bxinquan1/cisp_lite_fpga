@@ -1262,7 +1262,7 @@ int isp_pipe_init(UINTPTR rawptr, UINTPTR rawptr_s, UINTPTR rgbptr, int hdr_en)
 	pcontext->pfn_set_focus = _set_focus;
 	pcontext->priv_data = NULL;
 	pcontext->hdr_en = hdr_en;
-	pcontext->ae_target_luminance = hdr_en ? (4095U * 15U / 100U) : (4095U * 18U / 100U);
+	pcontext->ae_target_luminance = 4095U * 18U / 100U;
 	pcontext->ae_max_exposure = max_exposure;
 	pcontext->ae_max_gain = max_gain;
 	pcontext->ae_cur_gain = 0x0100;
