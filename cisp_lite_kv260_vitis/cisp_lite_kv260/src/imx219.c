@@ -351,13 +351,18 @@ static u32 return_sensor_id(void)
 
 int imx219_set_exposure(unsigned exposure)
 {
-	//TODO
+	write_cmos_sensor_2byte(0x015a, exposure);
 	return 0;
 }
 
 int imx219_set_gain(unsigned gain)
 {
-	//TODO
+	if (gain < 256) {
+		gain = 256;
+	} else if (gain > 256 * 10) {
+		gain = 256 * 10;
+	}
+	write_cmos_sensor(0x0157, 256 - 256 * 256 / gain);
 	return 0;
 }
 
@@ -390,7 +395,13 @@ int imx219_init(unsigned width, unsigned height, unsigned *p_max_exposure, unsig
 		write_cmos_sensor(raw10_framefmt_regs[i][0], raw10_framefmt_regs[i][1]);
 	}
 	write_cmos_sensor(IMX219_REG_MODE_SELECT, IMX219_MODE_STREAMING);
-	
+
+	if (p_max_exposure) {
+		*p_max_exposure = 2400;
+	}
+	if (p_max_gain) {
+		*p_max_gain = 10u << 8;
+	}
 
 	printf("imx219_raw10_%ux%u_rpi initialize ok\n", width, height);
 	return 0;

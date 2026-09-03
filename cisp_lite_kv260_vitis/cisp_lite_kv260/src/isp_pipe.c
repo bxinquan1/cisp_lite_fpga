@@ -448,6 +448,9 @@ void _set_exposure(unsigned exposure, void* priv_data)
 #if SNS_TYPE == SNS_TYPE_AR1335
 	ar1335_set_exposure(exposure);
 #endif
+#if SNS_TYPE == SNS_TYPE_IMX219
+	imx219_set_exposure(exposure);
+#endif
 #if SNS_TYPE == SNS_TYPE_OV5647
 	ov5647_set_exposure(exposure);
 #endif
@@ -456,6 +459,9 @@ void _set_gain(unsigned gain, void* priv_data)
 {
 #if SNS_TYPE == SNS_TYPE_AR1335
 	ar1335_set_gain(gain);
+#endif
+#if SNS_TYPE == SNS_TYPE_IMX219
+	imx219_set_gain(gain);
 #endif
 #if SNS_TYPE == SNS_TYPE_OV5647
 	ov5647_set_gain(gain);
@@ -557,7 +563,9 @@ typedef struct {
 
 static IspContext isp_context = {0};
 
+#if SNS_TYPE == SNS_TYPE_AR1335
 static int long_hold_cnt = 0;
+#endif
 static void hdr_update_short_exposure(IspContext *ctx)
 {
 	unsigned ratio = ctx->hdr_ratio ? ctx->hdr_ratio : 4096;
@@ -569,10 +577,12 @@ static void hdr_update_short_exposure(IspContext *ctx)
 /* AE stat is on long BLC: odd MIPI frame idx = long, even = short (see camif ping-pong). */
 static int hdr_frame_is_long(unsigned mipi_frame_idx)
 {
+#if SNS_TYPE == SNS_TYPE_AR1335
 	if (long_hold_cnt > 0) {
 		long_hold_cnt --;
 		return 1;
 	}
+#endif
 	return mipi_frame_idx & 1;
 }
 
@@ -724,9 +734,11 @@ static void isp_ae_commit(IspContext *context,
 	if (context->hdr_en) {
 		hdr_update_short_exposure(context);
 	}
+#if SNS_TYPE == SNS_TYPE_AR1335
 	if (cur_exposure != tar_exposure || cur_gain != tar_gain) {
 		long_hold_cnt = 2;
 	}
+#endif
 }
 
 /* Mean luma on Gr/Gb (AE cnt/sum). Step: expo -> again -> dgain (up), reverse when darkening. */
@@ -1272,9 +1284,6 @@ int isp_pipe_init(UINTPTR rawptr, UINTPTR rawptr_s, UINTPTR rgbptr, int hdr_en)
 		pcontext->hdr_ratio = hdr_ratio ? hdr_ratio : 4096;
 		hdr_update_short_exposure(pcontext);
 	}
-	_set_exposure(pcontext->ae_cur_exposure, NULL);
-	_set_gain(pcontext->ae_cur_gain, NULL);
-	_set_focus(180, NULL);
 	pcontext->sns_applied_exposure = pcontext->ae_cur_exposure;
 	pcontext->sns_applied_gain = pcontext->ae_cur_gain;
 	pcontext->vcm_applied_pos = 180;
@@ -1317,6 +1326,10 @@ int isp_pipe_init(UINTPTR rawptr, UINTPTR rawptr_s, UINTPTR rgbptr, int hdr_en)
 	XIntc_Enable(&AxiIntc, ISP_IRQ_INTR);
 	XIntc_Enable(&AxiIntc, WR_IRQ_INTR);
 	XIntc_Enable(&AxiIntc, WR1_IRQ_INTR);
+
+	_set_exposure(pcontext->ae_cur_exposure, NULL);
+	_set_gain(pcontext->ae_cur_gain, NULL);
+	_set_focus(180, NULL);
 
 	cisp_ppl_init_hw(SNS_BAYER, SNS_WIDTH, SNS_HEIGHT, DISP_WIDTH, DISP_HEIGHT, hdr_en);
 	v_frmbuf_wr_init_rgb8(&v_frmbuf_wr, V_FRM_WR_ID, rgbptr, 0, DISP_WIDTH, DISP_HEIGHT);
