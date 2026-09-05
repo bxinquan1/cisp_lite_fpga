@@ -2566,7 +2566,7 @@
             "type": "rst",
             "direction": "I"
           },
-          "interrupt": {
+          "interrupt_rd_s": {
             "type": "intr",
             "direction": "O"
           }
@@ -2772,8 +2772,8 @@
           },
           "cisp_rd_s": {
             "vlnv": "xilinx.com:ip:v_frmbuf_rd:2.4",
-            "xci_name": "cisp_lite_kv260_cisp_rd_1",
-            "xci_path": "ip\\cisp_lite_kv260_cisp_rd_1\\cisp_lite_kv260_cisp_rd_1.xci",
+            "xci_name": "cisp_lite_kv260_cisp_rd_s_0",
+            "xci_path": "ip\\cisp_lite_kv260_cisp_rd_s_0\\cisp_lite_kv260_cisp_rd_s_0.xci",
             "inst_hier_path": "isp_ppl/cisp_rd_s",
             "parameters": {
               "AXIMM_DATA_WIDTH": {
@@ -2948,7 +2948,7 @@
           "cisp_rd_s_interrupt": {
             "ports": [
               "cisp_rd_s/interrupt",
-              "interrupt"
+              "interrupt_rd_s"
             ]
           },
           "cisp_wr_1_interrupt": {
@@ -7471,7 +7471,7 @@
       },
       "isp_ppl_interrupt": {
         "ports": [
-          "isp_ppl/interrupt",
+          "isp_ppl/interrupt_rd_s",
           "xlconcat_0/In10"
         ]
       },
