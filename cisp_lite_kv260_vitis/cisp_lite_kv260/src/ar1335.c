@@ -569,9 +569,9 @@ static void ar1335_mode_1080p30_raw10()
 }
 
 
-static int ar1335_init_setting_4kp_48Mxclk()
+static int ar1335_init_setting_4k30_48Mxclk()
 {
-	//[static struct vvsensor_ar1335_reg_value_t ar1335_init_setting_4kp_48Mxclk]
+	//[static struct vvsensor_ar1335_reg_value_t ar1335_init_setting_4k30_48Mxclk]
     write_cmos_sensor_2byte(0x301A, 0x0219); // RESET_REGISTER
 	usleep(100*1000);
 	write_cmos_sensor_2byte(0x3042, 0x1004);// DARK_CONTROL2
@@ -841,7 +841,8 @@ static int ar1335_init_setting_4kp_48Mxclk()
 	write_cmos_sensor_2byte(0x0300, 0x0005); // VT_PIX_CLK_DIV
 	write_cmos_sensor_2byte(0x0302, 0x0001); // VT_SYS_CLK_DIV
 	write_cmos_sensor_2byte(0x0304, 0x0303); // PRE_PLL_CLK_DIV
-	write_cmos_sensor_2byte(0x0306, 0x2C2C); // PLL_MULTIPLIER
+//	write_cmos_sensor_2byte(0x0306, 0x2C2C); // PLL_MULTIPLIER
+	write_cmos_sensor_2byte(0x0306, 0x3030); // PLL_MULTIPLIER = 48
 	write_cmos_sensor_2byte(0x0308, 0x000A); // OP_PIX_CLK_DIV
 	write_cmos_sensor_2byte(0x030A, 0x0001); // OP_SYS_CLK_DIV
 	write_cmos_sensor_2byte(0x3016, 0x0111); // ROW_SPEED
@@ -859,9 +860,11 @@ static int ar1335_init_setting_4kp_48Mxclk()
 	write_cmos_sensor_2byte(0x3172, 0x0206);// ANALOG_CONTROL2
 	write_cmos_sensor_2byte(0x317A, 0x416E);// ANALOG_CONTROL6
 	write_cmos_sensor_2byte(0x3F3C, 0x0003);// ANALOG_CONTROL9
-	write_cmos_sensor_2byte(0x0342, 0x1230);// LINE_LENGTH_PCK
-	write_cmos_sensor_2byte(0x0340, 0x0BCC);// FRAME_LENGTH_LINES
-	write_cmos_sensor_2byte(0x0202, 0x0AA0);// COARSE_INTEGRATION_TIME
+//	write_cmos_sensor_2byte(0x0342, 0x1230);// LINE_LENGTH_PCK
+//	write_cmos_sensor_2byte(0x0340, 0x0BCC);// FRAME_LENGTH_LINES
+	write_cmos_sensor_2byte(0x0342, 0x1204); // LINE_LENGTH_PCK = 4612
+	write_cmos_sensor_2byte(0x0340, 0x0880); // FRAME_LENGTH_LINES = 2176 保持
+	write_cmos_sensor_2byte(0x0202, 0x0800);// COARSE_INTEGRATION_TIME
 	write_cmos_sensor_2byte(0x30FE, 0x0060);// CTREE_OFF
 	write_cmos_sensor_2byte(0x31E0, 0x0781);// PIX_DEF_ID
 	write_cmos_sensor_2byte(0x3F00, 0x004F);// BM_T0
@@ -883,7 +886,7 @@ static int ar1335_init_setting_4kp_48Mxclk()
 	write_cmos_sensor_2byte(0x3F40, 0x1511);// COUPLE_K_FACTOR0
 	write_cmos_sensor_2byte(0x3F3C, 0x0003);// ANALOG_CONTROL9
 	write_cmos_sensor_2byte(0x301A, 0x021C);// RESET_REGISTER
-	printf("Initialize 3840x2160P20 RAW10 \n");
+	printf("Initialize 3840x2160P30 RAW10 \n");
 }
 
 static void ar1335_mode_2048x1536_30fps_raw10_48Mxclk()
@@ -1201,7 +1204,7 @@ static void ar1335_mode_2048x1536_30fps_raw10_48Mxclk()
 	printf("Initialize 2104x1560 30FPS RAW10 \n");
 }
 
-#define MAX_EXPOSURE 3012
+#define MAX_EXPOSURE 2160
 #define MIN_EXPOSURE 8
 int ar1335_set_exposure(unsigned exposure)
 {
@@ -1342,7 +1345,7 @@ int ar1335_init(unsigned width, unsigned height, unsigned *p_max_exposure, unsig
 	if (width == 1920 && height == 1080) {
 		ar1335_mode_1080p30_raw10();
 	} else if (width == 3840 && height == 2160) {
-		ar1335_init_setting_4kp_48Mxclk();
+		ar1335_init_setting_4k30_48Mxclk();
 	} else if (width == 2048 && height == 1536) {
 		ar1335_mode_2048x1536_30fps_raw10_48Mxclk();
 	} else {
@@ -1357,7 +1360,7 @@ int ar1335_init(unsigned width, unsigned height, unsigned *p_max_exposure, unsig
     ar1335_set_gain(1<<8);
 
     if (p_max_exposure) {
-        *p_max_exposure = MAX_EXPOSURE; //3120
+        *p_max_exposure = MAX_EXPOSURE;
     }
     if (p_max_gain) {
     	*p_max_gain = 24<<8;
