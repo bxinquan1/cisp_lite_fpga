@@ -14,13 +14,10 @@ port (
     ap_clk : IN STD_LOGIC;
     ap_rst : IN STD_LOGIC;
     ap_start : IN STD_LOGIC;
-    start_full_n : IN STD_LOGIC;
     ap_done : OUT STD_LOGIC;
     ap_continue : IN STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    start_out : OUT STD_LOGIC;
-    start_write : OUT STD_LOGIC;
     strm_ynr_out_y_i24_dout : IN STD_LOGIC_VECTOR (15 downto 0);
     strm_ynr_out_y_i24_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
     strm_ynr_out_y_i24_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -52,8 +49,8 @@ architecture behav of cisp_lite_top_strm_chn_merge3_8_1_4096_4096_s is
     constant ap_ST_fsm_state1 : STD_LOGIC_VECTOR (2 downto 0) := "001";
     constant ap_ST_fsm_state2 : STD_LOGIC_VECTOR (2 downto 0) := "010";
     constant ap_ST_fsm_state3 : STD_LOGIC_VECTOR (2 downto 0) := "100";
-    constant ap_const_boolean_1 : BOOLEAN := true;
     constant ap_const_lv32_0 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
+    constant ap_const_boolean_1 : BOOLEAN := true;
     constant ap_const_lv32_1 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000001";
     constant ap_const_lv1_0 : STD_LOGIC_VECTOR (0 downto 0) := "0";
     constant ap_const_lv32_2 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000010";
@@ -66,15 +63,12 @@ architecture behav of cisp_lite_top_strm_chn_merge3_8_1_4096_4096_s is
     constant ap_const_lv13_0 : STD_LOGIC_VECTOR (12 downto 0) := "0000000000000";
 
 attribute shreg_extract : string;
-    signal real_start : STD_LOGIC;
-    signal start_once_reg : STD_LOGIC := '0';
     signal ap_done_reg : STD_LOGIC := '0';
     signal ap_CS_fsm : STD_LOGIC_VECTOR (2 downto 0) := "001";
     attribute fsm_encoding : string;
     attribute fsm_encoding of ap_CS_fsm : signal is "none";
     signal ap_CS_fsm_state1 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state1 : signal is "none";
-    signal internal_ap_ready : STD_LOGIC;
     signal grp_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start : STD_LOGIC;
     signal grp_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_done : STD_LOGIC;
     signal grp_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_idle : STD_LOGIC;
@@ -92,7 +86,7 @@ attribute shreg_extract : string;
     signal ap_CS_fsm_state3 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state3 : signal is "none";
     signal i_7_fu_54 : STD_LOGIC_VECTOR (13 downto 0);
-    signal i_21_fu_116_p2 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_24_fu_116_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal ap_block_state1 : BOOLEAN;
     signal zext_ln243_fu_83_p1 : STD_LOGIC_VECTOR (14 downto 0);
     signal add_ln243_fu_87_p2 : STD_LOGIC_VECTOR (14 downto 0);
@@ -190,7 +184,7 @@ begin
             else
                 if ((ap_continue = ap_const_logic_1)) then 
                     ap_done_reg <= ap_const_logic_0;
-                elsif (((ap_const_logic_1 = ap_CS_fsm_state2) and (icmp_ln1073_fu_111_p2 = ap_const_lv1_1))) then 
+                elsif (((icmp_ln1073_fu_111_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
                     ap_done_reg <= ap_const_logic_1;
                 end if; 
             end if;
@@ -204,7 +198,7 @@ begin
             if (ap_rst = '1') then
                 grp_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start_reg <= ap_const_logic_0;
             else
-                if (((ap_const_logic_1 = ap_CS_fsm_state2) and (icmp_ln1073_fu_111_p2 = ap_const_lv1_0))) then 
+                if (((icmp_ln1073_fu_111_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
                     grp_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start_reg <= ap_const_logic_1;
                 elsif ((grp_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_ready = ap_const_logic_1)) then 
                     grp_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start_reg <= ap_const_logic_0;
@@ -214,44 +208,28 @@ begin
     end process;
 
 
-    start_once_reg_assign_proc : process(ap_clk)
-    begin
-        if (ap_clk'event and ap_clk =  '1') then
-            if (ap_rst = '1') then
-                start_once_reg <= ap_const_logic_0;
-            else
-                if (((real_start = ap_const_logic_1) and (internal_ap_ready = ap_const_logic_0))) then 
-                    start_once_reg <= ap_const_logic_1;
-                elsif ((internal_ap_ready = ap_const_logic_1)) then 
-                    start_once_reg <= ap_const_logic_0;
-                end if; 
-            end if;
-        end if;
-    end process;
-
-
     i_7_fu_54_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+            if ((not(((ap_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
                 i_7_fu_54 <= ap_const_lv14_0;
-            elsif (((ap_const_logic_1 = ap_CS_fsm_state2) and (icmp_ln1073_fu_111_p2 = ap_const_lv1_0))) then 
-                i_7_fu_54 <= i_21_fu_116_p2;
+            elsif (((icmp_ln1073_fu_111_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
+                i_7_fu_54 <= i_24_fu_116_p2;
             end if; 
         end if;
     end process;
 
-    ap_NS_fsm_assign_proc : process (real_start, ap_done_reg, ap_CS_fsm, ap_CS_fsm_state1, grp_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_done, ap_CS_fsm_state2, icmp_ln1073_fu_111_p2, ap_CS_fsm_state3)
+    ap_NS_fsm_assign_proc : process (ap_start, ap_done_reg, ap_CS_fsm, ap_CS_fsm_state1, grp_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_done, ap_CS_fsm_state2, icmp_ln1073_fu_111_p2, ap_CS_fsm_state3)
     begin
         case ap_CS_fsm is
             when ap_ST_fsm_state1 => 
-                if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                if ((not(((ap_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
                     ap_NS_fsm <= ap_ST_fsm_state2;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state1;
                 end if;
             when ap_ST_fsm_state2 => 
-                if (((ap_const_logic_1 = ap_CS_fsm_state2) and (icmp_ln1073_fu_111_p2 = ap_const_lv1_1))) then
+                if (((icmp_ln1073_fu_111_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then
                     ap_NS_fsm <= ap_ST_fsm_state1;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state3;
@@ -271,9 +249,9 @@ begin
     ap_CS_fsm_state2 <= ap_CS_fsm(1);
     ap_CS_fsm_state3 <= ap_CS_fsm(2);
 
-    ap_ST_fsm_state1_blk_assign_proc : process(real_start, ap_done_reg)
+    ap_ST_fsm_state1_blk_assign_proc : process(ap_start, ap_done_reg)
     begin
-        if (((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) then 
+        if (((ap_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) then 
             ap_ST_fsm_state1_blk <= ap_const_logic_1;
         else 
             ap_ST_fsm_state1_blk <= ap_const_logic_0;
@@ -292,15 +270,15 @@ begin
     end process;
 
 
-    ap_block_state1_assign_proc : process(real_start, ap_done_reg)
+    ap_block_state1_assign_proc : process(ap_start, ap_done_reg)
     begin
-                ap_block_state1 <= ((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1));
+                ap_block_state1 <= ((ap_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1));
     end process;
 
 
     ap_done_assign_proc : process(ap_done_reg, ap_CS_fsm_state2, icmp_ln1073_fu_111_p2)
     begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state2) and (icmp_ln1073_fu_111_p2 = ap_const_lv1_1))) then 
+        if (((icmp_ln1073_fu_111_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
             ap_done <= ap_const_logic_1;
         else 
             ap_done <= ap_done_reg;
@@ -308,51 +286,29 @@ begin
     end process;
 
 
-    ap_idle_assign_proc : process(real_start, ap_CS_fsm_state1)
+    ap_idle_assign_proc : process(ap_start, ap_CS_fsm_state1)
     begin
-        if (((real_start = ap_const_logic_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if (((ap_start = ap_const_logic_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ap_idle <= ap_const_logic_1;
         else 
             ap_idle <= ap_const_logic_0;
         end if; 
     end process;
 
-    ap_ready <= internal_ap_ready;
+
+    ap_ready_assign_proc : process(ap_CS_fsm_state2, icmp_ln1073_fu_111_p2)
+    begin
+        if (((icmp_ln1073_fu_111_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
+            ap_ready <= ap_const_logic_1;
+        else 
+            ap_ready <= ap_const_logic_0;
+        end if; 
+    end process;
+
     grp_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start <= grp_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start_reg;
     grp_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop_fu_70_lshr_ln243_cast <= add_ln243_fu_87_p2(14 downto 1);
-    i_21_fu_116_p2 <= std_logic_vector(unsigned(i_7_fu_54) + unsigned(ap_const_lv14_1));
+    i_24_fu_116_p2 <= std_logic_vector(unsigned(i_7_fu_54) + unsigned(ap_const_lv14_1));
     icmp_ln1073_fu_111_p2 <= "1" when (i_7_fu_54 = height) else "0";
-
-    internal_ap_ready_assign_proc : process(ap_CS_fsm_state2, icmp_ln1073_fu_111_p2)
-    begin
-        if (((ap_const_logic_1 = ap_CS_fsm_state2) and (icmp_ln1073_fu_111_p2 = ap_const_lv1_1))) then 
-            internal_ap_ready <= ap_const_logic_1;
-        else 
-            internal_ap_ready <= ap_const_logic_0;
-        end if; 
-    end process;
-
-
-    real_start_assign_proc : process(ap_start, start_full_n, start_once_reg)
-    begin
-        if (((start_once_reg = ap_const_logic_0) and (start_full_n = ap_const_logic_0))) then 
-            real_start <= ap_const_logic_0;
-        else 
-            real_start <= ap_start;
-        end if; 
-    end process;
-
-    start_out <= real_start;
-
-    start_write_assign_proc : process(real_start, start_once_reg)
-    begin
-        if (((real_start = ap_const_logic_1) and (start_once_reg = ap_const_logic_0))) then 
-            start_write <= ap_const_logic_1;
-        else 
-            start_write <= ap_const_logic_0;
-        end if; 
-    end process;
-
 
     strm_cnr_out_u_i25_read_assign_proc : process(grp_top_strm_chn_merge3_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_cnr_out_u_i25_read, ap_CS_fsm_state3)
     begin

@@ -30,7 +30,7 @@
 //                   bit [23:16] - drc_lut_table[4n+2]
 //                   bit [31:24] - drc_lut_table[4n+3]
 // 0x0200 ~
-// 0x03ff : Memory 'isp_cfg' (91 * 32b)
+// 0x03ff : Memory 'isp_cfg' (92 * 32b)
 //          Word n : bit [31:0] - isp_cfg[n]
 // 0x0400 ~
 // 0x07ff : Memory 'gamma_lut_table' (768 * 8b)
@@ -51,7 +51,13 @@
 //                   bit [28:24] - ynr_color_weight_table[4n+3]
 //                   others      - reserved
 // 0x1100 ~
-// 0x11ff : Memory 'stat_out' (36 * 32b)
+// 0x11ff : Memory 'tdn_alpha_lut' (256 * 8b)
+//          Word n : bit [ 7: 0] - tdn_alpha_lut[4n]
+//                   bit [15: 8] - tdn_alpha_lut[4n+1]
+//                   bit [23:16] - tdn_alpha_lut[4n+2]
+//                   bit [31:24] - tdn_alpha_lut[4n+3]
+// 0x1200 ~
+// 0x12ff : Memory 'stat_out' (36 * 32b)
 //          Word n : bit [31:0] - stat_out[n]
 // 0x1800 ~
 // 0x1fff : Memory 'osd_ram' (2048 * 8b)
@@ -83,7 +89,7 @@
 #define XCISP_LITE_CTRL_ADDR_ISP_CFG_BASE                0x0200
 #define XCISP_LITE_CTRL_ADDR_ISP_CFG_HIGH                0x03ff
 #define XCISP_LITE_CTRL_WIDTH_ISP_CFG                    32
-#define XCISP_LITE_CTRL_DEPTH_ISP_CFG                    91
+#define XCISP_LITE_CTRL_DEPTH_ISP_CFG                    92
 #define XCISP_LITE_CTRL_ADDR_GAMMA_LUT_TABLE_BASE        0x0400
 #define XCISP_LITE_CTRL_ADDR_GAMMA_LUT_TABLE_HIGH        0x07ff
 #define XCISP_LITE_CTRL_WIDTH_GAMMA_LUT_TABLE            8
@@ -96,8 +102,12 @@
 #define XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH 0x10ff
 #define XCISP_LITE_CTRL_WIDTH_YNR_COLOR_WEIGHT_TABLE     5
 #define XCISP_LITE_CTRL_DEPTH_YNR_COLOR_WEIGHT_TABLE     256
-#define XCISP_LITE_CTRL_ADDR_STAT_OUT_BASE               0x1100
-#define XCISP_LITE_CTRL_ADDR_STAT_OUT_HIGH               0x11ff
+#define XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE          0x1100
+#define XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_HIGH          0x11ff
+#define XCISP_LITE_CTRL_WIDTH_TDN_ALPHA_LUT              8
+#define XCISP_LITE_CTRL_DEPTH_TDN_ALPHA_LUT              256
+#define XCISP_LITE_CTRL_ADDR_STAT_OUT_BASE               0x1200
+#define XCISP_LITE_CTRL_ADDR_STAT_OUT_HIGH               0x12ff
 #define XCISP_LITE_CTRL_WIDTH_STAT_OUT                   32
 #define XCISP_LITE_CTRL_DEPTH_STAT_OUT                   36
 #define XCISP_LITE_CTRL_ADDR_OSD_RAM_BASE                0x1800

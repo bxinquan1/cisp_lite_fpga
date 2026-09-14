@@ -91,7 +91,7 @@ reg    strm_cnr_out_u_i25_blk_n;
 reg    strm_cnr_out_v_i26_blk_n;
 reg    strm_yuv_merge_out_i27_blk_n;
 reg   [13:0] j_5_fu_54;
-wire   [13:0] j_21_fu_103_p2;
+wire   [13:0] j_25_fu_103_p2;
 wire    ap_loop_init;
 reg    ap_block_pp0_stage0_11001;
 reg   [13:0] ap_sig_allocacmp_j;
@@ -167,7 +167,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln246_fu_97_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_5_fu_54 <= j_21_fu_103_p2;
+            j_5_fu_54 <= j_25_fu_103_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_5_fu_54 <= 14'd0;
         end
@@ -327,7 +327,7 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign icmp_ln246_fu_97_p2 = ((ap_sig_allocacmp_j == lshr_ln243_cast) ? 1'b1 : 1'b0);
 
-assign j_21_fu_103_p2 = (ap_sig_allocacmp_j + 14'd1);
+assign j_25_fu_103_p2 = (ap_sig_allocacmp_j + 14'd1);
 
 assign strm_yuv_merge_out_i27_din = {{{{{{tmp_6_fu_146_p4}, {tmp_5_fu_136_p4}}, {tmp_s_fu_126_p4}}, {trunc_ln674_2_fu_122_p1}}, {trunc_ln674_1_fu_118_p1}}, {trunc_ln674_fu_114_p1}};
 

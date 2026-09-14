@@ -115,19 +115,19 @@ wire    grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_strm_blc_l_copy
 wire    grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_strm_blc_s_i5_read;
 wire   [31:0] grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_strm_hdr_out_i7_din;
 wire    grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_strm_hdr_out_i7_write;
-wire   [13:0] grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_lshr_ln43_cast;
+wire   [13:0] grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_lshr_ln44_cast;
 reg    grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_ap_start_reg;
 wire    ap_CS_fsm_state26;
 wire   [0:0] icmp_ln1073_fu_202_p2;
 wire    ap_CS_fsm_state27;
 reg   [13:0] i_07_fu_74;
-wire   [13:0] i_47_fu_207_p2;
+wire   [13:0] i_53_fu_207_p2;
 wire   [0:0] icmp_ln1081_fu_144_p2;
 wire   [11:0] span_V_fu_150_p2;
 wire   [11:0] span_V_1_fu_156_p3;
 wire   [11:0] grp_fu_168_p1;
-wire   [14:0] zext_ln43_fu_179_p1;
-wire   [14:0] add_ln43_fu_183_p2;
+wire   [14:0] zext_ln44_fu_179_p1;
+wire   [14:0] add_ln44_fu_183_p2;
 reg    grp_fu_168_ap_start;
 wire    grp_fu_168_ap_done;
 reg   [26:0] ap_NS_fsm;
@@ -189,11 +189,11 @@ cisp_lite_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop grp_cisp_hdr_12_16_1_409
     .strm_hdr_out_i7_fifo_cap(2'd0),
     .strm_hdr_out_i7_full_n(strm_hdr_out_i7_full_n),
     .strm_hdr_out_i7_write(grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_strm_hdr_out_i7_write),
-    .lshr_ln43_cast(grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_lshr_ln43_cast),
+    .lshr_ln44_cast(grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_lshr_ln44_cast),
     .zext_ln1540(ratio),
     .th_lo(th_lo),
     .th_hi(th_hi),
-    .zext_ln1540_381(grp_fu_168_p2),
+    .zext_ln1540_84(grp_fu_168_p2),
     .sat_th(sat_th),
     .noise_th(noise_th),
     .motion_th(motion_th)
@@ -205,7 +205,7 @@ cisp_lite_udiv_21s_12ns_21_25_seq_1 #(
     .din0_WIDTH( 21 ),
     .din1_WIDTH( 12 ),
     .dout_WIDTH( 21 ))
-udiv_21s_12ns_21_25_seq_1_U453(
+udiv_21s_12ns_21_25_seq_1_U474(
     .clk(ap_clk),
     .reset(ap_rst),
     .start(grp_fu_168_ap_start),
@@ -240,7 +240,7 @@ always @ (posedge ap_clk) begin
     if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
         i_07_fu_74 <= 14'd0;
     end else if (((1'b1 == ap_CS_fsm_state26) & (icmp_ln1073_fu_202_p2 == 1'd0))) begin
-        i_07_fu_74 <= i_47_fu_207_p2;
+        i_07_fu_74 <= i_53_fu_207_p2;
     end
 end
 
@@ -467,7 +467,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln43_fu_183_p2 = (zext_ln43_fu_179_p1 + 15'd1);
+assign add_ln44_fu_183_p2 = (zext_ln44_fu_179_p1 + 15'd1);
 
 assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
 
@@ -477,13 +477,13 @@ assign ap_CS_fsm_state27 = ap_CS_fsm[32'd26];
 
 assign grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_ap_start = grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_ap_start_reg;
 
-assign grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_lshr_ln43_cast = {{add_ln43_fu_183_p2[14:1]}};
+assign grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_lshr_ln44_cast = {{add_ln44_fu_183_p2[14:1]}};
 
 assign grp_fu_168_p1 = grp_fu_168_p10;
 
 assign grp_fu_168_p10 = span_V_1_fu_156_p3;
 
-assign i_47_fu_207_p2 = (i_07_fu_74 + 14'd1);
+assign i_53_fu_207_p2 = (i_07_fu_74 + 14'd1);
 
 assign icmp_ln1073_fu_202_p2 = ((i_07_fu_74 == rows) ? 1'b1 : 1'b0);
 
@@ -495,6 +495,6 @@ assign span_V_fu_150_p2 = (th_hi - th_lo);
 
 assign strm_hdr_out_i7_din = grp_cisp_hdr_12_16_1_4096_4096_Pipeline_cols_loop_fu_126_strm_hdr_out_i7_din;
 
-assign zext_ln43_fu_179_p1 = cols;
+assign zext_ln44_fu_179_p1 = cols;
 
 endmodule //cisp_lite_cisp_hdr_12_16_1_4096_4096_s

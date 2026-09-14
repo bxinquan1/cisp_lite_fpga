@@ -62,18 +62,18 @@ reg    ap_idle_pp0;
 wire    ap_block_state1_pp0_stage0_iter0;
 wire    ap_block_state2_pp0_stage0_iter1;
 wire    ap_block_pp0_stage0_subdone;
-wire   [0:0] icmp_ln100_fu_101_p2;
+wire   [0:0] icmp_ln101_fu_101_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-wire   [63:0] zext_ln100_fu_113_p1;
-reg   [63:0] zext_ln100_reg_133;
+wire   [63:0] zext_ln101_fu_113_p1;
+reg   [63:0] zext_ln101_reg_133;
 wire    ap_block_pp0_stage0_11001;
 wire    ap_block_pp0_stage0;
 reg   [8:0] j_fu_48;
-wire   [8:0] add_ln100_fu_107_p2;
+wire   [8:0] add_ln101_fu_107_p2;
 wire    ap_loop_init;
-reg   [8:0] ap_sig_allocacmp_j_48;
+reg   [8:0] ap_sig_allocacmp_j_55;
 reg    ap_done_reg;
 wire    ap_continue_int;
 reg    ap_done_int;
@@ -138,8 +138,8 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if (((icmp_ln100_fu_101_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_fu_48 <= add_ln100_fu_107_p2;
+        if (((icmp_ln101_fu_101_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
+            j_fu_48 <= add_ln101_fu_107_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_fu_48 <= 9'd0;
         end
@@ -147,13 +147,13 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (posedge ap_clk) begin
-    if (((icmp_ln100_fu_101_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        zext_ln100_reg_133[8 : 0] <= zext_ln100_fu_113_p1[8 : 0];
+    if (((icmp_ln101_fu_101_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        zext_ln101_reg_133[8 : 0] <= zext_ln101_fu_113_p1[8 : 0];
     end
 end
 
 always @ (*) begin
-    if (((icmp_ln100_fu_101_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln101_fu_101_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b1;
     end else begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b0;
@@ -194,9 +194,9 @@ end
 
 always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        ap_sig_allocacmp_j_48 = 9'd0;
+        ap_sig_allocacmp_j_55 = 9'd0;
     end else begin
-        ap_sig_allocacmp_j_48 = j_fu_48;
+        ap_sig_allocacmp_j_55 = j_fu_48;
     end
 end
 
@@ -251,7 +251,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln100_fu_107_p2 = (ap_sig_allocacmp_j_48 + 9'd1);
+assign add_ln101_fu_107_p2 = (ap_sig_allocacmp_j_55 + 9'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
@@ -271,22 +271,22 @@ assign ap_enable_reg_pp0_iter0 = ap_start_int;
 
 assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
-assign drc_lut_table_address0 = zext_ln100_fu_113_p1;
+assign drc_lut_table_address0 = zext_ln101_fu_113_p1;
 
-assign icmp_ln100_fu_101_p2 = ((ap_sig_allocacmp_j_48 == 9'd256) ? 1'b1 : 1'b0);
+assign icmp_ln101_fu_101_p2 = ((ap_sig_allocacmp_j_55 == 9'd256) ? 1'b1 : 1'b0);
 
-assign p_lut_table_V_6_address0 = zext_ln100_reg_133;
+assign p_lut_table_V_6_address0 = zext_ln101_reg_133;
 
 assign p_lut_table_V_6_d0 = drc_lut_table_q0;
 
-assign p_lut_table_V_address0 = zext_ln100_reg_133;
+assign p_lut_table_V_address0 = zext_ln101_reg_133;
 
 assign p_lut_table_V_d0 = drc_lut_table_q0;
 
-assign zext_ln100_fu_113_p1 = ap_sig_allocacmp_j_48;
+assign zext_ln101_fu_113_p1 = ap_sig_allocacmp_j_55;
 
 always @ (posedge ap_clk) begin
-    zext_ln100_reg_133[63:9] <= 55'b0000000000000000000000000000000000000000000000000000000;
+    zext_ln101_reg_133[63:9] <= 55'b0000000000000000000000000000000000000000000000000000000;
 end
 
 endmodule //cisp_lite_cisp_drc_16_8_1_4096_4096_8_Pipeline_lut_copy_loop

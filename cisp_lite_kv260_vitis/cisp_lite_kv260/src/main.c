@@ -24,6 +24,8 @@ static XGpio axi_gpio;
 #define GPIO_SENSOR_IAS1_RSTN	(8)
 #define GPIO_SENSOR_RPI_RSTN	(9)
 #define GPIO_SENSOR_RPI_LED	    (10)
+#define GPIO_ISP_TDN_RD_RSTN	(11)
+#define GPIO_ISP_TDN_WR_RSTN    (12)
 
 static void gpio_init()
 {
@@ -39,6 +41,8 @@ static void gpio_init()
 			(1<<GPIO_ISP_PIPE_PPL_RSTN) |
 			(1<<GPIO_ISP_PIPE_WR_RSTN) |
 			(1<<GPIO_ISP_PIPE_WR1_RSTN) |
+			(1<<GPIO_ISP_TDN_RD_RSTN) |
+			(1<<GPIO_ISP_TDN_WR_RSTN) |
 			(1<<GPIO_VCU_RSTN) |
 			(1<<GPIO_SENSOR_IAS1_RSTN) |
 			(1<<GPIO_SENSOR_RPI_RSTN) |
@@ -47,10 +51,9 @@ static void gpio_init()
 	usleep(50000);
 }
 
-static int raw_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x4000000;
-static int raw_s_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x5000000;
-static int rgb_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x6000000;
-static int tmp_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x8000000;
+static int raw_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x4000000;  //raw12 2-frame buffer for long and short frame
+static int rgb_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0x6000000;  //rgb888 2-frame buffer for wr and wr_1
+static int tdn_buf = XPAR_PSU_DDR_0_S_AXI_BASEADDR+0xa000000;  //yuv888 1-frame buffer for tdn
 
 
 #if 1
@@ -93,14 +96,12 @@ static int sd_write_data(char *file_name,u32 src_addr,u32 byte_len)
     FIL fil;         //文件对象
     UINT bw;         //f_write函数返回已写入的字节数
 
-    memcpy((void*)tmp_buf, (void*)src_addr, byte_len);
-
     //打开一个文件,如果不存在，则创建一个文件
     f_open(&fil,file_name,FA_CREATE_ALWAYS | FA_WRITE);
     //移动打开的文件对象的文件读/写指针     0:指向文件开头
     f_lseek(&fil, 0);
     //向文件中写入数据
-    f_write(&fil,(void*) tmp_buf,byte_len,&bw);
+    f_write(&fil,(void*) src_addr,byte_len,&bw);
     //关闭文件
     f_close(&fil);
     return 0;
@@ -135,7 +136,7 @@ static void camera_task_loop(int hdr_en)
 	unsigned rawbuf_int_cur = 0;
 	unsigned ispdone_int_cur = 0;
 	camif_get_int_num(&mipirx_int_cur, &rawbuf_int_cur);
-	isp_pipe_get_int_num(NULL, NULL, &ispdone_int_cur, NULL);
+	isp_pipe_get_int_num(NULL, NULL, &ispdone_int_cur, NULL, NULL, NULL, NULL);
 	if (mipirx_int_cur != mipirx_int_last) {
 		isp_pipe_on_frame_start(mipirx_int_cur);
 	}
@@ -155,6 +156,7 @@ static void camera_task_loop(int hdr_en)
 int main()
 {
 	int hdr_en = 0;
+	int tdn_en = 1;
 
     print("Hello World\n\r");
 
@@ -172,7 +174,7 @@ int main()
 	DpdmaVideoExample(rgb_buf);
     printf(">>> %s:%d\n", __FUNCTION__, __LINE__);
 
-	isp_pipe_init(raw_buf, raw_s_buf, rgb_buf, hdr_en);
+	isp_pipe_init(raw_buf, rgb_buf, tdn_buf, hdr_en, tdn_en);
 
 	printf(">>> %s:%d\n", __FUNCTION__, __LINE__);
 
@@ -182,7 +184,7 @@ int main()
 //	Xil_DCacheInvalidateRange(raw_s_buf, ALIGN((SNS_WIDTH + 2) / 3 * 4, 256) * SNS_HEIGHT);
 //	isp_pipe_trigger();
 
-	camif_init(raw_buf, raw_s_buf, hdr_en);
+	camif_init(raw_buf, raw_buf + 0x1000000, hdr_en);
 
 	printf("initialize ok\r\n");
 
@@ -192,6 +194,9 @@ int main()
 	unsigned prev_isp_pipe_rd_s_int = 0;
 	unsigned prev_isp_pipe_isp_int = 0;
 	unsigned prev_isp_pipe_wr_int = 0;
+	unsigned prev_isp_pipe_wr_1_int = 0;
+	unsigned prev_isp_tdn_rd_int = 0;
+	unsigned prev_isp_tdn_wr_int = 0;
 //	unsigned count = 0;
 
 	u64 prev_time = 0;
@@ -223,23 +228,31 @@ int main()
 		unsigned now_camif_mipirx_int, now_camif_vfrmwr_int;
 		camif_get_int_num(&now_camif_mipirx_int, &now_camif_vfrmwr_int);
 
-		unsigned now_isp_pipe_rd_int, now_isp_pipe_rd_s_int, now_isp_pipe_isp_int, now_isp_pipe_wr_int;
-		isp_pipe_get_int_num(&now_isp_pipe_rd_int, &now_isp_pipe_rd_s_int, &now_isp_pipe_isp_int, &now_isp_pipe_wr_int);
+		unsigned now_isp_pipe_rd_int, now_isp_pipe_rd_s_int, now_isp_pipe_isp_int;
+		unsigned now_isp_pipe_wr_int, now_isp_pipe_wr_1_int, now_isp_tdn_rd_int, now_isp_tdn_wr_int;
+		isp_pipe_get_int_num(&now_isp_pipe_rd_int, &now_isp_pipe_rd_s_int, &now_isp_pipe_isp_int,
+				&now_isp_pipe_wr_int, &now_isp_pipe_wr_1_int, &now_isp_tdn_rd_int, &now_isp_tdn_wr_int);
 
-		printf("camif mipirx %u x %u di %02X, int %u, vfrmwr %u, isp_pipe rd %u, rd_s %u, isp %u, wr %u\n",
+		printf("camif mipirx %u x %u di %02X, int %u, vfrmwr %u, isp_pipe rd %u/%u, isp %u, wr %u/%u tdn %u/%u\n",
 				mipi_width, mipi_height, mipi_di,
 				now_camif_mipirx_int - prev_camif_mipirx_int,
 				now_camif_vfrmwr_int - prev_camif_vfrmwr_int,
 				now_isp_pipe_rd_int - prev_isp_pipe_rd_int,
 				now_isp_pipe_rd_s_int - prev_isp_pipe_rd_s_int,
 				now_isp_pipe_isp_int - prev_isp_pipe_isp_int,
-				now_isp_pipe_wr_int - prev_isp_pipe_wr_int);
+				now_isp_pipe_wr_int - prev_isp_pipe_wr_int,
+				now_isp_pipe_wr_1_int - prev_isp_pipe_wr_1_int,
+				now_isp_tdn_rd_int - prev_isp_tdn_rd_int,
+				now_isp_tdn_wr_int - prev_isp_tdn_wr_int);
 		prev_camif_mipirx_int = now_camif_mipirx_int;
 		prev_camif_vfrmwr_int = now_camif_vfrmwr_int;
 		prev_isp_pipe_rd_int = now_isp_pipe_rd_int;
 		prev_isp_pipe_rd_s_int = now_isp_pipe_rd_s_int;
 		prev_isp_pipe_isp_int = now_isp_pipe_isp_int;
 		prev_isp_pipe_wr_int = now_isp_pipe_wr_int;
+		prev_isp_pipe_wr_1_int = now_isp_pipe_wr_1_int;
+		prev_isp_tdn_rd_int = now_isp_tdn_rd_int;
+		prev_isp_tdn_wr_int = now_isp_tdn_wr_int;
 
 	}
 

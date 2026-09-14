@@ -48,7 +48,7 @@ output   ap_done;
 input   ap_continue;
 output   ap_idle;
 output   ap_ready;
-input  [18:0] enable;
+input  [19:0] enable;
 input  [15:0] strm_stat_af_in_dout;
 input  [1:0] strm_stat_af_in_num_data_valid;
 input  [1:0] strm_stat_af_in_fifo_cap;
@@ -413,6 +413,6 @@ assign grp_cisp_stat_af_8_1_4096_4096_40_s_fu_118_ap_start = grp_cisp_stat_af_8_
 
 assign grp_top_strm_null_8_1_4096_4096_s_fu_108_ap_start = grp_top_strm_null_8_1_4096_4096_s_fu_108_ap_start_reg;
 
-assign tmp_fu_138_p3 = enable[32'd18];
+assign tmp_fu_138_p3 = enable[32'd19];
 
 endmodule //cisp_lite_top_stat_af_i

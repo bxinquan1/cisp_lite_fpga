@@ -86,10 +86,10 @@ attribute shreg_extract : string;
     signal diff_y2_V_reg_625 : STD_LOGIC_VECTOR (13 downto 0);
     signal g_index_i_1_fu_409_p3 : STD_LOGIC_VECTOR (31 downto 0);
     signal g_index_i_1_reg_630 : STD_LOGIC_VECTOR (31 downto 0);
-    signal tmp_29_fu_435_p3 : STD_LOGIC_VECTOR (5 downto 0);
-    signal tmp_29_reg_635 : STD_LOGIC_VECTOR (5 downto 0);
-    signal tmp_30_fu_455_p3 : STD_LOGIC_VECTOR (5 downto 0);
-    signal tmp_30_reg_640 : STD_LOGIC_VECTOR (5 downto 0);
+    signal tmp_40_fu_435_p3 : STD_LOGIC_VECTOR (5 downto 0);
+    signal tmp_40_reg_635 : STD_LOGIC_VECTOR (5 downto 0);
+    signal tmp_41_fu_455_p3 : STD_LOGIC_VECTOR (5 downto 0);
+    signal tmp_41_reg_640 : STD_LOGIC_VECTOR (5 downto 0);
     signal p_grid_gain_table_V_address0 : STD_LOGIC_VECTOR (5 downto 0);
     signal p_grid_gain_table_V_ce0 : STD_LOGIC;
     signal p_grid_gain_table_V_we0 : STD_LOGIC;
@@ -369,9 +369,9 @@ attribute shreg_extract : string;
     signal grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_p_grid_gain_table_V_11_ce2 : STD_LOGIC;
     signal grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_p_grid_gain_table_V_11_address3 : STD_LOGIC_VECTOR (5 downto 0);
     signal grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_p_grid_gain_table_V_11_ce3 : STD_LOGIC;
-    signal grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_48_cast : STD_LOGIC_VECTOR (15 downto 0);
+    signal grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_53_cast : STD_LOGIC_VECTOR (15 downto 0);
     signal grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sh_prom_i_i330_i : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_49_cast : STD_LOGIC_VECTOR (15 downto 0);
+    signal grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_54_cast : STD_LOGIC_VECTOR (15 downto 0);
     signal grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sh_prom_i_i_i : STD_LOGIC_VECTOR (4 downto 0);
     signal grp_cisp_lsc_Pipeline_VITIS_LOOP_76_1_VITIS_LOOP_77_2_VITIS_LOOP_78_3_fu_218_ap_start_reg : STD_LOGIC := '0';
     signal grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_ap_start_reg : STD_LOGIC := '0';
@@ -380,7 +380,7 @@ attribute shreg_extract : string;
     signal lhs_fu_104 : STD_LOGIC_VECTOR (13 downto 0);
     signal g_offset_i_V_2_fu_493_p3 : STD_LOGIC_VECTOR (13 downto 0);
     signal i_fu_108 : STD_LOGIC_VECTOR (13 downto 0);
-    signal i_46_fu_377_p2 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_52_fu_377_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal g_index_i_fu_112 : STD_LOGIC_VECTOR (31 downto 0);
     signal g_index_i_2_fu_501_p3 : STD_LOGIC_VECTOR (31 downto 0);
     signal grid_cols_rshift_cast_fu_313_p1 : STD_LOGIC_VECTOR (15 downto 0);
@@ -394,7 +394,7 @@ attribute shreg_extract : string;
     signal empty_fu_418_p1 : STD_LOGIC_VECTOR (0 downto 0);
     signal tmp_s_fu_422_p3 : STD_LOGIC_VECTOR (1 downto 0);
     signal bfmt_V_fu_430_p2 : STD_LOGIC_VECTOR (1 downto 0);
-    signal empty_186_fu_444_p2 : STD_LOGIC_VECTOR (1 downto 0);
+    signal empty_246_fu_444_p2 : STD_LOGIC_VECTOR (1 downto 0);
     signal bfmt_V_1_fu_450_p2 : STD_LOGIC_VECTOR (1 downto 0);
     signal zext_ln1541_fu_464_p1 : STD_LOGIC_VECTOR (14 downto 0);
     signal ret_V_fu_468_p2 : STD_LOGIC_VECTOR (14 downto 0);
@@ -639,12 +639,12 @@ attribute shreg_extract : string;
         g_index_i : IN STD_LOGIC_VECTOR (31 downto 0);
         q22_i : IN STD_LOGIC_VECTOR (31 downto 0);
         grid_cols_mul_cast : IN STD_LOGIC_VECTOR (15 downto 0);
-        i_op_assign_48_cast : IN STD_LOGIC_VECTOR (15 downto 0);
+        i_op_assign_53_cast : IN STD_LOGIC_VECTOR (15 downto 0);
         sh_prom_i_i330_i : IN STD_LOGIC_VECTOR (4 downto 0);
         zext_ln1540 : IN STD_LOGIC_VECTOR (13 downto 0);
-        zext_ln1540_331 : IN STD_LOGIC_VECTOR (13 downto 0);
-        rhs_V_22 : IN STD_LOGIC_VECTOR (15 downto 0);
-        i_op_assign_49_cast : IN STD_LOGIC_VECTOR (15 downto 0);
+        zext_ln1540_71 : IN STD_LOGIC_VECTOR (13 downto 0);
+        rhs_V_6 : IN STD_LOGIC_VECTOR (15 downto 0);
+        i_op_assign_54_cast : IN STD_LOGIC_VECTOR (15 downto 0);
         sh_prom_i_i_i : IN STD_LOGIC_VECTOR (4 downto 0);
         grid_cols_cast : IN STD_LOGIC_VECTOR (13 downto 0);
         zext_ln134_3 : IN STD_LOGIC_VECTOR (5 downto 0) );
@@ -1035,7 +1035,7 @@ begin
         lshr_ln93_cast => grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_lshr_ln93_cast,
         grid_cols => grid_cols,
         sub_i_i => grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sub_i_i,
-        zext_ln134_2 => tmp_29_reg_635,
+        zext_ln134_2 => tmp_40_reg_635,
         p_grid_gain_table_V_address0 => grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_p_grid_gain_table_V_address0,
         p_grid_gain_table_V_ce0 => grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_p_grid_gain_table_V_ce0,
         p_grid_gain_table_V_q0 => p_grid_gain_table_V_q0,
@@ -1183,15 +1183,15 @@ begin
         g_index_i => g_index_i_load_reg_620,
         q22_i => g_index_i_1_reg_630,
         grid_cols_mul_cast => grid_cols_mul,
-        i_op_assign_48_cast => grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_48_cast,
+        i_op_assign_53_cast => grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_53_cast,
         sh_prom_i_i330_i => grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sh_prom_i_i330_i,
         zext_ln1540 => diff_y2_V_reg_625,
-        zext_ln1540_331 => lhs_load_reg_615,
-        rhs_V_22 => grid_rows_mul,
-        i_op_assign_49_cast => grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_49_cast,
+        zext_ln1540_71 => lhs_load_reg_615,
+        rhs_V_6 => grid_rows_mul,
+        i_op_assign_54_cast => grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_54_cast,
         sh_prom_i_i_i => grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sh_prom_i_i_i,
         grid_cols_cast => grid_cols,
-        zext_ln134_3 => tmp_30_reg_640);
+        zext_ln134_3 => tmp_41_reg_640);
 
 
 
@@ -1258,7 +1258,7 @@ begin
             if (((ap_start = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
                 i_fu_108 <= ap_const_lv14_0;
             elsif (((icmp_ln1073_fu_372_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state3))) then 
-                i_fu_108 <= i_46_fu_377_p2;
+                i_fu_108 <= i_52_fu_377_p2;
             end if; 
         end if;
     end process;
@@ -1281,13 +1281,13 @@ begin
                 g_index_i_1_reg_630 <= g_index_i_1_fu_409_p3;
                 g_index_i_load_reg_620 <= g_index_i_fu_112;
                 lhs_load_reg_615 <= lhs_fu_104;
-                    tmp_29_reg_635(5 downto 4) <= tmp_29_fu_435_p3(5 downto 4);
-                    tmp_30_reg_640(5 downto 4) <= tmp_30_fu_455_p3(5 downto 4);
+                    tmp_40_reg_635(5 downto 4) <= tmp_40_fu_435_p3(5 downto 4);
+                    tmp_41_reg_640(5 downto 4) <= tmp_41_fu_455_p3(5 downto 4);
             end if;
         end if;
     end process;
-    tmp_29_reg_635(3 downto 0) <= "0000";
-    tmp_30_reg_640(3 downto 0) <= "0000";
+    tmp_40_reg_635(3 downto 0) <= "0000";
+    tmp_41_reg_640(3 downto 0) <= "0000";
 
     ap_NS_fsm_assign_proc : process (ap_start, ap_CS_fsm, ap_CS_fsm_state1, ap_CS_fsm_state2, ap_CS_fsm_state3, icmp_ln1073_fu_372_p2, grp_cisp_lsc_Pipeline_VITIS_LOOP_76_1_VITIS_LOOP_77_2_VITIS_LOOP_78_3_fu_218_ap_done, grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_ap_done, ap_CS_fsm_state4)
     begin
@@ -1387,11 +1387,11 @@ begin
         end if; 
     end process;
 
-    bfmt_V_1_fu_450_p2 <= (empty_186_fu_444_p2 xor bayer);
+    bfmt_V_1_fu_450_p2 <= (empty_246_fu_444_p2 xor bayer);
     bfmt_V_fu_430_p2 <= (tmp_s_fu_422_p3 xor bayer);
     cmp80_fu_397_p2 <= "1" when (signed(add79_fu_391_p2) < signed(ap_const_lv32_C)) else "0";
     diff_y2_V_fu_403_p2 <= std_logic_vector(unsigned(grid_rows) - unsigned(lhs_fu_104));
-    empty_186_fu_444_p2 <= (tmp_s_fu_422_p3 or ap_const_lv2_1);
+    empty_246_fu_444_p2 <= (tmp_s_fu_422_p3 or ap_const_lv2_1);
     empty_fu_418_p1 <= i_fu_108(1 - 1 downto 0);
     g_index_i_1_fu_409_p3 <= 
         add79_fu_391_p2 when (cmp80_fu_397_p2(0) = '1') else 
@@ -1412,14 +1412,14 @@ begin
     grid_rows_rshift_cast5_fu_329_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(grid_rows_rshift),5));
     grid_rows_rshift_cast_fu_333_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(grid_rows_rshift),16));
     grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_ap_start <= grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_ap_start_reg;
-    grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_48_cast <= std_logic_vector(shift_left(unsigned(ap_const_lv16_1),to_integer(unsigned('0' & grid_cols_rshift_cast_fu_313_p1(16-1 downto 0)))));
-    grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_49_cast <= std_logic_vector(shift_left(unsigned(ap_const_lv16_1),to_integer(unsigned('0' & grid_rows_rshift_cast_fu_333_p1(16-1 downto 0)))));
+    grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_53_cast <= std_logic_vector(shift_left(unsigned(ap_const_lv16_1),to_integer(unsigned('0' & grid_cols_rshift_cast_fu_313_p1(16-1 downto 0)))));
+    grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_54_cast <= std_logic_vector(shift_left(unsigned(ap_const_lv16_1),to_integer(unsigned('0' & grid_rows_rshift_cast_fu_333_p1(16-1 downto 0)))));
     grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_lshr_ln93_cast <= add_ln93_fu_353_p2(14 downto 1);
     grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sh_prom_i_i330_i <= std_logic_vector(unsigned(grid_cols_rshift_cast4_fu_309_p1) + unsigned(ap_const_lv5_1));
     grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sh_prom_i_i_i <= std_logic_vector(unsigned(grid_rows_rshift_cast5_fu_329_p1) + unsigned(ap_const_lv5_1));
     grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sub_i_i <= std_logic_vector(unsigned(grid_cols) + unsigned(ap_const_lv14_3FFF));
     grp_cisp_lsc_Pipeline_VITIS_LOOP_76_1_VITIS_LOOP_77_2_VITIS_LOOP_78_3_fu_218_ap_start <= grp_cisp_lsc_Pipeline_VITIS_LOOP_76_1_VITIS_LOOP_77_2_VITIS_LOOP_78_3_fu_218_ap_start_reg;
-    i_46_fu_377_p2 <= std_logic_vector(unsigned(i_fu_108) + unsigned(ap_const_lv14_1));
+    i_52_fu_377_p2 <= std_logic_vector(unsigned(i_fu_108) + unsigned(ap_const_lv14_1));
     icmp_ln1073_29_fu_474_p2 <= "1" when (unsigned(ret_V_fu_468_p2) < unsigned(grid_rows_cast_fu_305_p1)) else "0";
     icmp_ln1073_fu_372_p2 <= "1" when (i_fu_108 = rows) else "0";
     lsc_grid_gain_table_address0 <= grp_cisp_lsc_Pipeline_VITIS_LOOP_76_1_VITIS_LOOP_77_2_VITIS_LOOP_78_3_fu_218_lsc_grid_gain_table_address0;
@@ -2214,8 +2214,8 @@ begin
         end if; 
     end process;
 
-    tmp_29_fu_435_p3 <= (bfmt_V_fu_430_p2 & ap_const_lv4_0);
-    tmp_30_fu_455_p3 <= (bfmt_V_1_fu_450_p2 & ap_const_lv4_0);
+    tmp_40_fu_435_p3 <= (bfmt_V_fu_430_p2 & ap_const_lv4_0);
+    tmp_41_fu_455_p3 <= (bfmt_V_1_fu_450_p2 & ap_const_lv4_0);
     tmp_s_fu_422_p3 <= (empty_fu_418_p1 & ap_const_lv1_0);
     zext_ln1541_fu_464_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(lhs_fu_104),15));
     zext_ln93_fu_349_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(cols),15));

@@ -75,7 +75,7 @@ reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
 wire   [63:0] zext_ln56_fu_122_p1;
-reg   [10:0] i_19_fu_42;
+reg   [10:0] i_21_fu_42;
 wire   [10:0] add_ln56_fu_116_p2;
 wire    ap_loop_init;
 reg   [10:0] ap_sig_allocacmp_i;
@@ -131,9 +131,9 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_state1) & (ap_start_int == 1'b1))) begin
         if ((icmp_ln56_fu_110_p2 == 1'd0)) begin
-            i_19_fu_42 <= add_ln56_fu_116_p2;
+            i_21_fu_42 <= add_ln56_fu_116_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            i_19_fu_42 <= 11'd0;
+            i_21_fu_42 <= 11'd0;
         end
     end
 end
@@ -182,7 +182,7 @@ always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
         ap_sig_allocacmp_i = 11'd0;
     end else begin
-        ap_sig_allocacmp_i = i_19_fu_42;
+        ap_sig_allocacmp_i = i_21_fu_42;
     end
 end
 

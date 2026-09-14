@@ -75,7 +75,7 @@ output   ap_done;
 input   ap_continue;
 output   ap_idle;
 output   ap_ready;
-input  [17:0] enable;
+input  [18:0] enable;
 input  [95:0] strm_stat_awb_in_dout;
 input  [1:0] strm_stat_awb_in_num_data_valid;
 input  [1:0] strm_stat_awb_in_fifo_cap;
@@ -787,7 +787,7 @@ assign stat_awb_out_sum_1_in_load_cast_i_fu_304_p1 = stat_awb_out_sum_1_in_c_dou
 
 assign stat_awb_out_sum_2_in_load_cast_i_fu_300_p1 = stat_awb_out_sum_2_in_c_dout;
 
-assign tmp_fu_324_p3 = enable[32'd17];
+assign tmp_fu_324_p3 = enable[32'd18];
 
 always @ (posedge ap_clk) begin
     stat_awb_out_sum_2_in_load_cast_i_reg_379[39:1] <= 39'b000000000000000000000000000000000000000;

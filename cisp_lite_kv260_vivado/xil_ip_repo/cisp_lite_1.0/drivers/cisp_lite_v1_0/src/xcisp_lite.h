@@ -133,6 +133,15 @@ u32 XCisp_lite_Write_ynr_color_weight_table_Words(XCisp_lite *InstancePtr, int o
 u32 XCisp_lite_Read_ynr_color_weight_table_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length);
 u32 XCisp_lite_Write_ynr_color_weight_table_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 u32 XCisp_lite_Read_ynr_color_weight_table_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+u32 XCisp_lite_Get_tdn_alpha_lut_BaseAddress(XCisp_lite *InstancePtr);
+u32 XCisp_lite_Get_tdn_alpha_lut_HighAddress(XCisp_lite *InstancePtr);
+u32 XCisp_lite_Get_tdn_alpha_lut_TotalBytes(XCisp_lite *InstancePtr);
+u32 XCisp_lite_Get_tdn_alpha_lut_BitWidth(XCisp_lite *InstancePtr);
+u32 XCisp_lite_Get_tdn_alpha_lut_Depth(XCisp_lite *InstancePtr);
+u32 XCisp_lite_Write_tdn_alpha_lut_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length);
+u32 XCisp_lite_Read_tdn_alpha_lut_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length);
+u32 XCisp_lite_Write_tdn_alpha_lut_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
+u32 XCisp_lite_Read_tdn_alpha_lut_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length);
 u32 XCisp_lite_Get_stat_out_BaseAddress(XCisp_lite *InstancePtr);
 u32 XCisp_lite_Get_stat_out_HighAddress(XCisp_lite *InstancePtr);
 u32 XCisp_lite_Get_stat_out_TotalBytes(XCisp_lite *InstancePtr);

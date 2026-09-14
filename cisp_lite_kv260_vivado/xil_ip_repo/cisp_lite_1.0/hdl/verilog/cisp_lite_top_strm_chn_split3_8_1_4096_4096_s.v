@@ -110,7 +110,7 @@ wire    ap_CS_fsm_state2;
 wire   [0:0] icmp_ln1073_fu_113_p2;
 wire    ap_CS_fsm_state3;
 reg   [13:0] i_fu_56;
-wire   [13:0] i_20_fu_118_p2;
+wire   [13:0] i_23_fu_118_p2;
 reg    ap_block_state1;
 wire   [14:0] zext_ln204_fu_85_p1;
 wire   [14:0] add_ln204_fu_89_p2;
@@ -206,7 +206,7 @@ always @ (posedge ap_clk) begin
     if ((~((real_start == 1'b0) | (ap_done_reg == 1'b1)) & (1'b1 == ap_CS_fsm_state1))) begin
         i_fu_56 <= 14'd0;
     end else if (((1'b1 == ap_CS_fsm_state2) & (icmp_ln1073_fu_113_p2 == 1'd0))) begin
-        i_fu_56 <= i_20_fu_118_p2;
+        i_fu_56 <= i_23_fu_118_p2;
     end
 end
 
@@ -347,7 +347,7 @@ assign grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_ap_start =
 
 assign grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_lshr_ln204_cast = {{add_ln204_fu_89_p2[14:1]}};
 
-assign i_20_fu_118_p2 = (i_fu_56 + 14'd1);
+assign i_23_fu_118_p2 = (i_fu_56 + 14'd1);
 
 assign icmp_ln1073_fu_113_p2 = ((i_fu_56 == height) ? 1'b1 : 1'b0);
 

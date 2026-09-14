@@ -74,7 +74,7 @@ attribute shreg_extract : string;
     signal ap_CS_fsm_state3 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state3 : signal is "none";
     signal i_011_fu_60 : STD_LOGIC_VECTOR (13 downto 0);
-    signal i_38_fu_139_p2 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_43_fu_139_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal zext_ln35_fu_106_p1 : STD_LOGIC_VECTOR (14 downto 0);
     signal add_ln35_fu_110_p2 : STD_LOGIC_VECTOR (14 downto 0);
     signal ap_NS_fsm : STD_LOGIC_VECTOR (2 downto 0);
@@ -103,8 +103,8 @@ attribute shreg_extract : string;
         strm_wb_out_i14_write : OUT STD_LOGIC;
         lshr_ln35_cast : IN STD_LOGIC_VECTOR (13 downto 0);
         zext_ln1540 : IN STD_LOGIC_VECTOR (11 downto 0);
-        zext_ln1540_320 : IN STD_LOGIC_VECTOR (11 downto 0);
-        zext_ln1540_321 : IN STD_LOGIC_VECTOR (11 downto 0) );
+        zext_ln1540_53 : IN STD_LOGIC_VECTOR (11 downto 0);
+        zext_ln1540_54 : IN STD_LOGIC_VECTOR (11 downto 0) );
     end component;
 
 
@@ -130,8 +130,8 @@ begin
         strm_wb_out_i14_write => grp_cisp_wb_16_1_4096_4096_Pipeline_cols_loop_fu_94_strm_wb_out_i14_write,
         lshr_ln35_cast => grp_cisp_wb_16_1_4096_4096_Pipeline_cols_loop_fu_94_lshr_ln35_cast,
         zext_ln1540 => gain_1,
-        zext_ln1540_320 => gain_2,
-        zext_ln1540_321 => gain_0);
+        zext_ln1540_53 => gain_2,
+        zext_ln1540_54 => gain_0);
 
 
 
@@ -171,7 +171,7 @@ begin
             if (((ap_start = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
                 i_011_fu_60 <= ap_const_lv14_0;
             elsif (((icmp_ln1073_fu_134_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
-                i_011_fu_60 <= i_38_fu_139_p2;
+                i_011_fu_60 <= i_43_fu_139_p2;
             end if; 
         end if;
     end process;
@@ -258,7 +258,7 @@ begin
 
     grp_cisp_wb_16_1_4096_4096_Pipeline_cols_loop_fu_94_ap_start <= grp_cisp_wb_16_1_4096_4096_Pipeline_cols_loop_fu_94_ap_start_reg;
     grp_cisp_wb_16_1_4096_4096_Pipeline_cols_loop_fu_94_lshr_ln35_cast <= add_ln35_fu_110_p2(14 downto 1);
-    i_38_fu_139_p2 <= std_logic_vector(unsigned(i_011_fu_60) + unsigned(ap_const_lv14_1));
+    i_43_fu_139_p2 <= std_logic_vector(unsigned(i_011_fu_60) + unsigned(ap_const_lv14_1));
     icmp_ln1073_fu_134_p2 <= "1" when (i_011_fu_60 = rows) else "0";
 
     strm_demosaic_out_copy_i12_read_assign_proc : process(grp_cisp_wb_16_1_4096_4096_Pipeline_cols_loop_fu_94_strm_demosaic_out_copy_i12_read, ap_CS_fsm_state3)

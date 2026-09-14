@@ -198,7 +198,7 @@ wire    ap_loop_init;
 wire   [1:0] trunc_ln49_fu_314_p1;
 reg   [2:0] i_fu_98;
 wire   [2:0] add_ln46_fu_308_p2;
-reg   [2:0] ap_sig_allocacmp_i_43;
+reg   [2:0] ap_sig_allocacmp_i_49;
 reg    ap_done_reg;
 wire    ap_continue_int;
 reg    ap_done_int;
@@ -300,9 +300,9 @@ end
 
 always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
-        ap_sig_allocacmp_i_43 = 3'd0;
+        ap_sig_allocacmp_i_49 = 3'd0;
     end else begin
-        ap_sig_allocacmp_i_43 = i_fu_98;
+        ap_sig_allocacmp_i_49 = i_fu_98;
     end
 end
 
@@ -573,7 +573,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln46_fu_308_p2 = (ap_sig_allocacmp_i_43 + 3'd1);
+assign add_ln46_fu_308_p2 = (ap_sig_allocacmp_i_49 + 3'd1);
 
 assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
 
@@ -583,7 +583,7 @@ end
 
 assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
-assign icmp_ln46_fu_302_p2 = ((ap_sig_allocacmp_i_43 == 3'd4) ? 1'b1 : 1'b0);
+assign icmp_ln46_fu_302_p2 = ((ap_sig_allocacmp_i_49 == 3'd4) ? 1'b1 : 1'b0);
 
 assign tmp_cnt_a_V_1_out = 36'd0;
 
@@ -649,6 +649,6 @@ assign tmp_sum_b_V_7_out = 36'd0;
 
 assign tmp_sum_b_V_out = 36'd0;
 
-assign trunc_ln49_fu_314_p1 = ap_sig_allocacmp_i_43[1:0];
+assign trunc_ln49_fu_314_p1 = ap_sig_allocacmp_i_49[1:0];
 
 endmodule //cisp_lite_cisp_stat_ae_12_1_4096_4096_36_8_Pipeline_VITIS_LOOP_46_1

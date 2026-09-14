@@ -83,7 +83,7 @@ reg   [15:0] select_ln414_reg_270;
 wire   [15:0] select_ln414_17_fu_210_p3;
 reg   [15:0] select_ln414_17_reg_275;
 reg   [13:0] j_05_fu_74;
-wire   [13:0] j_51_fu_121_p2;
+wire   [13:0] j_58_fu_121_p2;
 wire    ap_loop_init;
 reg   [13:0] ap_sig_allocacmp_j;
 reg    ap_block_pp0_stage0_01001;
@@ -137,7 +137,7 @@ cisp_lite_mac_muladd_16ns_12ns_8ns_28_4_1 #(
     .din1_WIDTH( 12 ),
     .din2_WIDTH( 8 ),
     .dout_WIDTH( 28 ))
-mac_muladd_16ns_12ns_8ns_28_4_1_U779(
+mac_muladd_16ns_12ns_8ns_28_4_1_U800(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_225_p0),
@@ -154,7 +154,7 @@ cisp_lite_mac_muladd_16ns_12ns_8ns_28_4_1 #(
     .din1_WIDTH( 12 ),
     .din2_WIDTH( 8 ),
     .dout_WIDTH( 28 ))
-mac_muladd_16ns_12ns_8ns_28_4_1_U780(
+mac_muladd_16ns_12ns_8ns_28_4_1_U801(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_234_p0),
@@ -254,7 +254,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln37_fu_115_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_05_fu_74 <= j_51_fu_121_p2;
+            j_05_fu_74 <= j_58_fu_121_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_05_fu_74 <= 14'd0;
         end
@@ -444,7 +444,7 @@ assign icmp_ln1073_fu_163_p2 = ((pix_out_V_fu_154_p4 < 20'd65535) ? 1'b1 : 1'b0)
 
 assign icmp_ln37_fu_115_p2 = ((ap_sig_allocacmp_j == lshr_ln33_cast) ? 1'b1 : 1'b0);
 
-assign j_51_fu_121_p2 = (ap_sig_allocacmp_j + 14'd1);
+assign j_58_fu_121_p2 = (ap_sig_allocacmp_j + 14'd1);
 
 assign pix_in_1_fu_140_p4 = {{strm_bnr_out_i8_dout[31:16]}};
 

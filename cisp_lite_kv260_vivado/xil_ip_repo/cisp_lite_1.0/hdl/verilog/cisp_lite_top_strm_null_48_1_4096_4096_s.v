@@ -58,8 +58,8 @@ reg    grp_top_strm_null_48_1_4096_4096_Pipeline_cols_loop_fu_66_ap_start_reg;
 wire    ap_CS_fsm_state2;
 wire   [0:0] icmp_ln1073_fu_101_p2;
 wire    ap_CS_fsm_state3;
-reg   [13:0] i_4_fu_50;
-wire   [13:0] i_7_fu_106_p2;
+reg   [13:0] i_05_fu_50;
+wire   [13:0] i_9_fu_106_p2;
 wire   [14:0] zext_ln148_fu_73_p1;
 wire   [14:0] add_ln148_fu_77_p2;
 reg   [2:0] ap_NS_fsm;
@@ -111,9 +111,9 @@ end
 
 always @ (posedge ap_clk) begin
     if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
-        i_4_fu_50 <= 14'd0;
+        i_05_fu_50 <= 14'd0;
     end else if (((icmp_ln1073_fu_101_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state2))) begin
-        i_4_fu_50 <= i_7_fu_106_p2;
+        i_05_fu_50 <= i_9_fu_106_p2;
     end
 end
 
@@ -208,9 +208,9 @@ assign grp_top_strm_null_48_1_4096_4096_Pipeline_cols_loop_fu_66_ap_start = grp_
 
 assign grp_top_strm_null_48_1_4096_4096_Pipeline_cols_loop_fu_66_lshr_ln148_cast = {{add_ln148_fu_77_p2[14:1]}};
 
-assign i_7_fu_106_p2 = (i_4_fu_50 + 14'd1);
+assign i_9_fu_106_p2 = (i_05_fu_50 + 14'd1);
 
-assign icmp_ln1073_fu_101_p2 = ((i_4_fu_50 == height) ? 1'b1 : 1'b0);
+assign icmp_ln1073_fu_101_p2 = ((i_05_fu_50 == height) ? 1'b1 : 1'b0);
 
 assign zext_ln148_fu_73_p1 = width;
 

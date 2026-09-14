@@ -77,7 +77,7 @@ attribute shreg_extract : string;
     signal ap_CS_fsm_state3 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state3 : signal is "none";
     signal i_07_fu_54 : STD_LOGIC_VECTOR (13 downto 0);
-    signal i_24_fu_114_p2 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_27_fu_114_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal zext_ln24_fu_81_p1 : STD_LOGIC_VECTOR (14 downto 0);
     signal add_ln24_fu_85_p2 : STD_LOGIC_VECTOR (14 downto 0);
     signal ap_NS_fsm : STD_LOGIC_VECTOR (2 downto 0);
@@ -178,7 +178,7 @@ begin
             if (((ap_start = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
                 i_07_fu_54 <= ap_const_lv14_0;
             elsif (((icmp_ln1073_fu_109_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
-                i_07_fu_54 <= i_24_fu_114_p2;
+                i_07_fu_54 <= i_27_fu_114_p2;
             end if; 
         end if;
     end process;
@@ -265,7 +265,7 @@ begin
 
     grp_top_hdr_bypass_12_16_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start <= grp_top_hdr_bypass_12_16_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start_reg;
     grp_top_hdr_bypass_12_16_1_4096_4096_Pipeline_cols_loop_fu_70_lshr_ln24_cast <= add_ln24_fu_85_p2(14 downto 1);
-    i_24_fu_114_p2 <= std_logic_vector(unsigned(i_07_fu_54) + unsigned(ap_const_lv14_1));
+    i_27_fu_114_p2 <= std_logic_vector(unsigned(i_07_fu_54) + unsigned(ap_const_lv14_1));
     icmp_ln1073_fu_109_p2 <= "1" when (i_07_fu_54 = height) else "0";
 
     strm_blc_l_copy_i4_read_assign_proc : process(grp_top_hdr_bypass_12_16_1_4096_4096_Pipeline_cols_loop_fu_70_strm_blc_l_copy_i4_read, ap_CS_fsm_state3)

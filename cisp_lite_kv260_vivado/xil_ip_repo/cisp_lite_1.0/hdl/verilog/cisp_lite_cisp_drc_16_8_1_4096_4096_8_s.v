@@ -100,7 +100,7 @@ wire    grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_ap_ready;
 wire    grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_strm_ccm_out_i15_read;
 wire   [47:0] grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_strm_ltm_out_i16_din;
 wire    grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_strm_ltm_out_i16_write;
-wire   [13:0] grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_lshr_ln117_cast;
+wire   [13:0] grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_lshr_ln118_cast;
 wire   [7:0] grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_p_lut_table_V_address0;
 wire    grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_p_lut_table_V_ce0;
 wire   [7:0] grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_p_lut_table_V_address1;
@@ -115,9 +115,9 @@ wire    ap_CS_fsm_state3;
 wire   [0:0] icmp_ln1073_fu_147_p2;
 wire    ap_CS_fsm_state4;
 reg   [13:0] i_08_fu_70;
-wire   [13:0] i_52_fu_152_p2;
-wire   [14:0] zext_ln117_fu_124_p1;
-wire   [14:0] add_ln117_fu_128_p2;
+wire   [13:0] i_58_fu_152_p2;
+wire   [14:0] zext_ln118_fu_124_p1;
+wire   [14:0] add_ln118_fu_128_p2;
 reg   [3:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
 reg    ap_ST_fsm_state2_blk;
@@ -203,7 +203,7 @@ cisp_lite_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop grp_cisp_drc_16_8_1_409
     .strm_ltm_out_i16_fifo_cap(2'd0),
     .strm_ltm_out_i16_full_n(strm_ltm_out_i16_full_n),
     .strm_ltm_out_i16_write(grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_strm_ltm_out_i16_write),
-    .lshr_ln117_cast(grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_lshr_ln117_cast),
+    .lshr_ln118_cast(grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_lshr_ln118_cast),
     .p_lut_table_V_address0(grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_p_lut_table_V_address0),
     .p_lut_table_V_ce0(grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_p_lut_table_V_ce0),
     .p_lut_table_V_q0(p_lut_table_V_q0),
@@ -254,7 +254,7 @@ always @ (posedge ap_clk) begin
     if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
         i_08_fu_70 <= 14'd0;
     end else if (((1'b1 == ap_CS_fsm_state3) & (icmp_ln1073_fu_147_p2 == 1'd0))) begin
-        i_08_fu_70 <= i_52_fu_152_p2;
+        i_08_fu_70 <= i_58_fu_152_p2;
     end
 end
 
@@ -432,7 +432,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln117_fu_128_p2 = (zext_ln117_fu_124_p1 + 15'd1);
+assign add_ln118_fu_128_p2 = (zext_ln118_fu_124_p1 + 15'd1);
 
 assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
 
@@ -448,16 +448,16 @@ assign drc_lut_table_ce0 = grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_lut_copy_loo
 
 assign grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_ap_start = grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_ap_start_reg;
 
-assign grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_lshr_ln117_cast = {{add_ln117_fu_128_p2[14:1]}};
+assign grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_lshr_ln118_cast = {{add_ln118_fu_128_p2[14:1]}};
 
 assign grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_lut_copy_loop_fu_94_ap_start = grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_lut_copy_loop_fu_94_ap_start_reg;
 
-assign i_52_fu_152_p2 = (i_08_fu_70 + 14'd1);
+assign i_58_fu_152_p2 = (i_08_fu_70 + 14'd1);
 
 assign icmp_ln1073_fu_147_p2 = ((i_08_fu_70 == rows) ? 1'b1 : 1'b0);
 
 assign strm_ltm_out_i16_din = grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_strm_ltm_out_i16_din;
 
-assign zext_ln117_fu_124_p1 = cols;
+assign zext_ln118_fu_124_p1 = cols;
 
 endmodule //cisp_lite_cisp_drc_16_8_1_4096_4096_8_s

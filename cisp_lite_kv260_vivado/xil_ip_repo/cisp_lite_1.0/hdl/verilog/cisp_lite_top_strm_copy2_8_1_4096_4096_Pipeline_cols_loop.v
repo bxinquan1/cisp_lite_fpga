@@ -79,7 +79,7 @@ wire    ap_block_pp0_stage0;
 reg    strm_csc_out_y_copy_i20_blk_n;
 reg    strm_stat_af_in_i21_blk_n;
 reg   [13:0] j_03_fu_44;
-wire   [13:0] j_15_fu_90_p2;
+wire   [13:0] j_18_fu_90_p2;
 wire    ap_loop_init;
 reg    ap_block_pp0_stage0_11001;
 reg   [13:0] ap_sig_allocacmp_j;
@@ -149,7 +149,7 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln130_fu_84_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_03_fu_44 <= j_15_fu_90_p2;
+            j_03_fu_44 <= j_18_fu_90_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_03_fu_44 <= 14'd0;
         end
@@ -293,7 +293,7 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign icmp_ln130_fu_84_p2 = ((ap_sig_allocacmp_j == lshr_ln126_cast) ? 1'b1 : 1'b0);
 
-assign j_15_fu_90_p2 = (ap_sig_allocacmp_j + 14'd1);
+assign j_18_fu_90_p2 = (ap_sig_allocacmp_j + 14'd1);
 
 assign strm_csc_out_y_copy_i20_din = strm_csc_out_y_i19_dout;
 

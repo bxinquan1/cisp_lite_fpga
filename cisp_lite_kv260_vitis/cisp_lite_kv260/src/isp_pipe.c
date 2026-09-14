@@ -20,6 +20,8 @@
 #define V_FRM_RD_S_ID   XPAR_ISP_PPL_CISP_RD_S_DEVICE_ID
 #define V_FRM_WR_ID	    XPAR_ISP_PPL_CISP_WR_DEVICE_ID
 #define V_FRM_WR1_ID	XPAR_ISP_PPL_CISP_WR_1_DEVICE_ID
+#define V_TDN_RD_ID     XPAR_ISP_PPL_TDN_RD_DEVICE_ID
+#define V_TDN_WR_ID	    XPAR_ISP_PPL_TDN_WR_DEVICE_ID
 
 /* Use instance-named INTC IDs. Canonical XPAR_INTC_0_V_FRMBUF_WR_N_VEC_ID
  * order changes when Platform is regenerated (4 identical v_frmbuf_wr IPs). */
@@ -28,16 +30,23 @@
 #define RD_S_IRQ_INTR	XPAR_AXI_INTC_ISP_PPL_CISP_RD_S_INTERRUPT_INTR
 #define WR_IRQ_INTR	    XPAR_AXI_INTC_ISP_PPL_CISP_WR_INTERRUPT_INTR
 #define WR1_IRQ_INTR    XPAR_AXI_INTC_ISP_PPL_CISP_WR_1_INTERRUPT_INTR
+#define TDN_RD_IRQ_INTR	XPAR_AXI_INTC_ISP_PPL_TDN_RD_INTERRUPT_INTR
+#define TDN_WR_IRQ_INTR	XPAR_AXI_INTC_ISP_PPL_TDN_WR_INTERRUPT_INTR
 
 static volatile unsigned _rd_int_num;
 static volatile unsigned _rd_s_int_num;
 static volatile unsigned _wr_int_num;
+static volatile unsigned _wr_1_int_num;
 static volatile unsigned _isp_int_num;
+static volatile unsigned _isp_tdn_rd_int_num;
+static volatile unsigned _isp_tdn_wr_int_num;
 
 static XV_FrmbufRd_l2     v_frmbuf_rd;
 static XV_FrmbufRd_l2     v_frmbuf_rd_s;
 static XV_FrmbufWr_l2     v_frmbuf_wr;
 static XV_FrmbufWr_l2     v_frmbuf_wr1;
+static XV_FrmbufRd_l2     v_isp_tdn_rd;
+static XV_FrmbufWr_l2     v_isp_tdn_wr;
 static XCisp_lite         cisp_inst = {0};
 
 static void isp_cfg_set_u(u32 mem[], int byte_off, int bit_w, u32 val)
@@ -116,14 +125,76 @@ static int v_frmbuf_rd_init_raw(XV_FrmbufRd_l2 *inst, u16 device_id,
 	return Status;
 }
 
+
+static void _v_isp_tdn_rd_callback(void *data)
+{
+	(void)data;
+	_isp_tdn_rd_int_num ++;
+}
+
+static int v_frmbuf_rd_init_yuv(XV_FrmbufRd_l2 *inst, u16 device_id,
+		void (*done_cb)(void *), UINTPTR yptr,
+		unsigned width, unsigned height)
+{
+	int Status;
+	XVidC_ColorFormat Cfmt;
+	XVidC_VideoStream VidStream = {0};
+	u32 StrideInBytes = 0;
+
+	Cfmt = XVIDC_CSF_MEM_YUV8;
+	StrideInBytes = ALIGN(width * 3, 256); //YUV888
+
+	VidStream.ColorFormatId = XVIDC_CSF_YCRCB_444;
+	VidStream.ColorDepth = XVIDC_BPC_8;
+	VidStream.PixPerClk = XVIDC_PPC_2;
+	VidStream.VmId = XVIDC_VM_CUSTOM;
+	VidStream.FrameRate = XVidC_GetFrameRate(XVIDC_VM_1920x1080_30_P);
+	VidStream.Timing = *(XVidC_GetTimingInfo(XVIDC_VM_1920x1080_30_P));
+	VidStream.AspectRatio = XVIDC_AR_4_3;
+	VidStream.IsInterlaced = 0;
+	VidStream.Is3D = 0;
+	VidStream.Timing.HActive = width;
+	VidStream.Timing.VActive = height;
+
+	Status = XVFrmbufRd_Initialize(inst, device_id);
+	if (Status != XST_SUCCESS) {
+		xil_printf("ERROR:: Frame Buffer Read initialization failed %d(%04X)\r\n", Status, Status);
+		return XST_FAILURE;
+	}
+
+	Status = XVFrmbufRd_SetMemFormat(inst, StrideInBytes, Cfmt, &VidStream);
+	if (Status != XST_SUCCESS) {
+		xil_printf("ERROR:: Unable to configure Frame Buffer Read %d(%04X)\r\n", Status, Status);
+		return XST_FAILURE;
+	}
+
+	Status = XVFrmbufRd_SetBufferAddr(inst, yptr);
+	if (Status != XST_SUCCESS) {
+		xil_printf("ERROR:: Unable to configure Frame Buffer Read buffer address %d(%04X)\r\n", Status, Status);
+		return XST_FAILURE;
+	}
+
+	XVFrmbufRd_SetCallback(inst, XVFRMBUFRD_HANDLER_DONE, done_cb, inst);
+	XVFrmbufRd_InterruptEnable(inst, XVFRMBUFRD_IRQ_DONE_MASK);
+	xil_printf("INFO: FRMBUF RD configured\r\n");
+	return Status;
+}
+
+
 static void _v_frmbuf_wr_callback(void *data)
 {
 	(void)data;
 	_wr_int_num ++;
 }
 
+static void _v_frmbuf_wr_1_callback(void *data)
+{
+	(void)data;
+	_wr_1_int_num ++;
+}
+
 static int v_frmbuf_wr_init_rgb8(XV_FrmbufWr_l2 *inst, u16 device_id,
-		UINTPTR yptr, UINTPTR cptr, unsigned width, unsigned height)
+		void (*done_cb)(void *), UINTPTR yptr, UINTPTR cptr, unsigned width, unsigned height)
 {
 	int Status;
 	XVidC_ColorFormat Cfmt;
@@ -172,11 +243,65 @@ static int v_frmbuf_wr_init_rgb8(XV_FrmbufWr_l2 *inst, u16 device_id,
 		}
 	}
 
-	XVFrmbufWr_SetCallback(inst, XVFRMBUFWR_HANDLER_DONE, _v_frmbuf_wr_callback, inst);
+	XVFrmbufWr_SetCallback(inst, XVFRMBUFWR_HANDLER_DONE, done_cb, inst);
 	XVFrmbufWr_InterruptEnable(inst, XVFRMBUFWR_IRQ_DONE_MASK);
 	xil_printf("INFO: FRMBUF WR configured\r\n");
 	return Status;
 }
+
+static void _v_isp_tdn_wr_callback(void *data)
+{
+	(void)data;
+	_isp_tdn_wr_int_num ++;
+}
+
+static int v_frmbuf_wr_init_yuv(XV_FrmbufWr_l2 *inst, u16 device_id,
+		void (*done_cb)(void *), UINTPTR yptr, unsigned width, unsigned height)
+{
+	int Status;
+	XVidC_ColorFormat Cfmt;
+	XVidC_VideoStream VidStream = {0};
+	u32 StrideInBytes;
+
+	Cfmt = XVIDC_CSF_MEM_YUV8;
+	StrideInBytes = ALIGN(width*3, 256);
+
+	VidStream.ColorFormatId = XVIDC_CSF_YCRCB_444;
+	VidStream.ColorDepth = XVIDC_BPC_8;
+	VidStream.PixPerClk = XVIDC_PPC_2;
+	VidStream.VmId = XVIDC_VM_1920x1080_30_P;
+	VidStream.FrameRate = XVidC_GetFrameRate(VidStream.VmId);
+	VidStream.Timing = *(XVidC_GetTimingInfo(VidStream.VmId));
+	VidStream.AspectRatio = XVIDC_AR_16_9;
+	VidStream.IsInterlaced = 0;
+	VidStream.Is3D = 0;
+	VidStream.Timing.HActive = width;
+	VidStream.Timing.VActive = height;
+
+	Status = XVFrmbufWr_Initialize(inst, device_id);
+	if (Status != XST_SUCCESS) {
+		xil_printf("ERROR:: Frame Buffer Write initialization failed %d(%04X)\r\n", Status, Status);
+		return XST_FAILURE;
+	}
+
+	Status = XVFrmbufWr_SetMemFormat(inst, StrideInBytes, Cfmt, &VidStream);
+	if (Status != XST_SUCCESS) {
+		xil_printf("ERROR:: Unable to configure Frame Buffer Write %d(%04X)\r\n", Status, Status);
+		return XST_FAILURE;
+	}
+
+	Status = XVFrmbufWr_SetBufferAddr(inst, yptr);
+	if (Status != XST_SUCCESS) {
+		xil_printf("ERROR:: Unable to configure Frame Buffer Write buffer address %d(%04X)\r\n", Status, Status);
+		return XST_FAILURE;
+	}
+
+	XVFrmbufWr_SetCallback(inst, XVFRMBUFWR_HANDLER_DONE, done_cb, inst);
+	XVFrmbufWr_InterruptEnable(inst, XVFRMBUFWR_IRQ_DONE_MASK);
+	xil_printf("INFO: FRMBUF WR configured\r\n");
+	return Status;
+}
+
 
 static void isp_isr(UINTPTR isr_context)
 {
@@ -213,16 +338,33 @@ static unsigned short ccm_offset[3] = {0, 0, 0};
  * former display curve so GAMMA (1/2.2) does the OETF. Lifts 12-bit long range
  * (idx 0..15) and compresses short*ratio highlights (idx 16..255). */
 static unsigned char drc_lut_table[256] = {0,13,22,29,37,45,52,60,66,73,76,78,81,83,85,88,90,91,93,95,97,98,100,102,103,105,106,107,109,110,110,111,113,114,116,117,119,120,121,123,124,126,127,129,129,130,132,133,133,135,137,138,138,140,141,141,143,143,145,146,146,148,148,149,149,151,153,153,154,154,156,156,158,158,158,159,159,161,161,163,163,165,165,166,166,166,168,168,170,170,170,172,172,172,173,173,175,175,175,177,177,177,179,179,179,181,181,181,182,182,182,184,184,184,186,186,186,188,188,188,190,190,190,190,192,192,192,194,194,194,194,196,196,196,197,197,197,197,199,199,199,199,201,201,201,201,203,203,203,203,205,205,205,205,207,207,207,207,207,209,209,209,209,211,211,211,211,211,213,213,213,213,215,215,215,215,215,217,217,217,217,217,219,219,219,219,219,221,221,221,221,221,221,223,223,223,223,225,225,225,225,227,227,227,229,229,229,229,231,231,231,231,234,234,234,234,236,236,236,236,238,238,238,238,240,240,240,240,242,242,242,242,244,244,244,244,246,246,246,246,248,248,248,248,248,251,251,251,251,253,253,253,253,253,255,255};
-static unsigned char  gamma_lut_table[(1 << 8)*3] = {0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255,0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255,0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255};
-static unsigned char  ynr_space_kernel[7*7] = {28,29,29,30,29,29,28,29,30,30,30,30,30,29,29,30,31,31,31,30,29,30,30,31,31,31,30,30,29,30,31,31,31,30,29,29,30,30,30,30,30,29,28,29,29,30,29,29,28};
-static unsigned char  ynr_color_weight_table[256] = {31,31,31,31,31,31,25,25,25,25,25,25,20,20,20,20,20,20,16,16,16,16,16,16,12,12,12,12,12,12,8,8,8,8,8,8,5,5,5,5,5,5,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1};
-static unsigned char  ynr_cnr_level = 4;
+static unsigned char gamma_lut_table[(1 << 8)*3] = {0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255,0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255,0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255};
+static unsigned char ynr_space_kernel[7*7] = {28,29,29,30,29,29,28,29,30,30,30,30,30,29,29,30,31,31,31,30,29,30,30,31,31,31,30,30,29,30,31,31,31,30,29,29,30,30,30,30,30,29,28,29,29,30,29,29,28};
+static unsigned char ynr_color_weight_table[256] = {31,31,31,31,31,31,25,25,25,25,25,25,20,20,20,20,20,20,16,16,16,16,16,16,12,12,12,12,12,12,8,8,8,8,8,8,5,5,5,5,5,5,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1};
+static unsigned char ynr_cnr_level = 4;
+static unsigned char tdn_alpha_lut[256] = {0}; //tdn_make_alpha_lut fill
+static unsigned int  tdn_sad3 = 1;
+static unsigned int  tdn_sad_shift = 3;
+static unsigned int  tdn_chroma = 1;
 static unsigned char  ee_strength = 30;
 static unsigned short stat_ae_rect[4] = {0,0,0,0};
 static unsigned short stat_awb_rect[4] = {0,0,0,0};
 static unsigned short stat_af_rect[4] = {0,0,0,0};
 static unsigned short stat_awb_min_val[3] = {0, 0, 0};
 static unsigned short stat_awb_max_val[3] = {65535,65535,65535};
+
+static void tdn_make_alpha_lut(void)
+{
+	const int still_floor = 32;
+	const int motion_clip = 24;
+	for (int d = 0; d < 256; d++) {
+		if (d >= motion_clip) {
+			tdn_alpha_lut[d] = 255;
+		} else {
+			tdn_alpha_lut[d] = (still_floor + (255 - still_floor) * d / motion_clip);
+		}
+	}
+}
 
 #define OSD_HIST_W           128
 #define OSD_HIST_H           128
@@ -250,7 +392,7 @@ static float get_best_mul_rshift(float radio, int max_rshift, int *mul, int *rsh
     return min_diff;
 }
 
-static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, unsigned out_width, unsigned out_height, int hdr_en)
+static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, unsigned out_width, unsigned out_height, int hdr_en, int tdn_en)
 {
 	XCisp_lite_Config *cisp_cfg = XCisp_lite_LookupConfig(0);
 	XCisp_lite_CfgInitialize(&cisp_inst, cisp_cfg);
@@ -271,6 +413,9 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	if (hdr_en) {
 		isp_enable |= 1 << TOP_ISP_EN_BIT_HDR     ;
 		isp_enable |= 1 << TOP_ISP_EN_BIT_DRC     ;
+	}
+	if (tdn_en) {
+		isp_enable |= 1 << TOP_ISP_EN_BIT_TDN ;
 	}
 	isp_enable |= 1 << TOP_ISP_EN_BIT_GAMMA   ;
 	// isp_enable |= 1 << TOP_ISP_EN_BIT_BNR     ;
@@ -407,6 +552,7 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 		isp_cfg_set_u(isp_cfg, TOP_CFG_YNR_SPACE_KERNEL + i * 1, 8, ynr_space_kernel[i]);
 	}
 	isp_cfg_set_u(isp_cfg, TOP_CFG_YNR_CNR_LEVEL, 8, ynr_cnr_level);
+	isp_cfg_set_u(isp_cfg, TOP_CFG_TDN_CTRL, 8, (tdn_chroma << 4) | (tdn_sad_shift << 1) | tdn_sad3);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_EE_STRENGTH, 8, ee_strength);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_DSCALE_RESOLUTION, 32, dscale_resolution);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP0_OSD_COLOR_FG, 32, osd_color_fg);
@@ -424,6 +570,8 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	XCisp_lite_Write_drc_lut_table_Bytes(&cisp_inst, 0, (char *)drc_lut_table, sizeof(drc_lut_table));
 	XCisp_lite_Write_gamma_lut_table_Bytes(&cisp_inst, 0, (char *)gamma_lut_table, sizeof(gamma_lut_table));
 	XCisp_lite_Write_ynr_color_weight_table_Bytes(&cisp_inst, 0, (char *)ynr_color_weight_table, sizeof(ynr_color_weight_table));
+	tdn_make_alpha_lut();
+	XCisp_lite_Write_tdn_alpha_lut_Bytes(&cisp_inst, 0, (char *)tdn_alpha_lut, sizeof(tdn_alpha_lut));
 	{
 		unsigned char osd_ram_zero[OSD_HIST_RAM_BYTES];
 		memset(osd_ram_zero, 0, sizeof(osd_ram_zero));
@@ -508,6 +656,7 @@ typedef struct {
 	void *priv_data;
 
 	IspStat stat;
+	int tdn_en;
 
 	//AE config
 	unsigned ae_target_luminance;
@@ -1254,7 +1403,7 @@ void isp_pipe_on_frame_start(unsigned mipi_frame_idx)
 	isp_apply_sensor(pcontext, mipi_frame_idx);
 }
 
-int isp_pipe_init(UINTPTR rawptr, UINTPTR rawptr_s, UINTPTR rgbptr, int hdr_en)
+int isp_pipe_init(UINTPTR rawptr, UINTPTR rgbptr, UINTPTR tdnptr, int hdr_en, int tdn_en)
 {
 	IspContext *pcontext = &isp_context;
 	unsigned max_exposure = 0, max_gain = 0;
@@ -1274,6 +1423,7 @@ int isp_pipe_init(UINTPTR rawptr, UINTPTR rawptr_s, UINTPTR rgbptr, int hdr_en)
 	pcontext->pfn_set_focus = _set_focus;
 	pcontext->priv_data = NULL;
 	pcontext->hdr_en = hdr_en;
+	pcontext->tdn_en = tdn_en;
 	pcontext->ae_target_luminance = 4095U * 18U / 100U;
 	pcontext->ae_max_exposure = max_exposure;
 	pcontext->ae_max_gain = max_gain;
@@ -1321,21 +1471,27 @@ int isp_pipe_init(UINTPTR rawptr, UINTPTR rawptr_s, UINTPTR rgbptr, int hdr_en)
 	XIntc_Connect(&AxiIntc, ISP_IRQ_INTR, (XInterruptHandler)isp_isr, &cisp_inst);
 	XIntc_Connect(&AxiIntc, WR_IRQ_INTR, (XInterruptHandler)XVFrmbufWr_InterruptHandler, &v_frmbuf_wr);
 	XIntc_Connect(&AxiIntc, WR1_IRQ_INTR, (XInterruptHandler)XVFrmbufWr_InterruptHandler, &v_frmbuf_wr1);
+	XIntc_Connect(&AxiIntc, TDN_WR_IRQ_INTR, (XInterruptHandler)XVFrmbufWr_InterruptHandler, &v_isp_tdn_wr);
+	XIntc_Connect(&AxiIntc, TDN_RD_IRQ_INTR, (XInterruptHandler)XVFrmbufRd_InterruptHandler, &v_isp_tdn_rd);
 	XIntc_Enable(&AxiIntc, RD_IRQ_INTR);
 	XIntc_Enable(&AxiIntc, RD_S_IRQ_INTR);
 	XIntc_Enable(&AxiIntc, ISP_IRQ_INTR);
 	XIntc_Enable(&AxiIntc, WR_IRQ_INTR);
 	XIntc_Enable(&AxiIntc, WR1_IRQ_INTR);
+	XIntc_Enable(&AxiIntc, TDN_WR_IRQ_INTR);
+	XIntc_Enable(&AxiIntc, TDN_RD_IRQ_INTR);
 
 	_set_exposure(pcontext->ae_cur_exposure, NULL);
 	_set_gain(pcontext->ae_cur_gain, NULL);
 	_set_focus(180, NULL);
 
-	cisp_ppl_init_hw(SNS_BAYER, SNS_WIDTH, SNS_HEIGHT, DISP_WIDTH, DISP_HEIGHT, hdr_en);
-	v_frmbuf_wr_init_rgb8(&v_frmbuf_wr, V_FRM_WR_ID, rgbptr, 0, DISP_WIDTH, DISP_HEIGHT);
-	v_frmbuf_wr_init_rgb8(&v_frmbuf_wr1, V_FRM_WR1_ID, rgbptr + 0x1000000, 0, SNS_WIDTH, SNS_HEIGHT);
+	cisp_ppl_init_hw(SNS_BAYER, SNS_WIDTH, SNS_HEIGHT, DISP_WIDTH, DISP_HEIGHT, hdr_en, tdn_en);
+	v_frmbuf_wr_init_rgb8(&v_frmbuf_wr, V_FRM_WR_ID, _v_frmbuf_wr_callback, rgbptr, 0, DISP_WIDTH, DISP_HEIGHT);
+	v_frmbuf_wr_init_rgb8(&v_frmbuf_wr1, V_FRM_WR1_ID, _v_frmbuf_wr_1_callback, rgbptr + 0x2000000, 0, SNS_WIDTH, SNS_HEIGHT);
+	v_frmbuf_wr_init_yuv(&v_isp_tdn_wr, V_TDN_WR_ID, _v_isp_tdn_wr_callback, tdnptr, SNS_WIDTH, SNS_HEIGHT);
 	v_frmbuf_rd_init_raw(&v_frmbuf_rd, V_FRM_RD_ID, _v_frmbuf_rd_callback, rawptr, SNS_BITS, SNS_WIDTH, SNS_HEIGHT);
-	v_frmbuf_rd_init_raw(&v_frmbuf_rd_s, V_FRM_RD_S_ID, _v_frmbuf_rd_s_callback, rawptr_s, SNS_BITS, SNS_WIDTH, SNS_HEIGHT);
+	v_frmbuf_rd_init_raw(&v_frmbuf_rd_s, V_FRM_RD_S_ID, _v_frmbuf_rd_s_callback, rawptr + 0x1000000, SNS_BITS, SNS_WIDTH, SNS_HEIGHT);
+	v_frmbuf_rd_init_yuv(&v_isp_tdn_rd, V_TDN_RD_ID, _v_isp_tdn_rd_callback, tdnptr, SNS_WIDTH, SNS_HEIGHT);
 
 //	isp_pipe_update_ae_hist_osd();
 
@@ -1365,7 +1521,13 @@ int isp_pipe_trigger(void)
 	isp_apply_isp_cfg(pcontext);
 	XVFrmbufWr_Start(&v_frmbuf_wr);
 	XVFrmbufWr_Start(&v_frmbuf_wr1);
+	if (pcontext->tdn_en) {
+		XVFrmbufWr_Start(&v_isp_tdn_wr);
+	}
 	XCisp_lite_Start(&cisp_inst);
+	if (pcontext->tdn_en) {
+		XVFrmbufRd_Start(&v_isp_tdn_rd);
+	}
 	XVFrmbufRd_Start(&v_frmbuf_rd);
 	if (pcontext->hdr_en) {
 		XVFrmbufRd_Start(&v_frmbuf_rd_s);
@@ -1373,7 +1535,9 @@ int isp_pipe_trigger(void)
 	return 0;
 }
 
-int isp_pipe_get_int_num(unsigned *rd_int_num, unsigned *rd_s_int_num, unsigned *isp_int_num, unsigned *wr_int_num)
+int isp_pipe_get_int_num(unsigned *rd_int_num, unsigned *rd_s_int_num, unsigned *isp_int_num,
+		unsigned *wr_int_num, unsigned *wr_1_int_num,
+		unsigned *tdn_rd_int_num, unsigned *tdn_wr_int_num)
 {
 	if (rd_int_num) {
 		*rd_int_num = _rd_int_num;
@@ -1386,6 +1550,15 @@ int isp_pipe_get_int_num(unsigned *rd_int_num, unsigned *rd_s_int_num, unsigned 
 	}
 	if (wr_int_num) {
 		*wr_int_num = _wr_int_num;
+	}
+	if (wr_1_int_num) {
+		*wr_1_int_num = _wr_1_int_num;
+	}
+	if (tdn_rd_int_num) {
+		*tdn_rd_int_num = _isp_tdn_rd_int_num;
+	}
+	if (tdn_wr_int_num) {
+		*tdn_wr_int_num = _isp_tdn_wr_int_num;
 	}
 	return 0;
 }

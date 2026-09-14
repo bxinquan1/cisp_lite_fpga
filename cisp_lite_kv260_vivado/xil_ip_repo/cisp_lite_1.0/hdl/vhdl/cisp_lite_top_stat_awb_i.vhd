@@ -18,7 +18,7 @@ port (
     ap_continue : IN STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    enable : IN STD_LOGIC_VECTOR (17 downto 0);
+    enable : IN STD_LOGIC_VECTOR (18 downto 0);
     strm_stat_awb_in_dout : IN STD_LOGIC_VECTOR (95 downto 0);
     strm_stat_awb_in_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
     strm_stat_awb_in_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -81,7 +81,7 @@ architecture behav of cisp_lite_top_stat_awb_i is
     constant ap_const_lv1_1 : STD_LOGIC_VECTOR (0 downto 0) := "1";
     constant ap_const_boolean_0 : BOOLEAN := false;
     constant ap_const_lv40_0 : STD_LOGIC_VECTOR (39 downto 0) := "0000000000000000000000000000000000000000";
-    constant ap_const_lv32_11 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000010001";
+    constant ap_const_lv32_12 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000010010";
     constant ap_const_lv2_0 : STD_LOGIC_VECTOR (1 downto 0) := "00";
 
 attribute shreg_extract : string;
@@ -892,5 +892,5 @@ begin
         end if; 
     end process;
 
-    tmp_fu_324_p3 <= enable(17 downto 17);
+    tmp_fu_324_p3 <= enable(18 downto 18);
 end behav;

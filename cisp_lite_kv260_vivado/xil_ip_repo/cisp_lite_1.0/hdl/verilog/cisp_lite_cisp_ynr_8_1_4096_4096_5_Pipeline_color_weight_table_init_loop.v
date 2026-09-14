@@ -1022,16 +1022,16 @@ reg    ap_idle_pp0;
 wire    ap_block_state1_pp0_stage0_iter0;
 wire    ap_block_state2_pp0_stage0_iter1;
 wire    ap_block_pp0_stage0_subdone;
-wire   [0:0] icmp_ln76_fu_1641_p2;
+wire   [0:0] icmp_ln96_fu_1641_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-wire   [63:0] zext_ln76_fu_1653_p1;
-reg   [63:0] zext_ln76_reg_1673;
+wire   [63:0] zext_ln96_fu_1653_p1;
+reg   [63:0] zext_ln96_reg_1673;
 wire    ap_block_pp0_stage0_11001;
 wire    ap_block_pp0_stage0;
 reg   [8:0] d_fu_244;
-wire   [8:0] add_ln76_fu_1647_p2;
+wire   [8:0] add_ln96_fu_1647_p2;
 wire    ap_loop_init;
 reg   [8:0] ap_sig_allocacmp_d_1;
 reg    ap_done_reg;
@@ -1098,8 +1098,8 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if (((icmp_ln76_fu_1641_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            d_fu_244 <= add_ln76_fu_1647_p2;
+        if (((icmp_ln96_fu_1641_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
+            d_fu_244 <= add_ln96_fu_1647_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             d_fu_244 <= 9'd0;
         end
@@ -1107,13 +1107,13 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (posedge ap_clk) begin
-    if (((icmp_ln76_fu_1641_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        zext_ln76_reg_1673[8 : 0] <= zext_ln76_fu_1653_p1[8 : 0];
+    if (((icmp_ln96_fu_1641_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        zext_ln96_reg_1673[8 : 0] <= zext_ln96_fu_1653_p1[8 : 0];
     end
 end
 
 always @ (*) begin
-    if (((icmp_ln76_fu_1641_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln96_fu_1641_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b1;
     end else begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b0;
@@ -2747,7 +2747,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln76_fu_1647_p2 = (ap_sig_allocacmp_d_1 + 9'd1);
+assign add_ln96_fu_1647_p2 = (ap_sig_allocacmp_d_1 + 9'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
@@ -2767,406 +2767,406 @@ assign ap_enable_reg_pp0_iter0 = ap_start_int;
 
 assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
-assign icmp_ln76_fu_1641_p2 = ((ap_sig_allocacmp_d_1 == 9'd256) ? 1'b1 : 1'b0);
+assign icmp_ln96_fu_1641_p2 = ((ap_sig_allocacmp_d_1 == 9'd256) ? 1'b1 : 1'b0);
 
-assign p_color_weight_table_V_10_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_10_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_10_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_11_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_11_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_11_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_12_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_12_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_12_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_13_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_13_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_13_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_14_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_14_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_14_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_15_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_15_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_15_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_16_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_16_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_16_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_17_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_17_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_17_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_18_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_18_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_18_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_19_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_19_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_19_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_1_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_1_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_1_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_20_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_20_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_20_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_21_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_21_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_21_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_22_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_22_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_22_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_23_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_23_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_23_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_24_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_24_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_24_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_25_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_25_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_25_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_26_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_26_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_26_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_27_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_27_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_27_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_28_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_28_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_28_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_29_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_29_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_29_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_2_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_2_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_2_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_30_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_30_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_30_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_31_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_31_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_31_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_32_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_32_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_32_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_33_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_33_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_33_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_34_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_34_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_34_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_35_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_35_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_35_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_36_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_36_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_36_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_37_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_37_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_37_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_38_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_38_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_38_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_39_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_39_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_39_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_3_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_3_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_3_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_40_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_40_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_40_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_41_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_41_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_41_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_42_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_42_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_42_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_43_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_43_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_43_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_44_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_44_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_44_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_45_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_45_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_45_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_46_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_46_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_46_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_47_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_47_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_47_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_48_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_48_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_48_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_49_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_49_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_49_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_4_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_4_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_4_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_50_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_50_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_50_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_51_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_51_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_51_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_52_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_52_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_52_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_53_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_53_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_53_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_54_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_54_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_54_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_55_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_55_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_55_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_56_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_56_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_56_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_57_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_57_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_57_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_58_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_58_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_58_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_59_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_59_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_59_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_5_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_5_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_5_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_60_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_60_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_60_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_61_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_61_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_61_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_62_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_62_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_62_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_63_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_63_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_63_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_64_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_64_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_64_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_65_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_65_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_65_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_66_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_66_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_66_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_67_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_67_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_67_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_68_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_68_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_68_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_69_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_69_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_69_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_6_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_6_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_6_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_70_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_70_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_70_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_71_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_71_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_71_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_72_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_72_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_72_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_73_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_73_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_73_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_74_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_74_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_74_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_75_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_75_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_75_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_76_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_76_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_76_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_77_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_77_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_77_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_78_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_78_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_78_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_79_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_79_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_79_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_7_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_7_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_7_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_80_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_80_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_80_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_81_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_81_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_81_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_82_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_82_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_82_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_83_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_83_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_83_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_84_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_84_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_84_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_85_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_85_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_85_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_86_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_86_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_86_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_87_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_87_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_87_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_88_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_88_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_88_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_89_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_89_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_89_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_8_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_8_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_8_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_90_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_90_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_90_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_91_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_91_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_91_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_92_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_92_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_92_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_93_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_93_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_93_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_94_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_94_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_94_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_95_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_95_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_95_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_96_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_96_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_96_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_97_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_97_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_97_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_9_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_9_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_9_d0 = ynr_color_weight_table_q0;
 
-assign p_color_weight_table_V_address0 = zext_ln76_reg_1673;
+assign p_color_weight_table_V_address0 = zext_ln96_reg_1673;
 
 assign p_color_weight_table_V_d0 = ynr_color_weight_table_q0;
 
-assign ynr_color_weight_table_address0 = zext_ln76_fu_1653_p1;
+assign ynr_color_weight_table_address0 = zext_ln96_fu_1653_p1;
 
-assign zext_ln76_fu_1653_p1 = ap_sig_allocacmp_d_1;
+assign zext_ln96_fu_1653_p1 = ap_sig_allocacmp_d_1;
 
 always @ (posedge ap_clk) begin
-    zext_ln76_reg_1673[63:9] <= 55'b0000000000000000000000000000000000000000000000000000000;
+    zext_ln96_reg_1673[63:9] <= 55'b0000000000000000000000000000000000000000000000000000000;
 end
 
 endmodule //cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_color_weight_table_init_loop

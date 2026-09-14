@@ -63,8 +63,8 @@ attribute shreg_extract : string;
     signal icmp_ln1073_fu_101_p2 : STD_LOGIC_VECTOR (0 downto 0);
     signal ap_CS_fsm_state3 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state3 : signal is "none";
-    signal i_4_fu_50 : STD_LOGIC_VECTOR (13 downto 0);
-    signal i_7_fu_106_p2 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_05_fu_50 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_9_fu_106_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal zext_ln148_fu_73_p1 : STD_LOGIC_VECTOR (14 downto 0);
     signal add_ln148_fu_77_p2 : STD_LOGIC_VECTOR (14 downto 0);
     signal ap_NS_fsm : STD_LOGIC_VECTOR (2 downto 0);
@@ -139,13 +139,13 @@ begin
     end process;
 
 
-    i_4_fu_50_assign_proc : process (ap_clk)
+    i_05_fu_50_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_start = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-                i_4_fu_50 <= ap_const_lv14_0;
+                i_05_fu_50 <= ap_const_lv14_0;
             elsif (((icmp_ln1073_fu_101_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
-                i_4_fu_50 <= i_7_fu_106_p2;
+                i_05_fu_50 <= i_9_fu_106_p2;
             end if; 
         end if;
     end process;
@@ -232,8 +232,8 @@ begin
 
     grp_top_strm_null_48_1_4096_4096_Pipeline_cols_loop_fu_66_ap_start <= grp_top_strm_null_48_1_4096_4096_Pipeline_cols_loop_fu_66_ap_start_reg;
     grp_top_strm_null_48_1_4096_4096_Pipeline_cols_loop_fu_66_lshr_ln148_cast <= add_ln148_fu_77_p2(14 downto 1);
-    i_7_fu_106_p2 <= std_logic_vector(unsigned(i_4_fu_50) + unsigned(ap_const_lv14_1));
-    icmp_ln1073_fu_101_p2 <= "1" when (i_4_fu_50 = height) else "0";
+    i_9_fu_106_p2 <= std_logic_vector(unsigned(i_05_fu_50) + unsigned(ap_const_lv14_1));
+    icmp_ln1073_fu_101_p2 <= "1" when (i_05_fu_50 = height) else "0";
 
     strm_stat_awb_in_i13_read_assign_proc : process(grp_top_strm_null_48_1_4096_4096_Pipeline_cols_loop_fu_66_strm_stat_awb_in_i13_read, ap_CS_fsm_state3)
     begin

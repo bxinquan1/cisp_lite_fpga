@@ -217,8 +217,8 @@ reg    grp_cisp_stat_awb_16_1_4096_4096_40_Pipeline_cols_loop_fu_322_ap_start_re
 wire    ap_CS_fsm_state4;
 reg    grp_cisp_stat_awb_16_1_4096_4096_40_Pipeline_VITIS_LOOP_91_4_fu_350_ap_start_reg;
 wire    ap_CS_fsm_state5;
-reg   [13:0] i_15_fu_98;
-wire   [13:0] i_40_fu_447_p2;
+reg   [13:0] i_17_fu_98;
+wire   [13:0] i_46_fu_447_p2;
 wire    ap_CS_fsm_state6;
 wire   [14:0] zext_ln58_fu_419_p1;
 wire   [14:0] add_ln58_fu_423_p2;
@@ -432,9 +432,9 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        i_15_fu_98 <= 14'd0;
+        i_17_fu_98 <= 14'd0;
     end else if (((1'b1 == ap_CS_fsm_state3) & (icmp_ln1073_fu_442_p2 == 1'd0))) begin
-        i_15_fu_98 <= i_40_fu_447_p2;
+        i_17_fu_98 <= i_46_fu_447_p2;
     end
 end
 
@@ -703,11 +703,11 @@ assign grp_cisp_stat_awb_16_1_4096_4096_40_Pipeline_cols_loop_fu_322_lshr_ln58_c
 
 assign grp_cisp_stat_awb_16_1_4096_4096_40_Pipeline_cols_loop_fu_322_zext_ln58_1 = (rect_2 + rect_0);
 
-assign i_40_fu_447_p2 = (i_15_fu_98 + 14'd1);
+assign i_46_fu_447_p2 = (i_17_fu_98 + 14'd1);
 
-assign icmp_ln1073_fu_442_p2 = ((i_15_fu_98 == rows) ? 1'b1 : 1'b0);
+assign icmp_ln1073_fu_442_p2 = ((i_17_fu_98 == rows) ? 1'b1 : 1'b0);
 
-assign notrhs_fu_464_p2 = ((i_15_fu_98 < rect_y_end_V_fu_413_p2) ? 1'b1 : 1'b0);
+assign notrhs_fu_464_p2 = ((i_17_fu_98 < rect_y_end_V_fu_413_p2) ? 1'b1 : 1'b0);
 
 assign p_read1_cast_fu_399_p1 = p_read1;
 
@@ -737,7 +737,7 @@ assign select_ln102_5_fu_600_p3 = ((grp_cisp_stat_awb_16_1_4096_4096_40_Pipeline
 
 assign select_ln102_fu_565_p3 = ((grp_cisp_stat_awb_16_1_4096_4096_40_Pipeline_VITIS_LOOP_91_4_fu_350_write_flag_0_out[0:0] == 1'b1) ? grp_cisp_stat_awb_16_1_4096_4096_40_Pipeline_VITIS_LOOP_91_4_fu_350_out_cnt_0_08_out : p_read_cast_reg_836);
 
-assign ult_fu_453_p2 = ((i_15_fu_98 < rect_1) ? 1'b1 : 1'b0);
+assign ult_fu_453_p2 = ((i_17_fu_98 < rect_1) ? 1'b1 : 1'b0);
 
 assign zext_ln58_fu_419_p1 = cols;
 

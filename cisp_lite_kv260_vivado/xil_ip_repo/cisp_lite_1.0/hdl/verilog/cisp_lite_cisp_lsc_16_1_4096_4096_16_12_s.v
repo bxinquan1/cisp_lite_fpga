@@ -90,10 +90,10 @@ wire   [13:0] diff_y2_V_fu_403_p2;
 reg   [13:0] diff_y2_V_reg_625;
 wire   [31:0] g_index_i_1_fu_409_p3;
 reg   [31:0] g_index_i_1_reg_630;
-wire   [5:0] tmp_29_fu_435_p3;
-reg   [5:0] tmp_29_reg_635;
-wire   [5:0] tmp_30_fu_455_p3;
-reg   [5:0] tmp_30_reg_640;
+wire   [5:0] tmp_40_fu_435_p3;
+reg   [5:0] tmp_40_reg_635;
+wire   [5:0] tmp_41_fu_455_p3;
+reg   [5:0] tmp_41_reg_640;
 reg   [5:0] p_grid_gain_table_V_address0;
 reg    p_grid_gain_table_V_ce0;
 reg    p_grid_gain_table_V_we0;
@@ -373,9 +373,9 @@ wire   [5:0] grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_p_grid_
 wire    grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_p_grid_gain_table_V_11_ce2;
 wire   [5:0] grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_p_grid_gain_table_V_11_address3;
 wire    grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_p_grid_gain_table_V_11_ce3;
-wire   [15:0] grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_48_cast;
+wire   [15:0] grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_53_cast;
 wire   [4:0] grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sh_prom_i_i330_i;
-wire   [15:0] grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_49_cast;
+wire   [15:0] grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_54_cast;
 wire   [4:0] grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sh_prom_i_i_i;
 reg    grp_cisp_lsc_Pipeline_VITIS_LOOP_76_1_VITIS_LOOP_77_2_VITIS_LOOP_78_3_fu_218_ap_start_reg;
 reg    grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_ap_start_reg;
@@ -383,7 +383,7 @@ wire    ap_CS_fsm_state4;
 reg   [13:0] lhs_fu_104;
 wire   [13:0] g_offset_i_V_2_fu_493_p3;
 reg   [13:0] i_fu_108;
-wire   [13:0] i_46_fu_377_p2;
+wire   [13:0] i_52_fu_377_p2;
 reg   [31:0] g_index_i_fu_112;
 wire   [31:0] g_index_i_2_fu_501_p3;
 wire   [15:0] grid_cols_rshift_cast_fu_313_p1;
@@ -397,7 +397,7 @@ wire   [0:0] cmp80_fu_397_p2;
 wire   [0:0] empty_fu_418_p1;
 wire   [1:0] tmp_s_fu_422_p3;
 wire   [1:0] bfmt_V_fu_430_p2;
-wire   [1:0] empty_186_fu_444_p2;
+wire   [1:0] empty_246_fu_444_p2;
 wire   [1:0] bfmt_V_1_fu_450_p2;
 wire   [14:0] zext_ln1541_fu_464_p1;
 wire   [14:0] ret_V_fu_468_p2;
@@ -774,7 +774,7 @@ cisp_lite_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop grp_cisp_lsc_16_1_409
     .lshr_ln93_cast(grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_lshr_ln93_cast),
     .grid_cols(grid_cols),
     .sub_i_i(grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sub_i_i),
-    .zext_ln134_2(tmp_29_reg_635),
+    .zext_ln134_2(tmp_40_reg_635),
     .p_grid_gain_table_V_address0(grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_p_grid_gain_table_V_address0),
     .p_grid_gain_table_V_ce0(grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_p_grid_gain_table_V_ce0),
     .p_grid_gain_table_V_q0(p_grid_gain_table_V_q0),
@@ -922,15 +922,15 @@ cisp_lite_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop grp_cisp_lsc_16_1_409
     .g_index_i(g_index_i_load_reg_620),
     .q22_i(g_index_i_1_reg_630),
     .grid_cols_mul_cast(grid_cols_mul),
-    .i_op_assign_48_cast(grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_48_cast),
+    .i_op_assign_53_cast(grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_53_cast),
     .sh_prom_i_i330_i(grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sh_prom_i_i330_i),
     .zext_ln1540(diff_y2_V_reg_625),
-    .zext_ln1540_331(lhs_load_reg_615),
-    .rhs_V_22(grid_rows_mul),
-    .i_op_assign_49_cast(grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_49_cast),
+    .zext_ln1540_71(lhs_load_reg_615),
+    .rhs_V_6(grid_rows_mul),
+    .i_op_assign_54_cast(grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_54_cast),
     .sh_prom_i_i_i(grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sh_prom_i_i_i),
     .grid_cols_cast(grid_cols),
-    .zext_ln134_3(tmp_30_reg_640)
+    .zext_ln134_3(tmp_41_reg_640)
 );
 
 always @ (posedge ap_clk) begin
@@ -977,7 +977,7 @@ always @ (posedge ap_clk) begin
     if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
         i_fu_108 <= 14'd0;
     end else if (((icmp_ln1073_fu_372_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state3))) begin
-        i_fu_108 <= i_46_fu_377_p2;
+        i_fu_108 <= i_52_fu_377_p2;
     end
 end
 
@@ -995,8 +995,8 @@ always @ (posedge ap_clk) begin
         g_index_i_1_reg_630 <= g_index_i_1_fu_409_p3;
         g_index_i_load_reg_620 <= g_index_i_fu_112;
         lhs_load_reg_615 <= lhs_fu_104;
-        tmp_29_reg_635[5 : 4] <= tmp_29_fu_435_p3[5 : 4];
-        tmp_30_reg_640[5 : 4] <= tmp_30_fu_455_p3[5 : 4];
+        tmp_40_reg_635[5 : 4] <= tmp_40_fu_435_p3[5 : 4];
+        tmp_41_reg_640[5 : 4] <= tmp_41_fu_455_p3[5 : 4];
     end
 end
 
@@ -1738,7 +1738,7 @@ assign ap_CS_fsm_state3 = ap_CS_fsm[32'd2];
 
 assign ap_CS_fsm_state4 = ap_CS_fsm[32'd3];
 
-assign bfmt_V_1_fu_450_p2 = (empty_186_fu_444_p2 ^ bayer);
+assign bfmt_V_1_fu_450_p2 = (empty_246_fu_444_p2 ^ bayer);
 
 assign bfmt_V_fu_430_p2 = (tmp_s_fu_422_p3 ^ bayer);
 
@@ -1746,7 +1746,7 @@ assign cmp80_fu_397_p2 = (($signed(add79_fu_391_p2) < $signed(32'd12)) ? 1'b1 : 
 
 assign diff_y2_V_fu_403_p2 = (grid_rows - lhs_fu_104);
 
-assign empty_186_fu_444_p2 = (tmp_s_fu_422_p3 | 2'd1);
+assign empty_246_fu_444_p2 = (tmp_s_fu_422_p3 | 2'd1);
 
 assign empty_fu_418_p1 = i_fu_108[0:0];
 
@@ -1772,9 +1772,9 @@ assign grid_rows_rshift_cast_fu_333_p1 = grid_rows_rshift;
 
 assign grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_ap_start = grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_ap_start_reg;
 
-assign grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_48_cast = 16'd1 << grid_cols_rshift_cast_fu_313_p1;
+assign grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_53_cast = 16'd1 << grid_cols_rshift_cast_fu_313_p1;
 
-assign grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_49_cast = 16'd1 << grid_rows_rshift_cast_fu_333_p1;
+assign grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_i_op_assign_54_cast = 16'd1 << grid_rows_rshift_cast_fu_333_p1;
 
 assign grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_lshr_ln93_cast = {{add_ln93_fu_353_p2[14:1]}};
 
@@ -1786,7 +1786,7 @@ assign grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_sub_i_i = ($s
 
 assign grp_cisp_lsc_Pipeline_VITIS_LOOP_76_1_VITIS_LOOP_77_2_VITIS_LOOP_78_3_fu_218_ap_start = grp_cisp_lsc_Pipeline_VITIS_LOOP_76_1_VITIS_LOOP_77_2_VITIS_LOOP_78_3_fu_218_ap_start_reg;
 
-assign i_46_fu_377_p2 = (i_fu_108 + 14'd1);
+assign i_52_fu_377_p2 = (i_fu_108 + 14'd1);
 
 assign icmp_ln1073_29_fu_474_p2 = ((ret_V_fu_468_p2 < grid_rows_cast_fu_305_p1) ? 1'b1 : 1'b0);
 
@@ -1800,9 +1800,9 @@ assign ret_V_fu_468_p2 = (zext_ln1541_fu_464_p1 + 15'd1);
 
 assign strm_lsc_out_i10_din = grp_cisp_lsc_16_1_4096_4096_16_12_Pipeline_cols_loop_fu_248_strm_lsc_out_i10_din;
 
-assign tmp_29_fu_435_p3 = {{bfmt_V_fu_430_p2}, {4'd0}};
+assign tmp_40_fu_435_p3 = {{bfmt_V_fu_430_p2}, {4'd0}};
 
-assign tmp_30_fu_455_p3 = {{bfmt_V_1_fu_450_p2}, {4'd0}};
+assign tmp_41_fu_455_p3 = {{bfmt_V_1_fu_450_p2}, {4'd0}};
 
 assign tmp_s_fu_422_p3 = {{empty_fu_418_p1}, {1'd0}};
 
@@ -1811,8 +1811,8 @@ assign zext_ln1541_fu_464_p1 = lhs_fu_104;
 assign zext_ln93_fu_349_p1 = cols;
 
 always @ (posedge ap_clk) begin
-    tmp_29_reg_635[3:0] <= 4'b0000;
-    tmp_30_reg_640[3:0] <= 4'b0000;
+    tmp_40_reg_635[3:0] <= 4'b0000;
+    tmp_41_reg_640[3:0] <= 4'b0000;
 end
 
 endmodule //cisp_lite_cisp_lsc_16_1_4096_4096_16_12_s

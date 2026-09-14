@@ -549,6 +549,101 @@ u32 XCisp_lite_Read_ynr_color_weight_table_Bytes(XCisp_lite *InstancePtr, int of
     return length;
 }
 
+u32 XCisp_lite_Get_tdn_alpha_lut_BaseAddress(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE);
+}
+
+u32 XCisp_lite_Get_tdn_alpha_lut_HighAddress(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_HIGH);
+}
+
+u32 XCisp_lite_Get_tdn_alpha_lut_TotalBytes(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return (XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_HIGH - XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE + 1);
+}
+
+u32 XCisp_lite_Get_tdn_alpha_lut_BitWidth(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return XCISP_LITE_CTRL_WIDTH_TDN_ALPHA_LUT;
+}
+
+u32 XCisp_lite_Get_tdn_alpha_lut_Depth(XCisp_lite *InstancePtr) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
+
+    return XCISP_LITE_CTRL_DEPTH_TDN_ALPHA_LUT;
+}
+
+u32 XCisp_lite_Write_tdn_alpha_lut_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_HIGH - XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE + (offset + i)*4) = *(data + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Read_tdn_alpha_lut_Words(XCisp_lite *InstancePtr, int offset, word_type *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length)*4 > (XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_HIGH - XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(data + i) = *(int *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE + (offset + i)*4);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Write_tdn_alpha_lut_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_HIGH - XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE + offset + i) = *(data + i);
+    }
+    return length;
+}
+
+u32 XCisp_lite_Read_tdn_alpha_lut_Bytes(XCisp_lite *InstancePtr, int offset, char *data, int length) {
+    Xil_AssertNonvoid(InstancePtr != NULL);
+    Xil_AssertNonvoid(InstancePtr -> IsReady == XIL_COMPONENT_IS_READY);
+
+    int i;
+
+    if ((offset + length) > (XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_HIGH - XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE + 1))
+        return 0;
+
+    for (i = 0; i < length; i++) {
+        *(data + i) = *(char *)(InstancePtr->Ctrl_BaseAddress + XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE + offset + i);
+    }
+    return length;
+}
+
 u32 XCisp_lite_Get_stat_out_BaseAddress(XCisp_lite *InstancePtr) {
     Xil_AssertNonvoid(InstancePtr != NULL);
     Xil_AssertNonvoid(InstancePtr->IsReady == XIL_COMPONENT_IS_READY);
