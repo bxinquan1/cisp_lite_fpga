@@ -1,6 +1,6 @@
 `timescale 1 ns / 1 ps
 
-module cisp_lite_hls_deadlock_idx1_monitor ( // for module cisp_lite_cisp_lite_inst.grp_top_pipeline_fu_2276
+module cisp_lite_hls_deadlock_idx1_monitor ( // for module cisp_lite_cisp_lite_inst.grp_top_pipeline_fu_2315
     input wire clock,
     input wire reset,
     input wire [5:0] axis_block_sigs,

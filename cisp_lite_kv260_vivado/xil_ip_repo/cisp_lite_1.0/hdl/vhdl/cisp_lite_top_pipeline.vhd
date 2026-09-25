@@ -76,28 +76,43 @@ port (
     bnr_space_kernel_1_6 : IN STD_LOGIC_VECTOR (4 downto 0);
     bnr_space_kernel_1_7 : IN STD_LOGIC_VECTOR (4 downto 0);
     bnr_space_kernel_1_8 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_9 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_10 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_11 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_12 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_13 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_14 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_15 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_16 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_17 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_18 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_19 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_20 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_21 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_22 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_23 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_1_24 : IN STD_LOGIC_VECTOR (4 downto 0);
     bnr_space_kernel_2_0 : IN STD_LOGIC_VECTOR (4 downto 0);
     bnr_space_kernel_2_1 : IN STD_LOGIC_VECTOR (4 downto 0);
     bnr_space_kernel_2_2 : IN STD_LOGIC_VECTOR (4 downto 0);
     bnr_space_kernel_2_3 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_curve_x_0 : IN STD_LOGIC_VECTOR (15 downto 0);
-    bnr_color_curve_x_1 : IN STD_LOGIC_VECTOR (15 downto 0);
-    bnr_color_curve_x_2 : IN STD_LOGIC_VECTOR (15 downto 0);
-    bnr_color_curve_x_3 : IN STD_LOGIC_VECTOR (15 downto 0);
-    bnr_color_curve_x_4 : IN STD_LOGIC_VECTOR (15 downto 0);
-    bnr_color_curve_x_5 : IN STD_LOGIC_VECTOR (15 downto 0);
-    bnr_color_curve_x_6 : IN STD_LOGIC_VECTOR (15 downto 0);
-    bnr_color_curve_x_7 : IN STD_LOGIC_VECTOR (15 downto 0);
-    bnr_color_curve_x_8 : IN STD_LOGIC_VECTOR (15 downto 0);
-    bnr_color_curve_y_0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_curve_y_1 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_curve_y_2 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_curve_y_3 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_curve_y_4 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_curve_y_5 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_curve_y_6 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_curve_y_7 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_curve_y_8 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_2_4 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_2_5 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_2_6 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_2_7 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_2_8 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_2_9 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_2_10 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_2_11 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_2_12 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_2_13 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_2_14 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_space_kernel_2_15 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_color_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    bnr_color_weight_table_ce0 : OUT STD_LOGIC;
+    bnr_color_weight_table_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+    bnr_color_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_color_weight_table_we0 : OUT STD_LOGIC;
     dgain_gain : IN STD_LOGIC_VECTOR (11 downto 0);
     lsc_grid_width : IN STD_LOGIC_VECTOR (13 downto 0);
     lsc_grid_height : IN STD_LOGIC_VECTOR (13 downto 0);
@@ -358,28 +373,38 @@ port (
     bnr_space_kernel_1_6_ap_vld : IN STD_LOGIC;
     bnr_space_kernel_1_7_ap_vld : IN STD_LOGIC;
     bnr_space_kernel_1_8_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_9_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_10_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_11_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_12_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_13_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_14_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_15_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_16_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_17_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_18_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_19_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_20_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_21_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_22_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_23_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_1_24_ap_vld : IN STD_LOGIC;
     bnr_space_kernel_2_0_ap_vld : IN STD_LOGIC;
     bnr_space_kernel_2_1_ap_vld : IN STD_LOGIC;
     bnr_space_kernel_2_2_ap_vld : IN STD_LOGIC;
     bnr_space_kernel_2_3_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_x_0_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_x_1_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_x_2_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_x_3_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_x_4_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_x_5_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_x_6_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_x_7_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_x_8_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_y_0_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_y_1_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_y_2_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_y_3_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_y_4_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_y_5_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_y_6_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_y_7_ap_vld : IN STD_LOGIC;
-    bnr_color_curve_y_8_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_2_4_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_2_5_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_2_6_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_2_7_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_2_8_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_2_9_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_2_10_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_2_11_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_2_12_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_2_13_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_2_14_ap_vld : IN STD_LOGIC;
+    bnr_space_kernel_2_15_ap_vld : IN STD_LOGIC;
     dgain_gain_ap_vld : IN STD_LOGIC;
     lsc_grid_width_ap_vld : IN STD_LOGIC;
     lsc_grid_height_ap_vld : IN STD_LOGIC;
@@ -529,10 +554,10 @@ end;
 
 architecture behav of cisp_lite_top_pipeline is 
     constant ap_const_lv1_0 : STD_LOGIC_VECTOR (0 downto 0) := "0";
-    constant ap_const_logic_0 : STD_LOGIC := '0';
-    constant ap_const_lv12_0 : STD_LOGIC_VECTOR (11 downto 0) := "000000000000";
     constant ap_const_lv8_0 : STD_LOGIC_VECTOR (7 downto 0) := "00000000";
+    constant ap_const_logic_0 : STD_LOGIC := '0';
     constant ap_const_lv5_0 : STD_LOGIC_VECTOR (4 downto 0) := "00000";
+    constant ap_const_lv12_0 : STD_LOGIC_VECTOR (11 downto 0) := "000000000000";
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_lv20_0 : STD_LOGIC_VECTOR (19 downto 0) := "00000000000000000000";
     constant ap_const_lv20_5 : STD_LOGIC_VECTOR (19 downto 0) := "00000000000000000101";
@@ -708,6 +733,8 @@ attribute shreg_extract : string;
     signal top_bnr_i_U0_strm_hdr_out_read : STD_LOGIC;
     signal top_bnr_i_U0_strm_bnr_out_din : STD_LOGIC_VECTOR (31 downto 0);
     signal top_bnr_i_U0_strm_bnr_out_write : STD_LOGIC;
+    signal top_bnr_i_U0_bnr_color_weight_table_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal top_bnr_i_U0_bnr_color_weight_table_ce0 : STD_LOGIC;
     signal top_dgain_i_U0_ap_start : STD_LOGIC;
     signal top_dgain_i_U0_ap_done : STD_LOGIC;
     signal top_dgain_i_U0_ap_continue : STD_LOGIC;
@@ -1941,28 +1968,41 @@ attribute shreg_extract : string;
         bnr_space_kernel_1_6 : IN STD_LOGIC_VECTOR (4 downto 0);
         bnr_space_kernel_1_7 : IN STD_LOGIC_VECTOR (4 downto 0);
         bnr_space_kernel_1_8 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_9 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_10 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_11 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_12 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_13 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_14 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_15 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_16 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_17 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_18 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_19 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_20 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_21 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_22 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_23 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_1_24 : IN STD_LOGIC_VECTOR (4 downto 0);
         bnr_space_kernel_2_0 : IN STD_LOGIC_VECTOR (4 downto 0);
         bnr_space_kernel_2_1 : IN STD_LOGIC_VECTOR (4 downto 0);
         bnr_space_kernel_2_2 : IN STD_LOGIC_VECTOR (4 downto 0);
         bnr_space_kernel_2_3 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_color_curve_x_0 : IN STD_LOGIC_VECTOR (15 downto 0);
-        bnr_color_curve_x_1 : IN STD_LOGIC_VECTOR (15 downto 0);
-        bnr_color_curve_x_2 : IN STD_LOGIC_VECTOR (15 downto 0);
-        bnr_color_curve_x_3 : IN STD_LOGIC_VECTOR (15 downto 0);
-        bnr_color_curve_x_4 : IN STD_LOGIC_VECTOR (15 downto 0);
-        bnr_color_curve_x_5 : IN STD_LOGIC_VECTOR (15 downto 0);
-        bnr_color_curve_x_6 : IN STD_LOGIC_VECTOR (15 downto 0);
-        bnr_color_curve_x_7 : IN STD_LOGIC_VECTOR (15 downto 0);
-        bnr_color_curve_x_8 : IN STD_LOGIC_VECTOR (15 downto 0);
-        bnr_color_curve_y_0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_color_curve_y_1 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_color_curve_y_2 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_color_curve_y_3 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_color_curve_y_4 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_color_curve_y_5 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_color_curve_y_6 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_color_curve_y_7 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_color_curve_y_8 : IN STD_LOGIC_VECTOR (4 downto 0) );
+        bnr_space_kernel_2_4 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_2_5 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_2_6 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_2_7 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_2_8 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_2_9 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_2_10 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_2_11 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_2_12 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_2_13 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_2_14 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_space_kernel_2_15 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_color_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        bnr_color_weight_table_ce0 : OUT STD_LOGIC;
+        bnr_color_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0) );
     end component;
 
 
@@ -4232,28 +4272,41 @@ begin
         bnr_space_kernel_1_6 => bnr_space_kernel_1_6,
         bnr_space_kernel_1_7 => bnr_space_kernel_1_7,
         bnr_space_kernel_1_8 => bnr_space_kernel_1_8,
+        bnr_space_kernel_1_9 => bnr_space_kernel_1_9,
+        bnr_space_kernel_1_10 => bnr_space_kernel_1_10,
+        bnr_space_kernel_1_11 => bnr_space_kernel_1_11,
+        bnr_space_kernel_1_12 => bnr_space_kernel_1_12,
+        bnr_space_kernel_1_13 => bnr_space_kernel_1_13,
+        bnr_space_kernel_1_14 => bnr_space_kernel_1_14,
+        bnr_space_kernel_1_15 => bnr_space_kernel_1_15,
+        bnr_space_kernel_1_16 => bnr_space_kernel_1_16,
+        bnr_space_kernel_1_17 => bnr_space_kernel_1_17,
+        bnr_space_kernel_1_18 => bnr_space_kernel_1_18,
+        bnr_space_kernel_1_19 => bnr_space_kernel_1_19,
+        bnr_space_kernel_1_20 => bnr_space_kernel_1_20,
+        bnr_space_kernel_1_21 => bnr_space_kernel_1_21,
+        bnr_space_kernel_1_22 => bnr_space_kernel_1_22,
+        bnr_space_kernel_1_23 => bnr_space_kernel_1_23,
+        bnr_space_kernel_1_24 => bnr_space_kernel_1_24,
         bnr_space_kernel_2_0 => bnr_space_kernel_2_0,
         bnr_space_kernel_2_1 => bnr_space_kernel_2_1,
         bnr_space_kernel_2_2 => bnr_space_kernel_2_2,
         bnr_space_kernel_2_3 => bnr_space_kernel_2_3,
-        bnr_color_curve_x_0 => bnr_color_curve_x_0,
-        bnr_color_curve_x_1 => bnr_color_curve_x_1,
-        bnr_color_curve_x_2 => bnr_color_curve_x_2,
-        bnr_color_curve_x_3 => bnr_color_curve_x_3,
-        bnr_color_curve_x_4 => bnr_color_curve_x_4,
-        bnr_color_curve_x_5 => bnr_color_curve_x_5,
-        bnr_color_curve_x_6 => bnr_color_curve_x_6,
-        bnr_color_curve_x_7 => bnr_color_curve_x_7,
-        bnr_color_curve_x_8 => bnr_color_curve_x_8,
-        bnr_color_curve_y_0 => bnr_color_curve_y_0,
-        bnr_color_curve_y_1 => bnr_color_curve_y_1,
-        bnr_color_curve_y_2 => bnr_color_curve_y_2,
-        bnr_color_curve_y_3 => bnr_color_curve_y_3,
-        bnr_color_curve_y_4 => bnr_color_curve_y_4,
-        bnr_color_curve_y_5 => bnr_color_curve_y_5,
-        bnr_color_curve_y_6 => bnr_color_curve_y_6,
-        bnr_color_curve_y_7 => bnr_color_curve_y_7,
-        bnr_color_curve_y_8 => bnr_color_curve_y_8);
+        bnr_space_kernel_2_4 => bnr_space_kernel_2_4,
+        bnr_space_kernel_2_5 => bnr_space_kernel_2_5,
+        bnr_space_kernel_2_6 => bnr_space_kernel_2_6,
+        bnr_space_kernel_2_7 => bnr_space_kernel_2_7,
+        bnr_space_kernel_2_8 => bnr_space_kernel_2_8,
+        bnr_space_kernel_2_9 => bnr_space_kernel_2_9,
+        bnr_space_kernel_2_10 => bnr_space_kernel_2_10,
+        bnr_space_kernel_2_11 => bnr_space_kernel_2_11,
+        bnr_space_kernel_2_12 => bnr_space_kernel_2_12,
+        bnr_space_kernel_2_13 => bnr_space_kernel_2_13,
+        bnr_space_kernel_2_14 => bnr_space_kernel_2_14,
+        bnr_space_kernel_2_15 => bnr_space_kernel_2_15,
+        bnr_color_weight_table_address0 => top_bnr_i_U0_bnr_color_weight_table_address0,
+        bnr_color_weight_table_ce0 => top_bnr_i_U0_bnr_color_weight_table_ce0,
+        bnr_color_weight_table_q0 => bnr_color_weight_table_q0);
 
     top_dgain_i_U0 : component cisp_lite_top_dgain_i
     port map (
@@ -6631,6 +6684,10 @@ begin
     ap_sync_top_axis_video_to_stream_12_1_4096_4096_1_U0_ap_ready <= (top_axis_video_to_stream_12_1_4096_4096_1_U0_ap_ready or ap_sync_reg_top_axis_video_to_stream_12_1_4096_4096_1_U0_ap_ready);
     ap_sync_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready <= (top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready or ap_sync_reg_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready);
     ap_sync_top_axis_yuv_to_stream_8_1_4096_4096_U0_ap_ready <= (top_axis_yuv_to_stream_8_1_4096_4096_U0_ap_ready or ap_sync_reg_top_axis_yuv_to_stream_8_1_4096_4096_U0_ap_ready);
+    bnr_color_weight_table_address0 <= top_bnr_i_U0_bnr_color_weight_table_address0;
+    bnr_color_weight_table_ce0 <= top_bnr_i_U0_bnr_color_weight_table_ce0;
+    bnr_color_weight_table_d0 <= ap_const_lv5_0;
+    bnr_color_weight_table_we0 <= ap_const_logic_0;
     drc_lut_table_address0 <= top_drc_i_U0_drc_lut_table_address0;
     drc_lut_table_ce0 <= top_drc_i_U0_drc_lut_table_ce0;
     drc_lut_table_d0 <= ap_const_lv8_0;

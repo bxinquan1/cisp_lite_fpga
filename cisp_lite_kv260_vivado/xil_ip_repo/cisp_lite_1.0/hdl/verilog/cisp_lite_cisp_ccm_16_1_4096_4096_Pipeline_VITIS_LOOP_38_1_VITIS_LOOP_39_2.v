@@ -160,7 +160,7 @@ cisp_lite_mux_964_12_1_1 #(
     .din8_WIDTH( 12 ),
     .din9_WIDTH( 64 ),
     .dout_WIDTH( 12 ))
-mux_964_12_1_1_U1358(
+mux_964_12_1_1_U1933(
     .din0(matrix_0_load),
     .din1(matrix_1_load),
     .din2(matrix_2_load),

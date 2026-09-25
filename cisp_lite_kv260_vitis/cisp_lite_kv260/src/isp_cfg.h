@@ -44,10 +44,8 @@
 #define TOP_CFG_HDR_TH                       64 /* [15:0] th_lo, [31:16] th_hi */
 #define TOP_CFG_HDR_SAT_NOISE                68 /* [15:0] sat_th, [31:16] noise_th */
 #define TOP_CFG_HDR_MOTION_TH                72
-#define TOP_CFG_BNR_SPACE_KERNEL_1           76
-#define TOP_CFG_BNR_SPACE_KERNEL_2           88
-#define TOP_CFG_BNR_COLOR_CURVE_X            92
-#define TOP_CFG_BNR_COLOR_CURVE_Y            112
+#define TOP_CFG_BNR_SPACE_KERNEL_1           76  /* 5x5, 25 bytes */
+#define TOP_CFG_BNR_SPACE_KERNEL_2           104 /* 4x4, 16 bytes */
 #define TOP_CFG_DGAIN_GAIN                   124
 #define TOP_CFG_LSC_GRID_WIDTH               128
 #define TOP_CFG_LSC_GRID_HEIGHT              132
@@ -93,5 +91,96 @@
 #define TOP_STAT_AF_OUT_CNT                  128
 #define TOP_STAT_OUT_BYTES                   144
 #define TOP_STAT_OUT_SIZE                    ((TOP_STAT_OUT_BYTES + 3) / 4)
+
+
+#include <math.h>
+
+static void bnr_gen_lut_table(
+		unsigned char space_kernel_1[5 * 5],
+		unsigned char space_kernel_2[4 * 4],
+		unsigned char color_weight_table[256],
+		float sigma_s, float sigma_r)
+{
+    const int wmax = (1 << 5) - 1;
+    unsigned char k9[9 * 9];
+    const int r = 9 / 2;
+    for (int i = 0; i < 9; i++) {
+        for (int j = 0; j < 9; j++) {
+            int di = i - r;
+            int dj = j - r;
+            double g = exp(-(double)(di * di + dj * dj) / (2.0 * sigma_s * sigma_s));
+            int w = (int)round(wmax * g);
+            if (w < 0) {
+                w = 0;
+            }
+            if (w > wmax) {
+                w = wmax;
+            }
+            k9[i * 9 + j] = w;
+        }
+    }
+    for (int i = 0; i < 5; i++) {
+        for (int j = 0; j < 5; j++) {
+            space_kernel_1[i * 5 + j] = k9[(i * 2) * 9 + (j * 2)];
+        }
+    }
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            space_kernel_2[i * 4 + j] = k9[(i * 2 + 1) * 9 + (j * 2 + 1)];
+        }
+    }
+    /* table[d] = Gr(d), d=0..255, σ_r in table-index units */
+    for (int d = 0; d < 256; d++) {
+        double g = exp(-(double)(d * d) / (2.0 * sigma_r * sigma_r));
+        int w = (int)round(wmax * g);
+        if (w < 0) {
+            w = 0;
+        }
+        if (w > wmax) {
+            w = wmax;
+        }
+        if (d > 0 && w > (int)color_weight_table[d - 1]) {
+            w = (int)color_weight_table[d - 1];
+        }
+        color_weight_table[d] = w;
+    }
+}
+
+static void ynr_gen_lut_table(
+		unsigned char space_kernel[7 * 7],
+		unsigned char color_weight_table[256],
+		float sigma_s, float sigma_r)
+{
+    const int wmax = (1 << 5) - 1;
+    for (int i = 0; i < 7; i++) {
+        for (int j = 0; j < 7; j++) {
+            int di = i - 3;
+            int dj = j - 3;
+            double g = exp(-(double)(di * di + dj * dj) / (2.0 * sigma_s * sigma_s));
+            int w = (int)round(wmax * g);
+            if (w < 0) {
+                w = 0;
+            }
+            if (w > wmax) {
+                w = wmax;
+            }
+            space_kernel[i * 7 + j] = w;
+        }
+    }
+    for (int d = 0; d < (1 << 5); d++) {
+        double g = exp(-(double)(d * d) / (2.0 * sigma_r * sigma_r));
+        int w = (int)round(wmax * g);
+        if (w < 0) {
+            w = 0;
+        }
+        if (w > wmax) {
+            w = wmax;
+        }
+        if (d > 0 && w > (int)color_weight_table[d - 1]) {
+            w = (int)color_weight_table[d - 1];
+        }
+        color_weight_table[d] = w;
+    }
+}
 
 #endif

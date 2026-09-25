@@ -86,7 +86,7 @@ cisp_lite_mux_32_16_1_1 #(
     .din2_WIDTH( 16 ),
     .din3_WIDTH( 2 ),
     .dout_WIDTH( 16 ))
-mux_32_16_1_1_U1378(
+mux_32_16_1_1_U1953(
     .din0(offset_0_load),
     .din1(offset_1_load),
     .din2(offset_2_load),

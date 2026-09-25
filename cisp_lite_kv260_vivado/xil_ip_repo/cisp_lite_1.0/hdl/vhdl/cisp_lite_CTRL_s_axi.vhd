@@ -33,18 +33,15 @@ port (
     RVALID                :out  STD_LOGIC;
     RREADY                :in   STD_LOGIC;
     interrupt             :out  STD_LOGIC;
-    drc_lut_table_address0 :in   STD_LOGIC_VECTOR(7 downto 0);
-    drc_lut_table_ce0     :in   STD_LOGIC;
-    drc_lut_table_q0      :out  STD_LOGIC_VECTOR(7 downto 0);
+    bnr_color_weight_table_address0 :in   STD_LOGIC_VECTOR(7 downto 0);
+    bnr_color_weight_table_ce0 :in   STD_LOGIC;
+    bnr_color_weight_table_q0 :out  STD_LOGIC_VECTOR(4 downto 0);
     isp_cfg_address0      :in   STD_LOGIC_VECTOR(6 downto 0);
     isp_cfg_ce0           :in   STD_LOGIC;
     isp_cfg_q0            :out  STD_LOGIC_VECTOR(31 downto 0);
-    gamma_lut_table_address0 :in   STD_LOGIC_VECTOR(9 downto 0);
-    gamma_lut_table_ce0   :in   STD_LOGIC;
-    gamma_lut_table_q0    :out  STD_LOGIC_VECTOR(7 downto 0);
-    lsc_grid_gain_table_address0 :in   STD_LOGIC_VECTOR(9 downto 0);
-    lsc_grid_gain_table_ce0 :in   STD_LOGIC;
-    lsc_grid_gain_table_q0 :out  STD_LOGIC_VECTOR(11 downto 0);
+    drc_lut_table_address0 :in   STD_LOGIC_VECTOR(7 downto 0);
+    drc_lut_table_ce0     :in   STD_LOGIC;
+    drc_lut_table_q0      :out  STD_LOGIC_VECTOR(7 downto 0);
     ynr_color_weight_table_address0 :in   STD_LOGIC_VECTOR(7 downto 0);
     ynr_color_weight_table_ce0 :in   STD_LOGIC;
     ynr_color_weight_table_q0 :out  STD_LOGIC_VECTOR(4 downto 0);
@@ -55,6 +52,12 @@ port (
     stat_out_ce0          :in   STD_LOGIC;
     stat_out_we0          :in   STD_LOGIC;
     stat_out_d0           :in   STD_LOGIC_VECTOR(31 downto 0);
+    lsc_grid_gain_table_address0 :in   STD_LOGIC_VECTOR(9 downto 0);
+    lsc_grid_gain_table_ce0 :in   STD_LOGIC;
+    lsc_grid_gain_table_q0 :out  STD_LOGIC_VECTOR(11 downto 0);
+    gamma_lut_table_address0 :in   STD_LOGIC_VECTOR(9 downto 0);
+    gamma_lut_table_ce0   :in   STD_LOGIC;
+    gamma_lut_table_q0    :out  STD_LOGIC_VECTOR(7 downto 0);
     osd_ram_address0      :in   STD_LOGIC_VECTOR(10 downto 0);
     osd_ram_ce0           :in   STD_LOGIC;
     osd_ram_q0            :out  STD_LOGIC_VECTOR(7 downto 0);
@@ -93,41 +96,48 @@ end entity cisp_lite_CTRL_s_axi;
 --          bit 1 - ap_ready (Read/COR)
 --          others - reserved
 -- 0x0100 ~
--- 0x01ff : Memory 'drc_lut_table' (256 * 8b)
---          Word n : bit [ 7: 0] - drc_lut_table[4n]
---                   bit [15: 8] - drc_lut_table[4n+1]
---                   bit [23:16] - drc_lut_table[4n+2]
---                   bit [31:24] - drc_lut_table[4n+3]
+-- 0x01ff : Memory 'bnr_color_weight_table' (256 * 5b)
+--          Word n : bit [ 4: 0] - bnr_color_weight_table[4n]
+--                   bit [12: 8] - bnr_color_weight_table[4n+1]
+--                   bit [20:16] - bnr_color_weight_table[4n+2]
+--                   bit [28:24] - bnr_color_weight_table[4n+3]
+--                   others      - reserved
 -- 0x0200 ~
 -- 0x03ff : Memory 'isp_cfg' (92 * 32b)
 --          Word n : bit [31:0] - isp_cfg[n]
 -- 0x0400 ~
--- 0x07ff : Memory 'gamma_lut_table' (768 * 8b)
---          Word n : bit [ 7: 0] - gamma_lut_table[4n]
---                   bit [15: 8] - gamma_lut_table[4n+1]
---                   bit [23:16] - gamma_lut_table[4n+2]
---                   bit [31:24] - gamma_lut_table[4n+3]
+-- 0x04ff : Memory 'drc_lut_table' (256 * 8b)
+--          Word n : bit [ 7: 0] - drc_lut_table[4n]
+--                   bit [15: 8] - drc_lut_table[4n+1]
+--                   bit [23:16] - drc_lut_table[4n+2]
+--                   bit [31:24] - drc_lut_table[4n+3]
+-- 0x0500 ~
+-- 0x05ff : Memory 'ynr_color_weight_table' (256 * 5b)
+--          Word n : bit [ 4: 0] - ynr_color_weight_table[4n]
+--                   bit [12: 8] - ynr_color_weight_table[4n+1]
+--                   bit [20:16] - ynr_color_weight_table[4n+2]
+--                   bit [28:24] - ynr_color_weight_table[4n+3]
+--                   others      - reserved
+-- 0x0600 ~
+-- 0x06ff : Memory 'tdn_alpha_lut' (256 * 8b)
+--          Word n : bit [ 7: 0] - tdn_alpha_lut[4n]
+--                   bit [15: 8] - tdn_alpha_lut[4n+1]
+--                   bit [23:16] - tdn_alpha_lut[4n+2]
+--                   bit [31:24] - tdn_alpha_lut[4n+3]
+-- 0x0700 ~
+-- 0x07ff : Memory 'stat_out' (36 * 32b)
+--          Word n : bit [31:0] - stat_out[n]
 -- 0x0800 ~
 -- 0x0fff : Memory 'lsc_grid_gain_table' (768 * 12b)
 --          Word n : bit [11: 0] - lsc_grid_gain_table[2n]
 --                   bit [27:16] - lsc_grid_gain_table[2n+1]
 --                   others      - reserved
 -- 0x1000 ~
--- 0x10ff : Memory 'ynr_color_weight_table' (256 * 5b)
---          Word n : bit [ 4: 0] - ynr_color_weight_table[4n]
---                   bit [12: 8] - ynr_color_weight_table[4n+1]
---                   bit [20:16] - ynr_color_weight_table[4n+2]
---                   bit [28:24] - ynr_color_weight_table[4n+3]
---                   others      - reserved
--- 0x1100 ~
--- 0x11ff : Memory 'tdn_alpha_lut' (256 * 8b)
---          Word n : bit [ 7: 0] - tdn_alpha_lut[4n]
---                   bit [15: 8] - tdn_alpha_lut[4n+1]
---                   bit [23:16] - tdn_alpha_lut[4n+2]
---                   bit [31:24] - tdn_alpha_lut[4n+3]
--- 0x1200 ~
--- 0x12ff : Memory 'stat_out' (36 * 32b)
---          Word n : bit [31:0] - stat_out[n]
+-- 0x13ff : Memory 'gamma_lut_table' (768 * 8b)
+--          Word n : bit [ 7: 0] - gamma_lut_table[4n]
+--                   bit [15: 8] - gamma_lut_table[4n+1]
+--                   bit [23:16] - gamma_lut_table[4n+2]
+--                   bit [31:24] - gamma_lut_table[4n+3]
 -- 0x1800 ~
 -- 0x1fff : Memory 'osd_ram' (2048 * 8b)
 --          Word n : bit [ 7: 0] - osd_ram[4n]
@@ -156,20 +166,22 @@ architecture behave of cisp_lite_CTRL_s_axi is
     constant ADDR_GIE                         : INTEGER := 16#0004#;
     constant ADDR_IER                         : INTEGER := 16#0008#;
     constant ADDR_ISR                         : INTEGER := 16#000c#;
-    constant ADDR_DRC_LUT_TABLE_BASE          : INTEGER := 16#0100#;
-    constant ADDR_DRC_LUT_TABLE_HIGH          : INTEGER := 16#01ff#;
+    constant ADDR_BNR_COLOR_WEIGHT_TABLE_BASE : INTEGER := 16#0100#;
+    constant ADDR_BNR_COLOR_WEIGHT_TABLE_HIGH : INTEGER := 16#01ff#;
     constant ADDR_ISP_CFG_BASE                : INTEGER := 16#0200#;
     constant ADDR_ISP_CFG_HIGH                : INTEGER := 16#03ff#;
-    constant ADDR_GAMMA_LUT_TABLE_BASE        : INTEGER := 16#0400#;
-    constant ADDR_GAMMA_LUT_TABLE_HIGH        : INTEGER := 16#07ff#;
+    constant ADDR_DRC_LUT_TABLE_BASE          : INTEGER := 16#0400#;
+    constant ADDR_DRC_LUT_TABLE_HIGH          : INTEGER := 16#04ff#;
+    constant ADDR_YNR_COLOR_WEIGHT_TABLE_BASE : INTEGER := 16#0500#;
+    constant ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH : INTEGER := 16#05ff#;
+    constant ADDR_TDN_ALPHA_LUT_BASE          : INTEGER := 16#0600#;
+    constant ADDR_TDN_ALPHA_LUT_HIGH          : INTEGER := 16#06ff#;
+    constant ADDR_STAT_OUT_BASE               : INTEGER := 16#0700#;
+    constant ADDR_STAT_OUT_HIGH               : INTEGER := 16#07ff#;
     constant ADDR_LSC_GRID_GAIN_TABLE_BASE    : INTEGER := 16#0800#;
     constant ADDR_LSC_GRID_GAIN_TABLE_HIGH    : INTEGER := 16#0fff#;
-    constant ADDR_YNR_COLOR_WEIGHT_TABLE_BASE : INTEGER := 16#1000#;
-    constant ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH : INTEGER := 16#10ff#;
-    constant ADDR_TDN_ALPHA_LUT_BASE          : INTEGER := 16#1100#;
-    constant ADDR_TDN_ALPHA_LUT_HIGH          : INTEGER := 16#11ff#;
-    constant ADDR_STAT_OUT_BASE               : INTEGER := 16#1200#;
-    constant ADDR_STAT_OUT_HIGH               : INTEGER := 16#12ff#;
+    constant ADDR_GAMMA_LUT_TABLE_BASE        : INTEGER := 16#1000#;
+    constant ADDR_GAMMA_LUT_TABLE_HIGH        : INTEGER := 16#13ff#;
     constant ADDR_OSD_RAM_BASE                : INTEGER := 16#1800#;
     constant ADDR_OSD_RAM_HIGH                : INTEGER := 16#1fff#;
     constant ADDR_STAT_AE_OUT_HIST_BASE       : INTEGER := 16#2000#;
@@ -205,6 +217,29 @@ architecture behave of cisp_lite_CTRL_s_axi is
     signal int_ier             : UNSIGNED(1 downto 0) := (others => '0');
     signal int_isr             : UNSIGNED(1 downto 0) := (others => '0');
     -- memory signals
+    signal int_bnr_color_weight_table_address0 : UNSIGNED(5 downto 0);
+    signal int_bnr_color_weight_table_ce0 : STD_LOGIC;
+    signal int_bnr_color_weight_table_q0 : UNSIGNED(31 downto 0);
+    signal int_bnr_color_weight_table_address1 : UNSIGNED(5 downto 0);
+    signal int_bnr_color_weight_table_ce1 : STD_LOGIC;
+    signal int_bnr_color_weight_table_we1 : STD_LOGIC;
+    signal int_bnr_color_weight_table_be1 : UNSIGNED(3 downto 0);
+    signal int_bnr_color_weight_table_d1 : UNSIGNED(31 downto 0);
+    signal int_bnr_color_weight_table_q1 : UNSIGNED(31 downto 0);
+    signal int_bnr_color_weight_table_read : STD_LOGIC;
+    signal int_bnr_color_weight_table_write : STD_LOGIC;
+    signal int_bnr_color_weight_table_shift0 : UNSIGNED(1 downto 0);
+    signal int_isp_cfg_address0 : UNSIGNED(6 downto 0);
+    signal int_isp_cfg_ce0     : STD_LOGIC;
+    signal int_isp_cfg_q0      : UNSIGNED(31 downto 0);
+    signal int_isp_cfg_address1 : UNSIGNED(6 downto 0);
+    signal int_isp_cfg_ce1     : STD_LOGIC;
+    signal int_isp_cfg_we1     : STD_LOGIC;
+    signal int_isp_cfg_be1     : UNSIGNED(3 downto 0);
+    signal int_isp_cfg_d1      : UNSIGNED(31 downto 0);
+    signal int_isp_cfg_q1      : UNSIGNED(31 downto 0);
+    signal int_isp_cfg_read    : STD_LOGIC;
+    signal int_isp_cfg_write   : STD_LOGIC;
     signal int_drc_lut_table_address0 : UNSIGNED(5 downto 0);
     signal int_drc_lut_table_ce0 : STD_LOGIC;
     signal int_drc_lut_table_q0 : UNSIGNED(31 downto 0);
@@ -217,41 +252,6 @@ architecture behave of cisp_lite_CTRL_s_axi is
     signal int_drc_lut_table_read : STD_LOGIC;
     signal int_drc_lut_table_write : STD_LOGIC;
     signal int_drc_lut_table_shift0 : UNSIGNED(1 downto 0);
-    signal int_isp_cfg_address0 : UNSIGNED(6 downto 0);
-    signal int_isp_cfg_ce0     : STD_LOGIC;
-    signal int_isp_cfg_q0      : UNSIGNED(31 downto 0);
-    signal int_isp_cfg_address1 : UNSIGNED(6 downto 0);
-    signal int_isp_cfg_ce1     : STD_LOGIC;
-    signal int_isp_cfg_we1     : STD_LOGIC;
-    signal int_isp_cfg_be1     : UNSIGNED(3 downto 0);
-    signal int_isp_cfg_d1      : UNSIGNED(31 downto 0);
-    signal int_isp_cfg_q1      : UNSIGNED(31 downto 0);
-    signal int_isp_cfg_read    : STD_LOGIC;
-    signal int_isp_cfg_write   : STD_LOGIC;
-    signal int_gamma_lut_table_address0 : UNSIGNED(7 downto 0);
-    signal int_gamma_lut_table_ce0 : STD_LOGIC;
-    signal int_gamma_lut_table_q0 : UNSIGNED(31 downto 0);
-    signal int_gamma_lut_table_address1 : UNSIGNED(7 downto 0);
-    signal int_gamma_lut_table_ce1 : STD_LOGIC;
-    signal int_gamma_lut_table_we1 : STD_LOGIC;
-    signal int_gamma_lut_table_be1 : UNSIGNED(3 downto 0);
-    signal int_gamma_lut_table_d1 : UNSIGNED(31 downto 0);
-    signal int_gamma_lut_table_q1 : UNSIGNED(31 downto 0);
-    signal int_gamma_lut_table_read : STD_LOGIC;
-    signal int_gamma_lut_table_write : STD_LOGIC;
-    signal int_gamma_lut_table_shift0 : UNSIGNED(1 downto 0);
-    signal int_lsc_grid_gain_table_address0 : UNSIGNED(8 downto 0);
-    signal int_lsc_grid_gain_table_ce0 : STD_LOGIC;
-    signal int_lsc_grid_gain_table_q0 : UNSIGNED(31 downto 0);
-    signal int_lsc_grid_gain_table_address1 : UNSIGNED(8 downto 0);
-    signal int_lsc_grid_gain_table_ce1 : STD_LOGIC;
-    signal int_lsc_grid_gain_table_we1 : STD_LOGIC;
-    signal int_lsc_grid_gain_table_be1 : UNSIGNED(3 downto 0);
-    signal int_lsc_grid_gain_table_d1 : UNSIGNED(31 downto 0);
-    signal int_lsc_grid_gain_table_q1 : UNSIGNED(31 downto 0);
-    signal int_lsc_grid_gain_table_read : STD_LOGIC;
-    signal int_lsc_grid_gain_table_write : STD_LOGIC;
-    signal int_lsc_grid_gain_table_shift0 : UNSIGNED(0 downto 0);
     signal int_ynr_color_weight_table_address0 : UNSIGNED(5 downto 0);
     signal int_ynr_color_weight_table_ce0 : STD_LOGIC;
     signal int_ynr_color_weight_table_q0 : UNSIGNED(31 downto 0);
@@ -285,6 +285,30 @@ architecture behave of cisp_lite_CTRL_s_axi is
     signal int_stat_out_q1     : UNSIGNED(31 downto 0);
     signal int_stat_out_read   : STD_LOGIC;
     signal int_stat_out_write  : STD_LOGIC;
+    signal int_lsc_grid_gain_table_address0 : UNSIGNED(8 downto 0);
+    signal int_lsc_grid_gain_table_ce0 : STD_LOGIC;
+    signal int_lsc_grid_gain_table_q0 : UNSIGNED(31 downto 0);
+    signal int_lsc_grid_gain_table_address1 : UNSIGNED(8 downto 0);
+    signal int_lsc_grid_gain_table_ce1 : STD_LOGIC;
+    signal int_lsc_grid_gain_table_we1 : STD_LOGIC;
+    signal int_lsc_grid_gain_table_be1 : UNSIGNED(3 downto 0);
+    signal int_lsc_grid_gain_table_d1 : UNSIGNED(31 downto 0);
+    signal int_lsc_grid_gain_table_q1 : UNSIGNED(31 downto 0);
+    signal int_lsc_grid_gain_table_read : STD_LOGIC;
+    signal int_lsc_grid_gain_table_write : STD_LOGIC;
+    signal int_lsc_grid_gain_table_shift0 : UNSIGNED(0 downto 0);
+    signal int_gamma_lut_table_address0 : UNSIGNED(7 downto 0);
+    signal int_gamma_lut_table_ce0 : STD_LOGIC;
+    signal int_gamma_lut_table_q0 : UNSIGNED(31 downto 0);
+    signal int_gamma_lut_table_address1 : UNSIGNED(7 downto 0);
+    signal int_gamma_lut_table_ce1 : STD_LOGIC;
+    signal int_gamma_lut_table_we1 : STD_LOGIC;
+    signal int_gamma_lut_table_be1 : UNSIGNED(3 downto 0);
+    signal int_gamma_lut_table_d1 : UNSIGNED(31 downto 0);
+    signal int_gamma_lut_table_q1 : UNSIGNED(31 downto 0);
+    signal int_gamma_lut_table_read : STD_LOGIC;
+    signal int_gamma_lut_table_write : STD_LOGIC;
+    signal int_gamma_lut_table_shift0 : UNSIGNED(1 downto 0);
     signal int_osd_ram_address0 : UNSIGNED(8 downto 0);
     signal int_osd_ram_ce0     : STD_LOGIC;
     signal int_osd_ram_q0      : UNSIGNED(31 downto 0);
@@ -356,8 +380,8 @@ architecture behave of cisp_lite_CTRL_s_axi is
 
 begin
 -- ----------------------- Instantiation------------------
--- int_drc_lut_table
-int_drc_lut_table : cisp_lite_CTRL_s_axi_ram
+-- int_bnr_color_weight_table
+int_bnr_color_weight_table : cisp_lite_CTRL_s_axi_ram
 generic map (
      MEM_STYLE => "auto",
      MEM_TYPE  => "2P",
@@ -366,17 +390,17 @@ generic map (
      AWIDTH    => log2(64))
 port map (
      clk0      => ACLK,
-     address0  => int_drc_lut_table_address0,
-     ce0       => int_drc_lut_table_ce0,
+     address0  => int_bnr_color_weight_table_address0,
+     ce0       => int_bnr_color_weight_table_ce0,
      we0       => (others=>'0'),
      d0        => (others=>'0'),
-     q0        => int_drc_lut_table_q0,
+     q0        => int_bnr_color_weight_table_q0,
      clk1      => ACLK,
-     address1  => int_drc_lut_table_address1,
-     ce1       => int_drc_lut_table_ce1,
-     we1       => int_drc_lut_table_be1,
-     d1        => int_drc_lut_table_d1,
-     q1        => int_drc_lut_table_q1);
+     address1  => int_bnr_color_weight_table_address1,
+     ce1       => int_bnr_color_weight_table_ce1,
+     we1       => int_bnr_color_weight_table_be1,
+     d1        => int_bnr_color_weight_table_d1,
+     q1        => int_bnr_color_weight_table_q1);
 -- int_isp_cfg
 int_isp_cfg : cisp_lite_CTRL_s_axi_ram
 generic map (
@@ -398,48 +422,27 @@ port map (
      we1       => int_isp_cfg_be1,
      d1        => int_isp_cfg_d1,
      q1        => int_isp_cfg_q1);
--- int_gamma_lut_table
-int_gamma_lut_table : cisp_lite_CTRL_s_axi_ram
+-- int_drc_lut_table
+int_drc_lut_table : cisp_lite_CTRL_s_axi_ram
 generic map (
      MEM_STYLE => "auto",
      MEM_TYPE  => "2P",
      BYTES     => 4,
-     DEPTH     => 192,
-     AWIDTH    => log2(192))
+     DEPTH     => 64,
+     AWIDTH    => log2(64))
 port map (
      clk0      => ACLK,
-     address0  => int_gamma_lut_table_address0,
-     ce0       => int_gamma_lut_table_ce0,
+     address0  => int_drc_lut_table_address0,
+     ce0       => int_drc_lut_table_ce0,
      we0       => (others=>'0'),
      d0        => (others=>'0'),
-     q0        => int_gamma_lut_table_q0,
+     q0        => int_drc_lut_table_q0,
      clk1      => ACLK,
-     address1  => int_gamma_lut_table_address1,
-     ce1       => int_gamma_lut_table_ce1,
-     we1       => int_gamma_lut_table_be1,
-     d1        => int_gamma_lut_table_d1,
-     q1        => int_gamma_lut_table_q1);
--- int_lsc_grid_gain_table
-int_lsc_grid_gain_table : cisp_lite_CTRL_s_axi_ram
-generic map (
-     MEM_STYLE => "auto",
-     MEM_TYPE  => "2P",
-     BYTES     => 4,
-     DEPTH     => 384,
-     AWIDTH    => log2(384))
-port map (
-     clk0      => ACLK,
-     address0  => int_lsc_grid_gain_table_address0,
-     ce0       => int_lsc_grid_gain_table_ce0,
-     we0       => (others=>'0'),
-     d0        => (others=>'0'),
-     q0        => int_lsc_grid_gain_table_q0,
-     clk1      => ACLK,
-     address1  => int_lsc_grid_gain_table_address1,
-     ce1       => int_lsc_grid_gain_table_ce1,
-     we1       => int_lsc_grid_gain_table_be1,
-     d1        => int_lsc_grid_gain_table_d1,
-     q1        => int_lsc_grid_gain_table_q1);
+     address1  => int_drc_lut_table_address1,
+     ce1       => int_drc_lut_table_ce1,
+     we1       => int_drc_lut_table_be1,
+     d1        => int_drc_lut_table_d1,
+     q1        => int_drc_lut_table_q1);
 -- int_ynr_color_weight_table
 int_ynr_color_weight_table : cisp_lite_CTRL_s_axi_ram
 generic map (
@@ -503,6 +506,48 @@ port map (
      we1       => (others=>'0'),
      d1        => (others=>'0'),
      q1        => int_stat_out_q1);
+-- int_lsc_grid_gain_table
+int_lsc_grid_gain_table : cisp_lite_CTRL_s_axi_ram
+generic map (
+     MEM_STYLE => "auto",
+     MEM_TYPE  => "2P",
+     BYTES     => 4,
+     DEPTH     => 384,
+     AWIDTH    => log2(384))
+port map (
+     clk0      => ACLK,
+     address0  => int_lsc_grid_gain_table_address0,
+     ce0       => int_lsc_grid_gain_table_ce0,
+     we0       => (others=>'0'),
+     d0        => (others=>'0'),
+     q0        => int_lsc_grid_gain_table_q0,
+     clk1      => ACLK,
+     address1  => int_lsc_grid_gain_table_address1,
+     ce1       => int_lsc_grid_gain_table_ce1,
+     we1       => int_lsc_grid_gain_table_be1,
+     d1        => int_lsc_grid_gain_table_d1,
+     q1        => int_lsc_grid_gain_table_q1);
+-- int_gamma_lut_table
+int_gamma_lut_table : cisp_lite_CTRL_s_axi_ram
+generic map (
+     MEM_STYLE => "auto",
+     MEM_TYPE  => "2P",
+     BYTES     => 4,
+     DEPTH     => 192,
+     AWIDTH    => log2(192))
+port map (
+     clk0      => ACLK,
+     address0  => int_gamma_lut_table_address0,
+     ce0       => int_gamma_lut_table_ce0,
+     we0       => (others=>'0'),
+     d0        => (others=>'0'),
+     q0        => int_gamma_lut_table_q0,
+     clk1      => ACLK,
+     address1  => int_gamma_lut_table_address1,
+     ce1       => int_gamma_lut_table_ce1,
+     we1       => int_gamma_lut_table_be1,
+     d1        => int_gamma_lut_table_d1,
+     q1        => int_gamma_lut_table_q1);
 -- int_osd_ram
 int_osd_ram : cisp_lite_CTRL_s_axi_ram
 generic map (
@@ -633,7 +678,7 @@ port map (
     ARREADY <= ARREADY_t;
     RDATA   <= STD_LOGIC_VECTOR(rdata_data);
     RRESP   <= "00";  -- OKAY
-    RVALID_t  <= '1' when (rstate = rddata) and (int_drc_lut_table_read = '0') and (int_isp_cfg_read = '0') and (int_gamma_lut_table_read = '0') and (int_lsc_grid_gain_table_read = '0') and (int_ynr_color_weight_table_read = '0') and (int_tdn_alpha_lut_read = '0') and (int_stat_out_read = '0') and (int_osd_ram_read = '0') and (int_stat_ae_out_hist_read = '0') and (int_osd_ram_1_read = '0') else '0';
+    RVALID_t  <= '1' when (rstate = rddata) and (int_bnr_color_weight_table_read = '0') and (int_isp_cfg_read = '0') and (int_drc_lut_table_read = '0') and (int_ynr_color_weight_table_read = '0') and (int_tdn_alpha_lut_read = '0') and (int_stat_out_read = '0') and (int_lsc_grid_gain_table_read = '0') and (int_gamma_lut_table_read = '0') and (int_osd_ram_read = '0') and (int_stat_ae_out_hist_read = '0') and (int_osd_ram_1_read = '0') else '0';
     RVALID    <= RVALID_t;
     ar_hs   <= ARVALID and ARREADY_t;
     raddr   <= UNSIGNED(ARADDR(ADDR_BITS-1 downto 0));
@@ -693,20 +738,22 @@ port map (
                     when others =>
                         NULL;
                     end case;
-                elsif (int_drc_lut_table_read = '1') then
-                    rdata_data <= int_drc_lut_table_q1;
+                elsif (int_bnr_color_weight_table_read = '1') then
+                    rdata_data <= int_bnr_color_weight_table_q1;
                 elsif (int_isp_cfg_read = '1') then
                     rdata_data <= int_isp_cfg_q1;
-                elsif (int_gamma_lut_table_read = '1') then
-                    rdata_data <= int_gamma_lut_table_q1;
-                elsif (int_lsc_grid_gain_table_read = '1') then
-                    rdata_data <= int_lsc_grid_gain_table_q1;
+                elsif (int_drc_lut_table_read = '1') then
+                    rdata_data <= int_drc_lut_table_q1;
                 elsif (int_ynr_color_weight_table_read = '1') then
                     rdata_data <= int_ynr_color_weight_table_q1;
                 elsif (int_tdn_alpha_lut_read = '1') then
                     rdata_data <= int_tdn_alpha_lut_q1;
                 elsif (int_stat_out_read = '1') then
                     rdata_data <= int_stat_out_q1;
+                elsif (int_lsc_grid_gain_table_read = '1') then
+                    rdata_data <= int_lsc_grid_gain_table_q1;
+                elsif (int_gamma_lut_table_read = '1') then
+                    rdata_data <= int_gamma_lut_table_q1;
                 elsif (int_osd_ram_read = '1') then
                     rdata_data <= int_osd_ram_q1;
                 elsif (int_stat_ae_out_hist_read = '1') then
@@ -897,15 +944,15 @@ port map (
 
 
 -- ----------------------- Memory logic ------------------
-    -- drc_lut_table
-    int_drc_lut_table_address0 <= SHIFT_RIGHT(UNSIGNED(drc_lut_table_address0), 2)(5 downto 0);
-    int_drc_lut_table_ce0 <= drc_lut_table_ce0;
-    drc_lut_table_q0     <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_drc_lut_table_q0, TO_INTEGER(int_drc_lut_table_shift0) * 8)(7 downto 0));
-    int_drc_lut_table_address1 <= raddr(7 downto 2) when ar_hs = '1' else waddr(7 downto 2);
-    int_drc_lut_table_ce1 <= '1' when ar_hs = '1' or (int_drc_lut_table_write = '1' and WVALID  = '1') else '0';
-    int_drc_lut_table_we1 <= '1' when int_drc_lut_table_write = '1' and w_hs = '1' else '0';
-    int_drc_lut_table_be1 <= UNSIGNED(WSTRB) when int_drc_lut_table_we1 = '1' else (others=>'0');
-    int_drc_lut_table_d1 <= UNSIGNED(WDATA);
+    -- bnr_color_weight_table
+    int_bnr_color_weight_table_address0 <= SHIFT_RIGHT(UNSIGNED(bnr_color_weight_table_address0), 2)(5 downto 0);
+    int_bnr_color_weight_table_ce0 <= bnr_color_weight_table_ce0;
+    bnr_color_weight_table_q0 <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_bnr_color_weight_table_q0, TO_INTEGER(int_bnr_color_weight_table_shift0) * 8)(4 downto 0));
+    int_bnr_color_weight_table_address1 <= raddr(7 downto 2) when ar_hs = '1' else waddr(7 downto 2);
+    int_bnr_color_weight_table_ce1 <= '1' when ar_hs = '1' or (int_bnr_color_weight_table_write = '1' and WVALID  = '1') else '0';
+    int_bnr_color_weight_table_we1 <= '1' when int_bnr_color_weight_table_write = '1' and w_hs = '1' else '0';
+    int_bnr_color_weight_table_be1 <= UNSIGNED(WSTRB) when int_bnr_color_weight_table_we1 = '1' else (others=>'0');
+    int_bnr_color_weight_table_d1 <= UNSIGNED(WDATA);
     -- isp_cfg
     int_isp_cfg_address0 <= UNSIGNED(isp_cfg_address0);
     int_isp_cfg_ce0      <= isp_cfg_ce0;
@@ -915,24 +962,15 @@ port map (
     int_isp_cfg_we1      <= '1' when int_isp_cfg_write = '1' and w_hs = '1' else '0';
     int_isp_cfg_be1      <= UNSIGNED(WSTRB) when int_isp_cfg_we1 = '1' else (others=>'0');
     int_isp_cfg_d1       <= UNSIGNED(WDATA);
-    -- gamma_lut_table
-    int_gamma_lut_table_address0 <= SHIFT_RIGHT(UNSIGNED(gamma_lut_table_address0), 2)(7 downto 0);
-    int_gamma_lut_table_ce0 <= gamma_lut_table_ce0;
-    gamma_lut_table_q0   <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_gamma_lut_table_q0, TO_INTEGER(int_gamma_lut_table_shift0) * 8)(7 downto 0));
-    int_gamma_lut_table_address1 <= raddr(9 downto 2) when ar_hs = '1' else waddr(9 downto 2);
-    int_gamma_lut_table_ce1 <= '1' when ar_hs = '1' or (int_gamma_lut_table_write = '1' and WVALID  = '1') else '0';
-    int_gamma_lut_table_we1 <= '1' when int_gamma_lut_table_write = '1' and w_hs = '1' else '0';
-    int_gamma_lut_table_be1 <= UNSIGNED(WSTRB) when int_gamma_lut_table_we1 = '1' else (others=>'0');
-    int_gamma_lut_table_d1 <= UNSIGNED(WDATA);
-    -- lsc_grid_gain_table
-    int_lsc_grid_gain_table_address0 <= SHIFT_RIGHT(UNSIGNED(lsc_grid_gain_table_address0), 1)(8 downto 0);
-    int_lsc_grid_gain_table_ce0 <= lsc_grid_gain_table_ce0;
-    lsc_grid_gain_table_q0 <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_lsc_grid_gain_table_q0, TO_INTEGER(int_lsc_grid_gain_table_shift0) * 16)(11 downto 0));
-    int_lsc_grid_gain_table_address1 <= raddr(10 downto 2) when ar_hs = '1' else waddr(10 downto 2);
-    int_lsc_grid_gain_table_ce1 <= '1' when ar_hs = '1' or (int_lsc_grid_gain_table_write = '1' and WVALID  = '1') else '0';
-    int_lsc_grid_gain_table_we1 <= '1' when int_lsc_grid_gain_table_write = '1' and w_hs = '1' else '0';
-    int_lsc_grid_gain_table_be1 <= UNSIGNED(WSTRB) when int_lsc_grid_gain_table_we1 = '1' else (others=>'0');
-    int_lsc_grid_gain_table_d1 <= UNSIGNED(WDATA);
+    -- drc_lut_table
+    int_drc_lut_table_address0 <= SHIFT_RIGHT(UNSIGNED(drc_lut_table_address0), 2)(5 downto 0);
+    int_drc_lut_table_ce0 <= drc_lut_table_ce0;
+    drc_lut_table_q0     <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_drc_lut_table_q0, TO_INTEGER(int_drc_lut_table_shift0) * 8)(7 downto 0));
+    int_drc_lut_table_address1 <= raddr(7 downto 2) when ar_hs = '1' else waddr(7 downto 2);
+    int_drc_lut_table_ce1 <= '1' when ar_hs = '1' or (int_drc_lut_table_write = '1' and WVALID  = '1') else '0';
+    int_drc_lut_table_we1 <= '1' when int_drc_lut_table_write = '1' and w_hs = '1' else '0';
+    int_drc_lut_table_be1 <= UNSIGNED(WSTRB) when int_drc_lut_table_we1 = '1' else (others=>'0');
+    int_drc_lut_table_d1 <= UNSIGNED(WDATA);
     -- ynr_color_weight_table
     int_ynr_color_weight_table_address0 <= SHIFT_RIGHT(UNSIGNED(ynr_color_weight_table_address0), 2)(5 downto 0);
     int_ynr_color_weight_table_ce0 <= ynr_color_weight_table_ce0;
@@ -958,6 +996,24 @@ port map (
     int_stat_out_d0      <= RESIZE(UNSIGNED(stat_out_d0), 32);
     int_stat_out_address1 <= raddr(7 downto 2) when ar_hs = '1' else waddr(7 downto 2);
     int_stat_out_ce1     <= '1' when ar_hs = '1' or (int_stat_out_write = '1' and WVALID  = '1') else '0';
+    -- lsc_grid_gain_table
+    int_lsc_grid_gain_table_address0 <= SHIFT_RIGHT(UNSIGNED(lsc_grid_gain_table_address0), 1)(8 downto 0);
+    int_lsc_grid_gain_table_ce0 <= lsc_grid_gain_table_ce0;
+    lsc_grid_gain_table_q0 <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_lsc_grid_gain_table_q0, TO_INTEGER(int_lsc_grid_gain_table_shift0) * 16)(11 downto 0));
+    int_lsc_grid_gain_table_address1 <= raddr(10 downto 2) when ar_hs = '1' else waddr(10 downto 2);
+    int_lsc_grid_gain_table_ce1 <= '1' when ar_hs = '1' or (int_lsc_grid_gain_table_write = '1' and WVALID  = '1') else '0';
+    int_lsc_grid_gain_table_we1 <= '1' when int_lsc_grid_gain_table_write = '1' and w_hs = '1' else '0';
+    int_lsc_grid_gain_table_be1 <= UNSIGNED(WSTRB) when int_lsc_grid_gain_table_we1 = '1' else (others=>'0');
+    int_lsc_grid_gain_table_d1 <= UNSIGNED(WDATA);
+    -- gamma_lut_table
+    int_gamma_lut_table_address0 <= SHIFT_RIGHT(UNSIGNED(gamma_lut_table_address0), 2)(7 downto 0);
+    int_gamma_lut_table_ce0 <= gamma_lut_table_ce0;
+    gamma_lut_table_q0   <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_gamma_lut_table_q0, TO_INTEGER(int_gamma_lut_table_shift0) * 8)(7 downto 0));
+    int_gamma_lut_table_address1 <= raddr(9 downto 2) when ar_hs = '1' else waddr(9 downto 2);
+    int_gamma_lut_table_ce1 <= '1' when ar_hs = '1' or (int_gamma_lut_table_write = '1' and WVALID  = '1') else '0';
+    int_gamma_lut_table_we1 <= '1' when int_gamma_lut_table_write = '1' and w_hs = '1' else '0';
+    int_gamma_lut_table_be1 <= UNSIGNED(WSTRB) when int_gamma_lut_table_we1 = '1' else (others=>'0');
+    int_gamma_lut_table_d1 <= UNSIGNED(WDATA);
     -- osd_ram
     int_osd_ram_address0 <= SHIFT_RIGHT(UNSIGNED(osd_ram_address0), 2)(8 downto 0);
     int_osd_ram_ce0      <= osd_ram_ce0;
@@ -988,12 +1044,12 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_drc_lut_table_read <= '0';
+                int_bnr_color_weight_table_read <= '0';
             elsif (ACLK_EN = '1') then
-                if (ar_hs = '1' and raddr >= ADDR_DRC_LUT_TABLE_BASE and raddr <= ADDR_DRC_LUT_TABLE_HIGH) then
-                    int_drc_lut_table_read <= '1';
+                if (ar_hs = '1' and raddr >= ADDR_BNR_COLOR_WEIGHT_TABLE_BASE and raddr <= ADDR_BNR_COLOR_WEIGHT_TABLE_HIGH) then
+                    int_bnr_color_weight_table_read <= '1';
                 else
-                    int_drc_lut_table_read <= '0';
+                    int_bnr_color_weight_table_read <= '0';
                 end if;
             end if;
         end if;
@@ -1003,12 +1059,12 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_drc_lut_table_write <= '0';
+                int_bnr_color_weight_table_write <= '0';
             elsif (ACLK_EN = '1') then
-                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_DRC_LUT_TABLE_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_DRC_LUT_TABLE_HIGH) then
-                    int_drc_lut_table_write <= '1';
+                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_BNR_COLOR_WEIGHT_TABLE_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_BNR_COLOR_WEIGHT_TABLE_HIGH) then
+                    int_bnr_color_weight_table_write <= '1';
                 elsif (w_hs = '1') then
-                    int_drc_lut_table_write <= '0';
+                    int_bnr_color_weight_table_write <= '0';
                 end if;
             end if;
         end if;
@@ -1018,10 +1074,10 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_drc_lut_table_shift0 <= (others=>'0');
+                int_bnr_color_weight_table_shift0 <= (others=>'0');
             elsif (ACLK_EN = '1') then
-                if (drc_lut_table_ce0 = '1') then
-                    int_drc_lut_table_shift0 <= UNSIGNED(drc_lut_table_address0(1 downto 0));
+                if (bnr_color_weight_table_ce0 = '1') then
+                    int_bnr_color_weight_table_shift0 <= UNSIGNED(bnr_color_weight_table_address0(1 downto 0));
                 end if;
             end if;
         end if;
@@ -1061,12 +1117,12 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_gamma_lut_table_read <= '0';
+                int_drc_lut_table_read <= '0';
             elsif (ACLK_EN = '1') then
-                if (ar_hs = '1' and raddr >= ADDR_GAMMA_LUT_TABLE_BASE and raddr <= ADDR_GAMMA_LUT_TABLE_HIGH) then
-                    int_gamma_lut_table_read <= '1';
+                if (ar_hs = '1' and raddr >= ADDR_DRC_LUT_TABLE_BASE and raddr <= ADDR_DRC_LUT_TABLE_HIGH) then
+                    int_drc_lut_table_read <= '1';
                 else
-                    int_gamma_lut_table_read <= '0';
+                    int_drc_lut_table_read <= '0';
                 end if;
             end if;
         end if;
@@ -1076,12 +1132,12 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_gamma_lut_table_write <= '0';
+                int_drc_lut_table_write <= '0';
             elsif (ACLK_EN = '1') then
-                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_GAMMA_LUT_TABLE_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_GAMMA_LUT_TABLE_HIGH) then
-                    int_gamma_lut_table_write <= '1';
+                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_DRC_LUT_TABLE_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_DRC_LUT_TABLE_HIGH) then
+                    int_drc_lut_table_write <= '1';
                 elsif (w_hs = '1') then
-                    int_gamma_lut_table_write <= '0';
+                    int_drc_lut_table_write <= '0';
                 end if;
             end if;
         end if;
@@ -1091,53 +1147,10 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_gamma_lut_table_shift0 <= (others=>'0');
+                int_drc_lut_table_shift0 <= (others=>'0');
             elsif (ACLK_EN = '1') then
-                if (gamma_lut_table_ce0 = '1') then
-                    int_gamma_lut_table_shift0 <= UNSIGNED(gamma_lut_table_address0(1 downto 0));
-                end if;
-            end if;
-        end if;
-    end process;
-
-    process (ACLK)
-    begin
-        if (ACLK'event and ACLK = '1') then
-            if (ARESET = '1') then
-                int_lsc_grid_gain_table_read <= '0';
-            elsif (ACLK_EN = '1') then
-                if (ar_hs = '1' and raddr >= ADDR_LSC_GRID_GAIN_TABLE_BASE and raddr <= ADDR_LSC_GRID_GAIN_TABLE_HIGH) then
-                    int_lsc_grid_gain_table_read <= '1';
-                else
-                    int_lsc_grid_gain_table_read <= '0';
-                end if;
-            end if;
-        end if;
-    end process;
-
-    process (ACLK)
-    begin
-        if (ACLK'event and ACLK = '1') then
-            if (ARESET = '1') then
-                int_lsc_grid_gain_table_write <= '0';
-            elsif (ACLK_EN = '1') then
-                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_LSC_GRID_GAIN_TABLE_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_LSC_GRID_GAIN_TABLE_HIGH) then
-                    int_lsc_grid_gain_table_write <= '1';
-                elsif (w_hs = '1') then
-                    int_lsc_grid_gain_table_write <= '0';
-                end if;
-            end if;
-        end if;
-    end process;
-
-    process (ACLK)
-    begin
-        if (ACLK'event and ACLK = '1') then
-            if (ARESET = '1') then
-                int_lsc_grid_gain_table_shift0 <= (others=>'0');
-            elsif (ACLK_EN = '1') then
-                if (lsc_grid_gain_table_ce0 = '1') then
-                    int_lsc_grid_gain_table_shift0 <= UNSIGNED(lsc_grid_gain_table_address0(0 downto 0));
+                if (drc_lut_table_ce0 = '1') then
+                    int_drc_lut_table_shift0 <= UNSIGNED(drc_lut_table_address0(1 downto 0));
                 end if;
             end if;
         end if;
@@ -1239,6 +1252,92 @@ port map (
                     int_stat_out_read <= '1';
                 else
                     int_stat_out_read <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_lsc_grid_gain_table_read <= '0';
+            elsif (ACLK_EN = '1') then
+                if (ar_hs = '1' and raddr >= ADDR_LSC_GRID_GAIN_TABLE_BASE and raddr <= ADDR_LSC_GRID_GAIN_TABLE_HIGH) then
+                    int_lsc_grid_gain_table_read <= '1';
+                else
+                    int_lsc_grid_gain_table_read <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_lsc_grid_gain_table_write <= '0';
+            elsif (ACLK_EN = '1') then
+                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_LSC_GRID_GAIN_TABLE_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_LSC_GRID_GAIN_TABLE_HIGH) then
+                    int_lsc_grid_gain_table_write <= '1';
+                elsif (w_hs = '1') then
+                    int_lsc_grid_gain_table_write <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_lsc_grid_gain_table_shift0 <= (others=>'0');
+            elsif (ACLK_EN = '1') then
+                if (lsc_grid_gain_table_ce0 = '1') then
+                    int_lsc_grid_gain_table_shift0 <= UNSIGNED(lsc_grid_gain_table_address0(0 downto 0));
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_gamma_lut_table_read <= '0';
+            elsif (ACLK_EN = '1') then
+                if (ar_hs = '1' and raddr >= ADDR_GAMMA_LUT_TABLE_BASE and raddr <= ADDR_GAMMA_LUT_TABLE_HIGH) then
+                    int_gamma_lut_table_read <= '1';
+                else
+                    int_gamma_lut_table_read <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_gamma_lut_table_write <= '0';
+            elsif (ACLK_EN = '1') then
+                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_GAMMA_LUT_TABLE_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_GAMMA_LUT_TABLE_HIGH) then
+                    int_gamma_lut_table_write <= '1';
+                elsif (w_hs = '1') then
+                    int_gamma_lut_table_write <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
+    process (ACLK)
+    begin
+        if (ACLK'event and ACLK = '1') then
+            if (ARESET = '1') then
+                int_gamma_lut_table_shift0 <= (others=>'0');
+            elsif (ACLK_EN = '1') then
+                if (gamma_lut_table_ce0 = '1') then
+                    int_gamma_lut_table_shift0 <= UNSIGNED(gamma_lut_table_address0(1 downto 0));
                 end if;
             end if;
         end if;

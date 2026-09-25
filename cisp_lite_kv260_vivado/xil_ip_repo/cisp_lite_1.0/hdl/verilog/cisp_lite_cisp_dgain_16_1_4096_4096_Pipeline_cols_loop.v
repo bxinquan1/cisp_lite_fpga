@@ -137,7 +137,7 @@ cisp_lite_mac_muladd_16ns_12ns_8ns_28_4_1 #(
     .din1_WIDTH( 12 ),
     .din2_WIDTH( 8 ),
     .dout_WIDTH( 28 ))
-mac_muladd_16ns_12ns_8ns_28_4_1_U800(
+mac_muladd_16ns_12ns_8ns_28_4_1_U1376(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_225_p0),
@@ -154,7 +154,7 @@ cisp_lite_mac_muladd_16ns_12ns_8ns_28_4_1 #(
     .din1_WIDTH( 12 ),
     .din2_WIDTH( 8 ),
     .dout_WIDTH( 28 ))
-mac_muladd_16ns_12ns_8ns_28_4_1_U801(
+mac_muladd_16ns_12ns_8ns_28_4_1_U1377(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_234_p0),

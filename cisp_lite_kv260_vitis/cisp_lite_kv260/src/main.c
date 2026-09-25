@@ -254,6 +254,15 @@ int main()
 		prev_isp_tdn_rd_int = now_isp_tdn_rd_int;
 		prev_isp_tdn_wr_int = now_isp_tdn_wr_int;
 
+//		int c = getchar();
+//		static int focus = 180;
+//		if (c == '+') {
+//			focus += 10;
+//			vcm_set_value(focus);
+//		} else if (c == '-') {
+//			focus -= 10;
+//			vcm_set_value(focus);
+//		}
 	}
 
     return 0;

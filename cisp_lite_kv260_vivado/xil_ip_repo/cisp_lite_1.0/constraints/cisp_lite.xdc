@@ -1,4 +1,5 @@
 set_false_path -from [get_cells CTRL_s_axi_U/int_isp_cfg_reg[*]]
+set_false_path -from [get_cells CTRL_s_axi_U/int_bnr_color_weight_table_reg[*]]
 set_false_path -from [get_cells CTRL_s_axi_U/int_lsc_grid_gain_table_reg[*]]
 set_false_path -from [get_cells CTRL_s_axi_U/int_drc_lut_table_reg[*]]
 set_false_path -from [get_cells CTRL_s_axi_U/int_gamma_lut_table_reg[*]]

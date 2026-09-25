@@ -245,7 +245,7 @@
                 "value": "0"
               },
               "HAS_Y8": {
-                "value": "1"
+                "value": "0"
               },
               "HAS_Y10": {
                 "value": "1"
@@ -275,7 +275,7 @@
                 },
                 "parameters": {
                   "master_id": {
-                    "value": "18"
+                    "value": "35"
                   }
                 }
               }
@@ -2887,19 +2887,19 @@
                 "value": "1"
               },
               "HAS_UYVY8": {
-                "value": "0"
+                "value": "1"
               },
               "HAS_YUV8": {
                 "value": "0"
               },
               "HAS_YUYV8": {
-                "value": "0"
+                "value": "1"
               },
               "HAS_Y_UV8": {
                 "value": "0"
               },
               "HAS_Y_UV8_420": {
-                "value": "0"
+                "value": "1"
               },
               "MAX_COLS": {
                 "value": "4096"
@@ -2908,7 +2908,7 @@
                 "value": "8"
               },
               "MAX_NR_PLANES": {
-                "value": "1"
+                "value": "2"
               },
               "MAX_ROWS": {
                 "value": "4096"
@@ -2929,7 +2929,7 @@
                 },
                 "parameters": {
                   "master_id": {
-                    "value": "9"
+                    "value": "30"
                   }
                 }
               }
@@ -2992,7 +2992,7 @@
                 },
                 "parameters": {
                   "master_id": {
-                    "value": "8"
+                    "value": "31"
                   }
                 }
               }
@@ -3016,25 +3016,25 @@
                 "value": "1"
               },
               "HAS_UYVY8": {
-                "value": "0"
+                "value": "1"
               },
               "HAS_YUV8": {
                 "value": "0"
               },
               "HAS_YUYV8": {
-                "value": "0"
+                "value": "1"
               },
               "HAS_Y_UV8": {
                 "value": "0"
               },
               "HAS_Y_UV8_420": {
-                "value": "0"
+                "value": "1"
               },
               "MAX_COLS": {
                 "value": "4096"
               },
               "MAX_NR_PLANES": {
-                "value": "1"
+                "value": "2"
               },
               "MAX_ROWS": {
                 "value": "4096"
@@ -3115,7 +3115,7 @@
                 },
                 "parameters": {
                   "master_id": {
-                    "value": "27"
+                    "value": "32"
                   }
                 }
               }
@@ -3160,7 +3160,7 @@
                 },
                 "parameters": {
                   "master_id": {
-                    "value": "28"
+                    "value": "33"
                   }
                 }
               }
@@ -3205,7 +3205,7 @@
                 },
                 "parameters": {
                   "master_id": {
-                    "value": "29"
+                    "value": "34"
                   }
                 }
               }
@@ -3770,7 +3770,7 @@
                 "value": "0"
               },
               "HAS_Y8": {
-                "value": "1"
+                "value": "0"
               },
               "HAS_Y10": {
                 "value": "1"
@@ -3800,7 +3800,7 @@
                 },
                 "parameters": {
                   "master_id": {
-                    "value": "26"
+                    "value": "29"
                   }
                 }
               }
@@ -3988,7 +3988,7 @@
                 "value": "4"
               },
               "NUM_WRITE_OUTSTANDING": {
-                "value": "2"
+                "value": "4"
               }
             },
             "bridges": [
@@ -4001,7 +4001,7 @@
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "parameters": {
               "NUM_READ_OUTSTANDING": {
-                "value": "2"
+                "value": "4"
               },
               "NUM_WRITE_OUTSTANDING": {
                 "value": "4"
@@ -4033,7 +4033,7 @@
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "parameters": {
               "NUM_READ_OUTSTANDING": {
-                "value": "2"
+                "value": "4"
               },
               "NUM_WRITE_OUTSTANDING": {
                 "value": "4"
@@ -4049,7 +4049,7 @@
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "parameters": {
               "NUM_READ_OUTSTANDING": {
-                "value": "2"
+                "value": "4"
               },
               "NUM_WRITE_OUTSTANDING": {
                 "value": "4"
@@ -4068,7 +4068,7 @@
                 "value": "4"
               },
               "NUM_WRITE_OUTSTANDING": {
-                "value": "2"
+                "value": "4"
               }
             },
             "bridges": [
@@ -4084,7 +4084,7 @@
                 "value": "4"
               },
               "NUM_WRITE_OUTSTANDING": {
-                "value": "2"
+                "value": "4"
               }
             },
             "bridges": [
@@ -7635,49 +7635,49 @@
       "camif_ias1_m_axi_mm_wr": {
         "interface_ports": [
           "camif_ias1/m_axi_mm_wr",
-          "axi_smc_cam/S03_AXI"
+          "axi_smc_cam/S06_AXI"
         ]
       },
       "camif_rpi_m_axi_mm_wr": {
         "interface_ports": [
           "camif_rpi/m_axi_mm_wr",
+          "axi_smc_cam/S07_AXI"
+        ]
+      },
+      "isp_ppl_m_axi_mm_tdn_rd": {
+        "interface_ports": [
+          "isp_ppl/m_axi_mm_tdn_rd",
           "axi_smc_cam/S04_AXI"
         ]
       },
-      "cisp_rd_m_axi_mm_video": {
+      "isp_ppl_m_axi_mm_tdn_wr": {
         "interface_ports": [
-          "isp_ppl/m_axi_mm_video_rd",
-          "axi_smc_cam/S00_AXI"
+          "axi_smc_cam/S05_AXI",
+          "isp_ppl/m_axi_mm_tdn_wr"
         ]
       },
-      "cisp_wr_m_axi_mm_video": {
+      "isp_ppl_m_axi_mm_video_rd": {
         "interface_ports": [
-          "isp_ppl/m_axi_mm_video_wr",
+          "isp_ppl/m_axi_mm_video_rd",
           "axi_smc_cam/S01_AXI"
         ]
       },
-      "isp_ppl_m_axi_mm_video": {
+      "isp_ppl_m_axi_mm_video_rd_s": {
         "interface_ports": [
-          "axi_smc_cam/S02_AXI",
-          "isp_ppl/m_axi_mm_video_wr_1"
+          "isp_ppl/m_axi_mm_video_rd_s",
+          "axi_smc_cam/S03_AXI"
         ]
       },
-      "isp_ppl_m_axi_mm_video1": {
+      "isp_ppl_m_axi_mm_video_wr": {
         "interface_ports": [
-          "axi_smc_cam/S05_AXI",
-          "isp_ppl/m_axi_mm_video_rd_s"
+          "isp_ppl/m_axi_mm_video_wr",
+          "axi_smc_cam/S00_AXI"
         ]
       },
-      "isp_ppl_m_axi_mm_video2": {
+      "isp_ppl_m_axi_mm_video_wr_1": {
         "interface_ports": [
-          "axi_smc_cam/S06_AXI",
-          "isp_ppl/m_axi_mm_tdn_rd"
-        ]
-      },
-      "isp_ppl_m_axi_mm_video3": {
-        "interface_ports": [
-          "axi_smc_cam/S07_AXI",
-          "isp_ppl/m_axi_mm_tdn_wr"
+          "isp_ppl/m_axi_mm_video_wr_1",
+          "axi_smc_cam/S02_AXI"
         ]
       },
       "mipi_rx_ias1_1": {
@@ -7707,7 +7707,7 @@
       "ps8_0_axi_periph_1_M02_AXI": {
         "interface_ports": [
           "ps8_0_axi_periph_1/M02_AXI",
-          "isp_ppl/s_axi_ctrl_rd"
+          "isp_ppl/s_axi_ctrl_wr"
         ]
       },
       "ps8_0_axi_periph_1_M03_AXI": {
@@ -7719,7 +7719,7 @@
       "ps8_0_axi_periph_1_M04_AXI": {
         "interface_ports": [
           "ps8_0_axi_periph_1/M04_AXI",
-          "isp_ppl/s_axi_ctrl_wr"
+          "isp_ppl/s_axi_ctrl_rd"
         ]
       },
       "ps8_0_axi_periph_1_M05_AXI": {
@@ -8507,21 +8507,21 @@
               },
               "SEG_cisp_rd_s_Reg": {
                 "address_block": "/isp_ppl/cisp_rd_s/s_axi_CTRL/Reg",
-                "offset": "0x00B0060000",
+                "offset": "0x00B0040000",
                 "range": "64K",
                 "offset_base_param": "C_S_AXI_CTRL_BASEADDR",
                 "offset_high_param": "C_S_AXI_CTRL_HIGHADDR"
               },
               "SEG_cisp_wr_1_Reg": {
                 "address_block": "/isp_ppl/cisp_wr_1/s_axi_CTRL/Reg",
-                "offset": "0x00B0050000",
+                "offset": "0x00B0060000",
                 "range": "64K",
                 "offset_base_param": "C_S_AXI_CTRL_BASEADDR",
                 "offset_high_param": "C_S_AXI_CTRL_HIGHADDR"
               },
               "SEG_cisp_wr_Reg": {
                 "address_block": "/isp_ppl/cisp_wr/s_axi_CTRL/Reg",
-                "offset": "0x00B0040000",
+                "offset": "0x00B0050000",
                 "range": "64K",
                 "offset_base_param": "C_S_AXI_CTRL_BASEADDR",
                 "offset_high_param": "C_S_AXI_CTRL_HIGHADDR"
@@ -8540,14 +8540,14 @@
                 "offset_base_param": "C_S00_AXI_BASEADDR",
                 "offset_high_param": "C_S00_AXI_HIGHADDR"
               },
-              "SEG_tdn_ref_rd_Reg": {
+              "SEG_tdn_rd_Reg": {
                 "address_block": "/isp_ppl/tdn_rd/s_axi_CTRL/Reg",
                 "offset": "0x00B0070000",
                 "range": "64K",
                 "offset_base_param": "C_S_AXI_CTRL_BASEADDR",
                 "offset_high_param": "C_S_AXI_CTRL_HIGHADDR"
               },
-              "SEG_tdn_ref_wr_Reg": {
+              "SEG_tdn_wr_Reg": {
                 "address_block": "/isp_ppl/tdn_wr/s_axi_CTRL/Reg",
                 "offset": "0x00B0080000",
                 "range": "64K",

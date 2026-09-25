@@ -67,8 +67,8 @@ module cisp_lite_cisp_dpc_12_1_4096_4096_Pipeline_cols_loop (
         linebuffer_V_13_ce1,
         linebuffer_V_13_q1,
         row_i0,
-        empty_161,
-        empty_162,
+        empty_249,
+        empty_250,
         empty,
         cmp_i_i197,
         trunc_ln
@@ -135,8 +135,8 @@ output  [10:0] linebuffer_V_13_address1;
 output   linebuffer_V_13_ce1;
 input  [23:0] linebuffer_V_13_q1;
 input  [31:0] row_i0;
-input  [31:0] empty_161;
-input  [31:0] empty_162;
+input  [31:0] empty_249;
+input  [31:0] empty_250;
 input  [31:0] empty;
 input  [0:0] cmp_i_i197;
 input  [1:0] trunc_ln;
@@ -240,7 +240,7 @@ reg   [11:0] p_load_reg_1339_pp0_iter5_reg;
 reg   [11:0] p_load_reg_1339_pp0_iter6_reg;
 reg   [11:0] p_load_reg_1339_pp0_iter7_reg;
 reg   [11:0] p_load_reg_1339_pp0_iter8_reg;
-wire   [0:0] grp_p_dpc_defective_pixel_12_160_fu_463_ap_return;
+wire   [0:0] grp_p_dpc_defective_pixel_12_162_fu_463_ap_return;
 reg   [0:0] is_bad_1_reg_1354;
 reg   [0:0] is_bad_1_reg_1354_pp0_iter3_reg;
 reg   [0:0] is_bad_1_reg_1354_pp0_iter4_reg;
@@ -253,7 +253,7 @@ reg   [0:0] is_bad_reg_1369_pp0_iter4_reg;
 reg   [0:0] is_bad_reg_1369_pp0_iter5_reg;
 reg   [0:0] is_bad_reg_1369_pp0_iter6_reg;
 reg   [0:0] is_bad_reg_1369_pp0_iter7_reg;
-wire   [0:0] grp_p_dpc_defective_pixel_12_160_fu_477_ap_return;
+wire   [0:0] grp_p_dpc_defective_pixel_12_162_fu_477_ap_return;
 reg   [0:0] is_bad_4_reg_1384;
 reg   [0:0] is_bad_4_reg_1384_pp0_iter3_reg;
 reg   [0:0] is_bad_4_reg_1384_pp0_iter4_reg;
@@ -267,16 +267,16 @@ reg   [0:0] is_bad_3_reg_1399_pp0_iter5_reg;
 reg   [0:0] is_bad_3_reg_1399_pp0_iter6_reg;
 reg   [0:0] is_bad_3_reg_1399_pp0_iter7_reg;
 reg    ap_condition_exit_pp0_iter2_stage0;
-wire    grp_p_dpc_defective_pixel_12_160_fu_463_ap_ready;
-reg   [11:0] grp_p_dpc_defective_pixel_12_160_fu_463_p0;
-reg   [11:0] grp_p_dpc_defective_pixel_12_160_fu_463_p2;
-reg   [11:0] grp_p_dpc_defective_pixel_12_160_fu_463_p5;
-reg   [11:0] grp_p_dpc_defective_pixel_12_160_fu_463_p7;
-wire    grp_p_dpc_defective_pixel_12_160_fu_477_ap_ready;
-reg   [11:0] grp_p_dpc_defective_pixel_12_160_fu_477_p0;
-reg   [11:0] grp_p_dpc_defective_pixel_12_160_fu_477_p2;
-reg   [11:0] grp_p_dpc_defective_pixel_12_160_fu_477_p5;
-reg   [11:0] grp_p_dpc_defective_pixel_12_160_fu_477_p7;
+wire    grp_p_dpc_defective_pixel_12_162_fu_463_ap_ready;
+reg   [11:0] grp_p_dpc_defective_pixel_12_162_fu_463_p0;
+reg   [11:0] grp_p_dpc_defective_pixel_12_162_fu_463_p2;
+reg   [11:0] grp_p_dpc_defective_pixel_12_162_fu_463_p5;
+reg   [11:0] grp_p_dpc_defective_pixel_12_162_fu_463_p7;
+wire    grp_p_dpc_defective_pixel_12_162_fu_477_ap_ready;
+reg   [11:0] grp_p_dpc_defective_pixel_12_162_fu_477_p0;
+reg   [11:0] grp_p_dpc_defective_pixel_12_162_fu_477_p2;
+reg   [11:0] grp_p_dpc_defective_pixel_12_162_fu_477_p5;
+reg   [11:0] grp_p_dpc_defective_pixel_12_162_fu_477_p7;
 reg   [11:0] grp_p_dpc_median_value_12_s_fu_491_p0;
 reg   [11:0] grp_p_dpc_median_value_12_s_fu_491_p2;
 reg   [11:0] grp_p_dpc_median_value_12_s_fu_491_p5;
@@ -359,8 +359,8 @@ reg   [11:0] p_0_0_0313_4_1109_fu_162;
 reg   [13:0] j_29_fu_166;
 wire   [13:0] add_ln184_fu_651_p2;
 reg   [13:0] ap_sig_allocacmp_j;
-reg   [11:0] empty_254_fu_170;
-reg   [11:0] empty_255_fu_174;
+reg   [11:0] empty_340_fu_170;
+reg   [11:0] empty_341_fu_174;
 reg   [11:0] p_0_0_0313_1_3103_fu_178;
 wire   [11:0] select_ln1073_fu_782_p3;
 reg   [11:0] p_0_0_0313_3_3107_fu_182;
@@ -368,8 +368,8 @@ reg   [11:0] p_0_0_0313_4_2110_fu_186;
 reg   [11:0] p_0_0_0313_4_3111_fu_190;
 reg   [11:0] p_0_0_0299134_fu_194;
 reg   [11:0] p_0_0_0299_1137_fu_198;
-reg   [11:0] empty_256_fu_202;
-reg   [11:0] empty_257_fu_206;
+reg   [11:0] empty_342_fu_202;
+reg   [11:0] empty_343_fu_206;
 reg    ap_block_pp0_stage0_01001;
 wire   [23:0] last_word_V_22_fu_688_p6;
 wire   [23:0] last_word_V_fu_715_p6;
@@ -417,34 +417,34 @@ initial begin
 #0 ap_done_reg = 1'b0;
 end
 
-cisp_lite_p_dpc_defective_pixel_12_160 grp_p_dpc_defective_pixel_12_160_fu_463(
-    .ap_ready(grp_p_dpc_defective_pixel_12_160_fu_463_ap_ready),
-    .pix(empty_256_fu_202),
-    .p0(grp_p_dpc_defective_pixel_12_160_fu_463_p0),
+cisp_lite_p_dpc_defective_pixel_12_162 grp_p_dpc_defective_pixel_12_162_fu_463(
+    .ap_ready(grp_p_dpc_defective_pixel_12_162_fu_463_ap_ready),
+    .pix(empty_342_fu_202),
+    .p0(grp_p_dpc_defective_pixel_12_162_fu_463_p0),
     .p1(p_0_0_0299134_fu_194),
-    .p2(grp_p_dpc_defective_pixel_12_160_fu_463_p2),
-    .p3(empty_254_fu_170),
+    .p2(grp_p_dpc_defective_pixel_12_162_fu_463_p2),
+    .p3(empty_340_fu_170),
     .p4(select_ln1073_24_reg_1286),
-    .p5(grp_p_dpc_defective_pixel_12_160_fu_463_p5),
+    .p5(grp_p_dpc_defective_pixel_12_162_fu_463_p5),
     .p6(p_0_0_0313_4_2110_fu_186),
-    .p7(grp_p_dpc_defective_pixel_12_160_fu_463_p7),
+    .p7(grp_p_dpc_defective_pixel_12_162_fu_463_p7),
     .threshold(threshold),
-    .ap_return(grp_p_dpc_defective_pixel_12_160_fu_463_ap_return)
+    .ap_return(grp_p_dpc_defective_pixel_12_162_fu_463_ap_return)
 );
 
-cisp_lite_p_dpc_defective_pixel_12_160 grp_p_dpc_defective_pixel_12_160_fu_477(
-    .ap_ready(grp_p_dpc_defective_pixel_12_160_fu_477_ap_ready),
-    .pix(empty_257_fu_206),
-    .p0(grp_p_dpc_defective_pixel_12_160_fu_477_p0),
+cisp_lite_p_dpc_defective_pixel_12_162 grp_p_dpc_defective_pixel_12_162_fu_477(
+    .ap_ready(grp_p_dpc_defective_pixel_12_162_fu_477_ap_ready),
+    .pix(empty_343_fu_206),
+    .p0(grp_p_dpc_defective_pixel_12_162_fu_477_p0),
     .p1(p_0_0_0299_1137_fu_198),
-    .p2(grp_p_dpc_defective_pixel_12_160_fu_477_p2),
-    .p3(empty_255_fu_174),
+    .p2(grp_p_dpc_defective_pixel_12_162_fu_477_p2),
+    .p3(empty_341_fu_174),
     .p4(select_ln1073_23_reg_1279),
-    .p5(grp_p_dpc_defective_pixel_12_160_fu_477_p5),
+    .p5(grp_p_dpc_defective_pixel_12_162_fu_477_p5),
     .p6(p_0_0_0313_4_3111_fu_190),
-    .p7(grp_p_dpc_defective_pixel_12_160_fu_477_p7),
+    .p7(grp_p_dpc_defective_pixel_12_162_fu_477_p7),
     .threshold(threshold),
-    .ap_return(grp_p_dpc_defective_pixel_12_160_fu_477_ap_return)
+    .ap_return(grp_p_dpc_defective_pixel_12_162_fu_477_ap_return)
 );
 
 cisp_lite_p_dpc_median_value_12_s grp_p_dpc_median_value_12_s_fu_491(
@@ -453,7 +453,7 @@ cisp_lite_p_dpc_median_value_12_s grp_p_dpc_median_value_12_s_fu_491(
     .p0(grp_p_dpc_median_value_12_s_fu_491_p0),
     .p1(p_0_0_0299134_fu_194),
     .p2(grp_p_dpc_median_value_12_s_fu_491_p2),
-    .p3(empty_254_fu_170),
+    .p3(empty_340_fu_170),
     .p4(select_ln1073_24_reg_1286),
     .p5(grp_p_dpc_median_value_12_s_fu_491_p5),
     .p6(p_0_0_0313_4_2110_fu_186),
@@ -468,7 +468,7 @@ cisp_lite_p_dpc_median_value_12_s grp_p_dpc_median_value_12_s_fu_503(
     .p0(grp_p_dpc_median_value_12_s_fu_503_p0),
     .p1(p_0_0_0299_1137_fu_198),
     .p2(grp_p_dpc_median_value_12_s_fu_503_p2),
-    .p3(empty_255_fu_174),
+    .p3(empty_341_fu_174),
     .p4(select_ln1073_23_reg_1279),
     .p5(grp_p_dpc_median_value_12_s_fu_503_p5),
     .p6(p_0_0_0313_4_3111_fu_190),
@@ -509,7 +509,7 @@ mux_432_24_1_1_U95(
     .din1(linebuffer_V_11_q1),
     .din2(linebuffer_V_12_q1),
     .din3(linebuffer_V_13_q1),
-    .din4(empty_161),
+    .din4(empty_249),
     .dout(last_word_V_fu_715_p6)
 );
 
@@ -527,7 +527,7 @@ mux_432_24_1_1_U96(
     .din1(linebuffer_V_11_q1),
     .din2(linebuffer_V_12_q1),
     .din3(linebuffer_V_13_q1),
-    .din4(empty_162),
+    .din4(empty_250),
     .dout(last_word_V_23_fu_742_p6)
 );
 
@@ -729,9 +729,9 @@ end
 always @ (posedge ap_clk) begin
     if ((1'b0 == ap_block_pp0_stage0_11001)) begin
         if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-            empty_254_fu_170 <= 12'd0;
+            empty_340_fu_170 <= 12'd0;
         end else if (((ap_enable_reg_pp0_iter2 == 1'b1) & (icmp_ln180_reg_1201_pp0_iter1_reg == 1'd0))) begin
-            empty_254_fu_170 <= empty_256_fu_202;
+            empty_340_fu_170 <= empty_342_fu_202;
         end
     end
 end
@@ -739,9 +739,9 @@ end
 always @ (posedge ap_clk) begin
     if ((1'b0 == ap_block_pp0_stage0_11001)) begin
         if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-            empty_255_fu_174 <= 12'd0;
+            empty_341_fu_174 <= 12'd0;
         end else if (((ap_enable_reg_pp0_iter2 == 1'b1) & (icmp_ln180_reg_1201_pp0_iter1_reg == 1'd0))) begin
-            empty_255_fu_174 <= empty_257_fu_206;
+            empty_341_fu_174 <= empty_343_fu_206;
         end
     end
 end
@@ -749,9 +749,9 @@ end
 always @ (posedge ap_clk) begin
     if ((1'b0 == ap_block_pp0_stage0_11001)) begin
         if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-            empty_256_fu_202 <= tmp_53;
+            empty_342_fu_202 <= tmp_53;
         end else if (((ap_enable_reg_pp0_iter2 == 1'b1) & (icmp_ln180_reg_1201_pp0_iter1_reg == 1'd0))) begin
-            empty_256_fu_202 <= select_ln1073_24_reg_1286;
+            empty_342_fu_202 <= select_ln1073_24_reg_1286;
         end
     end
 end
@@ -759,9 +759,9 @@ end
 always @ (posedge ap_clk) begin
     if ((1'b0 == ap_block_pp0_stage0_11001)) begin
         if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-            empty_257_fu_206 <= tmp_54;
+            empty_343_fu_206 <= tmp_54;
         end else if (((ap_enable_reg_pp0_iter2 == 1'b1) & (icmp_ln180_reg_1201_pp0_iter1_reg == 1'd0))) begin
-            empty_257_fu_206 <= select_ln1073_23_reg_1279;
+            empty_343_fu_206 <= select_ln1073_23_reg_1279;
         end
     end
 end
@@ -972,14 +972,14 @@ always @ (posedge ap_clk) begin
         is_bad_reg_1369_pp0_iter5_reg <= is_bad_reg_1369_pp0_iter4_reg;
         is_bad_reg_1369_pp0_iter6_reg <= is_bad_reg_1369_pp0_iter5_reg;
         is_bad_reg_1369_pp0_iter7_reg <= is_bad_reg_1369_pp0_iter6_reg;
-        p_load24_reg_1334 <= empty_256_fu_202;
+        p_load24_reg_1334 <= empty_342_fu_202;
         p_load24_reg_1334_pp0_iter3_reg <= p_load24_reg_1334;
         p_load24_reg_1334_pp0_iter4_reg <= p_load24_reg_1334_pp0_iter3_reg;
         p_load24_reg_1334_pp0_iter5_reg <= p_load24_reg_1334_pp0_iter4_reg;
         p_load24_reg_1334_pp0_iter6_reg <= p_load24_reg_1334_pp0_iter5_reg;
         p_load24_reg_1334_pp0_iter7_reg <= p_load24_reg_1334_pp0_iter6_reg;
         p_load24_reg_1334_pp0_iter8_reg <= p_load24_reg_1334_pp0_iter7_reg;
-        p_load_reg_1339 <= empty_257_fu_206;
+        p_load_reg_1339 <= empty_343_fu_206;
         p_load_reg_1339_pp0_iter3_reg <= p_load_reg_1339;
         p_load_reg_1339_pp0_iter4_reg <= p_load_reg_1339_pp0_iter3_reg;
         p_load_reg_1339_pp0_iter5_reg <= p_load_reg_1339_pp0_iter4_reg;
@@ -1063,25 +1063,25 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter2 == 1'b1) & (switch == 1'd0) & (icmp_ln180_reg_1201_pp0_iter1_reg == 1'd0))) begin
-        is_bad_1_reg_1354 <= grp_p_dpc_defective_pixel_12_160_fu_463_ap_return;
+        is_bad_1_reg_1354 <= grp_p_dpc_defective_pixel_12_162_fu_463_ap_return;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter2 == 1'b1) & (switch97 == 1'd1) & (icmp_ln180_reg_1201_pp0_iter1_reg == 1'd0))) begin
-        is_bad_3_reg_1399 <= grp_p_dpc_defective_pixel_12_160_fu_477_ap_return;
+        is_bad_3_reg_1399 <= grp_p_dpc_defective_pixel_12_162_fu_477_ap_return;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter2 == 1'b1) & (switch97 == 1'd0) & (icmp_ln180_reg_1201_pp0_iter1_reg == 1'd0))) begin
-        is_bad_4_reg_1384 <= grp_p_dpc_defective_pixel_12_160_fu_477_ap_return;
+        is_bad_4_reg_1384 <= grp_p_dpc_defective_pixel_12_162_fu_477_ap_return;
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter2 == 1'b1) & (switch == 1'd1) & (icmp_ln180_reg_1201_pp0_iter1_reg == 1'd0))) begin
-        is_bad_reg_1369 <= grp_p_dpc_defective_pixel_12_160_fu_463_ap_return;
+        is_bad_reg_1369 <= grp_p_dpc_defective_pixel_12_162_fu_463_ap_return;
     end
 end
 
@@ -1165,112 +1165,112 @@ end
 always @ (*) begin
     if ((1'b1 == ap_condition_1138)) begin
         if ((switch == 1'd1)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_463_p0 = p_0_0_0313_1_1101_fu_142;
+            grp_p_dpc_defective_pixel_12_162_fu_463_p0 = p_0_0_0313_1_1101_fu_142;
         end else if ((switch == 1'd0)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_463_p0 = p_0_0_031398_fu_134;
+            grp_p_dpc_defective_pixel_12_162_fu_463_p0 = p_0_0_031398_fu_134;
         end else begin
-            grp_p_dpc_defective_pixel_12_160_fu_463_p0 = 'bx;
+            grp_p_dpc_defective_pixel_12_162_fu_463_p0 = 'bx;
         end
     end else begin
-        grp_p_dpc_defective_pixel_12_160_fu_463_p0 = 'bx;
+        grp_p_dpc_defective_pixel_12_162_fu_463_p0 = 'bx;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_condition_1138)) begin
         if ((switch == 1'd1)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_463_p2 = p_0_0_0313_1_3103_load_reg_1244;
+            grp_p_dpc_defective_pixel_12_162_fu_463_p2 = p_0_0_0313_1_3103_load_reg_1244;
         end else if ((switch == 1'd0)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_463_p2 = select_ln1073_21_reg_1265;
+            grp_p_dpc_defective_pixel_12_162_fu_463_p2 = select_ln1073_21_reg_1265;
         end else begin
-            grp_p_dpc_defective_pixel_12_160_fu_463_p2 = 'bx;
+            grp_p_dpc_defective_pixel_12_162_fu_463_p2 = 'bx;
         end
     end else begin
-        grp_p_dpc_defective_pixel_12_160_fu_463_p2 = 'bx;
+        grp_p_dpc_defective_pixel_12_162_fu_463_p2 = 'bx;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_condition_1138)) begin
         if ((switch == 1'd1)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_463_p5 = p_0_0_0313_3_1105_fu_150;
+            grp_p_dpc_defective_pixel_12_162_fu_463_p5 = p_0_0_0313_3_1105_fu_150;
         end else if ((switch == 1'd0)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_463_p5 = p_0_0_0313_4108_fu_158;
+            grp_p_dpc_defective_pixel_12_162_fu_463_p5 = p_0_0_0313_4108_fu_158;
         end else begin
-            grp_p_dpc_defective_pixel_12_160_fu_463_p5 = 'bx;
+            grp_p_dpc_defective_pixel_12_162_fu_463_p5 = 'bx;
         end
     end else begin
-        grp_p_dpc_defective_pixel_12_160_fu_463_p5 = 'bx;
+        grp_p_dpc_defective_pixel_12_162_fu_463_p5 = 'bx;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_condition_1138)) begin
         if ((switch == 1'd1)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_463_p7 = p_0_0_0313_3_3107_load_reg_1251;
+            grp_p_dpc_defective_pixel_12_162_fu_463_p7 = p_0_0_0313_3_3107_load_reg_1251;
         end else if ((switch == 1'd0)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_463_p7 = trunc_ln674_45_reg_1300;
+            grp_p_dpc_defective_pixel_12_162_fu_463_p7 = trunc_ln674_45_reg_1300;
         end else begin
-            grp_p_dpc_defective_pixel_12_160_fu_463_p7 = 'bx;
+            grp_p_dpc_defective_pixel_12_162_fu_463_p7 = 'bx;
         end
     end else begin
-        grp_p_dpc_defective_pixel_12_160_fu_463_p7 = 'bx;
+        grp_p_dpc_defective_pixel_12_162_fu_463_p7 = 'bx;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_condition_1138)) begin
         if ((switch97 == 1'd1)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_477_p0 = p_0_0_0313_1_2102_fu_146;
+            grp_p_dpc_defective_pixel_12_162_fu_477_p0 = p_0_0_0313_1_2102_fu_146;
         end else if ((switch97 == 1'd0)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_477_p0 = p_0_0_0313_18099_fu_138;
+            grp_p_dpc_defective_pixel_12_162_fu_477_p0 = p_0_0_0313_18099_fu_138;
         end else begin
-            grp_p_dpc_defective_pixel_12_160_fu_477_p0 = 'bx;
+            grp_p_dpc_defective_pixel_12_162_fu_477_p0 = 'bx;
         end
     end else begin
-        grp_p_dpc_defective_pixel_12_160_fu_477_p0 = 'bx;
+        grp_p_dpc_defective_pixel_12_162_fu_477_p0 = 'bx;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_condition_1138)) begin
         if ((switch97 == 1'd1)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_477_p2 = select_ln1073_20_reg_1258;
+            grp_p_dpc_defective_pixel_12_162_fu_477_p2 = select_ln1073_20_reg_1258;
         end else if ((switch97 == 1'd0)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_477_p2 = select_ln1073_22_reg_1272;
+            grp_p_dpc_defective_pixel_12_162_fu_477_p2 = select_ln1073_22_reg_1272;
         end else begin
-            grp_p_dpc_defective_pixel_12_160_fu_477_p2 = 'bx;
+            grp_p_dpc_defective_pixel_12_162_fu_477_p2 = 'bx;
         end
     end else begin
-        grp_p_dpc_defective_pixel_12_160_fu_477_p2 = 'bx;
+        grp_p_dpc_defective_pixel_12_162_fu_477_p2 = 'bx;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_condition_1138)) begin
         if ((switch97 == 1'd1)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_477_p5 = p_0_0_0313_3_2106_fu_154;
+            grp_p_dpc_defective_pixel_12_162_fu_477_p5 = p_0_0_0313_3_2106_fu_154;
         end else if ((switch97 == 1'd0)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_477_p5 = p_0_0_0313_4_1109_fu_162;
+            grp_p_dpc_defective_pixel_12_162_fu_477_p5 = p_0_0_0313_4_1109_fu_162;
         end else begin
-            grp_p_dpc_defective_pixel_12_160_fu_477_p5 = 'bx;
+            grp_p_dpc_defective_pixel_12_162_fu_477_p5 = 'bx;
         end
     end else begin
-        grp_p_dpc_defective_pixel_12_160_fu_477_p5 = 'bx;
+        grp_p_dpc_defective_pixel_12_162_fu_477_p5 = 'bx;
     end
 end
 
 always @ (*) begin
     if ((1'b1 == ap_condition_1138)) begin
         if ((switch97 == 1'd1)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_477_p7 = trunc_ln674_44_reg_1293;
+            grp_p_dpc_defective_pixel_12_162_fu_477_p7 = trunc_ln674_44_reg_1293;
         end else if ((switch97 == 1'd0)) begin
-            grp_p_dpc_defective_pixel_12_160_fu_477_p7 = tmp_47_reg_1307;
+            grp_p_dpc_defective_pixel_12_162_fu_477_p7 = tmp_47_reg_1307;
         end else begin
-            grp_p_dpc_defective_pixel_12_160_fu_477_p7 = 'bx;
+            grp_p_dpc_defective_pixel_12_162_fu_477_p7 = 'bx;
         end
     end else begin
-        grp_p_dpc_defective_pixel_12_160_fu_477_p7 = 'bx;
+        grp_p_dpc_defective_pixel_12_162_fu_477_p7 = 'bx;
     end
 end
 

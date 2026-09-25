@@ -148,7 +148,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mux_32_40_1_1_U1250 : component cisp_lite_mux_32_40_1_1
+    mux_32_40_1_1_U1825 : component cisp_lite_mux_32_40_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -164,7 +164,7 @@ begin
         din3 => ap_sig_allocacmp_i,
         dout => tmp_cnt_all_V_fu_342_p5);
 
-    mux_32_40_1_1_U1251 : component cisp_lite_mux_32_40_1_1
+    mux_32_40_1_1_U1826 : component cisp_lite_mux_32_40_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -180,7 +180,7 @@ begin
         din3 => ap_sig_allocacmp_i,
         dout => tmp_sum_all_V_fu_354_p5);
 
-    mux_32_40_1_1_U1252 : component cisp_lite_mux_32_40_1_1
+    mux_32_40_1_1_U1827 : component cisp_lite_mux_32_40_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -196,7 +196,7 @@ begin
         din3 => ap_sig_allocacmp_i,
         dout => tmp_fu_366_p5);
 
-    mux_32_40_1_1_U1253 : component cisp_lite_mux_32_40_1_1
+    mux_32_40_1_1_U1828 : component cisp_lite_mux_32_40_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,

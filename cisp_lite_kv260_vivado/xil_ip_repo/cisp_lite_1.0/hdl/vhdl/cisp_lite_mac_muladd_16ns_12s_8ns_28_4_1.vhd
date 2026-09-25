@@ -7,7 +7,7 @@ library IEEE;
 use IEEE.std_logic_1164.all;
 use IEEE.numeric_std.all;
 
-entity cisp_lite_mac_muladd_16ns_12s_8ns_28_4_1_DSP48_14 is
+entity cisp_lite_mac_muladd_16ns_12s_8ns_28_4_1_DSP48_13 is
 port (
     clk: in  std_logic;
     rst: in  std_logic;
@@ -19,7 +19,7 @@ port (
 
 end entity;
 
-architecture behav of cisp_lite_mac_muladd_16ns_12s_8ns_28_4_1_DSP48_14 is
+architecture behav of cisp_lite_mac_muladd_16ns_12s_8ns_28_4_1_DSP48_13 is
     signal a       : signed(27-1 downto 0);
     signal b       : signed(18-1 downto 0);
     signal c       : signed(48-1 downto 0);
@@ -73,7 +73,7 @@ entity cisp_lite_mac_muladd_16ns_12s_8ns_28_4_1 is
 end entity;
 
 architecture arch of cisp_lite_mac_muladd_16ns_12s_8ns_28_4_1 is
-    component cisp_lite_mac_muladd_16ns_12s_8ns_28_4_1_DSP48_14 is
+    component cisp_lite_mac_muladd_16ns_12s_8ns_28_4_1_DSP48_13 is
         port (
             clk : IN STD_LOGIC;
             rst : IN STD_LOGIC;
@@ -87,7 +87,7 @@ architecture arch of cisp_lite_mac_muladd_16ns_12s_8ns_28_4_1 is
 
 
 begin
-    cisp_lite_mac_muladd_16ns_12s_8ns_28_4_1_DSP48_14_U :  component cisp_lite_mac_muladd_16ns_12s_8ns_28_4_1_DSP48_14
+    cisp_lite_mac_muladd_16ns_12s_8ns_28_4_1_DSP48_13_U :  component cisp_lite_mac_muladd_16ns_12s_8ns_28_4_1_DSP48_13
     port map (
         clk => clk,
         rst => reset,

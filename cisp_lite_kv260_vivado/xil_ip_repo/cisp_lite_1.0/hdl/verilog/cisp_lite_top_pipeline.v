@@ -73,28 +73,43 @@ module cisp_lite_top_pipeline (
         bnr_space_kernel_1_6,
         bnr_space_kernel_1_7,
         bnr_space_kernel_1_8,
+        bnr_space_kernel_1_9,
+        bnr_space_kernel_1_10,
+        bnr_space_kernel_1_11,
+        bnr_space_kernel_1_12,
+        bnr_space_kernel_1_13,
+        bnr_space_kernel_1_14,
+        bnr_space_kernel_1_15,
+        bnr_space_kernel_1_16,
+        bnr_space_kernel_1_17,
+        bnr_space_kernel_1_18,
+        bnr_space_kernel_1_19,
+        bnr_space_kernel_1_20,
+        bnr_space_kernel_1_21,
+        bnr_space_kernel_1_22,
+        bnr_space_kernel_1_23,
+        bnr_space_kernel_1_24,
         bnr_space_kernel_2_0,
         bnr_space_kernel_2_1,
         bnr_space_kernel_2_2,
         bnr_space_kernel_2_3,
-        bnr_color_curve_x_0,
-        bnr_color_curve_x_1,
-        bnr_color_curve_x_2,
-        bnr_color_curve_x_3,
-        bnr_color_curve_x_4,
-        bnr_color_curve_x_5,
-        bnr_color_curve_x_6,
-        bnr_color_curve_x_7,
-        bnr_color_curve_x_8,
-        bnr_color_curve_y_0,
-        bnr_color_curve_y_1,
-        bnr_color_curve_y_2,
-        bnr_color_curve_y_3,
-        bnr_color_curve_y_4,
-        bnr_color_curve_y_5,
-        bnr_color_curve_y_6,
-        bnr_color_curve_y_7,
-        bnr_color_curve_y_8,
+        bnr_space_kernel_2_4,
+        bnr_space_kernel_2_5,
+        bnr_space_kernel_2_6,
+        bnr_space_kernel_2_7,
+        bnr_space_kernel_2_8,
+        bnr_space_kernel_2_9,
+        bnr_space_kernel_2_10,
+        bnr_space_kernel_2_11,
+        bnr_space_kernel_2_12,
+        bnr_space_kernel_2_13,
+        bnr_space_kernel_2_14,
+        bnr_space_kernel_2_15,
+        bnr_color_weight_table_address0,
+        bnr_color_weight_table_ce0,
+        bnr_color_weight_table_d0,
+        bnr_color_weight_table_q0,
+        bnr_color_weight_table_we0,
         dgain_gain,
         lsc_grid_width,
         lsc_grid_height,
@@ -355,28 +370,38 @@ module cisp_lite_top_pipeline (
         bnr_space_kernel_1_6_ap_vld,
         bnr_space_kernel_1_7_ap_vld,
         bnr_space_kernel_1_8_ap_vld,
+        bnr_space_kernel_1_9_ap_vld,
+        bnr_space_kernel_1_10_ap_vld,
+        bnr_space_kernel_1_11_ap_vld,
+        bnr_space_kernel_1_12_ap_vld,
+        bnr_space_kernel_1_13_ap_vld,
+        bnr_space_kernel_1_14_ap_vld,
+        bnr_space_kernel_1_15_ap_vld,
+        bnr_space_kernel_1_16_ap_vld,
+        bnr_space_kernel_1_17_ap_vld,
+        bnr_space_kernel_1_18_ap_vld,
+        bnr_space_kernel_1_19_ap_vld,
+        bnr_space_kernel_1_20_ap_vld,
+        bnr_space_kernel_1_21_ap_vld,
+        bnr_space_kernel_1_22_ap_vld,
+        bnr_space_kernel_1_23_ap_vld,
+        bnr_space_kernel_1_24_ap_vld,
         bnr_space_kernel_2_0_ap_vld,
         bnr_space_kernel_2_1_ap_vld,
         bnr_space_kernel_2_2_ap_vld,
         bnr_space_kernel_2_3_ap_vld,
-        bnr_color_curve_x_0_ap_vld,
-        bnr_color_curve_x_1_ap_vld,
-        bnr_color_curve_x_2_ap_vld,
-        bnr_color_curve_x_3_ap_vld,
-        bnr_color_curve_x_4_ap_vld,
-        bnr_color_curve_x_5_ap_vld,
-        bnr_color_curve_x_6_ap_vld,
-        bnr_color_curve_x_7_ap_vld,
-        bnr_color_curve_x_8_ap_vld,
-        bnr_color_curve_y_0_ap_vld,
-        bnr_color_curve_y_1_ap_vld,
-        bnr_color_curve_y_2_ap_vld,
-        bnr_color_curve_y_3_ap_vld,
-        bnr_color_curve_y_4_ap_vld,
-        bnr_color_curve_y_5_ap_vld,
-        bnr_color_curve_y_6_ap_vld,
-        bnr_color_curve_y_7_ap_vld,
-        bnr_color_curve_y_8_ap_vld,
+        bnr_space_kernel_2_4_ap_vld,
+        bnr_space_kernel_2_5_ap_vld,
+        bnr_space_kernel_2_6_ap_vld,
+        bnr_space_kernel_2_7_ap_vld,
+        bnr_space_kernel_2_8_ap_vld,
+        bnr_space_kernel_2_9_ap_vld,
+        bnr_space_kernel_2_10_ap_vld,
+        bnr_space_kernel_2_11_ap_vld,
+        bnr_space_kernel_2_12_ap_vld,
+        bnr_space_kernel_2_13_ap_vld,
+        bnr_space_kernel_2_14_ap_vld,
+        bnr_space_kernel_2_15_ap_vld,
         dgain_gain_ap_vld,
         lsc_grid_width_ap_vld,
         lsc_grid_height_ap_vld,
@@ -589,28 +614,43 @@ input  [4:0] bnr_space_kernel_1_5;
 input  [4:0] bnr_space_kernel_1_6;
 input  [4:0] bnr_space_kernel_1_7;
 input  [4:0] bnr_space_kernel_1_8;
+input  [4:0] bnr_space_kernel_1_9;
+input  [4:0] bnr_space_kernel_1_10;
+input  [4:0] bnr_space_kernel_1_11;
+input  [4:0] bnr_space_kernel_1_12;
+input  [4:0] bnr_space_kernel_1_13;
+input  [4:0] bnr_space_kernel_1_14;
+input  [4:0] bnr_space_kernel_1_15;
+input  [4:0] bnr_space_kernel_1_16;
+input  [4:0] bnr_space_kernel_1_17;
+input  [4:0] bnr_space_kernel_1_18;
+input  [4:0] bnr_space_kernel_1_19;
+input  [4:0] bnr_space_kernel_1_20;
+input  [4:0] bnr_space_kernel_1_21;
+input  [4:0] bnr_space_kernel_1_22;
+input  [4:0] bnr_space_kernel_1_23;
+input  [4:0] bnr_space_kernel_1_24;
 input  [4:0] bnr_space_kernel_2_0;
 input  [4:0] bnr_space_kernel_2_1;
 input  [4:0] bnr_space_kernel_2_2;
 input  [4:0] bnr_space_kernel_2_3;
-input  [15:0] bnr_color_curve_x_0;
-input  [15:0] bnr_color_curve_x_1;
-input  [15:0] bnr_color_curve_x_2;
-input  [15:0] bnr_color_curve_x_3;
-input  [15:0] bnr_color_curve_x_4;
-input  [15:0] bnr_color_curve_x_5;
-input  [15:0] bnr_color_curve_x_6;
-input  [15:0] bnr_color_curve_x_7;
-input  [15:0] bnr_color_curve_x_8;
-input  [4:0] bnr_color_curve_y_0;
-input  [4:0] bnr_color_curve_y_1;
-input  [4:0] bnr_color_curve_y_2;
-input  [4:0] bnr_color_curve_y_3;
-input  [4:0] bnr_color_curve_y_4;
-input  [4:0] bnr_color_curve_y_5;
-input  [4:0] bnr_color_curve_y_6;
-input  [4:0] bnr_color_curve_y_7;
-input  [4:0] bnr_color_curve_y_8;
+input  [4:0] bnr_space_kernel_2_4;
+input  [4:0] bnr_space_kernel_2_5;
+input  [4:0] bnr_space_kernel_2_6;
+input  [4:0] bnr_space_kernel_2_7;
+input  [4:0] bnr_space_kernel_2_8;
+input  [4:0] bnr_space_kernel_2_9;
+input  [4:0] bnr_space_kernel_2_10;
+input  [4:0] bnr_space_kernel_2_11;
+input  [4:0] bnr_space_kernel_2_12;
+input  [4:0] bnr_space_kernel_2_13;
+input  [4:0] bnr_space_kernel_2_14;
+input  [4:0] bnr_space_kernel_2_15;
+output  [7:0] bnr_color_weight_table_address0;
+output   bnr_color_weight_table_ce0;
+output  [4:0] bnr_color_weight_table_d0;
+input  [4:0] bnr_color_weight_table_q0;
+output   bnr_color_weight_table_we0;
 input  [11:0] dgain_gain;
 input  [13:0] lsc_grid_width;
 input  [13:0] lsc_grid_height;
@@ -871,28 +911,38 @@ input   bnr_space_kernel_1_5_ap_vld;
 input   bnr_space_kernel_1_6_ap_vld;
 input   bnr_space_kernel_1_7_ap_vld;
 input   bnr_space_kernel_1_8_ap_vld;
+input   bnr_space_kernel_1_9_ap_vld;
+input   bnr_space_kernel_1_10_ap_vld;
+input   bnr_space_kernel_1_11_ap_vld;
+input   bnr_space_kernel_1_12_ap_vld;
+input   bnr_space_kernel_1_13_ap_vld;
+input   bnr_space_kernel_1_14_ap_vld;
+input   bnr_space_kernel_1_15_ap_vld;
+input   bnr_space_kernel_1_16_ap_vld;
+input   bnr_space_kernel_1_17_ap_vld;
+input   bnr_space_kernel_1_18_ap_vld;
+input   bnr_space_kernel_1_19_ap_vld;
+input   bnr_space_kernel_1_20_ap_vld;
+input   bnr_space_kernel_1_21_ap_vld;
+input   bnr_space_kernel_1_22_ap_vld;
+input   bnr_space_kernel_1_23_ap_vld;
+input   bnr_space_kernel_1_24_ap_vld;
 input   bnr_space_kernel_2_0_ap_vld;
 input   bnr_space_kernel_2_1_ap_vld;
 input   bnr_space_kernel_2_2_ap_vld;
 input   bnr_space_kernel_2_3_ap_vld;
-input   bnr_color_curve_x_0_ap_vld;
-input   bnr_color_curve_x_1_ap_vld;
-input   bnr_color_curve_x_2_ap_vld;
-input   bnr_color_curve_x_3_ap_vld;
-input   bnr_color_curve_x_4_ap_vld;
-input   bnr_color_curve_x_5_ap_vld;
-input   bnr_color_curve_x_6_ap_vld;
-input   bnr_color_curve_x_7_ap_vld;
-input   bnr_color_curve_x_8_ap_vld;
-input   bnr_color_curve_y_0_ap_vld;
-input   bnr_color_curve_y_1_ap_vld;
-input   bnr_color_curve_y_2_ap_vld;
-input   bnr_color_curve_y_3_ap_vld;
-input   bnr_color_curve_y_4_ap_vld;
-input   bnr_color_curve_y_5_ap_vld;
-input   bnr_color_curve_y_6_ap_vld;
-input   bnr_color_curve_y_7_ap_vld;
-input   bnr_color_curve_y_8_ap_vld;
+input   bnr_space_kernel_2_4_ap_vld;
+input   bnr_space_kernel_2_5_ap_vld;
+input   bnr_space_kernel_2_6_ap_vld;
+input   bnr_space_kernel_2_7_ap_vld;
+input   bnr_space_kernel_2_8_ap_vld;
+input   bnr_space_kernel_2_9_ap_vld;
+input   bnr_space_kernel_2_10_ap_vld;
+input   bnr_space_kernel_2_11_ap_vld;
+input   bnr_space_kernel_2_12_ap_vld;
+input   bnr_space_kernel_2_13_ap_vld;
+input   bnr_space_kernel_2_14_ap_vld;
+input   bnr_space_kernel_2_15_ap_vld;
 input   dgain_gain_ap_vld;
 input   lsc_grid_width_ap_vld;
 input   lsc_grid_height_ap_vld;
@@ -1185,6 +1235,8 @@ wire   [5:0] top_bnr_i_U0_enable;
 wire    top_bnr_i_U0_strm_hdr_out_read;
 wire   [31:0] top_bnr_i_U0_strm_bnr_out_din;
 wire    top_bnr_i_U0_strm_bnr_out_write;
+wire   [7:0] top_bnr_i_U0_bnr_color_weight_table_address0;
+wire    top_bnr_i_U0_bnr_color_weight_table_ce0;
 wire    top_dgain_i_U0_ap_start;
 wire    top_dgain_i_U0_ap_done;
 wire    top_dgain_i_U0_ap_continue;
@@ -2404,28 +2456,41 @@ cisp_lite_top_bnr_i top_bnr_i_U0(
     .bnr_space_kernel_1_6(bnr_space_kernel_1_6),
     .bnr_space_kernel_1_7(bnr_space_kernel_1_7),
     .bnr_space_kernel_1_8(bnr_space_kernel_1_8),
+    .bnr_space_kernel_1_9(bnr_space_kernel_1_9),
+    .bnr_space_kernel_1_10(bnr_space_kernel_1_10),
+    .bnr_space_kernel_1_11(bnr_space_kernel_1_11),
+    .bnr_space_kernel_1_12(bnr_space_kernel_1_12),
+    .bnr_space_kernel_1_13(bnr_space_kernel_1_13),
+    .bnr_space_kernel_1_14(bnr_space_kernel_1_14),
+    .bnr_space_kernel_1_15(bnr_space_kernel_1_15),
+    .bnr_space_kernel_1_16(bnr_space_kernel_1_16),
+    .bnr_space_kernel_1_17(bnr_space_kernel_1_17),
+    .bnr_space_kernel_1_18(bnr_space_kernel_1_18),
+    .bnr_space_kernel_1_19(bnr_space_kernel_1_19),
+    .bnr_space_kernel_1_20(bnr_space_kernel_1_20),
+    .bnr_space_kernel_1_21(bnr_space_kernel_1_21),
+    .bnr_space_kernel_1_22(bnr_space_kernel_1_22),
+    .bnr_space_kernel_1_23(bnr_space_kernel_1_23),
+    .bnr_space_kernel_1_24(bnr_space_kernel_1_24),
     .bnr_space_kernel_2_0(bnr_space_kernel_2_0),
     .bnr_space_kernel_2_1(bnr_space_kernel_2_1),
     .bnr_space_kernel_2_2(bnr_space_kernel_2_2),
     .bnr_space_kernel_2_3(bnr_space_kernel_2_3),
-    .bnr_color_curve_x_0(bnr_color_curve_x_0),
-    .bnr_color_curve_x_1(bnr_color_curve_x_1),
-    .bnr_color_curve_x_2(bnr_color_curve_x_2),
-    .bnr_color_curve_x_3(bnr_color_curve_x_3),
-    .bnr_color_curve_x_4(bnr_color_curve_x_4),
-    .bnr_color_curve_x_5(bnr_color_curve_x_5),
-    .bnr_color_curve_x_6(bnr_color_curve_x_6),
-    .bnr_color_curve_x_7(bnr_color_curve_x_7),
-    .bnr_color_curve_x_8(bnr_color_curve_x_8),
-    .bnr_color_curve_y_0(bnr_color_curve_y_0),
-    .bnr_color_curve_y_1(bnr_color_curve_y_1),
-    .bnr_color_curve_y_2(bnr_color_curve_y_2),
-    .bnr_color_curve_y_3(bnr_color_curve_y_3),
-    .bnr_color_curve_y_4(bnr_color_curve_y_4),
-    .bnr_color_curve_y_5(bnr_color_curve_y_5),
-    .bnr_color_curve_y_6(bnr_color_curve_y_6),
-    .bnr_color_curve_y_7(bnr_color_curve_y_7),
-    .bnr_color_curve_y_8(bnr_color_curve_y_8)
+    .bnr_space_kernel_2_4(bnr_space_kernel_2_4),
+    .bnr_space_kernel_2_5(bnr_space_kernel_2_5),
+    .bnr_space_kernel_2_6(bnr_space_kernel_2_6),
+    .bnr_space_kernel_2_7(bnr_space_kernel_2_7),
+    .bnr_space_kernel_2_8(bnr_space_kernel_2_8),
+    .bnr_space_kernel_2_9(bnr_space_kernel_2_9),
+    .bnr_space_kernel_2_10(bnr_space_kernel_2_10),
+    .bnr_space_kernel_2_11(bnr_space_kernel_2_11),
+    .bnr_space_kernel_2_12(bnr_space_kernel_2_12),
+    .bnr_space_kernel_2_13(bnr_space_kernel_2_13),
+    .bnr_space_kernel_2_14(bnr_space_kernel_2_14),
+    .bnr_space_kernel_2_15(bnr_space_kernel_2_15),
+    .bnr_color_weight_table_address0(top_bnr_i_U0_bnr_color_weight_table_address0),
+    .bnr_color_weight_table_ce0(top_bnr_i_U0_bnr_color_weight_table_ce0),
+    .bnr_color_weight_table_q0(bnr_color_weight_table_q0)
 );
 
 cisp_lite_top_dgain_i top_dgain_i_U0(
@@ -4797,6 +4862,14 @@ assign ap_sync_top_axis_video_to_stream_12_1_4096_4096_1_U0_ap_ready = (top_axis
 assign ap_sync_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready = (top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready | ap_sync_reg_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready);
 
 assign ap_sync_top_axis_yuv_to_stream_8_1_4096_4096_U0_ap_ready = (top_axis_yuv_to_stream_8_1_4096_4096_U0_ap_ready | ap_sync_reg_top_axis_yuv_to_stream_8_1_4096_4096_U0_ap_ready);
+
+assign bnr_color_weight_table_address0 = top_bnr_i_U0_bnr_color_weight_table_address0;
+
+assign bnr_color_weight_table_ce0 = top_bnr_i_U0_bnr_color_weight_table_ce0;
+
+assign bnr_color_weight_table_d0 = 5'd0;
+
+assign bnr_color_weight_table_we0 = 1'b0;
 
 assign drc_lut_table_address0 = top_drc_i_U0_drc_lut_table_address0;
 

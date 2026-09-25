@@ -30,18 +30,15 @@ module cisp_lite_CTRL_s_axi
     output wire                          RVALID,
     input  wire                          RREADY,
     output wire                          interrupt,
-    input  wire [7:0]                    drc_lut_table_address0,
-    input  wire                          drc_lut_table_ce0,
-    output wire [7:0]                    drc_lut_table_q0,
+    input  wire [7:0]                    bnr_color_weight_table_address0,
+    input  wire                          bnr_color_weight_table_ce0,
+    output wire [4:0]                    bnr_color_weight_table_q0,
     input  wire [6:0]                    isp_cfg_address0,
     input  wire                          isp_cfg_ce0,
     output wire [31:0]                   isp_cfg_q0,
-    input  wire [9:0]                    gamma_lut_table_address0,
-    input  wire                          gamma_lut_table_ce0,
-    output wire [7:0]                    gamma_lut_table_q0,
-    input  wire [9:0]                    lsc_grid_gain_table_address0,
-    input  wire                          lsc_grid_gain_table_ce0,
-    output wire [11:0]                   lsc_grid_gain_table_q0,
+    input  wire [7:0]                    drc_lut_table_address0,
+    input  wire                          drc_lut_table_ce0,
+    output wire [7:0]                    drc_lut_table_q0,
     input  wire [7:0]                    ynr_color_weight_table_address0,
     input  wire                          ynr_color_weight_table_ce0,
     output wire [4:0]                    ynr_color_weight_table_q0,
@@ -52,6 +49,12 @@ module cisp_lite_CTRL_s_axi
     input  wire                          stat_out_ce0,
     input  wire                          stat_out_we0,
     input  wire [31:0]                   stat_out_d0,
+    input  wire [9:0]                    lsc_grid_gain_table_address0,
+    input  wire                          lsc_grid_gain_table_ce0,
+    output wire [11:0]                   lsc_grid_gain_table_q0,
+    input  wire [9:0]                    gamma_lut_table_address0,
+    input  wire                          gamma_lut_table_ce0,
+    output wire [7:0]                    gamma_lut_table_q0,
     input  wire [10:0]                   osd_ram_address0,
     input  wire                          osd_ram_ce0,
     output wire [7:0]                    osd_ram_q0,
@@ -88,41 +91,48 @@ module cisp_lite_CTRL_s_axi
 //          bit 1 - ap_ready (Read/COR)
 //          others - reserved
 // 0x0100 ~
-// 0x01ff : Memory 'drc_lut_table' (256 * 8b)
-//          Word n : bit [ 7: 0] - drc_lut_table[4n]
-//                   bit [15: 8] - drc_lut_table[4n+1]
-//                   bit [23:16] - drc_lut_table[4n+2]
-//                   bit [31:24] - drc_lut_table[4n+3]
+// 0x01ff : Memory 'bnr_color_weight_table' (256 * 5b)
+//          Word n : bit [ 4: 0] - bnr_color_weight_table[4n]
+//                   bit [12: 8] - bnr_color_weight_table[4n+1]
+//                   bit [20:16] - bnr_color_weight_table[4n+2]
+//                   bit [28:24] - bnr_color_weight_table[4n+3]
+//                   others      - reserved
 // 0x0200 ~
 // 0x03ff : Memory 'isp_cfg' (92 * 32b)
 //          Word n : bit [31:0] - isp_cfg[n]
 // 0x0400 ~
-// 0x07ff : Memory 'gamma_lut_table' (768 * 8b)
-//          Word n : bit [ 7: 0] - gamma_lut_table[4n]
-//                   bit [15: 8] - gamma_lut_table[4n+1]
-//                   bit [23:16] - gamma_lut_table[4n+2]
-//                   bit [31:24] - gamma_lut_table[4n+3]
+// 0x04ff : Memory 'drc_lut_table' (256 * 8b)
+//          Word n : bit [ 7: 0] - drc_lut_table[4n]
+//                   bit [15: 8] - drc_lut_table[4n+1]
+//                   bit [23:16] - drc_lut_table[4n+2]
+//                   bit [31:24] - drc_lut_table[4n+3]
+// 0x0500 ~
+// 0x05ff : Memory 'ynr_color_weight_table' (256 * 5b)
+//          Word n : bit [ 4: 0] - ynr_color_weight_table[4n]
+//                   bit [12: 8] - ynr_color_weight_table[4n+1]
+//                   bit [20:16] - ynr_color_weight_table[4n+2]
+//                   bit [28:24] - ynr_color_weight_table[4n+3]
+//                   others      - reserved
+// 0x0600 ~
+// 0x06ff : Memory 'tdn_alpha_lut' (256 * 8b)
+//          Word n : bit [ 7: 0] - tdn_alpha_lut[4n]
+//                   bit [15: 8] - tdn_alpha_lut[4n+1]
+//                   bit [23:16] - tdn_alpha_lut[4n+2]
+//                   bit [31:24] - tdn_alpha_lut[4n+3]
+// 0x0700 ~
+// 0x07ff : Memory 'stat_out' (36 * 32b)
+//          Word n : bit [31:0] - stat_out[n]
 // 0x0800 ~
 // 0x0fff : Memory 'lsc_grid_gain_table' (768 * 12b)
 //          Word n : bit [11: 0] - lsc_grid_gain_table[2n]
 //                   bit [27:16] - lsc_grid_gain_table[2n+1]
 //                   others      - reserved
 // 0x1000 ~
-// 0x10ff : Memory 'ynr_color_weight_table' (256 * 5b)
-//          Word n : bit [ 4: 0] - ynr_color_weight_table[4n]
-//                   bit [12: 8] - ynr_color_weight_table[4n+1]
-//                   bit [20:16] - ynr_color_weight_table[4n+2]
-//                   bit [28:24] - ynr_color_weight_table[4n+3]
-//                   others      - reserved
-// 0x1100 ~
-// 0x11ff : Memory 'tdn_alpha_lut' (256 * 8b)
-//          Word n : bit [ 7: 0] - tdn_alpha_lut[4n]
-//                   bit [15: 8] - tdn_alpha_lut[4n+1]
-//                   bit [23:16] - tdn_alpha_lut[4n+2]
-//                   bit [31:24] - tdn_alpha_lut[4n+3]
-// 0x1200 ~
-// 0x12ff : Memory 'stat_out' (36 * 32b)
-//          Word n : bit [31:0] - stat_out[n]
+// 0x13ff : Memory 'gamma_lut_table' (768 * 8b)
+//          Word n : bit [ 7: 0] - gamma_lut_table[4n]
+//                   bit [15: 8] - gamma_lut_table[4n+1]
+//                   bit [23:16] - gamma_lut_table[4n+2]
+//                   bit [31:24] - gamma_lut_table[4n+3]
 // 0x1800 ~
 // 0x1fff : Memory 'osd_ram' (2048 * 8b)
 //          Word n : bit [ 7: 0] - osd_ram[4n]
@@ -148,20 +158,22 @@ localparam
     ADDR_GIE                         = 15'h0004,
     ADDR_IER                         = 15'h0008,
     ADDR_ISR                         = 15'h000c,
-    ADDR_DRC_LUT_TABLE_BASE          = 15'h0100,
-    ADDR_DRC_LUT_TABLE_HIGH          = 15'h01ff,
+    ADDR_BNR_COLOR_WEIGHT_TABLE_BASE = 15'h0100,
+    ADDR_BNR_COLOR_WEIGHT_TABLE_HIGH = 15'h01ff,
     ADDR_ISP_CFG_BASE                = 15'h0200,
     ADDR_ISP_CFG_HIGH                = 15'h03ff,
-    ADDR_GAMMA_LUT_TABLE_BASE        = 15'h0400,
-    ADDR_GAMMA_LUT_TABLE_HIGH        = 15'h07ff,
+    ADDR_DRC_LUT_TABLE_BASE          = 15'h0400,
+    ADDR_DRC_LUT_TABLE_HIGH          = 15'h04ff,
+    ADDR_YNR_COLOR_WEIGHT_TABLE_BASE = 15'h0500,
+    ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH = 15'h05ff,
+    ADDR_TDN_ALPHA_LUT_BASE          = 15'h0600,
+    ADDR_TDN_ALPHA_LUT_HIGH          = 15'h06ff,
+    ADDR_STAT_OUT_BASE               = 15'h0700,
+    ADDR_STAT_OUT_HIGH               = 15'h07ff,
     ADDR_LSC_GRID_GAIN_TABLE_BASE    = 15'h0800,
     ADDR_LSC_GRID_GAIN_TABLE_HIGH    = 15'h0fff,
-    ADDR_YNR_COLOR_WEIGHT_TABLE_BASE = 15'h1000,
-    ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH = 15'h10ff,
-    ADDR_TDN_ALPHA_LUT_BASE          = 15'h1100,
-    ADDR_TDN_ALPHA_LUT_HIGH          = 15'h11ff,
-    ADDR_STAT_OUT_BASE               = 15'h1200,
-    ADDR_STAT_OUT_HIGH               = 15'h12ff,
+    ADDR_GAMMA_LUT_TABLE_BASE        = 15'h1000,
+    ADDR_GAMMA_LUT_TABLE_HIGH        = 15'h13ff,
     ADDR_OSD_RAM_BASE                = 15'h1800,
     ADDR_OSD_RAM_HIGH                = 15'h1fff,
     ADDR_STAT_AE_OUT_HIST_BASE       = 15'h2000,
@@ -205,6 +217,29 @@ localparam
     reg  [1:0]                    int_ier = 2'b0;
     reg  [1:0]                    int_isr = 2'b0;
     // memory signals
+    wire [5:0]                    int_bnr_color_weight_table_address0;
+    wire                          int_bnr_color_weight_table_ce0;
+    wire [31:0]                   int_bnr_color_weight_table_q0;
+    wire [5:0]                    int_bnr_color_weight_table_address1;
+    wire                          int_bnr_color_weight_table_ce1;
+    wire                          int_bnr_color_weight_table_we1;
+    wire [3:0]                    int_bnr_color_weight_table_be1;
+    wire [31:0]                   int_bnr_color_weight_table_d1;
+    wire [31:0]                   int_bnr_color_weight_table_q1;
+    reg                           int_bnr_color_weight_table_read;
+    reg                           int_bnr_color_weight_table_write;
+    reg  [1:0]                    int_bnr_color_weight_table_shift0;
+    wire [6:0]                    int_isp_cfg_address0;
+    wire                          int_isp_cfg_ce0;
+    wire [31:0]                   int_isp_cfg_q0;
+    wire [6:0]                    int_isp_cfg_address1;
+    wire                          int_isp_cfg_ce1;
+    wire                          int_isp_cfg_we1;
+    wire [3:0]                    int_isp_cfg_be1;
+    wire [31:0]                   int_isp_cfg_d1;
+    wire [31:0]                   int_isp_cfg_q1;
+    reg                           int_isp_cfg_read;
+    reg                           int_isp_cfg_write;
     wire [5:0]                    int_drc_lut_table_address0;
     wire                          int_drc_lut_table_ce0;
     wire [31:0]                   int_drc_lut_table_q0;
@@ -217,41 +252,6 @@ localparam
     reg                           int_drc_lut_table_read;
     reg                           int_drc_lut_table_write;
     reg  [1:0]                    int_drc_lut_table_shift0;
-    wire [6:0]                    int_isp_cfg_address0;
-    wire                          int_isp_cfg_ce0;
-    wire [31:0]                   int_isp_cfg_q0;
-    wire [6:0]                    int_isp_cfg_address1;
-    wire                          int_isp_cfg_ce1;
-    wire                          int_isp_cfg_we1;
-    wire [3:0]                    int_isp_cfg_be1;
-    wire [31:0]                   int_isp_cfg_d1;
-    wire [31:0]                   int_isp_cfg_q1;
-    reg                           int_isp_cfg_read;
-    reg                           int_isp_cfg_write;
-    wire [7:0]                    int_gamma_lut_table_address0;
-    wire                          int_gamma_lut_table_ce0;
-    wire [31:0]                   int_gamma_lut_table_q0;
-    wire [7:0]                    int_gamma_lut_table_address1;
-    wire                          int_gamma_lut_table_ce1;
-    wire                          int_gamma_lut_table_we1;
-    wire [3:0]                    int_gamma_lut_table_be1;
-    wire [31:0]                   int_gamma_lut_table_d1;
-    wire [31:0]                   int_gamma_lut_table_q1;
-    reg                           int_gamma_lut_table_read;
-    reg                           int_gamma_lut_table_write;
-    reg  [1:0]                    int_gamma_lut_table_shift0;
-    wire [8:0]                    int_lsc_grid_gain_table_address0;
-    wire                          int_lsc_grid_gain_table_ce0;
-    wire [31:0]                   int_lsc_grid_gain_table_q0;
-    wire [8:0]                    int_lsc_grid_gain_table_address1;
-    wire                          int_lsc_grid_gain_table_ce1;
-    wire                          int_lsc_grid_gain_table_we1;
-    wire [3:0]                    int_lsc_grid_gain_table_be1;
-    wire [31:0]                   int_lsc_grid_gain_table_d1;
-    wire [31:0]                   int_lsc_grid_gain_table_q1;
-    reg                           int_lsc_grid_gain_table_read;
-    reg                           int_lsc_grid_gain_table_write;
-    reg  [0:0]                    int_lsc_grid_gain_table_shift0;
     wire [5:0]                    int_ynr_color_weight_table_address0;
     wire                          int_ynr_color_weight_table_ce0;
     wire [31:0]                   int_ynr_color_weight_table_q0;
@@ -285,6 +285,30 @@ localparam
     wire [31:0]                   int_stat_out_q1;
     reg                           int_stat_out_read;
     reg                           int_stat_out_write;
+    wire [8:0]                    int_lsc_grid_gain_table_address0;
+    wire                          int_lsc_grid_gain_table_ce0;
+    wire [31:0]                   int_lsc_grid_gain_table_q0;
+    wire [8:0]                    int_lsc_grid_gain_table_address1;
+    wire                          int_lsc_grid_gain_table_ce1;
+    wire                          int_lsc_grid_gain_table_we1;
+    wire [3:0]                    int_lsc_grid_gain_table_be1;
+    wire [31:0]                   int_lsc_grid_gain_table_d1;
+    wire [31:0]                   int_lsc_grid_gain_table_q1;
+    reg                           int_lsc_grid_gain_table_read;
+    reg                           int_lsc_grid_gain_table_write;
+    reg  [0:0]                    int_lsc_grid_gain_table_shift0;
+    wire [7:0]                    int_gamma_lut_table_address0;
+    wire                          int_gamma_lut_table_ce0;
+    wire [31:0]                   int_gamma_lut_table_q0;
+    wire [7:0]                    int_gamma_lut_table_address1;
+    wire                          int_gamma_lut_table_ce1;
+    wire                          int_gamma_lut_table_we1;
+    wire [3:0]                    int_gamma_lut_table_be1;
+    wire [31:0]                   int_gamma_lut_table_d1;
+    wire [31:0]                   int_gamma_lut_table_q1;
+    reg                           int_gamma_lut_table_read;
+    reg                           int_gamma_lut_table_write;
+    reg  [1:0]                    int_gamma_lut_table_shift0;
     wire [8:0]                    int_osd_ram_address0;
     wire                          int_osd_ram_ce0;
     wire [31:0]                   int_osd_ram_q0;
@@ -321,25 +345,25 @@ localparam
     reg  [1:0]                    int_osd_ram_1_shift0;
 
 //------------------------Instantiation------------------
-// int_drc_lut_table
+// int_bnr_color_weight_table
 cisp_lite_CTRL_s_axi_ram #(
     .MEM_STYLE ( "auto" ),
     .MEM_TYPE  ( "2P" ),
     .BYTES     ( 4 ),
     .DEPTH     ( 64 )
-) int_drc_lut_table (
+) int_bnr_color_weight_table (
     .clk0      ( ACLK ),
-    .address0  ( int_drc_lut_table_address0 ),
-    .ce0       ( int_drc_lut_table_ce0 ),
+    .address0  ( int_bnr_color_weight_table_address0 ),
+    .ce0       ( int_bnr_color_weight_table_ce0 ),
     .we0       ( {4{1'b0}} ),
-    .d0        ( {8{1'b0}} ),
-    .q0        ( int_drc_lut_table_q0 ),
+    .d0        ( {5{1'b0}} ),
+    .q0        ( int_bnr_color_weight_table_q0 ),
     .clk1      ( ACLK ),
-    .address1  ( int_drc_lut_table_address1 ),
-    .ce1       ( int_drc_lut_table_ce1 ),
-    .we1       ( int_drc_lut_table_be1 ),
-    .d1        ( int_drc_lut_table_d1 ),
-    .q1        ( int_drc_lut_table_q1 )
+    .address1  ( int_bnr_color_weight_table_address1 ),
+    .ce1       ( int_bnr_color_weight_table_ce1 ),
+    .we1       ( int_bnr_color_weight_table_be1 ),
+    .d1        ( int_bnr_color_weight_table_d1 ),
+    .q1        ( int_bnr_color_weight_table_q1 )
 );
 // int_isp_cfg
 cisp_lite_CTRL_s_axi_ram #(
@@ -361,45 +385,25 @@ cisp_lite_CTRL_s_axi_ram #(
     .d1        ( int_isp_cfg_d1 ),
     .q1        ( int_isp_cfg_q1 )
 );
-// int_gamma_lut_table
+// int_drc_lut_table
 cisp_lite_CTRL_s_axi_ram #(
     .MEM_STYLE ( "auto" ),
     .MEM_TYPE  ( "2P" ),
     .BYTES     ( 4 ),
-    .DEPTH     ( 192 )
-) int_gamma_lut_table (
+    .DEPTH     ( 64 )
+) int_drc_lut_table (
     .clk0      ( ACLK ),
-    .address0  ( int_gamma_lut_table_address0 ),
-    .ce0       ( int_gamma_lut_table_ce0 ),
+    .address0  ( int_drc_lut_table_address0 ),
+    .ce0       ( int_drc_lut_table_ce0 ),
     .we0       ( {4{1'b0}} ),
     .d0        ( {8{1'b0}} ),
-    .q0        ( int_gamma_lut_table_q0 ),
+    .q0        ( int_drc_lut_table_q0 ),
     .clk1      ( ACLK ),
-    .address1  ( int_gamma_lut_table_address1 ),
-    .ce1       ( int_gamma_lut_table_ce1 ),
-    .we1       ( int_gamma_lut_table_be1 ),
-    .d1        ( int_gamma_lut_table_d1 ),
-    .q1        ( int_gamma_lut_table_q1 )
-);
-// int_lsc_grid_gain_table
-cisp_lite_CTRL_s_axi_ram #(
-    .MEM_STYLE ( "auto" ),
-    .MEM_TYPE  ( "2P" ),
-    .BYTES     ( 4 ),
-    .DEPTH     ( 384 )
-) int_lsc_grid_gain_table (
-    .clk0      ( ACLK ),
-    .address0  ( int_lsc_grid_gain_table_address0 ),
-    .ce0       ( int_lsc_grid_gain_table_ce0 ),
-    .we0       ( {4{1'b0}} ),
-    .d0        ( {12{1'b0}} ),
-    .q0        ( int_lsc_grid_gain_table_q0 ),
-    .clk1      ( ACLK ),
-    .address1  ( int_lsc_grid_gain_table_address1 ),
-    .ce1       ( int_lsc_grid_gain_table_ce1 ),
-    .we1       ( int_lsc_grid_gain_table_be1 ),
-    .d1        ( int_lsc_grid_gain_table_d1 ),
-    .q1        ( int_lsc_grid_gain_table_q1 )
+    .address1  ( int_drc_lut_table_address1 ),
+    .ce1       ( int_drc_lut_table_ce1 ),
+    .we1       ( int_drc_lut_table_be1 ),
+    .d1        ( int_drc_lut_table_d1 ),
+    .q1        ( int_drc_lut_table_q1 )
 );
 // int_ynr_color_weight_table
 cisp_lite_CTRL_s_axi_ram #(
@@ -460,6 +464,46 @@ cisp_lite_CTRL_s_axi_ram #(
     .we1       ( {4{1'b0}} ),
     .d1        ( {32{1'b0}} ),
     .q1        ( int_stat_out_q1 )
+);
+// int_lsc_grid_gain_table
+cisp_lite_CTRL_s_axi_ram #(
+    .MEM_STYLE ( "auto" ),
+    .MEM_TYPE  ( "2P" ),
+    .BYTES     ( 4 ),
+    .DEPTH     ( 384 )
+) int_lsc_grid_gain_table (
+    .clk0      ( ACLK ),
+    .address0  ( int_lsc_grid_gain_table_address0 ),
+    .ce0       ( int_lsc_grid_gain_table_ce0 ),
+    .we0       ( {4{1'b0}} ),
+    .d0        ( {12{1'b0}} ),
+    .q0        ( int_lsc_grid_gain_table_q0 ),
+    .clk1      ( ACLK ),
+    .address1  ( int_lsc_grid_gain_table_address1 ),
+    .ce1       ( int_lsc_grid_gain_table_ce1 ),
+    .we1       ( int_lsc_grid_gain_table_be1 ),
+    .d1        ( int_lsc_grid_gain_table_d1 ),
+    .q1        ( int_lsc_grid_gain_table_q1 )
+);
+// int_gamma_lut_table
+cisp_lite_CTRL_s_axi_ram #(
+    .MEM_STYLE ( "auto" ),
+    .MEM_TYPE  ( "2P" ),
+    .BYTES     ( 4 ),
+    .DEPTH     ( 192 )
+) int_gamma_lut_table (
+    .clk0      ( ACLK ),
+    .address0  ( int_gamma_lut_table_address0 ),
+    .ce0       ( int_gamma_lut_table_ce0 ),
+    .we0       ( {4{1'b0}} ),
+    .d0        ( {8{1'b0}} ),
+    .q0        ( int_gamma_lut_table_q0 ),
+    .clk1      ( ACLK ),
+    .address1  ( int_gamma_lut_table_address1 ),
+    .ce1       ( int_gamma_lut_table_ce1 ),
+    .we1       ( int_gamma_lut_table_be1 ),
+    .d1        ( int_gamma_lut_table_d1 ),
+    .q1        ( int_gamma_lut_table_q1 )
 );
 // int_osd_ram
 cisp_lite_CTRL_s_axi_ram #(
@@ -575,7 +619,7 @@ end
 assign ARREADY = (rstate == RDIDLE);
 assign RDATA   = rdata;
 assign RRESP   = 2'b00;  // OKAY
-assign RVALID  = (rstate == RDDATA) & !int_drc_lut_table_read & !int_isp_cfg_read & !int_gamma_lut_table_read & !int_lsc_grid_gain_table_read & !int_ynr_color_weight_table_read & !int_tdn_alpha_lut_read & !int_stat_out_read & !int_osd_ram_read & !int_stat_ae_out_hist_read & !int_osd_ram_1_read;
+assign RVALID  = (rstate == RDDATA) & !int_bnr_color_weight_table_read & !int_isp_cfg_read & !int_drc_lut_table_read & !int_ynr_color_weight_table_read & !int_tdn_alpha_lut_read & !int_stat_out_read & !int_lsc_grid_gain_table_read & !int_gamma_lut_table_read & !int_osd_ram_read & !int_stat_ae_out_hist_read & !int_osd_ram_1_read;
 assign ar_hs   = ARVALID & ARREADY;
 assign raddr   = ARADDR[ADDR_BITS-1:0];
 
@@ -630,17 +674,14 @@ always @(posedge ACLK) begin
                 end
             endcase
         end
-        else if (int_drc_lut_table_read) begin
-            rdata <= int_drc_lut_table_q1;
+        else if (int_bnr_color_weight_table_read) begin
+            rdata <= int_bnr_color_weight_table_q1;
         end
         else if (int_isp_cfg_read) begin
             rdata <= int_isp_cfg_q1;
         end
-        else if (int_gamma_lut_table_read) begin
-            rdata <= int_gamma_lut_table_q1;
-        end
-        else if (int_lsc_grid_gain_table_read) begin
-            rdata <= int_lsc_grid_gain_table_q1;
+        else if (int_drc_lut_table_read) begin
+            rdata <= int_drc_lut_table_q1;
         end
         else if (int_ynr_color_weight_table_read) begin
             rdata <= int_ynr_color_weight_table_q1;
@@ -650,6 +691,12 @@ always @(posedge ACLK) begin
         end
         else if (int_stat_out_read) begin
             rdata <= int_stat_out_q1;
+        end
+        else if (int_lsc_grid_gain_table_read) begin
+            rdata <= int_lsc_grid_gain_table_q1;
+        end
+        else if (int_gamma_lut_table_read) begin
+            rdata <= int_gamma_lut_table_q1;
         end
         else if (int_osd_ram_read) begin
             rdata <= int_osd_ram_q1;
@@ -814,15 +861,15 @@ end
 //synthesis translate_on
 
 //------------------------Memory logic-------------------
-// drc_lut_table
-assign int_drc_lut_table_address0          = drc_lut_table_address0 >> 2;
-assign int_drc_lut_table_ce0               = drc_lut_table_ce0;
-assign drc_lut_table_q0                    = int_drc_lut_table_q0 >> (int_drc_lut_table_shift0 * 8);
-assign int_drc_lut_table_address1          = ar_hs? raddr[7:2] : waddr[7:2];
-assign int_drc_lut_table_ce1               = ar_hs | (int_drc_lut_table_write & WVALID);
-assign int_drc_lut_table_we1               = int_drc_lut_table_write & w_hs;
-assign int_drc_lut_table_be1               = int_drc_lut_table_we1 ? WSTRB : 'b0;
-assign int_drc_lut_table_d1                = WDATA;
+// bnr_color_weight_table
+assign int_bnr_color_weight_table_address0 = bnr_color_weight_table_address0 >> 2;
+assign int_bnr_color_weight_table_ce0      = bnr_color_weight_table_ce0;
+assign bnr_color_weight_table_q0           = int_bnr_color_weight_table_q0 >> (int_bnr_color_weight_table_shift0 * 8);
+assign int_bnr_color_weight_table_address1 = ar_hs? raddr[7:2] : waddr[7:2];
+assign int_bnr_color_weight_table_ce1      = ar_hs | (int_bnr_color_weight_table_write & WVALID);
+assign int_bnr_color_weight_table_we1      = int_bnr_color_weight_table_write & w_hs;
+assign int_bnr_color_weight_table_be1      = int_bnr_color_weight_table_we1 ? WSTRB : 'b0;
+assign int_bnr_color_weight_table_d1       = WDATA;
 // isp_cfg
 assign int_isp_cfg_address0                = isp_cfg_address0;
 assign int_isp_cfg_ce0                     = isp_cfg_ce0;
@@ -832,24 +879,15 @@ assign int_isp_cfg_ce1                     = ar_hs | (int_isp_cfg_write & WVALID
 assign int_isp_cfg_we1                     = int_isp_cfg_write & w_hs;
 assign int_isp_cfg_be1                     = int_isp_cfg_we1 ? WSTRB : 'b0;
 assign int_isp_cfg_d1                      = WDATA;
-// gamma_lut_table
-assign int_gamma_lut_table_address0        = gamma_lut_table_address0 >> 2;
-assign int_gamma_lut_table_ce0             = gamma_lut_table_ce0;
-assign gamma_lut_table_q0                  = int_gamma_lut_table_q0 >> (int_gamma_lut_table_shift0 * 8);
-assign int_gamma_lut_table_address1        = ar_hs? raddr[9:2] : waddr[9:2];
-assign int_gamma_lut_table_ce1             = ar_hs | (int_gamma_lut_table_write & WVALID);
-assign int_gamma_lut_table_we1             = int_gamma_lut_table_write & w_hs;
-assign int_gamma_lut_table_be1             = int_gamma_lut_table_we1 ? WSTRB : 'b0;
-assign int_gamma_lut_table_d1              = WDATA;
-// lsc_grid_gain_table
-assign int_lsc_grid_gain_table_address0    = lsc_grid_gain_table_address0 >> 1;
-assign int_lsc_grid_gain_table_ce0         = lsc_grid_gain_table_ce0;
-assign lsc_grid_gain_table_q0              = int_lsc_grid_gain_table_q0 >> (int_lsc_grid_gain_table_shift0 * 16);
-assign int_lsc_grid_gain_table_address1    = ar_hs? raddr[10:2] : waddr[10:2];
-assign int_lsc_grid_gain_table_ce1         = ar_hs | (int_lsc_grid_gain_table_write & WVALID);
-assign int_lsc_grid_gain_table_we1         = int_lsc_grid_gain_table_write & w_hs;
-assign int_lsc_grid_gain_table_be1         = int_lsc_grid_gain_table_we1 ? WSTRB : 'b0;
-assign int_lsc_grid_gain_table_d1          = WDATA;
+// drc_lut_table
+assign int_drc_lut_table_address0          = drc_lut_table_address0 >> 2;
+assign int_drc_lut_table_ce0               = drc_lut_table_ce0;
+assign drc_lut_table_q0                    = int_drc_lut_table_q0 >> (int_drc_lut_table_shift0 * 8);
+assign int_drc_lut_table_address1          = ar_hs? raddr[7:2] : waddr[7:2];
+assign int_drc_lut_table_ce1               = ar_hs | (int_drc_lut_table_write & WVALID);
+assign int_drc_lut_table_we1               = int_drc_lut_table_write & w_hs;
+assign int_drc_lut_table_be1               = int_drc_lut_table_we1 ? WSTRB : 'b0;
+assign int_drc_lut_table_d1                = WDATA;
 // ynr_color_weight_table
 assign int_ynr_color_weight_table_address0 = ynr_color_weight_table_address0 >> 2;
 assign int_ynr_color_weight_table_ce0      = ynr_color_weight_table_ce0;
@@ -875,6 +913,24 @@ assign int_stat_out_be0                    = {4{stat_out_we0}};
 assign int_stat_out_d0                     = stat_out_d0;
 assign int_stat_out_address1               = ar_hs? raddr[7:2] : waddr[7:2];
 assign int_stat_out_ce1                    = ar_hs | (int_stat_out_write & WVALID);
+// lsc_grid_gain_table
+assign int_lsc_grid_gain_table_address0    = lsc_grid_gain_table_address0 >> 1;
+assign int_lsc_grid_gain_table_ce0         = lsc_grid_gain_table_ce0;
+assign lsc_grid_gain_table_q0              = int_lsc_grid_gain_table_q0 >> (int_lsc_grid_gain_table_shift0 * 16);
+assign int_lsc_grid_gain_table_address1    = ar_hs? raddr[10:2] : waddr[10:2];
+assign int_lsc_grid_gain_table_ce1         = ar_hs | (int_lsc_grid_gain_table_write & WVALID);
+assign int_lsc_grid_gain_table_we1         = int_lsc_grid_gain_table_write & w_hs;
+assign int_lsc_grid_gain_table_be1         = int_lsc_grid_gain_table_we1 ? WSTRB : 'b0;
+assign int_lsc_grid_gain_table_d1          = WDATA;
+// gamma_lut_table
+assign int_gamma_lut_table_address0        = gamma_lut_table_address0 >> 2;
+assign int_gamma_lut_table_ce0             = gamma_lut_table_ce0;
+assign gamma_lut_table_q0                  = int_gamma_lut_table_q0 >> (int_gamma_lut_table_shift0 * 8);
+assign int_gamma_lut_table_address1        = ar_hs? raddr[9:2] : waddr[9:2];
+assign int_gamma_lut_table_ce1             = ar_hs | (int_gamma_lut_table_write & WVALID);
+assign int_gamma_lut_table_we1             = int_gamma_lut_table_write & w_hs;
+assign int_gamma_lut_table_be1             = int_gamma_lut_table_we1 ? WSTRB : 'b0;
+assign int_gamma_lut_table_d1              = WDATA;
 // osd_ram
 assign int_osd_ram_address0                = osd_ram_address0 >> 2;
 assign int_osd_ram_ce0                     = osd_ram_ce0;
@@ -900,6 +956,64 @@ assign int_osd_ram_1_ce1                   = ar_hs | (int_osd_ram_1_write & WVAL
 assign int_osd_ram_1_we1                   = int_osd_ram_1_write & w_hs;
 assign int_osd_ram_1_be1                   = int_osd_ram_1_we1 ? WSTRB : 'b0;
 assign int_osd_ram_1_d1                    = WDATA;
+// int_bnr_color_weight_table_read
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_bnr_color_weight_table_read <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ar_hs && raddr >= ADDR_BNR_COLOR_WEIGHT_TABLE_BASE && raddr <= ADDR_BNR_COLOR_WEIGHT_TABLE_HIGH)
+            int_bnr_color_weight_table_read <= 1'b1;
+        else
+            int_bnr_color_weight_table_read <= 1'b0;
+    end
+end
+
+// int_bnr_color_weight_table_write
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_bnr_color_weight_table_write <= 1'b0;
+    else if (ACLK_EN) begin
+        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_BNR_COLOR_WEIGHT_TABLE_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_BNR_COLOR_WEIGHT_TABLE_HIGH)
+            int_bnr_color_weight_table_write <= 1'b1;
+        else if (w_hs)
+            int_bnr_color_weight_table_write <= 1'b0;
+    end
+end
+
+// int_bnr_color_weight_table_shift0
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_bnr_color_weight_table_shift0 <= 1'b0;
+    else if (ACLK_EN) begin
+        if (bnr_color_weight_table_ce0)
+            int_bnr_color_weight_table_shift0 <= bnr_color_weight_table_address0[1:0];
+    end
+end
+
+// int_isp_cfg_read
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_isp_cfg_read <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ar_hs && raddr >= ADDR_ISP_CFG_BASE && raddr <= ADDR_ISP_CFG_HIGH)
+            int_isp_cfg_read <= 1'b1;
+        else
+            int_isp_cfg_read <= 1'b0;
+    end
+end
+
+// int_isp_cfg_write
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_isp_cfg_write <= 1'b0;
+    else if (ACLK_EN) begin
+        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_ISP_CFG_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_ISP_CFG_HIGH)
+            int_isp_cfg_write <= 1'b1;
+        else if (w_hs)
+            int_isp_cfg_write <= 1'b0;
+    end
+end
+
 // int_drc_lut_table_read
 always @(posedge ACLK) begin
     if (ARESET)
@@ -931,98 +1045,6 @@ always @(posedge ACLK) begin
     else if (ACLK_EN) begin
         if (drc_lut_table_ce0)
             int_drc_lut_table_shift0 <= drc_lut_table_address0[1:0];
-    end
-end
-
-// int_isp_cfg_read
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_isp_cfg_read <= 1'b0;
-    else if (ACLK_EN) begin
-        if (ar_hs && raddr >= ADDR_ISP_CFG_BASE && raddr <= ADDR_ISP_CFG_HIGH)
-            int_isp_cfg_read <= 1'b1;
-        else
-            int_isp_cfg_read <= 1'b0;
-    end
-end
-
-// int_isp_cfg_write
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_isp_cfg_write <= 1'b0;
-    else if (ACLK_EN) begin
-        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_ISP_CFG_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_ISP_CFG_HIGH)
-            int_isp_cfg_write <= 1'b1;
-        else if (w_hs)
-            int_isp_cfg_write <= 1'b0;
-    end
-end
-
-// int_gamma_lut_table_read
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_gamma_lut_table_read <= 1'b0;
-    else if (ACLK_EN) begin
-        if (ar_hs && raddr >= ADDR_GAMMA_LUT_TABLE_BASE && raddr <= ADDR_GAMMA_LUT_TABLE_HIGH)
-            int_gamma_lut_table_read <= 1'b1;
-        else
-            int_gamma_lut_table_read <= 1'b0;
-    end
-end
-
-// int_gamma_lut_table_write
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_gamma_lut_table_write <= 1'b0;
-    else if (ACLK_EN) begin
-        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_GAMMA_LUT_TABLE_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_GAMMA_LUT_TABLE_HIGH)
-            int_gamma_lut_table_write <= 1'b1;
-        else if (w_hs)
-            int_gamma_lut_table_write <= 1'b0;
-    end
-end
-
-// int_gamma_lut_table_shift0
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_gamma_lut_table_shift0 <= 1'b0;
-    else if (ACLK_EN) begin
-        if (gamma_lut_table_ce0)
-            int_gamma_lut_table_shift0 <= gamma_lut_table_address0[1:0];
-    end
-end
-
-// int_lsc_grid_gain_table_read
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_lsc_grid_gain_table_read <= 1'b0;
-    else if (ACLK_EN) begin
-        if (ar_hs && raddr >= ADDR_LSC_GRID_GAIN_TABLE_BASE && raddr <= ADDR_LSC_GRID_GAIN_TABLE_HIGH)
-            int_lsc_grid_gain_table_read <= 1'b1;
-        else
-            int_lsc_grid_gain_table_read <= 1'b0;
-    end
-end
-
-// int_lsc_grid_gain_table_write
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_lsc_grid_gain_table_write <= 1'b0;
-    else if (ACLK_EN) begin
-        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_LSC_GRID_GAIN_TABLE_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_LSC_GRID_GAIN_TABLE_HIGH)
-            int_lsc_grid_gain_table_write <= 1'b1;
-        else if (w_hs)
-            int_lsc_grid_gain_table_write <= 1'b0;
-    end
-end
-
-// int_lsc_grid_gain_table_shift0
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_lsc_grid_gain_table_shift0 <= 1'b0;
-    else if (ACLK_EN) begin
-        if (lsc_grid_gain_table_ce0)
-            int_lsc_grid_gain_table_shift0 <= lsc_grid_gain_table_address0[0];
     end
 end
 
@@ -1103,6 +1125,74 @@ always @(posedge ACLK) begin
             int_stat_out_read <= 1'b1;
         else
             int_stat_out_read <= 1'b0;
+    end
+end
+
+// int_lsc_grid_gain_table_read
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_lsc_grid_gain_table_read <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ar_hs && raddr >= ADDR_LSC_GRID_GAIN_TABLE_BASE && raddr <= ADDR_LSC_GRID_GAIN_TABLE_HIGH)
+            int_lsc_grid_gain_table_read <= 1'b1;
+        else
+            int_lsc_grid_gain_table_read <= 1'b0;
+    end
+end
+
+// int_lsc_grid_gain_table_write
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_lsc_grid_gain_table_write <= 1'b0;
+    else if (ACLK_EN) begin
+        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_LSC_GRID_GAIN_TABLE_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_LSC_GRID_GAIN_TABLE_HIGH)
+            int_lsc_grid_gain_table_write <= 1'b1;
+        else if (w_hs)
+            int_lsc_grid_gain_table_write <= 1'b0;
+    end
+end
+
+// int_lsc_grid_gain_table_shift0
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_lsc_grid_gain_table_shift0 <= 1'b0;
+    else if (ACLK_EN) begin
+        if (lsc_grid_gain_table_ce0)
+            int_lsc_grid_gain_table_shift0 <= lsc_grid_gain_table_address0[0];
+    end
+end
+
+// int_gamma_lut_table_read
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_gamma_lut_table_read <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ar_hs && raddr >= ADDR_GAMMA_LUT_TABLE_BASE && raddr <= ADDR_GAMMA_LUT_TABLE_HIGH)
+            int_gamma_lut_table_read <= 1'b1;
+        else
+            int_gamma_lut_table_read <= 1'b0;
+    end
+end
+
+// int_gamma_lut_table_write
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_gamma_lut_table_write <= 1'b0;
+    else if (ACLK_EN) begin
+        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_GAMMA_LUT_TABLE_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_GAMMA_LUT_TABLE_HIGH)
+            int_gamma_lut_table_write <= 1'b1;
+        else if (w_hs)
+            int_gamma_lut_table_write <= 1'b0;
+    end
+end
+
+// int_gamma_lut_table_shift0
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_gamma_lut_table_shift0 <= 1'b0;
+    else if (ACLK_EN) begin
+        if (gamma_lut_table_ce0)
+            int_gamma_lut_table_shift0 <= gamma_lut_table_address0[1:0];
     end
 end
 
