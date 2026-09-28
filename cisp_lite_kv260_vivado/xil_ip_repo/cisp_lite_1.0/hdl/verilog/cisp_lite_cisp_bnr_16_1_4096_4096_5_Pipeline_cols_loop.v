@@ -1940,7 +1940,7 @@ reg    grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_ap_start_reg;
 wire   [63:0] zext_ln1073_fu_2493_p1;
 wire   [63:0] zext_ln82_fu_4124_p1;
 wire   [63:0] zext_ln82_1_fu_4167_p1;
-reg   [13:0] j_52_fu_572;
+reg   [13:0] j_53_fu_572;
 wire   [13:0] add_ln365_fu_2477_p2;
 wire    ap_loop_init;
 reg   [13:0] ap_sig_allocacmp_j;
@@ -2596,7 +2596,7 @@ cisp_lite_mux_832_32_1_1 #(
     .din7_WIDTH( 32 ),
     .din8_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-mux_832_32_1_1_U1046(
+mux_832_32_1_1_U1088(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_22_q1),
     .din2(linebuffer_V_23_q1),
@@ -2622,7 +2622,7 @@ cisp_lite_mux_832_32_1_1 #(
     .din7_WIDTH( 32 ),
     .din8_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-mux_832_32_1_1_U1047(
+mux_832_32_1_1_U1089(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_22_q1),
     .din2(linebuffer_V_23_q1),
@@ -2648,7 +2648,7 @@ cisp_lite_mux_832_32_1_1 #(
     .din7_WIDTH( 32 ),
     .din8_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-mux_832_32_1_1_U1048(
+mux_832_32_1_1_U1090(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_22_q1),
     .din2(linebuffer_V_23_q1),
@@ -2674,7 +2674,7 @@ cisp_lite_mux_832_32_1_1 #(
     .din7_WIDTH( 32 ),
     .din8_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-mux_832_32_1_1_U1049(
+mux_832_32_1_1_U1091(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_22_q1),
     .din2(linebuffer_V_23_q1),
@@ -2700,7 +2700,7 @@ cisp_lite_mux_832_32_1_1 #(
     .din7_WIDTH( 32 ),
     .din8_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-mux_832_32_1_1_U1050(
+mux_832_32_1_1_U1092(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_22_q1),
     .din2(linebuffer_V_23_q1),
@@ -2726,7 +2726,7 @@ cisp_lite_mux_832_32_1_1 #(
     .din7_WIDTH( 32 ),
     .din8_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-mux_832_32_1_1_U1051(
+mux_832_32_1_1_U1093(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_22_q1),
     .din2(linebuffer_V_23_q1),
@@ -2752,7 +2752,7 @@ cisp_lite_mux_832_32_1_1 #(
     .din7_WIDTH( 32 ),
     .din8_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-mux_832_32_1_1_U1052(
+mux_832_32_1_1_U1094(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_22_q1),
     .din2(linebuffer_V_23_q1),
@@ -2778,7 +2778,7 @@ cisp_lite_mux_832_32_1_1 #(
     .din7_WIDTH( 32 ),
     .din8_WIDTH( 32 ),
     .dout_WIDTH( 32 ))
-mux_832_32_1_1_U1053(
+mux_832_32_1_1_U1095(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_22_q1),
     .din2(linebuffer_V_23_q1),
@@ -2798,7 +2798,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1054(
+mux_21_16_1_1_U1096(
     .din0(pix_1_V_24_fu_744),
     .din1(pix_1_V_25_fu_748),
     .din2(is_grgb_t_V_2),
@@ -2812,7 +2812,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1055(
+mux_21_16_1_1_U1097(
     .din0(kernwindow_V_fu_584),
     .din1(kernwindow_V_36_fu_588),
     .din2(is_grgb_t_V_2),
@@ -2826,7 +2826,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1056(
+mux_21_16_1_1_U1098(
     .din0(kernwindow_V_43_fu_672),
     .din1(kernwindow_V_44_fu_676),
     .din2(is_grgb_t_V_2),
@@ -2840,7 +2840,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1057(
+mux_21_16_1_1_U1099(
     .din0(kernwindow_V_45_fu_680),
     .din1(kernwindow_V_46_fu_684),
     .din2(is_grgb_t_V_2),
@@ -2854,7 +2854,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1058(
+mux_21_16_1_1_U1100(
     .din0(kernwindow_V_47_fu_688),
     .din1(pix_2_V_3_fu_3131_p2),
     .din2(is_grgb_t_V_2),
@@ -2868,7 +2868,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1059(
+mux_21_16_1_1_U1101(
     .din0(kernwindow_V_37_fu_600),
     .din1(kernwindow_V_38_fu_604),
     .din2(is_grgb_t_V_2),
@@ -2882,7 +2882,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1060(
+mux_21_16_1_1_U1102(
     .din0(kernwindow_V_48_fu_716),
     .din1(kernwindow_V_49_fu_720),
     .din2(is_grgb_t_V_2),
@@ -2896,7 +2896,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1061(
+mux_21_16_1_1_U1103(
     .din0(kernwindow_V_50_fu_724),
     .din1(kernwindow_V_51_fu_728),
     .din2(is_grgb_t_V_2),
@@ -2910,7 +2910,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1062(
+mux_21_16_1_1_U1104(
     .din0(kernwindow_V_52_fu_732),
     .din1(pix_2_V_7_fu_3167_p2),
     .din2(is_grgb_t_V_2),
@@ -2924,7 +2924,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1063(
+mux_21_16_1_1_U1105(
     .din0(kernwindow_V_39_fu_616),
     .din1(kernwindow_V_40_fu_620),
     .din2(is_grgb_t_V_2),
@@ -2938,7 +2938,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1064(
+mux_21_16_1_1_U1106(
     .din0(kernwindow_V_53_fu_760),
     .din1(kernwindow_V_54_fu_764),
     .din2(is_grgb_t_V_2),
@@ -2952,7 +2952,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1065(
+mux_21_16_1_1_U1107(
     .din0(kernwindow_V_55_fu_768),
     .din1(kernwindow_V_56_fu_772),
     .din2(is_grgb_t_V_2),
@@ -2966,7 +2966,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1066(
+mux_21_16_1_1_U1108(
     .din0(kernwindow_V_57_fu_776),
     .din1(pix_2_V_11_fu_3203_p2),
     .din2(is_grgb_t_V_2),
@@ -2980,7 +2980,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1067(
+mux_21_16_1_1_U1109(
     .din0(kernwindow_V_41_fu_632),
     .din1(kernwindow_V_42_fu_636),
     .din2(is_grgb_t_V_2),
@@ -2994,7 +2994,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1068(
+mux_21_16_1_1_U1110(
     .din0(kernwindow_V_58_fu_804),
     .din1(kernwindow_V_59_fu_808),
     .din2(is_grgb_t_V_2),
@@ -3008,7 +3008,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1069(
+mux_21_16_1_1_U1111(
     .din0(kernwindow_V_60_fu_812),
     .din1(kernwindow_V_61_fu_816),
     .din2(is_grgb_t_V_2),
@@ -3022,7 +3022,7 @@ cisp_lite_mux_21_16_1_1 #(
     .din1_WIDTH( 16 ),
     .din2_WIDTH( 1 ),
     .dout_WIDTH( 16 ))
-mux_21_16_1_1_U1070(
+mux_21_16_1_1_U1112(
     .din0(kernwindow_V_62_fu_820),
     .din1(pix_2_V_15_fu_3239_p2),
     .din2(is_grgb_t_V_2),
@@ -3035,7 +3035,7 @@ cisp_lite_mul_32ns_25ns_57_4_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 25 ),
     .dout_WIDTH( 57 ))
-mul_32ns_25ns_57_4_1_U1071(
+mul_32ns_25ns_57_4_1_U1113(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_4179_p0),
@@ -3050,7 +3050,7 @@ cisp_lite_mul_32ns_25ns_57_4_1 #(
     .din0_WIDTH( 32 ),
     .din1_WIDTH( 25 ),
     .dout_WIDTH( 57 ))
-mul_32ns_25ns_57_4_1_U1072(
+mul_32ns_25ns_57_4_1_U1114(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(grp_fu_4192_p0),
@@ -3325,9 +3325,9 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_pp0_stage0) & (1'b0 == ap_block_pp0_stage0_11001))) begin
         if (((ap_enable_reg_pp0_iter0 == 1'b1) & (icmp_ln365_fu_2471_p2 == 1'd0))) begin
-            j_52_fu_572 <= add_ln365_fu_2477_p2;
+            j_53_fu_572 <= add_ln365_fu_2477_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            j_52_fu_572 <= 14'd0;
+            j_53_fu_572 <= 14'd0;
         end
     end
 end
@@ -4788,7 +4788,7 @@ always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (1'b0 == ap_block_pp0_stage0))) begin
         ap_sig_allocacmp_j = 14'd0;
     end else begin
-        ap_sig_allocacmp_j = j_52_fu_572;
+        ap_sig_allocacmp_j = j_53_fu_572;
     end
 end
 

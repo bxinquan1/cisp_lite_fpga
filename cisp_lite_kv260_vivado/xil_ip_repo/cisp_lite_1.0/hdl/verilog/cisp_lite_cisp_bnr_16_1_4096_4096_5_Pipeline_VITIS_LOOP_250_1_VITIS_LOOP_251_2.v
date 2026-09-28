@@ -298,7 +298,7 @@ cisp_lite_mux_255_5_1_1 #(
     .din24_WIDTH( 5 ),
     .din25_WIDTH( 5 ),
     .dout_WIDTH( 5 ))
-mux_255_5_1_1_U506(
+mux_255_5_1_1_U548(
     .din0(space_kernel_1_0_load),
     .din1(space_kernel_1_1_load),
     .din2(space_kernel_1_2_load),

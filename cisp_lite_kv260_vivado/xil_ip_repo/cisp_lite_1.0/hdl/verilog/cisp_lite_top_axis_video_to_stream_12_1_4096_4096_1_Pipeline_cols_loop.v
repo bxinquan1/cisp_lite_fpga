@@ -20,8 +20,10 @@ module cisp_lite_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop (
         strm_top_in_s_fifo_cap,
         strm_top_in_s_full_n,
         strm_top_in_s_write,
-        lshr_ln50_cast_i_i,
+        sof_pending_4_i,
+        col_loop_cnt_i,
         hdr_en_i,
+        sof_beat_data_V_2_i,
         s_axis_video_s_TDATA,
         s_axis_video_s_TREADY,
         s_axis_video_s_TKEEP,
@@ -29,7 +31,9 @@ module cisp_lite_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop (
         s_axis_video_s_TUSER,
         s_axis_video_s_TLAST,
         s_axis_video_s_TID,
-        s_axis_video_s_TDEST
+        s_axis_video_s_TDEST,
+        sof_pending_5_i_out,
+        sof_pending_5_i_out_ap_vld
 );
 
 parameter    ap_ST_fsm_pp0_stage0 = 1'd1;
@@ -46,8 +50,10 @@ input  [1:0] strm_top_in_s_num_data_valid;
 input  [1:0] strm_top_in_s_fifo_cap;
 input   strm_top_in_s_full_n;
 output   strm_top_in_s_write;
-input  [13:0] lshr_ln50_cast_i_i;
+input  [0:0] sof_pending_4_i;
+input  [13:0] col_loop_cnt_i;
 input  [0:0] hdr_en_i;
+input  [47:0] sof_beat_data_V_2_i;
 input  [71:0] s_axis_video_s_TDATA;
 output   s_axis_video_s_TREADY;
 input  [8:0] s_axis_video_s_TKEEP;
@@ -56,19 +62,23 @@ input  [0:0] s_axis_video_s_TUSER;
 input  [0:0] s_axis_video_s_TLAST;
 input  [0:0] s_axis_video_s_TID;
 input  [0:0] s_axis_video_s_TDEST;
+output  [0:0] sof_pending_5_i_out;
+output   sof_pending_5_i_out_ap_vld;
 
 reg ap_idle;
 reg strm_top_in_s_write;
 reg s_axis_video_s_TREADY;
+reg sof_pending_5_i_out_ap_vld;
 
 (* fsm_encoding = "none" *) reg   [0:0] ap_CS_fsm;
 wire    ap_CS_fsm_pp0_stage0;
 wire    ap_enable_reg_pp0_iter0;
 reg    ap_enable_reg_pp0_iter1;
 reg    ap_idle_pp0;
-wire   [0:0] icmp_ln54_fu_133_p2;
-wire   [0:0] hdr_en_i_read_read_fu_76_p2;
-reg    ap_predicate_op20_read_state1;
+wire   [0:0] icmp_ln70_fu_182_p2;
+wire   [0:0] hdr_en_i_read_read_fu_98_p2;
+wire   [0:0] sof_pending_load_2_load_fu_194_p1;
+reg    ap_predicate_op32_read_state1;
 reg    ap_block_state1_pp0_stage0_iter0;
 reg    ap_block_state2_pp0_stage0_iter1;
 reg    ap_block_pp0_stage0_subdone;
@@ -79,23 +89,33 @@ reg    strm_top_in_s_blk_n;
 wire    ap_block_pp0_stage0;
 reg    s_axis_video_s_TDATA_blk_n;
 reg    ap_block_pp0_stage0_11001;
-wire   [23:0] p_Result_s_fu_163_p3;
-wire   [23:0] ap_phi_reg_pp0_iter0_word_o_V_2_reg_113;
-reg   [23:0] ap_phi_reg_pp0_iter1_word_o_V_2_reg_113;
-reg   [13:0] j_fu_72;
-wire   [13:0] j_33_fu_139_p2;
+reg   [0:0] icmp_ln70_reg_266;
+wire   [47:0] trunc_ln293_fu_201_p1;
+wire   [47:0] ap_phi_reg_pp0_iter0_s_data_data_V_3_reg_148;
+reg   [47:0] ap_phi_reg_pp0_iter1_s_data_data_V_3_reg_148;
+reg   [23:0] ap_phi_mux_word_o_V_1_phi_fu_161_p4;
+wire   [23:0] p_Result_s_fu_229_p3;
+reg   [23:0] ap_phi_reg_pp0_iter1_word_o_V_1_reg_157;
+wire   [23:0] ap_phi_reg_pp0_iter0_word_o_V_1_reg_157;
+reg   [13:0] j_fu_84;
+wire   [13:0] j_33_fu_188_p2;
 wire    ap_loop_init;
 reg   [13:0] ap_sig_allocacmp_j_32;
+reg   [0:0] sof_pending_fu_88;
+reg   [0:0] ap_sig_allocacmp_sof_pending_load_2;
 reg    ap_block_pp0_stage0_01001;
-wire   [11:0] tmp_i_i_fu_153_p4;
-wire   [11:0] trunc_ln674_fu_149_p1;
+wire   [11:0] tmp_i_i_fu_219_p4;
+wire   [11:0] trunc_ln674_fu_215_p1;
 reg    ap_done_reg;
 wire    ap_continue_int;
 reg    ap_done_int;
 reg   [0:0] ap_NS_fsm;
 wire    ap_enable_pp0;
 wire    ap_start_int;
-reg    ap_condition_101;
+reg    ap_condition_40;
+reg    ap_condition_118;
+reg    ap_condition_114;
+reg    ap_condition_247;
 wire    ap_ce_reg;
 
 // power-on initialization
@@ -153,29 +173,55 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_condition_101)) begin
-        if (((hdr_en_i_read_read_fu_76_p2 == 1'd0) & (icmp_ln54_fu_133_p2 == 1'd0))) begin
-            ap_phi_reg_pp0_iter1_word_o_V_2_reg_113 <= 24'd0;
-        end else if (((hdr_en_i == 1'd1) & (icmp_ln54_fu_133_p2 == 1'd0))) begin
-            ap_phi_reg_pp0_iter1_word_o_V_2_reg_113 <= p_Result_s_fu_163_p3;
+    if ((1'b1 == ap_condition_114)) begin
+        if ((1'b1 == ap_condition_118)) begin
+            ap_phi_reg_pp0_iter1_s_data_data_V_3_reg_148 <= sof_beat_data_V_2_i;
+        end else if ((1'b1 == ap_condition_40)) begin
+            ap_phi_reg_pp0_iter1_s_data_data_V_3_reg_148 <= trunc_ln293_fu_201_p1;
         end else if ((1'b1 == 1'b1)) begin
-            ap_phi_reg_pp0_iter1_word_o_V_2_reg_113 <= ap_phi_reg_pp0_iter0_word_o_V_2_reg_113;
+            ap_phi_reg_pp0_iter1_s_data_data_V_3_reg_148 <= ap_phi_reg_pp0_iter0_s_data_data_V_3_reg_148;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_condition_114)) begin
+        if (((hdr_en_i_read_read_fu_98_p2 == 1'd0) & (icmp_ln70_fu_182_p2 == 1'd0))) begin
+            ap_phi_reg_pp0_iter1_word_o_V_1_reg_157 <= 24'd0;
+        end else if ((1'b1 == 1'b1)) begin
+            ap_phi_reg_pp0_iter1_word_o_V_1_reg_157 <= ap_phi_reg_pp0_iter0_word_o_V_1_reg_157;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if (((icmp_ln54_fu_133_p2 == 1'd0) & (ap_start_int == 1'b1))) begin
-            j_fu_72 <= j_33_fu_139_p2;
+        if (((icmp_ln70_fu_182_p2 == 1'd0) & (ap_start_int == 1'b1))) begin
+            j_fu_84 <= j_33_fu_188_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            j_fu_72 <= 14'd0;
+            j_fu_84 <= 14'd0;
         end
     end
 end
 
+always @ (posedge ap_clk) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        if ((1'b1 == ap_condition_247)) begin
+            sof_pending_fu_88 <= 1'd0;
+        end else if ((ap_loop_init == 1'b1)) begin
+            sof_pending_fu_88 <= sof_pending_4_i;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        icmp_ln70_reg_266 <= icmp_ln70_fu_182_p2;
+    end
+end
+
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_subdone) & (icmp_ln54_fu_133_p2 == 1'd1) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_subdone) & (icmp_ln70_fu_182_p2 == 1'd1) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b1;
     end else begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b0;
@@ -191,7 +237,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((ap_idle_pp0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_start_int == 1'b0))) begin
+    if (((ap_idle_pp0 == 1'b1) & (ap_start_int == 1'b0) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_idle = 1'b1;
     end else begin
         ap_idle = 1'b0;
@@ -207,6 +253,14 @@ always @ (*) begin
 end
 
 always @ (*) begin
+    if (((hdr_en_i == 1'd1) & (icmp_ln70_reg_266 == 1'd0))) begin
+        ap_phi_mux_word_o_V_1_phi_fu_161_p4 = p_Result_s_fu_229_p3;
+    end else begin
+        ap_phi_mux_word_o_V_1_phi_fu_161_p4 = ap_phi_reg_pp0_iter1_word_o_V_1_reg_157;
+    end
+end
+
+always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_subdone) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_ready_int = 1'b1;
     end else begin
@@ -218,12 +272,20 @@ always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
         ap_sig_allocacmp_j_32 = 14'd0;
     end else begin
-        ap_sig_allocacmp_j_32 = j_fu_72;
+        ap_sig_allocacmp_j_32 = j_fu_84;
     end
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0) & (ap_predicate_op20_read_state1 == 1'b1) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
+        ap_sig_allocacmp_sof_pending_load_2 = sof_pending_4_i;
+    end else begin
+        ap_sig_allocacmp_sof_pending_load_2 = sof_pending_fu_88;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0) & (ap_predicate_op32_read_state1 == 1'b1) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         s_axis_video_s_TDATA_blk_n = s_axis_video_s_TVALID;
     end else begin
         s_axis_video_s_TDATA_blk_n = 1'b1;
@@ -231,10 +293,18 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_predicate_op20_read_state1 == 1'b1) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_predicate_op32_read_state1 == 1'b1) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         s_axis_video_s_TREADY = 1'b1;
     end else begin
         s_axis_video_s_TREADY = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (icmp_ln70_fu_182_p2 == 1'd1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        sof_pending_5_i_out_ap_vld = 1'b1;
+    end else begin
+        sof_pending_5_i_out_ap_vld = 1'b0;
     end
 end
 
@@ -270,19 +340,19 @@ assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_01001 = (((strm_top_in_s_full_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1)) | ((ap_predicate_op20_read_state1 == 1'b1) & (s_axis_video_s_TVALID == 1'b0) & (ap_start_int == 1'b1)));
+    ap_block_pp0_stage0_01001 = (((strm_top_in_s_full_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1)) | ((ap_predicate_op32_read_state1 == 1'b1) & (s_axis_video_s_TVALID == 1'b0) & (ap_start_int == 1'b1)));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = (((strm_top_in_s_full_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1)) | ((ap_predicate_op20_read_state1 == 1'b1) & (s_axis_video_s_TVALID == 1'b0) & (ap_start_int == 1'b1)));
+    ap_block_pp0_stage0_11001 = (((strm_top_in_s_full_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1)) | ((ap_predicate_op32_read_state1 == 1'b1) & (s_axis_video_s_TVALID == 1'b0) & (ap_start_int == 1'b1)));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = (((strm_top_in_s_full_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1)) | ((ap_predicate_op20_read_state1 == 1'b1) & (s_axis_video_s_TVALID == 1'b0) & (ap_start_int == 1'b1)));
+    ap_block_pp0_stage0_subdone = (((strm_top_in_s_full_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1)) | ((ap_predicate_op32_read_state1 == 1'b1) & (s_axis_video_s_TVALID == 1'b0) & (ap_start_int == 1'b1)));
 end
 
 always @ (*) begin
-    ap_block_state1_pp0_stage0_iter0 = ((ap_predicate_op20_read_state1 == 1'b1) & (s_axis_video_s_TVALID == 1'b0));
+    ap_block_state1_pp0_stage0_iter0 = ((ap_predicate_op32_read_state1 == 1'b1) & (s_axis_video_s_TVALID == 1'b0));
 end
 
 always @ (*) begin
@@ -290,7 +360,19 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    ap_condition_101 = ((1'b0 == ap_block_pp0_stage0_11001) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0));
+    ap_condition_114 = ((1'b0 == ap_block_pp0_stage0_11001) & (ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0));
+end
+
+always @ (*) begin
+    ap_condition_118 = ((sof_pending_load_2_load_fu_194_p1 == 1'd1) & (hdr_en_i == 1'd1) & (icmp_ln70_fu_182_p2 == 1'd0));
+end
+
+always @ (*) begin
+    ap_condition_247 = ((hdr_en_i == 1'd1) & (icmp_ln70_fu_182_p2 == 1'd0) & (ap_start_int == 1'b1));
+end
+
+always @ (*) begin
+    ap_condition_40 = ((ap_sig_allocacmp_sof_pending_load_2 == 1'd0) & (hdr_en_i == 1'd1) & (icmp_ln70_fu_182_p2 == 1'd0));
 end
 
 assign ap_enable_pp0 = (ap_idle_pp0 ^ 1'b1);
@@ -299,24 +381,32 @@ assign ap_enable_reg_pp0_iter0 = ap_start_int;
 
 assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
-assign ap_phi_reg_pp0_iter0_word_o_V_2_reg_113 = 'bx;
+assign ap_phi_reg_pp0_iter0_s_data_data_V_3_reg_148 = 'bx;
+
+assign ap_phi_reg_pp0_iter0_word_o_V_1_reg_157 = 'bx;
 
 always @ (*) begin
-    ap_predicate_op20_read_state1 = ((hdr_en_i == 1'd1) & (icmp_ln54_fu_133_p2 == 1'd0));
+    ap_predicate_op32_read_state1 = ((ap_sig_allocacmp_sof_pending_load_2 == 1'd0) & (hdr_en_i == 1'd1) & (icmp_ln70_fu_182_p2 == 1'd0));
 end
 
-assign hdr_en_i_read_read_fu_76_p2 = hdr_en_i;
+assign hdr_en_i_read_read_fu_98_p2 = hdr_en_i;
 
-assign icmp_ln54_fu_133_p2 = ((ap_sig_allocacmp_j_32 == lshr_ln50_cast_i_i) ? 1'b1 : 1'b0);
+assign icmp_ln70_fu_182_p2 = ((ap_sig_allocacmp_j_32 == col_loop_cnt_i) ? 1'b1 : 1'b0);
 
-assign j_33_fu_139_p2 = (ap_sig_allocacmp_j_32 + 14'd1);
+assign j_33_fu_188_p2 = (ap_sig_allocacmp_j_32 + 14'd1);
 
-assign p_Result_s_fu_163_p3 = {{tmp_i_i_fu_153_p4}, {trunc_ln674_fu_149_p1}};
+assign p_Result_s_fu_229_p3 = {{tmp_i_i_fu_219_p4}, {trunc_ln674_fu_215_p1}};
 
-assign strm_top_in_s_din = ap_phi_reg_pp0_iter1_word_o_V_2_reg_113;
+assign sof_pending_5_i_out = sof_pending_fu_88;
 
-assign tmp_i_i_fu_153_p4 = {{s_axis_video_s_TDATA[47:36]}};
+assign sof_pending_load_2_load_fu_194_p1 = ap_sig_allocacmp_sof_pending_load_2;
 
-assign trunc_ln674_fu_149_p1 = s_axis_video_s_TDATA[11:0];
+assign strm_top_in_s_din = ap_phi_mux_word_o_V_1_phi_fu_161_p4;
+
+assign tmp_i_i_fu_219_p4 = {{ap_phi_reg_pp0_iter1_s_data_data_V_3_reg_148[47:36]}};
+
+assign trunc_ln293_fu_201_p1 = s_axis_video_s_TDATA[47:0];
+
+assign trunc_ln674_fu_215_p1 = ap_phi_reg_pp0_iter1_s_data_data_V_3_reg_148[11:0];
 
 endmodule //cisp_lite_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop

@@ -1275,7 +1275,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>01fa3bfa</spirit:value>
+            <spirit:value>e8a78cca</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1291,7 +1291,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>e79e0674</spirit:value>
+            <spirit:value>bc126493</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1307,7 +1307,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>cffc05fc</spirit:value>
+            <spirit:value>02c5b2ec</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1323,7 +1323,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>3e1f1b10</spirit:value>
+            <spirit:value>eb3425c9</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -3264,6 +3264,18 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_hls_deadlock_idx2_monitor.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_hls_deadlock_idx5_monitor.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_hls_deadlock_idx8_monitor.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_hls_deadlock_kernel_monitor_top.vh</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -3477,6 +3489,10 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mul_mul_14ns_12ns_26_4_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mul_mul_14ns_14ns_28_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3828,7 +3844,15 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_axis_video_to_stream_12_1_4096_4096_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_axis_video_to_stream_12_1_4096_4096_Pipeline_sync_sof.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3837,6 +3861,10 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_axis_yuv_to_stream_8_1_4096_4096_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_axis_yuv_to_stream_8_1_4096_4096_Pipeline_sync_sof.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -4948,6 +4976,21 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_hls_deadlock_idx2_monitor.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_hls_deadlock_idx5_monitor.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_hls_deadlock_idx8_monitor.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_hls_deadlock_kernel_monitor_top.vh</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -5214,6 +5257,11 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_mul_mul_14ns_12ns_26_4_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_mul_mul_14ns_14ns_28_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -5652,7 +5700,17 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_axis_video_to_stream_12_1_4096_4096_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_axis_video_to_stream_12_1_4096_4096_Pipeline_sync_sof.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -5663,6 +5721,11 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/cisp_lite_top_axis_yuv_to_stream_8_1_4096_4096_Pipeline_cols_loop.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/cisp_lite_top_axis_yuv_to_stream_8_1_4096_4096_Pipeline_sync_sof.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -6852,6 +6915,10 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mul_mul_14ns_14ns_28_4_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mul_mul_16ns_7ns_23_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -7196,7 +7263,15 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_axis_video_to_stream_12_1_4096_4096_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_axis_video_to_stream_12_1_4096_4096_Pipeline_sync_sof.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -7205,6 +7280,10 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_axis_yuv_to_stream_8_1_4096_4096_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_axis_yuv_to_stream_8_1_4096_4096_Pipeline_sync_sof.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -7538,7 +7617,7 @@
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>CHECKSUM_c9ff65fc</spirit:userFileType>
+        <spirit:userFileType>CHECKSUM_3ecc5802</spirit:userFileType>
       </spirit:file>
     </spirit:fileSet>
     <spirit:fileSet>
@@ -8489,6 +8568,11 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_mul_mul_14ns_14ns_28_4_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_mul_mul_16ns_7ns_23_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
@@ -8919,7 +9003,17 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_axis_video_to_stream_12_1_4096_4096_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_axis_video_to_stream_12_1_4096_4096_Pipeline_sync_sof.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -8930,6 +9024,11 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/cisp_lite_top_axis_yuv_to_stream_8_1_4096_4096_Pipeline_cols_loop.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/cisp_lite_top_axis_yuv_to_stream_8_1_4096_4096_Pipeline_sync_sof.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -9436,7 +9535,7 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>latency</spirit:name>
-      <spirit:value spirit:id="PARAM_VALUE.latency" spirit:order="5">450</spirit:value>
+      <spirit:value spirit:id="PARAM_VALUE.latency" spirit:order="5">455</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>II</spirit:name>
@@ -9453,8 +9552,8 @@
       </xilinx:taxonomies>
       <xilinx:displayName>Cisp_lite</xilinx:displayName>
       <xilinx:definitionSource>HLS</xilinx:definitionSource>
-      <xilinx:coreRevision>2114800509</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-09-24T13:09:46Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>2114805976</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2026-09-28T08:16:34Z</xilinx:coreCreationDateTime>
       <xilinx:sdxKernelAttributes>
         <xilinx:sdx_kernel>true</xilinx:sdx_kernel>
         <xilinx:sdx_kernel_type>hls</xilinx:sdx_kernel_type>
@@ -9464,10 +9563,10 @@
       <xilinx:xilinxVersion>2022.1</xilinx:xilinxVersion>
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="36997899"/>
       <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="0b379e89"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="2c95e377"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="ae38bb86"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="79ccf487"/>
       <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="6f1fd3f2"/>
-      <xilinx:checksum xilinx:scope="parameters" xilinx:value="b4c13076"/>
+      <xilinx:checksum xilinx:scope="parameters" xilinx:value="057709f3"/>
     </xilinx:packagingInfo>
   </spirit:vendorExtensions>
 </spirit:component>

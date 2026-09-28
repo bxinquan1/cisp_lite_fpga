@@ -146,13 +146,13 @@ wire   [0:0] icmp_ln255_fu_412_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-reg   [2:0] j_41_fu_110;
+reg   [2:0] j_42_fu_110;
 wire   [2:0] add_ln256_fu_602_p2;
 wire    ap_loop_init;
-reg   [2:0] ap_sig_allocacmp_j_41_load;
-reg   [2:0] i_41_fu_114;
+reg   [2:0] ap_sig_allocacmp_j_42_load;
+reg   [2:0] i_42_fu_114;
 wire   [2:0] select_ln255_4_fu_450_p3;
-reg   [2:0] ap_sig_allocacmp_i_41_load;
+reg   [2:0] ap_sig_allocacmp_i_42_load;
 reg   [4:0] indvar_flatten6_fu_118;
 wire   [4:0] add_ln255_1_fu_418_p2;
 reg   [4:0] ap_sig_allocacmp_indvar_flatten6_load;
@@ -216,7 +216,7 @@ cisp_lite_mux_164_5_1_1 #(
     .din15_WIDTH( 5 ),
     .din16_WIDTH( 4 ),
     .dout_WIDTH( 5 ))
-mux_164_5_1_1_U558(
+mux_164_5_1_1_U600(
     .din0(space_kernel_2_0_load),
     .din1(space_kernel_2_1_load),
     .din2(space_kernel_2_2_load),
@@ -275,9 +275,9 @@ end
 always @ (posedge ap_clk) begin
     if (((ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
         if ((icmp_ln255_fu_412_p2 == 1'd0)) begin
-            i_41_fu_114 <= select_ln255_4_fu_450_p3;
+            i_42_fu_114 <= select_ln255_4_fu_450_p3;
         end else if ((ap_loop_init == 1'b1)) begin
-            i_41_fu_114 <= 3'd0;
+            i_42_fu_114 <= 3'd0;
         end
     end
 end
@@ -295,9 +295,9 @@ end
 always @ (posedge ap_clk) begin
     if (((ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
         if ((icmp_ln255_fu_412_p2 == 1'd0)) begin
-            j_41_fu_110 <= add_ln256_fu_602_p2;
+            j_42_fu_110 <= add_ln256_fu_602_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            j_41_fu_110 <= 3'd0;
+            j_42_fu_110 <= 3'd0;
         end
     end
 end
@@ -440,9 +440,9 @@ end
 
 always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
-        ap_sig_allocacmp_i_41_load = 3'd0;
+        ap_sig_allocacmp_i_42_load = 3'd0;
     end else begin
-        ap_sig_allocacmp_i_41_load = i_41_fu_114;
+        ap_sig_allocacmp_i_42_load = i_42_fu_114;
     end
 end
 
@@ -456,9 +456,9 @@ end
 
 always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
-        ap_sig_allocacmp_j_41_load = 3'd0;
+        ap_sig_allocacmp_j_42_load = 3'd0;
     end else begin
-        ap_sig_allocacmp_j_41_load = j_41_fu_110;
+        ap_sig_allocacmp_j_42_load = j_42_fu_110;
     end
 end
 
@@ -603,7 +603,7 @@ end
 
 assign add_ln255_1_fu_418_p2 = (ap_sig_allocacmp_indvar_flatten6_load + 5'd1);
 
-assign add_ln255_fu_430_p2 = (ap_sig_allocacmp_i_41_load + 3'd1);
+assign add_ln255_fu_430_p2 = (ap_sig_allocacmp_i_42_load + 3'd1);
 
 assign add_ln256_fu_602_p2 = (select_ln255_fu_442_p3 + 3'd1);
 
@@ -617,7 +617,7 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign icmp_ln255_fu_412_p2 = ((ap_sig_allocacmp_indvar_flatten6_load == 5'd16) ? 1'b1 : 1'b0);
 
-assign icmp_ln256_fu_436_p2 = ((ap_sig_allocacmp_j_41_load == 3'd4) ? 1'b1 : 1'b0);
+assign icmp_ln256_fu_436_p2 = ((ap_sig_allocacmp_j_42_load == 3'd4) ? 1'b1 : 1'b0);
 
 assign j_46_cast_fu_470_p1 = select_ln255_fu_442_p3;
 
@@ -655,9 +655,9 @@ assign p_0_0_0471166_out = p_0_0_0471166_fu_182;
 
 assign p_mid2_fu_462_p3 = {{trunc_ln255_fu_458_p1}, {2'd0}};
 
-assign select_ln255_4_fu_450_p3 = ((icmp_ln256_fu_436_p2[0:0] == 1'b1) ? add_ln255_fu_430_p2 : ap_sig_allocacmp_i_41_load);
+assign select_ln255_4_fu_450_p3 = ((icmp_ln256_fu_436_p2[0:0] == 1'b1) ? add_ln255_fu_430_p2 : ap_sig_allocacmp_i_42_load);
 
-assign select_ln255_fu_442_p3 = ((icmp_ln256_fu_436_p2[0:0] == 1'b1) ? 3'd0 : ap_sig_allocacmp_j_41_load);
+assign select_ln255_fu_442_p3 = ((icmp_ln256_fu_436_p2[0:0] == 1'b1) ? 3'd0 : ap_sig_allocacmp_j_42_load);
 
 assign tmp_s_fu_480_p17 = (p_mid2_fu_462_p3 + j_46_cast_fu_470_p1);
 

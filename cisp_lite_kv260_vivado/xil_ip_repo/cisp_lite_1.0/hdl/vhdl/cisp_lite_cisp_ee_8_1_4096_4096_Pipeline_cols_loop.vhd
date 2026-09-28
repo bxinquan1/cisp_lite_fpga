@@ -68,8 +68,8 @@ port (
     linebuffer_V_10_ce1 : OUT STD_LOGIC;
     linebuffer_V_10_q1 : IN STD_LOGIC_VECTOR (47 downto 0);
     row_i0 : IN STD_LOGIC_VECTOR (31 downto 0);
+    empty_246 : IN STD_LOGIC_VECTOR (31 downto 0);
     empty_247 : IN STD_LOGIC_VECTOR (31 downto 0);
-    empty_248 : IN STD_LOGIC_VECTOR (31 downto 0);
     empty : IN STD_LOGIC_VECTOR (31 downto 0);
     cmp_i_i202 : IN STD_LOGIC_VECTOR (0 downto 0);
     trunc_ln16 : IN STD_LOGIC_VECTOR (1 downto 0) );
@@ -244,7 +244,7 @@ attribute shreg_extract : string;
     signal y_i_V_11_fu_178 : STD_LOGIC_VECTOR (7 downto 0);
     signal p_Val2_204_fu_182 : STD_LOGIC_VECTOR (23 downto 0);
     signal p_Val2_205_fu_186 : STD_LOGIC_VECTOR (23 downto 0);
-    signal j_26_fu_190 : STD_LOGIC_VECTOR (13 downto 0);
+    signal j_27_fu_190 : STD_LOGIC_VECTOR (13 downto 0);
     signal add_ln165_fu_605_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal ap_sig_allocacmp_j : STD_LOGIC_VECTOR (13 downto 0);
     signal y_i_V_12_fu_194 : STD_LOGIC_VECTOR (7 downto 0);
@@ -426,7 +426,7 @@ begin
         ap_return => grp_p_ee_process_8_s_fu_461_ap_return,
         ap_ce => grp_p_ee_process_8_s_fu_461_ap_ce);
 
-    mux_432_48_1_1_U3437 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U3479 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -444,7 +444,25 @@ begin
         din4 => row_i0,
         dout => last_word_V_15_fu_636_p6);
 
-    mux_432_48_1_1_U3438 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U3480 : component cisp_lite_mux_432_48_1_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 1,
+        din0_WIDTH => 48,
+        din1_WIDTH => 48,
+        din2_WIDTH => 48,
+        din3_WIDTH => 48,
+        din4_WIDTH => 32,
+        dout_WIDTH => 48)
+    port map (
+        din0 => linebuffer_V_q1,
+        din1 => linebuffer_V_8_q1,
+        din2 => linebuffer_V_9_q1,
+        din3 => linebuffer_V_10_q1,
+        din4 => empty_246,
+        dout => last_word_V_fu_663_p6);
+
+    mux_432_48_1_1_U3481 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -460,27 +478,9 @@ begin
         din2 => linebuffer_V_9_q1,
         din3 => linebuffer_V_10_q1,
         din4 => empty_247,
-        dout => last_word_V_fu_663_p6);
-
-    mux_432_48_1_1_U3439 : component cisp_lite_mux_432_48_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 48,
-        din1_WIDTH => 48,
-        din2_WIDTH => 48,
-        din3_WIDTH => 48,
-        din4_WIDTH => 32,
-        dout_WIDTH => 48)
-    port map (
-        din0 => linebuffer_V_q1,
-        din1 => linebuffer_V_8_q1,
-        din2 => linebuffer_V_9_q1,
-        din3 => linebuffer_V_10_q1,
-        din4 => empty_248,
         dout => last_word_V_16_fu_690_p6);
 
-    mux_432_48_1_1_U3440 : component cisp_lite_mux_432_48_1_1
+    mux_432_48_1_1_U3482 : component cisp_lite_mux_432_48_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -714,14 +714,14 @@ begin
         end if;
     end process;
 
-    j_26_fu_190_assign_proc : process (ap_clk)
+    j_27_fu_190_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001))) then
                 if (((ap_enable_reg_pp0_iter0 = ap_const_logic_1) and (icmp_ln161_fu_599_p2 = ap_const_lv1_0))) then 
-                    j_26_fu_190 <= add_ln165_fu_605_p2;
+                    j_27_fu_190 <= add_ln165_fu_605_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    j_26_fu_190 <= ap_const_lv14_0;
+                    j_27_fu_190 <= ap_const_lv14_0;
                 end if;
             end if; 
         end if;
@@ -1266,12 +1266,12 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_j_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, ap_loop_init, j_26_fu_190)
+    ap_sig_allocacmp_j_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, ap_loop_init, j_27_fu_190)
     begin
         if (((ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_const_boolean_0 = ap_block_pp0_stage0))) then 
             ap_sig_allocacmp_j <= ap_const_lv14_0;
         else 
-            ap_sig_allocacmp_j <= j_26_fu_190;
+            ap_sig_allocacmp_j <= j_27_fu_190;
         end if; 
     end process;
 

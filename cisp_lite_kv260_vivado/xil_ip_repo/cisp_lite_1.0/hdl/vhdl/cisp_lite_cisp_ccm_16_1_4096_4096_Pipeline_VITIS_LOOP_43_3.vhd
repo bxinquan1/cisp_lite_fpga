@@ -52,7 +52,7 @@ attribute shreg_extract : string;
     signal ap_condition_exit_pp0_iter0_stage0 : STD_LOGIC;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
-    signal i_38_fu_42 : STD_LOGIC_VECTOR (1 downto 0);
+    signal i_39_fu_42 : STD_LOGIC_VECTOR (1 downto 0);
     signal add_ln43_fu_111_p2 : STD_LOGIC_VECTOR (1 downto 0);
     signal ap_loop_init : STD_LOGIC;
     signal ap_sig_allocacmp_i : STD_LOGIC_VECTOR (1 downto 0);
@@ -106,7 +106,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mux_32_16_1_1_U1953 : component cisp_lite_mux_32_16_1_1
+    mux_32_16_1_1_U1995 : component cisp_lite_mux_32_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -169,14 +169,14 @@ begin
     end process;
 
 
-    i_38_fu_42_assign_proc : process (ap_clk)
+    i_39_fu_42_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_logic_1 = ap_CS_fsm_state1) and (ap_start_int = ap_const_logic_1))) then
                 if ((icmp_ln43_fu_105_p2 = ap_const_lv1_0)) then 
-                    i_38_fu_42 <= add_ln43_fu_111_p2;
+                    i_39_fu_42 <= add_ln43_fu_111_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    i_38_fu_42 <= ap_const_lv2_0;
+                    i_39_fu_42 <= ap_const_lv2_0;
                 end if;
             end if; 
         end if;
@@ -275,12 +275,12 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_i_assign_proc : process(ap_CS_fsm_state1, i_38_fu_42, ap_loop_init)
+    ap_sig_allocacmp_i_assign_proc : process(ap_CS_fsm_state1, i_39_fu_42, ap_loop_init)
     begin
         if (((ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ap_sig_allocacmp_i <= ap_const_lv2_0;
         else 
-            ap_sig_allocacmp_i <= i_38_fu_42;
+            ap_sig_allocacmp_i <= i_39_fu_42;
         end if; 
     end process;
 

@@ -93,7 +93,7 @@ attribute shreg_extract : string;
     signal empty_reg_521 : STD_LOGIC_VECTOR (0 downto 0);
     signal zext_ln339_fu_302_p1 : STD_LOGIC_VECTOR (63 downto 0);
     signal ap_block_pp0_stage0 : BOOLEAN;
-    signal j_45_fu_80 : STD_LOGIC_VECTOR (1 downto 0);
+    signal j_46_fu_80 : STD_LOGIC_VECTOR (1 downto 0);
     signal add_ln339_fu_296_p2 : STD_LOGIC_VECTOR (1 downto 0);
     signal ap_loop_init : STD_LOGIC;
     signal ap_sig_allocacmp_j : STD_LOGIC_VECTOR (1 downto 0);
@@ -164,7 +164,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mux_832_32_1_1_U707 : component cisp_lite_mux_832_32_1_1
+    mux_832_32_1_1_U749 : component cisp_lite_mux_832_32_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -253,14 +253,14 @@ begin
     end process;
 
 
-    j_45_fu_80_assign_proc : process (ap_clk)
+    j_46_fu_80_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
                 if (((icmp_ln339_fu_290_p2 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1))) then 
-                    j_45_fu_80 <= add_ln339_fu_296_p2;
+                    j_46_fu_80 <= add_ln339_fu_296_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    j_45_fu_80 <= ap_const_lv2_0;
+                    j_46_fu_80 <= ap_const_lv2_0;
                 end if;
             end if; 
         end if;
@@ -397,12 +397,12 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_j_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, j_45_fu_80, ap_loop_init)
+    ap_sig_allocacmp_j_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, j_46_fu_80, ap_loop_init)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_loop_init = ap_const_logic_1))) then 
             ap_sig_allocacmp_j <= ap_const_lv2_0;
         else 
-            ap_sig_allocacmp_j <= j_45_fu_80;
+            ap_sig_allocacmp_j <= j_46_fu_80;
         end if; 
     end process;
 

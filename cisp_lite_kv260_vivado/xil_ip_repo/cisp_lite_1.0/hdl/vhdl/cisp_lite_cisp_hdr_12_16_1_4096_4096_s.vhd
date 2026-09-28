@@ -238,7 +238,7 @@ begin
         noise_th => noise_th,
         motion_th => motion_th);
 
-    udiv_21s_12ns_21_25_seq_1_U474 : component cisp_lite_udiv_21s_12ns_21_25_seq_1
+    udiv_21s_12ns_21_25_seq_1_U516 : component cisp_lite_udiv_21s_12ns_21_25_seq_1
     generic map (
         ID => 1,
         NUM_STAGE => 25,

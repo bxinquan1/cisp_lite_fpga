@@ -133,7 +133,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mux_43_12_1_1_U150 : component cisp_lite_mux_43_12_1_1
+    mux_43_12_1_1_U192 : component cisp_lite_mux_43_12_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -151,7 +151,7 @@ begin
         din4 => ap_sig_allocacmp_i_74,
         dout => p_black_val_V_4_fu_228_p6);
 
-    mux_43_12_1_1_U151 : component cisp_lite_mux_43_12_1_1
+    mux_43_12_1_1_U193 : component cisp_lite_mux_43_12_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,

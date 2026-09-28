@@ -1,0 +1,41 @@
+`timescale 1 ns / 1 ps
+
+module cisp_lite_hls_deadlock_idx8_monitor ( // for module cisp_lite_cisp_lite_inst.grp_top_pipeline_fu_2315.top_axis_yuv_to_stream_8_1_4096_4096_U0
+    input wire clock,
+    input wire reset,
+    input wire [8:0] axis_block_sigs,
+    input wire [65:0] inst_idle_sigs,
+    input wire [48:0] inst_block_sigs,
+    output wire block
+);
+
+// signal declare
+reg monitor_find_block;
+wire idx10_block;
+wire idx9_block;
+wire sub_parallel_block;
+wire all_sub_parallel_has_block;
+wire all_sub_single_has_block;
+wire cur_axis_has_block;
+wire seq_is_axis_block;
+
+assign block = monitor_find_block;
+assign idx10_block = axis_block_sigs[5];
+assign idx9_block = axis_block_sigs[4];
+assign all_sub_parallel_has_block = 1'b0;
+assign all_sub_single_has_block = 1'b0 | (idx10_block & (axis_block_sigs[5])) | (idx9_block & (axis_block_sigs[4]));
+assign cur_axis_has_block = 1'b0;
+assign seq_is_axis_block = all_sub_parallel_has_block | all_sub_single_has_block | cur_axis_has_block;
+
+always @(posedge clock) begin
+    if (reset == 1'b1)
+        monitor_find_block <= 1'b0;
+    else if (seq_is_axis_block == 1'b1)
+        monitor_find_block <= 1'b1;
+    else
+        monitor_find_block <= 1'b0;
+end
+
+
+// instant sub module
+endmodule

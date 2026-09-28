@@ -439,10 +439,10 @@ module cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_cols_loop (
         linebuffer_V_7_ce1,
         linebuffer_V_7_q1,
         row_i0,
+        empty_242,
         empty_243,
         empty_244,
         empty_245,
-        empty_246,
         empty,
         zext_ln203,
         cmp_i_i128,
@@ -938,10 +938,10 @@ output  [10:0] linebuffer_V_7_address1;
 output   linebuffer_V_7_ce1;
 input  [15:0] linebuffer_V_7_q1;
 input  [31:0] row_i0;
+input  [31:0] empty_242;
 input  [31:0] empty_243;
 input  [31:0] empty_244;
 input  [31:0] empty_245;
-input  [31:0] empty_246;
 input  [31:0] empty;
 input  [13:0] zext_ln203;
 input  [0:0] cmp_i_i128;
@@ -1724,7 +1724,7 @@ wire   [15:0] ap_phi_reg_pp0_iter0_in_word_V_reg_1565;
 reg    grp_p_ynr_bilateral_filter_8_5_s_fu_1583_ap_start_reg;
 reg    grp_p_ynr_bilateral_filter_8_5_s_fu_1785_ap_start_reg;
 wire   [63:0] zext_ln1073_fu_2266_p1;
-reg   [13:0] j_19_fu_532;
+reg   [13:0] j_20_fu_532;
 wire   [13:0] add_ln260_fu_2250_p2;
 wire    ap_loop_init;
 reg   [13:0] ap_sig_allocacmp_j;
@@ -2370,7 +2370,7 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U2801(
+mux_632_16_1_1_U2843(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_3_q1),
     .din2(linebuffer_V_4_q1),
@@ -2392,14 +2392,14 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U2802(
+mux_632_16_1_1_U2844(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_3_q1),
     .din2(linebuffer_V_4_q1),
     .din3(linebuffer_V_5_q1),
     .din4(linebuffer_V_6_q1),
     .din5(linebuffer_V_7_q1),
-    .din6(empty_243),
+    .din6(empty_242),
     .dout(last_word_V_fu_2429_p8)
 );
 
@@ -2414,14 +2414,14 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U2803(
+mux_632_16_1_1_U2845(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_3_q1),
     .din2(linebuffer_V_4_q1),
     .din3(linebuffer_V_5_q1),
     .din4(linebuffer_V_6_q1),
     .din5(linebuffer_V_7_q1),
-    .din6(empty_244),
+    .din6(empty_243),
     .dout(last_word_V_8_fu_2460_p8)
 );
 
@@ -2436,14 +2436,14 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U2804(
+mux_632_16_1_1_U2846(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_3_q1),
     .din2(linebuffer_V_4_q1),
     .din3(linebuffer_V_5_q1),
     .din4(linebuffer_V_6_q1),
     .din5(linebuffer_V_7_q1),
-    .din6(empty_245),
+    .din6(empty_244),
     .dout(last_word_V_2_fu_2491_p8)
 );
 
@@ -2458,14 +2458,14 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U2805(
+mux_632_16_1_1_U2847(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_3_q1),
     .din2(linebuffer_V_4_q1),
     .din3(linebuffer_V_5_q1),
     .din4(linebuffer_V_6_q1),
     .din5(linebuffer_V_7_q1),
-    .din6(empty_246),
+    .din6(empty_245),
     .dout(last_word_V_9_fu_2522_p8)
 );
 
@@ -2480,7 +2480,7 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U2806(
+mux_632_16_1_1_U2848(
     .din0(linebuffer_V_q1),
     .din1(linebuffer_V_3_q1),
     .din2(linebuffer_V_4_q1),
@@ -2705,9 +2705,9 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_pp0_stage0) & (1'b0 == ap_block_pp0_stage0_11001))) begin
         if (((ap_enable_reg_pp0_iter0 == 1'b1) & (icmp_ln260_fu_2244_p2 == 1'd0))) begin
-            j_19_fu_532 <= add_ln260_fu_2250_p2;
+            j_20_fu_532 <= add_ln260_fu_2250_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            j_19_fu_532 <= 14'd0;
+            j_20_fu_532 <= 14'd0;
         end
     end
 end
@@ -3671,7 +3671,7 @@ always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (1'b0 == ap_block_pp0_stage0))) begin
         ap_sig_allocacmp_j = 14'd0;
     end else begin
-        ap_sig_allocacmp_j = j_19_fu_532;
+        ap_sig_allocacmp_j = j_20_fu_532;
     end
 end
 

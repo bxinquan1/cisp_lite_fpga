@@ -178,7 +178,7 @@ wire   [0:0] icmp_ln116_fu_558_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-reg   [2:0] i_23_fu_138;
+reg   [2:0] i_24_fu_138;
 wire   [2:0] add_ln116_fu_564_p2;
 wire    ap_loop_init;
 reg   [2:0] ap_sig_allocacmp_i;
@@ -236,7 +236,7 @@ cisp_lite_mux_43_36_1_1 #(
     .din3_WIDTH( 36 ),
     .din4_WIDTH( 3 ),
     .dout_WIDTH( 36 ))
-mux_43_36_1_1_U336(
+mux_43_36_1_1_U378(
     .din0(tmp_cnt_a_V_15),
     .din1(tmp_cnt_a_V_14),
     .din2(tmp_cnt_a_V_13),
@@ -254,7 +254,7 @@ cisp_lite_mux_43_36_1_1 #(
     .din3_WIDTH( 36 ),
     .din4_WIDTH( 3 ),
     .dout_WIDTH( 36 ))
-mux_43_36_1_1_U337(
+mux_43_36_1_1_U379(
     .din0(tmp_cnt_b_V_15),
     .din1(tmp_cnt_b_V_14),
     .din2(tmp_cnt_b_V_13),
@@ -272,7 +272,7 @@ cisp_lite_mux_43_36_1_1 #(
     .din3_WIDTH( 36 ),
     .din4_WIDTH( 3 ),
     .dout_WIDTH( 36 ))
-mux_43_36_1_1_U338(
+mux_43_36_1_1_U380(
     .din0(tmp_sum_a_V_15),
     .din1(tmp_sum_a_V_14),
     .din2(tmp_sum_a_V_13),
@@ -290,7 +290,7 @@ cisp_lite_mux_43_36_1_1 #(
     .din3_WIDTH( 36 ),
     .din4_WIDTH( 3 ),
     .dout_WIDTH( 36 ))
-mux_43_36_1_1_U339(
+mux_43_36_1_1_U381(
     .din0(tmp_sum_b_V_19),
     .din1(tmp_sum_b_V_18),
     .din2(tmp_sum_b_V_17),
@@ -308,7 +308,7 @@ cisp_lite_mux_43_36_1_1 #(
     .din3_WIDTH( 36 ),
     .din4_WIDTH( 3 ),
     .dout_WIDTH( 36 ))
-mux_43_36_1_1_U340(
+mux_43_36_1_1_U382(
     .din0(tmp_cnt_a_V_11),
     .din1(tmp_cnt_a_V_10),
     .din2(tmp_cnt_a_V_9),
@@ -326,7 +326,7 @@ cisp_lite_mux_43_36_1_1 #(
     .din3_WIDTH( 36 ),
     .din4_WIDTH( 3 ),
     .dout_WIDTH( 36 ))
-mux_43_36_1_1_U341(
+mux_43_36_1_1_U383(
     .din0(tmp_cnt_b_V_11),
     .din1(tmp_cnt_b_V_10),
     .din2(tmp_cnt_b_V_9),
@@ -344,7 +344,7 @@ cisp_lite_mux_43_36_1_1 #(
     .din3_WIDTH( 36 ),
     .din4_WIDTH( 3 ),
     .dout_WIDTH( 36 ))
-mux_43_36_1_1_U342(
+mux_43_36_1_1_U384(
     .din0(tmp_sum_a_V_11),
     .din1(tmp_sum_a_V_10),
     .din2(tmp_sum_a_V_9),
@@ -362,7 +362,7 @@ cisp_lite_mux_43_36_1_1 #(
     .din3_WIDTH( 36 ),
     .din4_WIDTH( 3 ),
     .dout_WIDTH( 36 ))
-mux_43_36_1_1_U343(
+mux_43_36_1_1_U385(
     .din0(tmp_sum_b_V_15),
     .din1(tmp_sum_b_V_14),
     .din2(tmp_sum_b_V_13),
@@ -409,9 +409,9 @@ end
 always @ (posedge ap_clk) begin
     if (((ap_start_int == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
         if ((icmp_ln116_fu_558_p2 == 1'd0)) begin
-            i_23_fu_138 <= add_ln116_fu_564_p2;
+            i_24_fu_138 <= add_ln116_fu_564_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            i_23_fu_138 <= 3'd0;
+            i_24_fu_138 <= 3'd0;
         end
     end
 end
@@ -568,7 +568,7 @@ always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
         ap_sig_allocacmp_i = 3'd0;
     end else begin
-        ap_sig_allocacmp_i = i_23_fu_138;
+        ap_sig_allocacmp_i = i_24_fu_138;
     end
 end
 

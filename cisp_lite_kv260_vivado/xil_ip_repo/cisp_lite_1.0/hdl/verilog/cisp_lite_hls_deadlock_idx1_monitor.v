@@ -3,8 +3,8 @@
 module cisp_lite_hls_deadlock_idx1_monitor ( // for module cisp_lite_cisp_lite_inst.grp_top_pipeline_fu_2315
     input wire clock,
     input wire reset,
-    input wire [5:0] axis_block_sigs,
-    input wire [62:0] inst_idle_sigs,
+    input wire [8:0] axis_block_sigs,
+    input wire [65:0] inst_idle_sigs,
     input wire [48:0] inst_block_sigs,
     output wire block
 );
@@ -12,11 +12,11 @@ module cisp_lite_hls_deadlock_idx1_monitor ( // for module cisp_lite_cisp_lite_i
 // signal declare
 reg monitor_find_block;
 wire idx2_block;
-wire idx4_block;
+wire idx5_block;
+wire idx11_block;
+wire idx13_block;
 wire idx8_block;
-wire idx10_block;
-wire idx6_block;
-wire idx12_block;
+wire idx15_block;
 wire [44:0] process_idle_vec;
 wire [44:0] process_chan_block_vec;
 wire [44:0] process_axis_block_vec;
@@ -24,19 +24,16 @@ wire df_has_axis_block;
 wire all_process_stop;
 
 assign block = monitor_find_block;
-assign idx2_block = axis_block_sigs[-1];
-assign idx4_block = axis_block_sigs[-1];
-assign idx8_block = axis_block_sigs[-1];
-assign idx10_block = axis_block_sigs[-1];
-assign idx6_block = axis_block_sigs[-1];
-assign idx12_block = axis_block_sigs[-1];
-assign process_axis_block_vec[0] = idx2_block & (1'b0 | axis_block_sigs[-1]);
+assign idx11_block = axis_block_sigs[-1];
+assign idx13_block = axis_block_sigs[-1];
+assign idx15_block = axis_block_sigs[-1];
+assign process_axis_block_vec[0] = idx2_block & (1'b0 | axis_block_sigs[-1] | axis_block_sigs[-1]);
 assign process_idle_vec[0] = inst_idle_sigs[0];
 assign process_chan_block_vec[0] = inst_block_sigs[0];
-assign process_axis_block_vec[1] = idx4_block & (1'b0 | axis_block_sigs[-1]);
+assign process_axis_block_vec[1] = idx5_block & (1'b0 | axis_block_sigs[-1] | axis_block_sigs[-1]);
 assign process_idle_vec[1] = inst_idle_sigs[1];
 assign process_chan_block_vec[1] = inst_block_sigs[1];
-assign process_axis_block_vec[2] = idx6_block & (1'b0 | axis_block_sigs[-1]);
+assign process_axis_block_vec[2] = idx8_block & (1'b0 | axis_block_sigs[-1] | axis_block_sigs[-1]);
 assign process_idle_vec[2] = inst_idle_sigs[2];
 assign process_chan_block_vec[2] = inst_block_sigs[2];
 assign process_axis_block_vec[3] = 1'b0;
@@ -156,13 +153,13 @@ assign process_chan_block_vec[40] = inst_block_sigs[40];
 assign process_axis_block_vec[41] = 1'b0;
 assign process_idle_vec[41] = inst_idle_sigs[41];
 assign process_chan_block_vec[41] = inst_block_sigs[41];
-assign process_axis_block_vec[42] = idx8_block & (1'b0 | axis_block_sigs[-1]);
+assign process_axis_block_vec[42] = idx11_block & (1'b0 | axis_block_sigs[-1]);
 assign process_idle_vec[42] = inst_idle_sigs[42];
 assign process_chan_block_vec[42] = inst_block_sigs[42];
-assign process_axis_block_vec[43] = idx10_block & (1'b0 | axis_block_sigs[-1]);
+assign process_axis_block_vec[43] = idx13_block & (1'b0 | axis_block_sigs[-1]);
 assign process_idle_vec[43] = inst_idle_sigs[43];
 assign process_chan_block_vec[43] = inst_block_sigs[43];
-assign process_axis_block_vec[44] = idx12_block & (1'b0 | axis_block_sigs[-1]);
+assign process_axis_block_vec[44] = idx15_block & (1'b0 | axis_block_sigs[-1]);
 assign process_idle_vec[44] = inst_idle_sigs[44];
 assign process_chan_block_vec[44] = inst_block_sigs[44];
 assign df_has_axis_block = |{process_axis_block_vec};
@@ -179,4 +176,31 @@ end
 
 
 // instant sub module
+ cisp_lite_hls_deadlock_idx2_monitor cisp_lite_hls_deadlock_idx2_monitor_U (
+    .clock(clock),
+    .reset(reset),
+    .axis_block_sigs(axis_block_sigs),
+    .inst_idle_sigs(inst_idle_sigs),
+    .inst_block_sigs(inst_block_sigs),
+    .block(idx2_block)
+);
+
+ cisp_lite_hls_deadlock_idx5_monitor cisp_lite_hls_deadlock_idx5_monitor_U (
+    .clock(clock),
+    .reset(reset),
+    .axis_block_sigs(axis_block_sigs),
+    .inst_idle_sigs(inst_idle_sigs),
+    .inst_block_sigs(inst_block_sigs),
+    .block(idx5_block)
+);
+
+ cisp_lite_hls_deadlock_idx8_monitor cisp_lite_hls_deadlock_idx8_monitor_U (
+    .clock(clock),
+    .reset(reset),
+    .axis_block_sigs(axis_block_sigs),
+    .inst_idle_sigs(inst_idle_sigs),
+    .inst_block_sigs(inst_block_sigs),
+    .block(idx8_block)
+);
+
 endmodule

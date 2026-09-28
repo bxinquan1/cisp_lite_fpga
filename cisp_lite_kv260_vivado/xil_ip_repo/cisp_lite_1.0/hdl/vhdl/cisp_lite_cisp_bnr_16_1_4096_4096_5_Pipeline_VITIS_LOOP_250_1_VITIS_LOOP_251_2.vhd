@@ -258,7 +258,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mux_255_5_1_1_U506 : component cisp_lite_mux_255_5_1_1
+    mux_255_5_1_1_U548 : component cisp_lite_mux_255_5_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,

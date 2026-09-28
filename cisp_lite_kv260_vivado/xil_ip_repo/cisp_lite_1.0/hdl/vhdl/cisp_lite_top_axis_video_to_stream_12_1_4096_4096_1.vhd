@@ -44,57 +44,145 @@ end;
 architecture behav of cisp_lite_top_axis_video_to_stream_12_1_4096_4096_1 is 
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_logic_0 : STD_LOGIC := '0';
-    constant ap_ST_fsm_state1 : STD_LOGIC_VECTOR (2 downto 0) := "001";
-    constant ap_ST_fsm_state2 : STD_LOGIC_VECTOR (2 downto 0) := "010";
-    constant ap_ST_fsm_state3 : STD_LOGIC_VECTOR (2 downto 0) := "100";
+    constant ap_ST_fsm_state1 : STD_LOGIC_VECTOR (8 downto 0) := "000000001";
+    constant ap_ST_fsm_state2 : STD_LOGIC_VECTOR (8 downto 0) := "000000010";
+    constant ap_ST_fsm_state3 : STD_LOGIC_VECTOR (8 downto 0) := "000000100";
+    constant ap_ST_fsm_state4 : STD_LOGIC_VECTOR (8 downto 0) := "000001000";
+    constant ap_ST_fsm_state5 : STD_LOGIC_VECTOR (8 downto 0) := "000010000";
+    constant ap_ST_fsm_state6 : STD_LOGIC_VECTOR (8 downto 0) := "000100000";
+    constant ap_ST_fsm_state7 : STD_LOGIC_VECTOR (8 downto 0) := "001000000";
+    constant ap_ST_fsm_state8 : STD_LOGIC_VECTOR (8 downto 0) := "010000000";
+    constant ap_ST_fsm_state9 : STD_LOGIC_VECTOR (8 downto 0) := "100000000";
     constant ap_const_boolean_1 : BOOLEAN := true;
     constant ap_const_lv32_0 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000000";
-    constant ap_const_lv32_1 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000001";
-    constant ap_const_lv1_0 : STD_LOGIC_VECTOR (0 downto 0) := "0";
-    constant ap_const_lv32_2 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000010";
-    constant ap_const_lv14_0 : STD_LOGIC_VECTOR (13 downto 0) := "00000000000000";
+    constant ap_const_lv1_1 : STD_LOGIC_VECTOR (0 downto 0) := "1";
+    constant ap_const_lv32_3 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000011";
     constant ap_const_lv32_4 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000100";
+    constant ap_const_lv32_5 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000101";
+    constant ap_const_lv1_0 : STD_LOGIC_VECTOR (0 downto 0) := "0";
+    constant ap_const_lv32_8 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001000";
+    constant ap_const_lv32_6 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000110";
+    constant ap_const_lv32_7 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000111";
+    constant ap_const_lv14_0 : STD_LOGIC_VECTOR (13 downto 0) := "00000000000000";
+    constant ap_const_lv32_1 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000001";
     constant ap_const_lv15_1 : STD_LOGIC_VECTOR (14 downto 0) := "000000000000001";
     constant ap_const_lv32_E : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001110";
+    constant ap_const_lv28_0 : STD_LOGIC_VECTOR (27 downto 0) := "0000000000000000000000000000";
     constant ap_const_lv14_1 : STD_LOGIC_VECTOR (13 downto 0) := "00000000000001";
-    constant ap_const_lv1_1 : STD_LOGIC_VECTOR (0 downto 0) := "1";
+    constant ap_const_lv32_2 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000000010";
     constant ap_const_lv2_0 : STD_LOGIC_VECTOR (1 downto 0) := "00";
 
 attribute shreg_extract : string;
     signal real_start : STD_LOGIC;
     signal start_once_reg : STD_LOGIC := '0';
     signal ap_done_reg : STD_LOGIC := '0';
-    signal ap_CS_fsm : STD_LOGIC_VECTOR (2 downto 0) := "001";
+    signal ap_CS_fsm : STD_LOGIC_VECTOR (8 downto 0) := "000000001";
     attribute fsm_encoding : string;
     attribute fsm_encoding of ap_CS_fsm : signal is "none";
     signal ap_CS_fsm_state1 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state1 : signal is "none";
     signal internal_ap_ready : STD_LOGIC;
-    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_start : STD_LOGIC;
-    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_done : STD_LOGIC;
-    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_idle : STD_LOGIC;
-    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_ready : STD_LOGIC;
-    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_strm_top_in_s_din : STD_LOGIC_VECTOR (23 downto 0);
-    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_strm_top_in_s_write : STD_LOGIC;
-    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_lshr_ln50_cast_i_i : STD_LOGIC_VECTOR (13 downto 0);
-    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_hdr_en_i : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_s_axis_video_s_TREADY : STD_LOGIC;
-    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_start_reg : STD_LOGIC := '0';
+    signal tmp_fu_211_p3 : STD_LOGIC_VECTOR (0 downto 0);
+    signal col_loop_cnt_fu_229_p4 : STD_LOGIC_VECTOR (13 downto 0);
+    signal grp_fu_299_p2 : STD_LOGIC_VECTOR (27 downto 0);
+    signal ap_CS_fsm_state4 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state4 : signal is "none";
+    signal icmp_ln56_fu_247_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_return : STD_LOGIC_VECTOR (0 downto 0);
+    signal targetBlock_reg_359 : STD_LOGIC_VECTOR (0 downto 0);
+    signal ap_CS_fsm_state5 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state5 : signal is "none";
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_start : STD_LOGIC;
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_done : STD_LOGIC;
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_idle : STD_LOGIC;
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_ready : STD_LOGIC;
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_s_axis_video_s_TREADY : STD_LOGIC;
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_p_0_0_0_0128_phi_i_i_out : STD_LOGIC_VECTOR (47 downto 0);
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_p_0_0_0_0128_phi_i_i_out_ap_vld : STD_LOGIC;
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_trunc_ln_i_out : STD_LOGIC_VECTOR (47 downto 0);
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_trunc_ln_i_out_ap_vld : STD_LOGIC;
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_start : STD_LOGIC;
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_done : STD_LOGIC;
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_idle : STD_LOGIC;
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_ready : STD_LOGIC;
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_strm_top_in_s_din : STD_LOGIC_VECTOR (23 downto 0);
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_strm_top_in_s_write : STD_LOGIC;
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_col_loop_cnt_i : STD_LOGIC_VECTOR (13 downto 0);
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_hdr_en_i : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_s_axis_video_s_TREADY : STD_LOGIC;
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_sof_pending_5_i_out : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_sof_pending_5_i_out_ap_vld : STD_LOGIC;
+    signal select_ln56_fu_258_p3 : STD_LOGIC_VECTOR (47 downto 0);
+    signal sof_beat_data_V_reg_122 : STD_LOGIC_VECTOR (47 downto 0);
+    signal ap_CS_fsm_state6 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state6 : signal is "none";
+    signal xor_ln56_fu_266_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal ap_phi_mux_sof_pending_phi_fu_141_p6 : STD_LOGIC_VECTOR (0 downto 0);
+    signal sof_pending_reg_137 : STD_LOGIC_VECTOR (0 downto 0);
+    signal ap_block_state1 : BOOLEAN;
+    signal sof_pending_3_reg_152 : STD_LOGIC_VECTOR (0 downto 0);
+    signal ap_CS_fsm_state9 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state9 : signal is "none";
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_start_reg : STD_LOGIC := '0';
+    signal p_0_0_0_0128_phi_i_i_loc_fu_96 : STD_LOGIC_VECTOR (47 downto 0);
+    signal trunc_ln_i_loc_fu_92 : STD_LOGIC_VECTOR (47 downto 0);
+    signal grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_start_reg : STD_LOGIC := '0';
+    signal ap_CS_fsm_state7 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state7 : signal is "none";
+    signal icmp_ln1073_fu_280_p2 : STD_LOGIC_VECTOR (0 downto 0);
+    signal ap_CS_fsm_state8 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state8 : signal is "none";
+    signal i_fu_100 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_31_fu_285_p2 : STD_LOGIC_VECTOR (13 downto 0);
+    signal zext_ln1541_fu_219_p1 : STD_LOGIC_VECTOR (14 downto 0);
+    signal ret_V_fu_223_p2 : STD_LOGIC_VECTOR (14 downto 0);
+    signal icmp_ln56_fu_247_p0 : STD_LOGIC_VECTOR (27 downto 0);
+    signal grp_fu_299_p0 : STD_LOGIC_VECTOR (13 downto 0);
+    signal grp_fu_299_p1 : STD_LOGIC_VECTOR (13 downto 0);
+    signal grp_fu_299_ce : STD_LOGIC;
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
-    signal icmp_ln1073_fu_156_p2 : STD_LOGIC_VECTOR (0 downto 0);
     signal ap_CS_fsm_state3 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state3 : signal is "none";
-    signal i_fu_76 : STD_LOGIC_VECTOR (13 downto 0);
-    signal i_31_fu_161_p2 : STD_LOGIC_VECTOR (13 downto 0);
-    signal ap_block_state1 : BOOLEAN;
-    signal zext_ln50_fu_128_p1 : STD_LOGIC_VECTOR (14 downto 0);
-    signal add_ln50_fu_132_p2 : STD_LOGIC_VECTOR (14 downto 0);
-    signal ap_NS_fsm : STD_LOGIC_VECTOR (2 downto 0);
+    signal ap_NS_fsm : STD_LOGIC_VECTOR (8 downto 0);
     signal ap_ST_fsm_state1_blk : STD_LOGIC;
     signal ap_ST_fsm_state2_blk : STD_LOGIC;
     signal ap_ST_fsm_state3_blk : STD_LOGIC;
+    signal ap_ST_fsm_state4_blk : STD_LOGIC;
+    signal ap_ST_fsm_state5_blk : STD_LOGIC;
+    signal ap_ST_fsm_state6_blk : STD_LOGIC;
+    signal ap_ST_fsm_state7_blk : STD_LOGIC;
+    signal ap_ST_fsm_state8_blk : STD_LOGIC;
+    signal ap_ST_fsm_state9_blk : STD_LOGIC;
+    signal grp_fu_299_p00 : STD_LOGIC_VECTOR (27 downto 0);
+    signal grp_fu_299_p10 : STD_LOGIC_VECTOR (27 downto 0);
     signal ap_ce_reg : STD_LOGIC;
+
+    component cisp_lite_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof IS
+    port (
+        ap_clk : IN STD_LOGIC;
+        ap_rst : IN STD_LOGIC;
+        ap_start : IN STD_LOGIC;
+        ap_done : OUT STD_LOGIC;
+        ap_idle : OUT STD_LOGIC;
+        ap_ready : OUT STD_LOGIC;
+        s_axis_video_s_TVALID : IN STD_LOGIC;
+        skip_max_i : IN STD_LOGIC_VECTOR (27 downto 0);
+        s_axis_video_s_TDATA : IN STD_LOGIC_VECTOR (71 downto 0);
+        s_axis_video_s_TREADY : OUT STD_LOGIC;
+        s_axis_video_s_TKEEP : IN STD_LOGIC_VECTOR (8 downto 0);
+        s_axis_video_s_TSTRB : IN STD_LOGIC_VECTOR (8 downto 0);
+        s_axis_video_s_TUSER : IN STD_LOGIC_VECTOR (0 downto 0);
+        s_axis_video_s_TLAST : IN STD_LOGIC_VECTOR (0 downto 0);
+        s_axis_video_s_TID : IN STD_LOGIC_VECTOR (0 downto 0);
+        s_axis_video_s_TDEST : IN STD_LOGIC_VECTOR (0 downto 0);
+        p_0_0_0_0128_phi_i_i_out : OUT STD_LOGIC_VECTOR (47 downto 0);
+        p_0_0_0_0128_phi_i_i_out_ap_vld : OUT STD_LOGIC;
+        trunc_ln_i_out : OUT STD_LOGIC_VECTOR (47 downto 0);
+        trunc_ln_i_out_ap_vld : OUT STD_LOGIC;
+        ap_return : OUT STD_LOGIC_VECTOR (0 downto 0) );
+    end component;
+
 
     component cisp_lite_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop IS
     port (
@@ -110,8 +198,10 @@ attribute shreg_extract : string;
         strm_top_in_s_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_top_in_s_full_n : IN STD_LOGIC;
         strm_top_in_s_write : OUT STD_LOGIC;
-        lshr_ln50_cast_i_i : IN STD_LOGIC_VECTOR (13 downto 0);
+        sof_pending_4_i : IN STD_LOGIC_VECTOR (0 downto 0);
+        col_loop_cnt_i : IN STD_LOGIC_VECTOR (13 downto 0);
         hdr_en_i : IN STD_LOGIC_VECTOR (0 downto 0);
+        sof_beat_data_V_2_i : IN STD_LOGIC_VECTOR (47 downto 0);
         s_axis_video_s_TDATA : IN STD_LOGIC_VECTOR (71 downto 0);
         s_axis_video_s_TREADY : OUT STD_LOGIC;
         s_axis_video_s_TKEEP : IN STD_LOGIC_VECTOR (8 downto 0);
@@ -119,36 +209,98 @@ attribute shreg_extract : string;
         s_axis_video_s_TUSER : IN STD_LOGIC_VECTOR (0 downto 0);
         s_axis_video_s_TLAST : IN STD_LOGIC_VECTOR (0 downto 0);
         s_axis_video_s_TID : IN STD_LOGIC_VECTOR (0 downto 0);
-        s_axis_video_s_TDEST : IN STD_LOGIC_VECTOR (0 downto 0) );
+        s_axis_video_s_TDEST : IN STD_LOGIC_VECTOR (0 downto 0);
+        sof_pending_5_i_out : OUT STD_LOGIC_VECTOR (0 downto 0);
+        sof_pending_5_i_out_ap_vld : OUT STD_LOGIC );
+    end component;
+
+
+    component cisp_lite_mul_mul_14ns_14ns_28_4_1 IS
+    generic (
+        ID : INTEGER;
+        NUM_STAGE : INTEGER;
+        din0_WIDTH : INTEGER;
+        din1_WIDTH : INTEGER;
+        dout_WIDTH : INTEGER );
+    port (
+        clk : IN STD_LOGIC;
+        reset : IN STD_LOGIC;
+        din0 : IN STD_LOGIC_VECTOR (13 downto 0);
+        din1 : IN STD_LOGIC_VECTOR (13 downto 0);
+        ce : IN STD_LOGIC;
+        dout : OUT STD_LOGIC_VECTOR (27 downto 0) );
     end component;
 
 
 
 begin
-    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98 : component cisp_lite_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop
+    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163 : component cisp_lite_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_start,
-        ap_done => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_done,
-        ap_idle => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_idle,
-        ap_ready => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_ready,
+        ap_start => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_start,
+        ap_done => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_done,
+        ap_idle => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_idle,
+        ap_ready => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_ready,
         s_axis_video_s_TVALID => s_axis_video_s_TVALID,
-        strm_top_in_s_din => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_strm_top_in_s_din,
-        strm_top_in_s_num_data_valid => ap_const_lv2_0,
-        strm_top_in_s_fifo_cap => ap_const_lv2_0,
-        strm_top_in_s_full_n => strm_top_in_s_full_n,
-        strm_top_in_s_write => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_strm_top_in_s_write,
-        lshr_ln50_cast_i_i => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_lshr_ln50_cast_i_i,
-        hdr_en_i => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_hdr_en_i,
+        skip_max_i => grp_fu_299_p2,
         s_axis_video_s_TDATA => s_axis_video_s_TDATA,
-        s_axis_video_s_TREADY => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_s_axis_video_s_TREADY,
+        s_axis_video_s_TREADY => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_s_axis_video_s_TREADY,
         s_axis_video_s_TKEEP => s_axis_video_s_TKEEP,
         s_axis_video_s_TSTRB => s_axis_video_s_TSTRB,
         s_axis_video_s_TUSER => s_axis_video_s_TUSER,
         s_axis_video_s_TLAST => s_axis_video_s_TLAST,
         s_axis_video_s_TID => s_axis_video_s_TID,
-        s_axis_video_s_TDEST => s_axis_video_s_TDEST);
+        s_axis_video_s_TDEST => s_axis_video_s_TDEST,
+        p_0_0_0_0128_phi_i_i_out => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_p_0_0_0_0128_phi_i_i_out,
+        p_0_0_0_0128_phi_i_i_out_ap_vld => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_p_0_0_0_0128_phi_i_i_out_ap_vld,
+        trunc_ln_i_out => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_trunc_ln_i_out,
+        trunc_ln_i_out_ap_vld => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_trunc_ln_i_out_ap_vld,
+        ap_return => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_return);
+
+    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184 : component cisp_lite_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop
+    port map (
+        ap_clk => ap_clk,
+        ap_rst => ap_rst,
+        ap_start => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_start,
+        ap_done => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_done,
+        ap_idle => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_idle,
+        ap_ready => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_ready,
+        s_axis_video_s_TVALID => s_axis_video_s_TVALID,
+        strm_top_in_s_din => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_strm_top_in_s_din,
+        strm_top_in_s_num_data_valid => ap_const_lv2_0,
+        strm_top_in_s_fifo_cap => ap_const_lv2_0,
+        strm_top_in_s_full_n => strm_top_in_s_full_n,
+        strm_top_in_s_write => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_strm_top_in_s_write,
+        sof_pending_4_i => sof_pending_3_reg_152,
+        col_loop_cnt_i => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_col_loop_cnt_i,
+        hdr_en_i => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_hdr_en_i,
+        sof_beat_data_V_2_i => sof_beat_data_V_reg_122,
+        s_axis_video_s_TDATA => s_axis_video_s_TDATA,
+        s_axis_video_s_TREADY => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_s_axis_video_s_TREADY,
+        s_axis_video_s_TKEEP => s_axis_video_s_TKEEP,
+        s_axis_video_s_TSTRB => s_axis_video_s_TSTRB,
+        s_axis_video_s_TUSER => s_axis_video_s_TUSER,
+        s_axis_video_s_TLAST => s_axis_video_s_TLAST,
+        s_axis_video_s_TID => s_axis_video_s_TID,
+        s_axis_video_s_TDEST => s_axis_video_s_TDEST,
+        sof_pending_5_i_out => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_sof_pending_5_i_out,
+        sof_pending_5_i_out_ap_vld => grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_sof_pending_5_i_out_ap_vld);
+
+    mul_mul_14ns_14ns_28_4_1_U57 : component cisp_lite_mul_mul_14ns_14ns_28_4_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 4,
+        din0_WIDTH => 14,
+        din1_WIDTH => 14,
+        dout_WIDTH => 28)
+    port map (
+        clk => ap_clk,
+        reset => ap_rst,
+        din0 => grp_fu_299_p0,
+        din1 => grp_fu_299_p1,
+        ce => grp_fu_299_ce,
+        dout => grp_fu_299_p2);
 
 
 
@@ -174,7 +326,7 @@ begin
             else
                 if ((ap_continue = ap_const_logic_1)) then 
                     ap_done_reg <= ap_const_logic_0;
-                elsif (((icmp_ln1073_fu_156_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
+                elsif (((ap_const_logic_1 = ap_CS_fsm_state7) and (icmp_ln1073_fu_280_p2 = ap_const_lv1_1))) then 
                     ap_done_reg <= ap_const_logic_1;
                 end if; 
             end if;
@@ -182,16 +334,32 @@ begin
     end process;
 
 
-    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_start_reg_assign_proc : process(ap_clk)
+    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst = '1') then
-                grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_start_reg <= ap_const_logic_0;
+                grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_start_reg <= ap_const_logic_0;
             else
-                if (((icmp_ln1073_fu_156_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
-                    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_ready = ap_const_logic_1)) then 
-                    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_start_reg <= ap_const_logic_0;
+                if (((ap_const_logic_1 = ap_CS_fsm_state7) and (icmp_ln1073_fu_280_p2 = ap_const_lv1_0))) then 
+                    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_ready = ap_const_logic_1)) then 
+                    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_start_reg <= ap_const_logic_0;
+                end if; 
+            end if;
+        end if;
+    end process;
+
+
+    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_start_reg_assign_proc : process(ap_clk)
+    begin
+        if (ap_clk'event and ap_clk =  '1') then
+            if (ap_rst = '1') then
+                grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_start_reg <= ap_const_logic_0;
+            else
+                if (((icmp_ln56_fu_247_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state4))) then 
+                    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_ready = ap_const_logic_1)) then 
+                    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
@@ -204,7 +372,7 @@ begin
             if (ap_rst = '1') then
                 start_once_reg <= ap_const_logic_0;
             else
-                if (((real_start = ap_const_logic_1) and (internal_ap_ready = ap_const_logic_0))) then 
+                if (((internal_ap_ready = ap_const_logic_0) and (real_start = ap_const_logic_1))) then 
                     start_once_reg <= ap_const_logic_1;
                 elsif ((internal_ap_ready = ap_const_logic_1)) then 
                     start_once_reg <= ap_const_logic_0;
@@ -214,50 +382,131 @@ begin
     end process;
 
 
-    i_fu_76_assign_proc : process (ap_clk)
+    i_fu_100_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
-            if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-                i_fu_76 <= ap_const_lv14_0;
-            elsif (((icmp_ln1073_fu_156_p2 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
-                i_fu_76 <= i_31_fu_161_p2;
+            if ((ap_const_logic_1 = ap_CS_fsm_state6)) then 
+                i_fu_100 <= ap_const_lv14_0;
+            elsif (((ap_const_logic_1 = ap_CS_fsm_state7) and (icmp_ln1073_fu_280_p2 = ap_const_lv1_0))) then 
+                i_fu_100 <= i_31_fu_285_p2;
             end if; 
         end if;
     end process;
 
-    ap_NS_fsm_assign_proc : process (real_start, ap_done_reg, ap_CS_fsm, ap_CS_fsm_state1, grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_done, ap_CS_fsm_state2, icmp_ln1073_fu_156_p2, ap_CS_fsm_state3)
+    sof_pending_3_reg_152_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if ((ap_const_logic_1 = ap_CS_fsm_state9)) then 
+                sof_pending_3_reg_152 <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_sof_pending_5_i_out;
+            elsif ((ap_const_logic_1 = ap_CS_fsm_state6)) then 
+                sof_pending_3_reg_152 <= ap_phi_mux_sof_pending_phi_fu_141_p6;
+            end if; 
+        end if;
+    end process;
+
+    sof_pending_reg_137_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if ((((icmp_ln56_fu_247_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state4)) or (not(((ap_done_reg = ap_const_logic_1) or (real_start = ap_const_logic_0))) and (tmp_fu_211_p3 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state1)))) then 
+                sof_pending_reg_137 <= ap_const_lv1_0;
+            elsif (((icmp_ln56_fu_247_p2 = ap_const_lv1_0) and (tmp_fu_211_p3 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state6))) then 
+                sof_pending_reg_137 <= xor_ln56_fu_266_p2;
+            end if; 
+        end if;
+    end process;
+    process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if (((ap_const_logic_1 = ap_CS_fsm_state5) and (grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_p_0_0_0_0128_phi_i_i_out_ap_vld = ap_const_logic_1))) then
+                p_0_0_0_0128_phi_i_i_loc_fu_96 <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_p_0_0_0_0128_phi_i_i_out;
+            end if;
+        end if;
+    end process;
+    process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if (((icmp_ln56_fu_247_p2 = ap_const_lv1_0) and (tmp_fu_211_p3 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state6))) then
+                sof_beat_data_V_reg_122 <= select_ln56_fu_258_p3;
+            end if;
+        end if;
+    end process;
+    process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if ((ap_const_logic_1 = ap_CS_fsm_state5)) then
+                targetBlock_reg_359 <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_return;
+            end if;
+        end if;
+    end process;
+    process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            if (((ap_const_logic_1 = ap_CS_fsm_state5) and (grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_trunc_ln_i_out_ap_vld = ap_const_logic_1))) then
+                trunc_ln_i_loc_fu_92 <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_trunc_ln_i_out;
+            end if;
+        end if;
+    end process;
+
+    ap_NS_fsm_assign_proc : process (real_start, ap_done_reg, ap_CS_fsm, ap_CS_fsm_state1, tmp_fu_211_p3, ap_CS_fsm_state4, icmp_ln56_fu_247_p2, ap_CS_fsm_state5, grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_done, grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_done, ap_CS_fsm_state7, icmp_ln1073_fu_280_p2, ap_CS_fsm_state8)
     begin
         case ap_CS_fsm is
             when ap_ST_fsm_state1 => 
-                if ((not(((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                if ((not(((ap_done_reg = ap_const_logic_1) or (real_start = ap_const_logic_0))) and (tmp_fu_211_p3 = ap_const_lv1_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
+                    ap_NS_fsm <= ap_ST_fsm_state6;
+                elsif ((not(((ap_done_reg = ap_const_logic_1) or (real_start = ap_const_logic_0))) and (tmp_fu_211_p3 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
                     ap_NS_fsm <= ap_ST_fsm_state2;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state1;
                 end if;
             when ap_ST_fsm_state2 => 
-                if (((icmp_ln1073_fu_156_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then
+                ap_NS_fsm <= ap_ST_fsm_state3;
+            when ap_ST_fsm_state3 => 
+                ap_NS_fsm <= ap_ST_fsm_state4;
+            when ap_ST_fsm_state4 => 
+                if (((icmp_ln56_fu_247_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state4))) then
+                    ap_NS_fsm <= ap_ST_fsm_state6;
+                else
+                    ap_NS_fsm <= ap_ST_fsm_state5;
+                end if;
+            when ap_ST_fsm_state5 => 
+                if (((grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state5))) then
+                    ap_NS_fsm <= ap_ST_fsm_state6;
+                else
+                    ap_NS_fsm <= ap_ST_fsm_state5;
+                end if;
+            when ap_ST_fsm_state6 => 
+                ap_NS_fsm <= ap_ST_fsm_state7;
+            when ap_ST_fsm_state7 => 
+                if (((ap_const_logic_1 = ap_CS_fsm_state7) and (icmp_ln1073_fu_280_p2 = ap_const_lv1_1))) then
                     ap_NS_fsm <= ap_ST_fsm_state1;
                 else
-                    ap_NS_fsm <= ap_ST_fsm_state3;
+                    ap_NS_fsm <= ap_ST_fsm_state8;
                 end if;
-            when ap_ST_fsm_state3 => 
-                if (((grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state3))) then
-                    ap_NS_fsm <= ap_ST_fsm_state2;
+            when ap_ST_fsm_state8 => 
+                if (((ap_const_logic_1 = ap_CS_fsm_state8) and (grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_done = ap_const_logic_1))) then
+                    ap_NS_fsm <= ap_ST_fsm_state9;
                 else
-                    ap_NS_fsm <= ap_ST_fsm_state3;
+                    ap_NS_fsm <= ap_ST_fsm_state8;
                 end if;
+            when ap_ST_fsm_state9 => 
+                ap_NS_fsm <= ap_ST_fsm_state7;
             when others =>  
-                ap_NS_fsm <= "XXX";
+                ap_NS_fsm <= "XXXXXXXXX";
         end case;
     end process;
-    add_ln50_fu_132_p2 <= std_logic_vector(unsigned(zext_ln50_fu_128_p1) + unsigned(ap_const_lv15_1));
     ap_CS_fsm_state1 <= ap_CS_fsm(0);
     ap_CS_fsm_state2 <= ap_CS_fsm(1);
     ap_CS_fsm_state3 <= ap_CS_fsm(2);
+    ap_CS_fsm_state4 <= ap_CS_fsm(3);
+    ap_CS_fsm_state5 <= ap_CS_fsm(4);
+    ap_CS_fsm_state6 <= ap_CS_fsm(5);
+    ap_CS_fsm_state7 <= ap_CS_fsm(6);
+    ap_CS_fsm_state8 <= ap_CS_fsm(7);
+    ap_CS_fsm_state9 <= ap_CS_fsm(8);
 
     ap_ST_fsm_state1_blk_assign_proc : process(real_start, ap_done_reg)
     begin
-        if (((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1))) then 
+        if (((ap_done_reg = ap_const_logic_1) or (real_start = ap_const_logic_0))) then 
             ap_ST_fsm_state1_blk <= ap_const_logic_1;
         else 
             ap_ST_fsm_state1_blk <= ap_const_logic_0;
@@ -265,26 +514,41 @@ begin
     end process;
 
     ap_ST_fsm_state2_blk <= ap_const_logic_0;
+    ap_ST_fsm_state3_blk <= ap_const_logic_0;
+    ap_ST_fsm_state4_blk <= ap_const_logic_0;
 
-    ap_ST_fsm_state3_blk_assign_proc : process(grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_done)
+    ap_ST_fsm_state5_blk_assign_proc : process(grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_done)
     begin
-        if ((grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_done = ap_const_logic_0)) then 
-            ap_ST_fsm_state3_blk <= ap_const_logic_1;
+        if ((grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_done = ap_const_logic_0)) then 
+            ap_ST_fsm_state5_blk <= ap_const_logic_1;
         else 
-            ap_ST_fsm_state3_blk <= ap_const_logic_0;
+            ap_ST_fsm_state5_blk <= ap_const_logic_0;
         end if; 
     end process;
 
+    ap_ST_fsm_state6_blk <= ap_const_logic_0;
+    ap_ST_fsm_state7_blk <= ap_const_logic_0;
+
+    ap_ST_fsm_state8_blk_assign_proc : process(grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_done)
+    begin
+        if ((grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_done = ap_const_logic_0)) then 
+            ap_ST_fsm_state8_blk <= ap_const_logic_1;
+        else 
+            ap_ST_fsm_state8_blk <= ap_const_logic_0;
+        end if; 
+    end process;
+
+    ap_ST_fsm_state9_blk <= ap_const_logic_0;
 
     ap_block_state1_assign_proc : process(real_start, ap_done_reg)
     begin
-                ap_block_state1 <= ((real_start = ap_const_logic_0) or (ap_done_reg = ap_const_logic_1));
+                ap_block_state1 <= ((ap_done_reg = ap_const_logic_1) or (real_start = ap_const_logic_0));
     end process;
 
 
-    ap_done_assign_proc : process(ap_done_reg, ap_CS_fsm_state2, icmp_ln1073_fu_156_p2)
+    ap_done_assign_proc : process(ap_done_reg, ap_CS_fsm_state7, icmp_ln1073_fu_280_p2)
     begin
-        if (((icmp_ln1073_fu_156_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
+        if (((ap_const_logic_1 = ap_CS_fsm_state7) and (icmp_ln1073_fu_280_p2 = ap_const_lv1_1))) then 
             ap_done <= ap_const_logic_1;
         else 
             ap_done <= ap_done_reg;
@@ -294,23 +558,51 @@ begin
 
     ap_idle_assign_proc : process(real_start, ap_CS_fsm_state1)
     begin
-        if (((real_start = ap_const_logic_0) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+        if (((ap_const_logic_1 = ap_CS_fsm_state1) and (real_start = ap_const_logic_0))) then 
             ap_idle <= ap_const_logic_1;
         else 
             ap_idle <= ap_const_logic_0;
         end if; 
     end process;
 
-    ap_ready <= internal_ap_ready;
-    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_start <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_ap_start_reg;
-    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_hdr_en_i <= enable(4 downto 4);
-    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_lshr_ln50_cast_i_i <= add_ln50_fu_132_p2(14 downto 1);
-    i_31_fu_161_p2 <= std_logic_vector(unsigned(i_fu_76) + unsigned(ap_const_lv14_1));
-    icmp_ln1073_fu_156_p2 <= "1" when (i_fu_76 = height) else "0";
 
-    internal_ap_ready_assign_proc : process(ap_CS_fsm_state2, icmp_ln1073_fu_156_p2)
+    ap_phi_mux_sof_pending_phi_fu_141_p6_assign_proc : process(tmp_fu_211_p3, icmp_ln56_fu_247_p2, ap_CS_fsm_state6, xor_ln56_fu_266_p2, sof_pending_reg_137)
     begin
-        if (((icmp_ln1073_fu_156_p2 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
+        if (((icmp_ln56_fu_247_p2 = ap_const_lv1_0) and (tmp_fu_211_p3 = ap_const_lv1_1) and (ap_const_logic_1 = ap_CS_fsm_state6))) then 
+            ap_phi_mux_sof_pending_phi_fu_141_p6 <= xor_ln56_fu_266_p2;
+        else 
+            ap_phi_mux_sof_pending_phi_fu_141_p6 <= sof_pending_reg_137;
+        end if; 
+    end process;
+
+    ap_ready <= internal_ap_ready;
+    col_loop_cnt_fu_229_p4 <= ret_V_fu_223_p2(14 downto 1);
+
+    grp_fu_299_ce_assign_proc : process(real_start, ap_done_reg, ap_CS_fsm_state1, ap_CS_fsm_state4, ap_CS_fsm_state2, ap_CS_fsm_state3)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state4) or (ap_const_logic_1 = ap_CS_fsm_state3) or (ap_const_logic_1 = ap_CS_fsm_state2) or (not(((ap_done_reg = ap_const_logic_1) or (real_start = ap_const_logic_0))) and (ap_const_logic_1 = ap_CS_fsm_state1)))) then 
+            grp_fu_299_ce <= ap_const_logic_1;
+        else 
+            grp_fu_299_ce <= ap_const_logic_0;
+        end if; 
+    end process;
+
+    grp_fu_299_p0 <= grp_fu_299_p00(14 - 1 downto 0);
+    grp_fu_299_p00 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(col_loop_cnt_fu_229_p4),28));
+    grp_fu_299_p1 <= grp_fu_299_p10(14 - 1 downto 0);
+    grp_fu_299_p10 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(height),28));
+    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_start <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_ap_start_reg;
+    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_col_loop_cnt_i <= ret_V_fu_223_p2(14 downto 1);
+    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_hdr_en_i <= enable(4 downto 4);
+    grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_start <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_ap_start_reg;
+    i_31_fu_285_p2 <= std_logic_vector(unsigned(i_fu_100) + unsigned(ap_const_lv14_1));
+    icmp_ln1073_fu_280_p2 <= "1" when (i_fu_100 = height) else "0";
+    icmp_ln56_fu_247_p0 <= grp_fu_299_p2;
+    icmp_ln56_fu_247_p2 <= "1" when (icmp_ln56_fu_247_p0 = ap_const_lv28_0) else "0";
+
+    internal_ap_ready_assign_proc : process(ap_CS_fsm_state7, icmp_ln1073_fu_280_p2)
+    begin
+        if (((ap_const_logic_1 = ap_CS_fsm_state7) and (icmp_ln1073_fu_280_p2 = ap_const_lv1_1))) then 
             internal_ap_ready <= ap_const_logic_1;
         else 
             internal_ap_ready <= ap_const_logic_0;
@@ -327,37 +619,45 @@ begin
         end if; 
     end process;
 
+    ret_V_fu_223_p2 <= std_logic_vector(unsigned(zext_ln1541_fu_219_p1) + unsigned(ap_const_lv15_1));
 
-    s_axis_video_s_TREADY_assign_proc : process(grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_s_axis_video_s_TREADY, ap_CS_fsm_state3)
+    s_axis_video_s_TREADY_assign_proc : process(ap_CS_fsm_state5, grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_s_axis_video_s_TREADY, grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_s_axis_video_s_TREADY, ap_CS_fsm_state8)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            s_axis_video_s_TREADY <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_s_axis_video_s_TREADY;
+        if ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            s_axis_video_s_TREADY <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_s_axis_video_s_TREADY;
+        elsif ((ap_const_logic_1 = ap_CS_fsm_state5)) then 
+            s_axis_video_s_TREADY <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_sync_sof_fu_163_s_axis_video_s_TREADY;
         else 
             s_axis_video_s_TREADY <= ap_const_logic_0;
         end if; 
     end process;
 
+    select_ln56_fu_258_p3 <= 
+        p_0_0_0_0128_phi_i_i_loc_fu_96 when (targetBlock_reg_359(0) = '1') else 
+        trunc_ln_i_loc_fu_92;
     start_out <= real_start;
 
     start_write_assign_proc : process(real_start, start_once_reg)
     begin
-        if (((real_start = ap_const_logic_1) and (start_once_reg = ap_const_logic_0))) then 
+        if (((start_once_reg = ap_const_logic_0) and (real_start = ap_const_logic_1))) then 
             start_write <= ap_const_logic_1;
         else 
             start_write <= ap_const_logic_0;
         end if; 
     end process;
 
-    strm_top_in_s_din <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_strm_top_in_s_din;
+    strm_top_in_s_din <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_strm_top_in_s_din;
 
-    strm_top_in_s_write_assign_proc : process(grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_strm_top_in_s_write, ap_CS_fsm_state3)
+    strm_top_in_s_write_assign_proc : process(grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_strm_top_in_s_write, ap_CS_fsm_state8)
     begin
-        if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_top_in_s_write <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_98_strm_top_in_s_write;
+        if ((ap_const_logic_1 = ap_CS_fsm_state8)) then 
+            strm_top_in_s_write <= grp_top_axis_video_to_stream_12_1_4096_4096_1_Pipeline_cols_loop_fu_184_strm_top_in_s_write;
         else 
             strm_top_in_s_write <= ap_const_logic_0;
         end if; 
     end process;
 
-    zext_ln50_fu_128_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(width),15));
+    tmp_fu_211_p3 <= enable(4 downto 4);
+    xor_ln56_fu_266_p2 <= (targetBlock_reg_359 xor ap_const_lv1_1);
+    zext_ln1541_fu_219_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(width),15));
 end behav;

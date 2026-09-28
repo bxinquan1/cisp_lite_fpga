@@ -472,7 +472,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mac_muladd_10s_8ns_4ns_18_4_0_U3409 : component cisp_lite_mac_muladd_10s_8ns_4ns_18_4_0
+    mac_muladd_10s_8ns_4ns_18_4_0_U3451 : component cisp_lite_mac_muladd_10s_8ns_4ns_18_4_0
     generic map (
         ID => 1,
         NUM_STAGE => 4,

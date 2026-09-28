@@ -126,7 +126,7 @@ wire   [63:0] zext_ln158_fu_191_p1;
 reg   [13:0] j_fu_68;
 wire   [13:0] add_ln158_fu_185_p2;
 wire    ap_loop_init;
-reg   [13:0] ap_sig_allocacmp_j_59;
+reg   [13:0] ap_sig_allocacmp_j_58;
 reg    ap_done_reg;
 wire    ap_continue_int;
 reg    ap_done_int;
@@ -249,9 +249,9 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
-        ap_sig_allocacmp_j_59 = 14'd0;
+        ap_sig_allocacmp_j_58 = 14'd0;
     end else begin
-        ap_sig_allocacmp_j_59 = j_fu_68;
+        ap_sig_allocacmp_j_58 = j_fu_68;
     end
 end
 
@@ -378,7 +378,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln158_fu_185_p2 = (ap_sig_allocacmp_j_59 + 14'd1);
+assign add_ln158_fu_185_p2 = (ap_sig_allocacmp_j_58 + 14'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
@@ -408,7 +408,7 @@ assign i_read_read_fu_72_p2 = i;
 
 assign i_read_reg_213 = i;
 
-assign icmp_ln158_fu_179_p2 = ((ap_sig_allocacmp_j_59 == col_loop_cnt) ? 1'b1 : 1'b0);
+assign icmp_ln158_fu_179_p2 = ((ap_sig_allocacmp_j_58 == col_loop_cnt) ? 1'b1 : 1'b0);
 
 assign linebuffer_V_14_address0 = zext_ln158_fu_191_p1;
 
@@ -434,6 +434,6 @@ assign linebuffer_V_address0 = zext_ln158_fu_191_p1;
 
 assign linebuffer_V_d0 = 32'd0;
 
-assign zext_ln158_fu_191_p1 = ap_sig_allocacmp_j_59;
+assign zext_ln158_fu_191_p1 = ap_sig_allocacmp_j_58;
 
 endmodule //cisp_lite_cisp_demosaic_16_1_4096_4096_Pipeline_linebuffer_init_inner_loop

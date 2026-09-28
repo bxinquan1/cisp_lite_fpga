@@ -294,7 +294,7 @@ cisp_lite_udiv_30ns_14ns_30_34_seq_1 #(
     .din0_WIDTH( 30 ),
     .din1_WIDTH( 14 ),
     .dout_WIDTH( 30 ))
-udiv_30ns_14ns_30_34_seq_1_U3637(
+udiv_30ns_14ns_30_34_seq_1_U3679(
     .clk(ap_clk),
     .reset(ap_rst),
     .start(grp_fu_219_ap_start),

@@ -458,7 +458,7 @@ cisp_lite_mac_muladd_10s_8ns_4ns_18_4_0 #(
     .din1_WIDTH( 8 ),
     .din2_WIDTH( 4 ),
     .dout_WIDTH( 18 ))
-mac_muladd_10s_8ns_4ns_18_4_0_U3409(
+mac_muladd_10s_8ns_4ns_18_4_0_U3451(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(ret_V_671_fu_2007_p2),

@@ -74,7 +74,7 @@ attribute shreg_extract : string;
     signal add_ln886_38_fu_152_p2 : STD_LOGIC_VECTOR (35 downto 0);
     signal add_ln886_38_reg_208 : STD_LOGIC_VECTOR (35 downto 0);
     signal ap_block_pp0_stage0 : BOOLEAN;
-    signal i_25_fu_52 : STD_LOGIC_VECTOR (10 downto 0);
+    signal i_26_fu_52 : STD_LOGIC_VECTOR (10 downto 0);
     signal add_ln128_fu_135_p2 : STD_LOGIC_VECTOR (10 downto 0);
     signal ap_loop_init : STD_LOGIC;
     signal ap_sig_allocacmp_i : STD_LOGIC_VECTOR (10 downto 0);
@@ -184,14 +184,14 @@ begin
     end process;
 
 
-    i_25_fu_52_assign_proc : process (ap_clk)
+    i_26_fu_52_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
                 if (((icmp_ln128_fu_129_p2 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1))) then 
-                    i_25_fu_52 <= add_ln128_fu_135_p2;
+                    i_26_fu_52 <= add_ln128_fu_135_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    i_25_fu_52 <= ap_const_lv11_0;
+                    i_26_fu_52 <= ap_const_lv11_0;
                 end if;
             end if; 
         end if;
@@ -290,12 +290,12 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_i_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, i_25_fu_52, ap_loop_init)
+    ap_sig_allocacmp_i_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, i_26_fu_52, ap_loop_init)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_loop_init = ap_const_logic_1))) then 
             ap_sig_allocacmp_i <= ap_const_lv11_0;
         else 
-            ap_sig_allocacmp_i <= i_25_fu_52;
+            ap_sig_allocacmp_i <= i_26_fu_52;
         end if; 
     end process;
 

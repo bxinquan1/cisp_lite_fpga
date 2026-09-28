@@ -205,7 +205,7 @@ cisp_lite_udiv_21s_12ns_21_25_seq_1 #(
     .din0_WIDTH( 21 ),
     .din1_WIDTH( 12 ),
     .dout_WIDTH( 21 ))
-udiv_21s_12ns_21_25_seq_1_U474(
+udiv_21s_12ns_21_25_seq_1_U516(
     .clk(ap_clk),
     .reset(ap_rst),
     .start(grp_fu_168_ap_start),

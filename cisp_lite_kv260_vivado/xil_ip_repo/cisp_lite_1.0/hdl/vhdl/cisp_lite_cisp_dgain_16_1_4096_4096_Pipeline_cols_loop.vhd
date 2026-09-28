@@ -86,7 +86,7 @@ attribute shreg_extract : string;
     signal select_ln414_17_fu_210_p3 : STD_LOGIC_VECTOR (15 downto 0);
     signal select_ln414_17_reg_275 : STD_LOGIC_VECTOR (15 downto 0);
     signal j_05_fu_74 : STD_LOGIC_VECTOR (13 downto 0);
-    signal j_58_fu_121_p2 : STD_LOGIC_VECTOR (13 downto 0);
+    signal j_57_fu_121_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal ap_loop_init : STD_LOGIC;
     signal ap_sig_allocacmp_j : STD_LOGIC_VECTOR (13 downto 0);
     signal ap_block_pp0_stage0_01001 : BOOLEAN;
@@ -160,7 +160,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mac_muladd_16ns_12ns_8ns_28_4_1_U1376 : component cisp_lite_mac_muladd_16ns_12ns_8ns_28_4_1
+    mac_muladd_16ns_12ns_8ns_28_4_1_U1418 : component cisp_lite_mac_muladd_16ns_12ns_8ns_28_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -177,7 +177,7 @@ begin
         ce => grp_fu_225_ce,
         dout => grp_fu_225_p3);
 
-    mac_muladd_16ns_12ns_8ns_28_4_1_U1377 : component cisp_lite_mac_muladd_16ns_12ns_8ns_28_4_1
+    mac_muladd_16ns_12ns_8ns_28_4_1_U1419 : component cisp_lite_mac_muladd_16ns_12ns_8ns_28_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -318,7 +318,7 @@ begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
                 if (((icmp_ln37_fu_115_p2 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1))) then 
-                    j_05_fu_74 <= j_58_fu_121_p2;
+                    j_05_fu_74 <= j_57_fu_121_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
                     j_05_fu_74 <= ap_const_lv14_0;
                 end if;
@@ -485,7 +485,7 @@ begin
     icmp_ln1073_37_fu_195_p2 <= "1" when (unsigned(pix_out_V_1_fu_186_p4) < unsigned(ap_const_lv20_FFFF)) else "0";
     icmp_ln1073_fu_163_p2 <= "1" when (unsigned(pix_out_V_fu_154_p4) < unsigned(ap_const_lv20_FFFF)) else "0";
     icmp_ln37_fu_115_p2 <= "1" when (ap_sig_allocacmp_j = lshr_ln33_cast) else "0";
-    j_58_fu_121_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_j) + unsigned(ap_const_lv14_1));
+    j_57_fu_121_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_j) + unsigned(ap_const_lv14_1));
     pix_in_1_fu_140_p4 <= strm_bnr_out_i8_dout(31 downto 16);
     pix_in_fu_132_p1 <= strm_bnr_out_i8_dout(16 - 1 downto 0);
     pix_out_V_1_fu_186_p4 <= grp_fu_234_p3(27 downto 8);

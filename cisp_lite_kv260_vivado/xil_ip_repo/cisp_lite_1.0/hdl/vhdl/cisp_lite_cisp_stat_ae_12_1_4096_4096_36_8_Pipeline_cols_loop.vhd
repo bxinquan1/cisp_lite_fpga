@@ -284,8 +284,8 @@ attribute shreg_extract : string;
     signal reuse_addr_reg_fu_204 : STD_LOGIC_VECTOR (63 downto 0);
     signal reuse_reg_fu_208 : STD_LOGIC_VECTOR (35 downto 0);
     signal add_ln886_48_fu_1627_p2 : STD_LOGIC_VECTOR (35 downto 0);
-    signal j_fu_212 : STD_LOGIC_VECTOR (31 downto 0);
-    signal j_49_fu_602_p2 : STD_LOGIC_VECTOR (31 downto 0);
+    signal j_22_fu_212 : STD_LOGIC_VECTOR (31 downto 0);
+    signal j_fu_602_p2 : STD_LOGIC_VECTOR (31 downto 0);
     signal ap_sig_allocacmp_j_48 : STD_LOGIC_VECTOR (31 downto 0);
     signal p_cast_fu_388_p1 : STD_LOGIC_VECTOR (31 downto 0);
     signal or_ln81_fu_446_p2 : STD_LOGIC_VECTOR (31 downto 0);
@@ -423,7 +423,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mux_42_36_1_1_U275 : component cisp_lite_mux_42_36_1_1
+    mux_42_36_1_1_U317 : component cisp_lite_mux_42_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -441,7 +441,7 @@ begin
         din4 => bformat_a_V,
         dout => tmp_s_fu_691_p6);
 
-    mux_42_36_1_1_U276 : component cisp_lite_mux_42_36_1_1
+    mux_42_36_1_1_U318 : component cisp_lite_mux_42_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -459,7 +459,7 @@ begin
         din4 => bformat_a_V,
         dout => tmp_27_fu_714_p6);
 
-    mux_42_36_1_1_U277 : component cisp_lite_mux_42_36_1_1
+    mux_42_36_1_1_U319 : component cisp_lite_mux_42_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -477,7 +477,7 @@ begin
         din4 => bformat_a_V_1,
         dout => tmp_30_fu_870_p6);
 
-    mux_42_36_1_1_U278 : component cisp_lite_mux_42_36_1_1
+    mux_42_36_1_1_U320 : component cisp_lite_mux_42_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -495,7 +495,7 @@ begin
         din4 => bformat_a_V_1,
         dout => tmp_31_fu_893_p6);
 
-    mux_42_36_1_1_U279 : component cisp_lite_mux_42_36_1_1
+    mux_42_36_1_1_U321 : component cisp_lite_mux_42_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -513,7 +513,7 @@ begin
         din4 => bformat_a_V,
         dout => tmp_28_fu_1325_p6);
 
-    mux_42_36_1_1_U280 : component cisp_lite_mux_42_36_1_1
+    mux_42_36_1_1_U322 : component cisp_lite_mux_42_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -531,7 +531,7 @@ begin
         din4 => bformat_a_V,
         dout => tmp_29_fu_1347_p6);
 
-    mux_42_36_1_1_U281 : component cisp_lite_mux_42_36_1_1
+    mux_42_36_1_1_U323 : component cisp_lite_mux_42_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -549,7 +549,7 @@ begin
         din4 => bformat_a_V_1,
         dout => tmp_32_fu_1482_p6);
 
-    mux_42_36_1_1_U282 : component cisp_lite_mux_42_36_1_1
+    mux_42_36_1_1_U324 : component cisp_lite_mux_42_36_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -644,14 +644,14 @@ begin
     end process;
 
 
-    j_fu_212_assign_proc : process (ap_clk)
+    j_22_fu_212_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
                 if (((icmp_ln1073_fu_440_p2 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1))) then 
-                    j_fu_212 <= j_49_fu_602_p2;
+                    j_22_fu_212 <= j_fu_602_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    j_fu_212 <= ap_const_lv32_0;
+                    j_22_fu_212 <= ap_const_lv32_0;
                 end if;
             end if; 
         end if;
@@ -966,12 +966,12 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_j_48_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, ap_loop_init, j_fu_212)
+    ap_sig_allocacmp_j_48_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, ap_loop_init, j_22_fu_212)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then 
             ap_sig_allocacmp_j_48 <= ap_const_lv32_0;
         else 
-            ap_sig_allocacmp_j_48 <= j_fu_212;
+            ap_sig_allocacmp_j_48 <= j_22_fu_212;
         end if; 
     end process;
 
@@ -996,7 +996,7 @@ begin
     icmp_ln1077_17_fu_542_p2 <= "1" when (signed(pix_idx_a_1_fu_530_p2) < signed(conv_i_i181_cast_fu_384_p1)) else "0";
     icmp_ln1077_18_fu_572_p2 <= "1" when (signed(pix_idx_b_1_fu_536_p2) < signed(conv_i_i181_cast_fu_384_p1)) else "0";
     icmp_ln1077_fu_470_p2 <= "1" when (signed(pix_idx_a_fu_458_p2) < signed(conv_i_i181_cast_fu_384_p1)) else "0";
-    j_49_fu_602_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_j_48) + unsigned(ap_const_lv32_2));
+    j_fu_602_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_j_48) + unsigned(ap_const_lv32_2));
     or_ln81_fu_446_p2 <= (ap_sig_allocacmp_j_48 or ap_const_lv32_1);
     or_ln886_2_fu_743_p2 <= (or_ln886_fu_738_p2 or or_ln886_1);
     or_ln886_3_fu_1371_p2 <= (xor_ln104_fu_1366_p2 or icmp_ln886_1);

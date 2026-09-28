@@ -132,7 +132,7 @@ reg    grp_cisp_ccm_16_1_4096_4096_Pipeline_cols_loop_fu_266_ap_start_reg;
 wire    ap_CS_fsm_state4;
 wire   [0:0] icmp_ln1073_fu_354_p2;
 wire    ap_CS_fsm_state5;
-reg   [13:0] i_39_fu_86;
+reg   [13:0] i_40_fu_86;
 wire   [13:0] i_71_fu_359_p2;
 wire   [14:0] zext_ln50_fu_331_p1;
 wire   [14:0] add_ln50_fu_335_p2;
@@ -288,9 +288,9 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        i_39_fu_86 <= 14'd0;
+        i_40_fu_86 <= 14'd0;
     end else if (((icmp_ln1073_fu_354_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state4))) begin
-        i_39_fu_86 <= i_71_fu_359_p2;
+        i_40_fu_86 <= i_71_fu_359_p2;
     end
 end
 
@@ -423,9 +423,9 @@ assign grp_cisp_ccm_16_1_4096_4096_Pipeline_cols_loop_fu_266_ap_start = grp_cisp
 
 assign grp_cisp_ccm_16_1_4096_4096_Pipeline_cols_loop_fu_266_lshr_ln50_cast = {{add_ln50_fu_335_p2[14:1]}};
 
-assign i_71_fu_359_p2 = (i_39_fu_86 + 14'd1);
+assign i_71_fu_359_p2 = (i_40_fu_86 + 14'd1);
 
-assign icmp_ln1073_fu_354_p2 = ((i_39_fu_86 == rows) ? 1'b1 : 1'b0);
+assign icmp_ln1073_fu_354_p2 = ((i_40_fu_86 == rows) ? 1'b1 : 1'b0);
 
 assign strm_ccm_out_i15_din = grp_cisp_ccm_16_1_4096_4096_Pipeline_cols_loop_fu_266_strm_ccm_out_i15_din;
 

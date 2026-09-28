@@ -1,7 +1,7 @@
 
 `timescale 1 ns / 1 ps
 
-  module cisp_lite_mul_mul_10ns_8ns_18_4_1_DSP48_26(clk, rst, ce, a, b, p);
+  module cisp_lite_mul_mul_10ns_8ns_18_4_1_DSP48_27(clk, rst, ce, a, b, p);
 input clk;
 input rst;
 input ce;
@@ -51,7 +51,7 @@ output[dout_WIDTH - 1:0] dout;
 
 
 
-cisp_lite_mul_mul_10ns_8ns_18_4_1_DSP48_26 cisp_lite_mul_mul_10ns_8ns_18_4_1_DSP48_26_U(
+cisp_lite_mul_mul_10ns_8ns_18_4_1_DSP48_27 cisp_lite_mul_mul_10ns_8ns_18_4_1_DSP48_27_U(
     .clk( clk ),
     .rst( reset ),
     .ce( ce ),

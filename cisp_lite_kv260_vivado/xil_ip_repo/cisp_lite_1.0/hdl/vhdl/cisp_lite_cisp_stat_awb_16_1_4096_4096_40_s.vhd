@@ -205,7 +205,7 @@ attribute shreg_extract : string;
     signal grp_cisp_stat_awb_16_1_4096_4096_40_Pipeline_VITIS_LOOP_91_4_fu_350_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state5 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state5 : signal is "none";
-    signal i_17_fu_98 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_18_fu_98 : STD_LOGIC_VECTOR (13 downto 0);
     signal i_46_fu_447_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal ap_CS_fsm_state6 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state6 : signal is "none";
@@ -577,13 +577,13 @@ begin
     end process;
 
 
-    i_17_fu_98_assign_proc : process (ap_clk)
+    i_18_fu_98_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_logic_1 = ap_CS_fsm_state1) and (ap_start = ap_const_logic_1))) then 
-                i_17_fu_98 <= ap_const_lv14_0;
+                i_18_fu_98 <= ap_const_lv14_0;
             elsif (((ap_const_logic_1 = ap_CS_fsm_state3) and (icmp_ln1073_fu_442_p2 = ap_const_lv1_0))) then 
-                i_17_fu_98 <= i_46_fu_447_p2;
+                i_18_fu_98 <= i_46_fu_447_p2;
             end if; 
         end if;
     end process;
@@ -877,9 +877,9 @@ begin
     grp_cisp_stat_awb_16_1_4096_4096_40_Pipeline_cols_loop_fu_322_ap_start <= grp_cisp_stat_awb_16_1_4096_4096_40_Pipeline_cols_loop_fu_322_ap_start_reg;
     grp_cisp_stat_awb_16_1_4096_4096_40_Pipeline_cols_loop_fu_322_lshr_ln58_cast <= add_ln58_fu_423_p2(14 downto 1);
     grp_cisp_stat_awb_16_1_4096_4096_40_Pipeline_cols_loop_fu_322_zext_ln58_1 <= std_logic_vector(unsigned(rect_2) + unsigned(rect_0));
-    i_46_fu_447_p2 <= std_logic_vector(unsigned(i_17_fu_98) + unsigned(ap_const_lv14_1));
-    icmp_ln1073_fu_442_p2 <= "1" when (i_17_fu_98 = rows) else "0";
-    notrhs_fu_464_p2 <= "1" when (unsigned(i_17_fu_98) < unsigned(rect_y_end_V_fu_413_p2)) else "0";
+    i_46_fu_447_p2 <= std_logic_vector(unsigned(i_18_fu_98) + unsigned(ap_const_lv14_1));
+    icmp_ln1073_fu_442_p2 <= "1" when (i_18_fu_98 = rows) else "0";
+    notrhs_fu_464_p2 <= "1" when (unsigned(i_18_fu_98) < unsigned(rect_y_end_V_fu_413_p2)) else "0";
     p_read1_cast_fu_399_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(p_read1),40));
     p_read2_cast_fu_395_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(p_read2),40));
     p_read3_cast_fu_391_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(p_read3),40));
@@ -916,6 +916,6 @@ begin
         end if; 
     end process;
 
-    ult_fu_453_p2 <= "1" when (unsigned(i_17_fu_98) < unsigned(rect_1)) else "0";
+    ult_fu_453_p2 <= "1" when (unsigned(i_18_fu_98) < unsigned(rect_1)) else "0";
     zext_ln58_fu_419_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(cols),15));
 end behav;

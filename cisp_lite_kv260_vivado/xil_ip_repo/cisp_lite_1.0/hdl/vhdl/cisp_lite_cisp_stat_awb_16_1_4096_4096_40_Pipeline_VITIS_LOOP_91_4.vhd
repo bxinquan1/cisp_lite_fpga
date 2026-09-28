@@ -79,7 +79,7 @@ attribute shreg_extract : string;
     signal ap_condition_exit_pp0_iter0_stage0 : STD_LOGIC;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
-    signal i_18_fu_84 : STD_LOGIC_VECTOR (1 downto 0);
+    signal i_19_fu_84 : STD_LOGIC_VECTOR (1 downto 0);
     signal add_ln91_fu_336_p2 : STD_LOGIC_VECTOR (1 downto 0);
     signal ap_loop_init : STD_LOGIC;
     signal ap_sig_allocacmp_i : STD_LOGIC_VECTOR (1 downto 0);
@@ -148,7 +148,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mux_32_40_1_1_U1825 : component cisp_lite_mux_32_40_1_1
+    mux_32_40_1_1_U1867 : component cisp_lite_mux_32_40_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -164,7 +164,7 @@ begin
         din3 => ap_sig_allocacmp_i,
         dout => tmp_cnt_all_V_fu_342_p5);
 
-    mux_32_40_1_1_U1826 : component cisp_lite_mux_32_40_1_1
+    mux_32_40_1_1_U1868 : component cisp_lite_mux_32_40_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -180,7 +180,7 @@ begin
         din3 => ap_sig_allocacmp_i,
         dout => tmp_sum_all_V_fu_354_p5);
 
-    mux_32_40_1_1_U1827 : component cisp_lite_mux_32_40_1_1
+    mux_32_40_1_1_U1869 : component cisp_lite_mux_32_40_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -196,7 +196,7 @@ begin
         din3 => ap_sig_allocacmp_i,
         dout => tmp_fu_366_p5);
 
-    mux_32_40_1_1_U1828 : component cisp_lite_mux_32_40_1_1
+    mux_32_40_1_1_U1870 : component cisp_lite_mux_32_40_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -259,14 +259,14 @@ begin
     end process;
 
 
-    i_18_fu_84_assign_proc : process (ap_clk)
+    i_19_fu_84_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_start_int = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
                 if ((icmp_ln91_fu_330_p2 = ap_const_lv1_0)) then 
-                    i_18_fu_84 <= add_ln91_fu_336_p2;
+                    i_19_fu_84 <= add_ln91_fu_336_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    i_18_fu_84 <= ap_const_lv2_0;
+                    i_19_fu_84 <= ap_const_lv2_0;
                 end if;
             end if; 
         end if;
@@ -452,12 +452,12 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_i_assign_proc : process(ap_CS_fsm_state1, i_18_fu_84, ap_loop_init)
+    ap_sig_allocacmp_i_assign_proc : process(ap_CS_fsm_state1, i_19_fu_84, ap_loop_init)
     begin
         if (((ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
             ap_sig_allocacmp_i <= ap_const_lv2_0;
         else 
-            ap_sig_allocacmp_i <= i_18_fu_84;
+            ap_sig_allocacmp_i <= i_19_fu_84;
         end if; 
     end process;
 

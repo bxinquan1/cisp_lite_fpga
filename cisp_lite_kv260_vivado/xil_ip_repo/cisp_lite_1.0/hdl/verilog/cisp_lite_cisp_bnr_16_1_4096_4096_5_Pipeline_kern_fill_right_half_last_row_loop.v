@@ -174,7 +174,7 @@ reg   [31:0] ap_phi_mux_p_Val2_s_phi_fu_304_p4;
 reg   [31:0] ap_phi_reg_pp0_iter1_p_Val2_s_reg_300;
 wire   [31:0] ap_phi_reg_pp0_iter0_p_Val2_s_reg_300;
 wire   [63:0] zext_ln349_fu_365_p1;
-reg   [1:0] j_51_fu_106;
+reg   [1:0] j_52_fu_106;
 wire   [1:0] add_ln349_fu_354_p2;
 wire    ap_loop_init;
 reg   [1:0] ap_sig_allocacmp_j;
@@ -266,9 +266,9 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln349_fu_348_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_51_fu_106 <= add_ln349_fu_354_p2;
+            j_52_fu_106 <= add_ln349_fu_354_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            j_51_fu_106 <= 2'd0;
+            j_52_fu_106 <= 2'd0;
         end
     end
 end
@@ -372,7 +372,7 @@ always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
         ap_sig_allocacmp_j = 2'd0;
     end else begin
-        ap_sig_allocacmp_j = j_51_fu_106;
+        ap_sig_allocacmp_j = j_52_fu_106;
     end
 end
 

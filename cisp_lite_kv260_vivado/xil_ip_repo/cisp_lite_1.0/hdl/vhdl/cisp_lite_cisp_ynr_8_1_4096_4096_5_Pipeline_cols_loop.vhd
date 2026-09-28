@@ -442,10 +442,10 @@ port (
     linebuffer_V_7_ce1 : OUT STD_LOGIC;
     linebuffer_V_7_q1 : IN STD_LOGIC_VECTOR (15 downto 0);
     row_i0 : IN STD_LOGIC_VECTOR (31 downto 0);
+    empty_242 : IN STD_LOGIC_VECTOR (31 downto 0);
     empty_243 : IN STD_LOGIC_VECTOR (31 downto 0);
     empty_244 : IN STD_LOGIC_VECTOR (31 downto 0);
     empty_245 : IN STD_LOGIC_VECTOR (31 downto 0);
-    empty_246 : IN STD_LOGIC_VECTOR (31 downto 0);
     empty : IN STD_LOGIC_VECTOR (31 downto 0);
     zext_ln203 : IN STD_LOGIC_VECTOR (13 downto 0);
     cmp_i_i128 : IN STD_LOGIC_VECTOR (0 downto 0);
@@ -1206,7 +1206,7 @@ attribute shreg_extract : string;
     signal grp_p_ynr_bilateral_filter_8_5_s_fu_1583_ap_start_reg : STD_LOGIC := '0';
     signal grp_p_ynr_bilateral_filter_8_5_s_fu_1785_ap_start_reg : STD_LOGIC := '0';
     signal zext_ln1073_fu_2266_p1 : STD_LOGIC_VECTOR (63 downto 0);
-    signal j_19_fu_532 : STD_LOGIC_VECTOR (13 downto 0);
+    signal j_20_fu_532 : STD_LOGIC_VECTOR (13 downto 0);
     signal add_ln260_fu_2250_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal ap_loop_init : STD_LOGIC;
     signal ap_sig_allocacmp_j : STD_LOGIC_VECTOR (13 downto 0);
@@ -2120,7 +2120,7 @@ begin
         color_weight_table_48_q0 => p_color_weight_table_V_97_q0,
         ap_return => grp_p_ynr_bilateral_filter_8_5_s_fu_1785_ap_return);
 
-    mux_632_16_1_1_U2801 : component cisp_lite_mux_632_16_1_1
+    mux_632_16_1_1_U2843 : component cisp_lite_mux_632_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -2142,7 +2142,29 @@ begin
         din6 => row_i0,
         dout => last_word_V_7_fu_2398_p8);
 
-    mux_632_16_1_1_U2802 : component cisp_lite_mux_632_16_1_1
+    mux_632_16_1_1_U2844 : component cisp_lite_mux_632_16_1_1
+    generic map (
+        ID => 1,
+        NUM_STAGE => 1,
+        din0_WIDTH => 16,
+        din1_WIDTH => 16,
+        din2_WIDTH => 16,
+        din3_WIDTH => 16,
+        din4_WIDTH => 16,
+        din5_WIDTH => 16,
+        din6_WIDTH => 32,
+        dout_WIDTH => 16)
+    port map (
+        din0 => linebuffer_V_q1,
+        din1 => linebuffer_V_3_q1,
+        din2 => linebuffer_V_4_q1,
+        din3 => linebuffer_V_5_q1,
+        din4 => linebuffer_V_6_q1,
+        din5 => linebuffer_V_7_q1,
+        din6 => empty_242,
+        dout => last_word_V_fu_2429_p8);
+
+    mux_632_16_1_1_U2845 : component cisp_lite_mux_632_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -2162,9 +2184,9 @@ begin
         din4 => linebuffer_V_6_q1,
         din5 => linebuffer_V_7_q1,
         din6 => empty_243,
-        dout => last_word_V_fu_2429_p8);
+        dout => last_word_V_8_fu_2460_p8);
 
-    mux_632_16_1_1_U2803 : component cisp_lite_mux_632_16_1_1
+    mux_632_16_1_1_U2846 : component cisp_lite_mux_632_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -2184,9 +2206,9 @@ begin
         din4 => linebuffer_V_6_q1,
         din5 => linebuffer_V_7_q1,
         din6 => empty_244,
-        dout => last_word_V_8_fu_2460_p8);
+        dout => last_word_V_2_fu_2491_p8);
 
-    mux_632_16_1_1_U2804 : component cisp_lite_mux_632_16_1_1
+    mux_632_16_1_1_U2847 : component cisp_lite_mux_632_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -2206,31 +2228,9 @@ begin
         din4 => linebuffer_V_6_q1,
         din5 => linebuffer_V_7_q1,
         din6 => empty_245,
-        dout => last_word_V_2_fu_2491_p8);
-
-    mux_632_16_1_1_U2805 : component cisp_lite_mux_632_16_1_1
-    generic map (
-        ID => 1,
-        NUM_STAGE => 1,
-        din0_WIDTH => 16,
-        din1_WIDTH => 16,
-        din2_WIDTH => 16,
-        din3_WIDTH => 16,
-        din4_WIDTH => 16,
-        din5_WIDTH => 16,
-        din6_WIDTH => 32,
-        dout_WIDTH => 16)
-    port map (
-        din0 => linebuffer_V_q1,
-        din1 => linebuffer_V_3_q1,
-        din2 => linebuffer_V_4_q1,
-        din3 => linebuffer_V_5_q1,
-        din4 => linebuffer_V_6_q1,
-        din5 => linebuffer_V_7_q1,
-        din6 => empty_246,
         dout => last_word_V_9_fu_2522_p8);
 
-    mux_632_16_1_1_U2806 : component cisp_lite_mux_632_16_1_1
+    mux_632_16_1_1_U2848 : component cisp_lite_mux_632_16_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,
@@ -2542,14 +2542,14 @@ begin
         end if;
     end process;
 
-    j_19_fu_532_assign_proc : process (ap_clk)
+    j_20_fu_532_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_const_boolean_0 = ap_block_pp0_stage0_11001))) then
                 if (((ap_enable_reg_pp0_iter0 = ap_const_logic_1) and (icmp_ln260_fu_2244_p2 = ap_const_lv1_0))) then 
-                    j_19_fu_532 <= add_ln260_fu_2250_p2;
+                    j_20_fu_532 <= add_ln260_fu_2250_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    j_19_fu_532 <= ap_const_lv14_0;
+                    j_20_fu_532 <= ap_const_lv14_0;
                 end if;
             end if; 
         end if;
@@ -3817,12 +3817,12 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_j_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, j_19_fu_532, ap_loop_init)
+    ap_sig_allocacmp_j_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, j_20_fu_532, ap_loop_init)
     begin
         if (((ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_const_boolean_0 = ap_block_pp0_stage0))) then 
             ap_sig_allocacmp_j <= ap_const_lv14_0;
         else 
-            ap_sig_allocacmp_j <= j_19_fu_532;
+            ap_sig_allocacmp_j <= j_20_fu_532;
         end if; 
     end process;
 

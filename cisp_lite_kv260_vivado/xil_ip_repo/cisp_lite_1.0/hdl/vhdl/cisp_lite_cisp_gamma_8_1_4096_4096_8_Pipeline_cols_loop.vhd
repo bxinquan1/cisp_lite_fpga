@@ -99,8 +99,8 @@ attribute shreg_extract : string;
     signal zext_ln76_1_fu_275_p1 : STD_LOGIC_VECTOR (63 downto 0);
     signal zext_ln78_1_fu_280_p1 : STD_LOGIC_VECTOR (63 downto 0);
     signal zext_ln80_1_fu_285_p1 : STD_LOGIC_VECTOR (63 downto 0);
-    signal j_24_fu_80 : STD_LOGIC_VECTOR (13 downto 0);
-    signal j_53_fu_195_p2 : STD_LOGIC_VECTOR (13 downto 0);
+    signal j_25_fu_80 : STD_LOGIC_VECTOR (13 downto 0);
+    signal j_52_fu_195_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal ap_loop_init : STD_LOGIC;
     signal ap_sig_allocacmp_j : STD_LOGIC_VECTOR (13 downto 0);
     signal ap_block_pp0_stage0_01001 : BOOLEAN;
@@ -215,14 +215,14 @@ begin
     end process;
 
 
-    j_24_fu_80_assign_proc : process (ap_clk)
+    j_25_fu_80_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_const_boolean_0 = ap_block_pp0_stage0_11001) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0))) then
                 if (((icmp_ln56_fu_189_p2 = ap_const_lv1_0) and (ap_enable_reg_pp0_iter0 = ap_const_logic_1))) then 
-                    j_24_fu_80 <= j_53_fu_195_p2;
+                    j_25_fu_80 <= j_52_fu_195_p2;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    j_24_fu_80 <= ap_const_lv14_0;
+                    j_25_fu_80 <= ap_const_lv14_0;
                 end if;
             end if; 
         end if;
@@ -332,17 +332,17 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_j_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, j_24_fu_80, ap_loop_init)
+    ap_sig_allocacmp_j_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_block_pp0_stage0, j_25_fu_80, ap_loop_init)
     begin
         if (((ap_const_boolean_0 = ap_block_pp0_stage0) and (ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_loop_init = ap_const_logic_1))) then 
             ap_sig_allocacmp_j <= ap_const_lv14_0;
         else 
-            ap_sig_allocacmp_j <= j_24_fu_80;
+            ap_sig_allocacmp_j <= j_25_fu_80;
         end if; 
     end process;
 
     icmp_ln56_fu_189_p2 <= "1" when (ap_sig_allocacmp_j = lshr_ln52_cast) else "0";
-    j_53_fu_195_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_j) + unsigned(ap_const_lv14_1));
+    j_52_fu_195_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_j) + unsigned(ap_const_lv14_1));
     p_Result_10_fu_216_p1 <= strm_ltm_out_i16_dout(8 - 1 downto 0);
     p_Result_11_fu_220_p4 <= strm_ltm_out_i16_dout(15 downto 8);
     p_Result_12_fu_245_p4 <= strm_ltm_out_i16_dout(47 downto 40);

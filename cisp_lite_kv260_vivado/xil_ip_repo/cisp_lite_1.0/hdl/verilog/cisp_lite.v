@@ -7,7 +7,7 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="cisp_lite_cisp_lite,hls_ip_2022_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xck26-sfvc784-2LV-c,HLS_INPUT_CLOCK=5.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=3.650000,HLS_SYN_LAT=-1,HLS_SYN_TPT=none,HLS_SYN_MEM=153,HLS_SYN_DSP=0,HLS_SYN_FF=72577,HLS_SYN_LUT=141730,HLS_VERSION=2022_1}" *)
+(* CORE_GENERATION_INFO="cisp_lite_cisp_lite,hls_ip_2022_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xck26-sfvc784-2LV-c,HLS_INPUT_CLOCK=5.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=3.650000,HLS_SYN_LAT=-1,HLS_SYN_TPT=none,HLS_SYN_MEM=153,HLS_SYN_DSP=0,HLS_SYN_FF=73413,HLS_SYN_LUT=142680,HLS_VERSION=2022_1}" *)
 
 module cisp_lite (
         ap_clk,
@@ -451,14 +451,14 @@ reg   [11:0] hdr_noise_th_V_reg_5955;
 wire   [15:0] hdr_motion_th_V_fu_3892_p1;
 reg   [15:0] hdr_motion_th_V_reg_5965;
 wire    ap_CS_fsm_state80;
-wire   [4:0] empty_334_fu_3896_p1;
-reg   [4:0] empty_334_reg_5975;
+wire   [4:0] empty_339_fu_3896_p1;
+reg   [4:0] empty_339_reg_5975;
 wire    ap_CS_fsm_state81;
 reg   [0:0] dscale_en_reg_5985;
-wire   [13:0] select_ln818_fu_3900_p3;
-reg   [13:0] select_ln818_reg_5991;
-wire   [13:0] select_ln818_1_fu_3906_p3;
-reg   [13:0] select_ln818_1_reg_5997;
+wire   [13:0] select_ln861_fu_3900_p3;
+reg   [13:0] select_ln861_reg_5991;
+wire   [13:0] select_ln861_1_fu_3906_p3;
+reg   [13:0] select_ln861_1_reg_5997;
 wire    ap_CS_fsm_state82;
 wire   [13:0] dscale_width_fu_3916_p3;
 reg   [13:0] dscale_width_reg_6008;
@@ -476,14 +476,14 @@ wire    ap_CS_fsm_state85;
 wire   [1:0] yuv444to422_mode_V_fu_3940_p1;
 reg   [1:0] yuv444to422_mode_V_reg_6048;
 wire    ap_CS_fsm_state86;
-wire   [4:0] empty_335_fu_3944_p1;
-reg   [4:0] empty_335_reg_6058;
+wire   [4:0] empty_340_fu_3944_p1;
+reg   [4:0] empty_340_reg_6058;
 wire    ap_CS_fsm_state87;
 reg   [0:0] dscale_en_1_reg_6068;
-wire   [13:0] select_ln820_fu_3948_p3;
-reg   [13:0] select_ln820_reg_6074;
-wire   [13:0] select_ln820_1_fu_3954_p3;
-reg   [13:0] select_ln820_1_reg_6080;
+wire   [13:0] select_ln863_fu_3948_p3;
+reg   [13:0] select_ln863_reg_6074;
+wire   [13:0] select_ln863_1_fu_3954_p3;
+reg   [13:0] select_ln863_1_reg_6080;
 wire    ap_CS_fsm_state88;
 wire   [13:0] dscale_width_1_fu_3964_p3;
 reg   [13:0] dscale_width_1_reg_6091;
@@ -1494,13 +1494,13 @@ cisp_lite_top_pipeline grp_top_pipeline_fu_2315(
     .m_axis_tdn_ref_TLAST(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TLAST),
     .m_axis_tdn_ref_TID(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TID),
     .m_axis_tdn_ref_TDEST(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TDEST),
-    .vip_enable(empty_334_reg_5975),
+    .vip_enable(empty_339_reg_5975),
     .crop_rect_0(crop_rect_V_fu_1098),
     .crop_rect_1(crop_rect_V_1_fu_1102),
     .crop_rect_2(crop_rect_V_2_fu_1106),
     .crop_rect_3(crop_rect_V_3_fu_1110),
-    .crop_width(select_ln818_reg_5991),
-    .crop_height(select_ln818_1_reg_5997),
+    .crop_width(select_ln861_reg_5991),
+    .crop_height(select_ln861_1_reg_5997),
     .dscale_width(dscale_width_reg_6008),
     .dscale_height(dscale_height_reg_6013),
     .osd_rect_0(osd_rect_V_fu_1114),
@@ -1516,13 +1516,13 @@ cisp_lite_top_pipeline grp_top_pipeline_fu_2315(
     .osd_color_bg(osd_color_bg_V_reg_6028),
     .osd_blend(osd_blend_V_reg_6038),
     .yuv444to422_mode(yuv444to422_mode_V_reg_6048),
-    .vip_enable_1(empty_335_reg_6058),
+    .vip_enable_1(empty_340_reg_6058),
     .crop_rect_1_0(crop_rect_1_V_fu_1130),
     .crop_rect_1_1(crop_rect_1_V_1_fu_1134),
     .crop_rect_1_2(crop_rect_1_V_2_fu_1138),
     .crop_rect_1_3(crop_rect_1_V_3_fu_1142),
-    .crop_width_1(select_ln820_reg_6074),
-    .crop_height_1(select_ln820_1_reg_6080),
+    .crop_width_1(select_ln863_reg_6074),
+    .crop_height_1(select_ln863_1_reg_6080),
     .dscale_width_1(dscale_width_1_reg_6091),
     .dscale_height_1(dscale_height_1_reg_6096),
     .osd_rect_1_0(osd_rect_1_V_fu_1146),
@@ -2738,18 +2738,18 @@ end
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state87)) begin
         dscale_en_1_reg_6068 <= isp_cfg_q0[32'd2];
-        empty_335_reg_6058 <= empty_335_fu_3944_p1;
-        select_ln820_1_reg_6080 <= select_ln820_1_fu_3954_p3;
-        select_ln820_reg_6074 <= select_ln820_fu_3948_p3;
+        empty_340_reg_6058 <= empty_340_fu_3944_p1;
+        select_ln863_1_reg_6080 <= select_ln863_1_fu_3954_p3;
+        select_ln863_reg_6074 <= select_ln863_fu_3948_p3;
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state81)) begin
         dscale_en_reg_5985 <= isp_cfg_q0[32'd2];
-        empty_334_reg_5975 <= empty_334_fu_3896_p1;
-        select_ln818_1_reg_5997 <= select_ln818_1_fu_3906_p3;
-        select_ln818_reg_5991 <= select_ln818_fu_3900_p3;
+        empty_339_reg_5975 <= empty_339_fu_3896_p1;
+        select_ln861_1_reg_5997 <= select_ln861_1_fu_3906_p3;
+        select_ln861_reg_5991 <= select_ln861_fu_3900_p3;
     end
 end
 
@@ -4804,23 +4804,23 @@ assign dpc_s_threshold_V_fu_3814_p1 = isp_cfg_q0[11:0];
 
 assign dpc_threshold_V_fu_3810_p1 = isp_cfg_q0[11:0];
 
-assign dscale_height_1_fu_3970_p3 = ((dscale_en_1_reg_6068[0:0] == 1'b1) ? grp_fu_2721_p4 : select_ln820_1_reg_6080);
+assign dscale_height_1_fu_3970_p3 = ((dscale_en_1_reg_6068[0:0] == 1'b1) ? grp_fu_2721_p4 : select_ln863_1_reg_6080);
 
-assign dscale_height_fu_3922_p3 = ((dscale_en_reg_5985[0:0] == 1'b1) ? grp_fu_2721_p4 : select_ln818_1_reg_5997);
+assign dscale_height_fu_3922_p3 = ((dscale_en_reg_5985[0:0] == 1'b1) ? grp_fu_2721_p4 : select_ln861_1_reg_5997);
 
-assign dscale_width_1_fu_3964_p3 = ((dscale_en_1_reg_6068[0:0] == 1'b1) ? dscale_width_cfg_1_V_fu_3960_p1 : select_ln820_reg_6074);
+assign dscale_width_1_fu_3964_p3 = ((dscale_en_1_reg_6068[0:0] == 1'b1) ? dscale_width_cfg_1_V_fu_3960_p1 : select_ln863_reg_6074);
 
 assign dscale_width_cfg_1_V_fu_3960_p1 = isp_cfg_q0[13:0];
 
 assign dscale_width_cfg_V_fu_3912_p1 = isp_cfg_q0[13:0];
 
-assign dscale_width_fu_3916_p3 = ((dscale_en_reg_5985[0:0] == 1'b1) ? dscale_width_cfg_V_fu_3912_p1 : select_ln818_reg_5991);
+assign dscale_width_fu_3916_p3 = ((dscale_en_reg_5985[0:0] == 1'b1) ? dscale_width_cfg_V_fu_3912_p1 : select_ln861_reg_5991);
 
 assign ee_strength_V_fu_3854_p1 = isp_cfg_q0[7:0];
 
-assign empty_334_fu_3896_p1 = isp_cfg_q0[4:0];
+assign empty_339_fu_3896_p1 = isp_cfg_q0[4:0];
 
-assign empty_335_fu_3944_p1 = isp_cfg_q0[4:0];
+assign empty_340_fu_3944_p1 = isp_cfg_q0[4:0];
 
 assign empty_fu_3798_p1 = isp_cfg_q0[19:0];
 
@@ -4894,13 +4894,13 @@ assign s_axis_video_TREADY = regslice_both_s_axis_video_V_data_V_U_ack_in;
 
 assign s_axis_video_s_TREADY = regslice_both_s_axis_video_s_V_data_V_U_ack_in;
 
-assign select_ln818_1_fu_3906_p3 = ((grp_fu_2771_p3[0:0] == 1'b1) ? crop_rect_V_7_reg_5706 : agg_tmp1_reg_5768);
+assign select_ln861_1_fu_3906_p3 = ((grp_fu_2771_p3[0:0] == 1'b1) ? crop_rect_V_7_reg_5706 : agg_tmp1_reg_5768);
 
-assign select_ln818_fu_3900_p3 = ((grp_fu_2771_p3[0:0] == 1'b1) ? crop_rect_V_6_reg_5696 : trunc_ln404_reg_5761);
+assign select_ln861_fu_3900_p3 = ((grp_fu_2771_p3[0:0] == 1'b1) ? crop_rect_V_6_reg_5696 : trunc_ln404_reg_5761);
 
-assign select_ln820_1_fu_3954_p3 = ((grp_fu_2771_p3[0:0] == 1'b1) ? crop_rect_1_V_7_reg_5736 : agg_tmp1_reg_5768);
+assign select_ln863_1_fu_3954_p3 = ((grp_fu_2771_p3[0:0] == 1'b1) ? crop_rect_1_V_7_reg_5736 : agg_tmp1_reg_5768);
 
-assign select_ln820_fu_3948_p3 = ((grp_fu_2771_p3[0:0] == 1'b1) ? crop_rect_1_V_6_reg_5726 : trunc_ln404_reg_5761);
+assign select_ln863_fu_3948_p3 = ((grp_fu_2771_p3[0:0] == 1'b1) ? crop_rect_1_V_6_reg_5726 : trunc_ln404_reg_5761);
 
 assign stat_ae_rect_V_4_fu_2843_p1 = isp_cfg_q0[13:0];
 

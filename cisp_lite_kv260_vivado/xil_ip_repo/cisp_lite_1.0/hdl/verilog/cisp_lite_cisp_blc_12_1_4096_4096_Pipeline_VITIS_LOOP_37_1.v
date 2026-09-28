@@ -128,7 +128,7 @@ cisp_lite_mux_43_12_1_1 #(
     .din3_WIDTH( 12 ),
     .din4_WIDTH( 3 ),
     .dout_WIDTH( 12 ))
-mux_43_12_1_1_U150(
+mux_43_12_1_1_U192(
     .din0(black_val_0_load),
     .din1(black_val_1_load),
     .din2(black_val_2_load),
@@ -146,7 +146,7 @@ cisp_lite_mux_43_12_1_1 #(
     .din3_WIDTH( 12 ),
     .din4_WIDTH( 3 ),
     .dout_WIDTH( 12 ))
-mux_43_12_1_1_U151(
+mux_43_12_1_1_U193(
     .din0(mul_coeff_0_load),
     .din1(mul_coeff_1_load),
     .din2(mul_coeff_2_load),
