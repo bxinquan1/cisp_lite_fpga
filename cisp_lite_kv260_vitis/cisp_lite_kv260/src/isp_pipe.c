@@ -1447,7 +1447,7 @@ int isp_pipe_init(UINTPTR rawptr, UINTPTR rgbptr, UINTPTR tdnptr, int hdr_en, in
 	pcontext->af_relock_low = 0.90f;
 	pcontext->af_relock_high = 1.10f;
 	pcontext->af_state = AF_STATE_INIT;
-	pcontext->af_cur_pos = 340; //180;
+	pcontext->af_cur_pos = 180;
 	pcontext->af_best_pos = 0;
 	pcontext->af_best_fv = 0.0f;
 	pcontext->af_locked_fv = 0.0f;
