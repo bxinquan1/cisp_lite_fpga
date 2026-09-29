@@ -24,11 +24,11 @@
 //          bit 1 - ap_ready (Read/COR)
 //          others - reserved
 // 0x0100 ~
-// 0x01ff : Memory 'bnr_color_weight_table' (256 * 5b)
-//          Word n : bit [ 4: 0] - bnr_color_weight_table[4n]
-//                   bit [12: 8] - bnr_color_weight_table[4n+1]
-//                   bit [20:16] - bnr_color_weight_table[4n+2]
-//                   bit [28:24] - bnr_color_weight_table[4n+3]
+// 0x01ff : Memory 'bnr_range_weight_table' (256 * 5b)
+//          Word n : bit [ 4: 0] - bnr_range_weight_table[4n]
+//                   bit [12: 8] - bnr_range_weight_table[4n+1]
+//                   bit [20:16] - bnr_range_weight_table[4n+2]
+//                   bit [28:24] - bnr_range_weight_table[4n+3]
 //                   others      - reserved
 // 0x0200 ~
 // 0x03ff : Memory 'isp_cfg' (92 * 32b)
@@ -40,11 +40,11 @@
 //                   bit [23:16] - drc_lut_table[4n+2]
 //                   bit [31:24] - drc_lut_table[4n+3]
 // 0x0500 ~
-// 0x05ff : Memory 'ynr_color_weight_table' (256 * 5b)
-//          Word n : bit [ 4: 0] - ynr_color_weight_table[4n]
-//                   bit [12: 8] - ynr_color_weight_table[4n+1]
-//                   bit [20:16] - ynr_color_weight_table[4n+2]
-//                   bit [28:24] - ynr_color_weight_table[4n+3]
+// 0x05ff : Memory 'ynr_range_weight_table' (256 * 5b)
+//          Word n : bit [ 4: 0] - ynr_range_weight_table[4n]
+//                   bit [12: 8] - ynr_range_weight_table[4n+1]
+//                   bit [20:16] - ynr_range_weight_table[4n+2]
+//                   bit [28:24] - ynr_range_weight_table[4n+3]
 //                   others      - reserved
 // 0x0600 ~
 // 0x06ff : Memory 'tdn_alpha_lut' (256 * 8b)
@@ -89,10 +89,10 @@
 #define XCISP_LITE_CTRL_ADDR_GIE                         0x0004
 #define XCISP_LITE_CTRL_ADDR_IER                         0x0008
 #define XCISP_LITE_CTRL_ADDR_ISR                         0x000c
-#define XCISP_LITE_CTRL_ADDR_BNR_COLOR_WEIGHT_TABLE_BASE 0x0100
-#define XCISP_LITE_CTRL_ADDR_BNR_COLOR_WEIGHT_TABLE_HIGH 0x01ff
-#define XCISP_LITE_CTRL_WIDTH_BNR_COLOR_WEIGHT_TABLE     5
-#define XCISP_LITE_CTRL_DEPTH_BNR_COLOR_WEIGHT_TABLE     256
+#define XCISP_LITE_CTRL_ADDR_BNR_RANGE_WEIGHT_TABLE_BASE 0x0100
+#define XCISP_LITE_CTRL_ADDR_BNR_RANGE_WEIGHT_TABLE_HIGH 0x01ff
+#define XCISP_LITE_CTRL_WIDTH_BNR_RANGE_WEIGHT_TABLE     5
+#define XCISP_LITE_CTRL_DEPTH_BNR_RANGE_WEIGHT_TABLE     256
 #define XCISP_LITE_CTRL_ADDR_ISP_CFG_BASE                0x0200
 #define XCISP_LITE_CTRL_ADDR_ISP_CFG_HIGH                0x03ff
 #define XCISP_LITE_CTRL_WIDTH_ISP_CFG                    32
@@ -101,10 +101,10 @@
 #define XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_HIGH          0x04ff
 #define XCISP_LITE_CTRL_WIDTH_DRC_LUT_TABLE              8
 #define XCISP_LITE_CTRL_DEPTH_DRC_LUT_TABLE              256
-#define XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_BASE 0x0500
-#define XCISP_LITE_CTRL_ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH 0x05ff
-#define XCISP_LITE_CTRL_WIDTH_YNR_COLOR_WEIGHT_TABLE     5
-#define XCISP_LITE_CTRL_DEPTH_YNR_COLOR_WEIGHT_TABLE     256
+#define XCISP_LITE_CTRL_ADDR_YNR_RANGE_WEIGHT_TABLE_BASE 0x0500
+#define XCISP_LITE_CTRL_ADDR_YNR_RANGE_WEIGHT_TABLE_HIGH 0x05ff
+#define XCISP_LITE_CTRL_WIDTH_YNR_RANGE_WEIGHT_TABLE     5
+#define XCISP_LITE_CTRL_DEPTH_YNR_RANGE_WEIGHT_TABLE     256
 #define XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE          0x0600
 #define XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_HIGH          0x06ff
 #define XCISP_LITE_CTRL_WIDTH_TDN_ALPHA_LUT              8

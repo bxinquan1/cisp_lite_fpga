@@ -4,7 +4,7 @@
 // Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 // ==============================================================
 `timescale 1 ns / 1 ps
-module cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W (address0, ce0, d0, we0, q0,  reset,clk);
+module cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W (address0, ce0, d0, we0, q0,  reset,clk);
 
 parameter DataWidth = 5;
 parameter AddressWidth = 8;

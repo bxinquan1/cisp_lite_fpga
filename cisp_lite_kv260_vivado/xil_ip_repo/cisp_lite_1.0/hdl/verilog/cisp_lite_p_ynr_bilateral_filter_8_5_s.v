@@ -113,153 +113,153 @@ module cisp_lite_p_ynr_bilateral_filter_8_5_s (
         p_read96,
         p_read97,
         p_read98,
-        color_weight_table_0_address0,
-        color_weight_table_0_ce0,
-        color_weight_table_0_q0,
-        color_weight_table_1_address0,
-        color_weight_table_1_ce0,
-        color_weight_table_1_q0,
-        color_weight_table_2_address0,
-        color_weight_table_2_ce0,
-        color_weight_table_2_q0,
-        color_weight_table_3_address0,
-        color_weight_table_3_ce0,
-        color_weight_table_3_q0,
-        color_weight_table_4_address0,
-        color_weight_table_4_ce0,
-        color_weight_table_4_q0,
-        color_weight_table_5_address0,
-        color_weight_table_5_ce0,
-        color_weight_table_5_q0,
-        color_weight_table_6_address0,
-        color_weight_table_6_ce0,
-        color_weight_table_6_q0,
-        color_weight_table_7_address0,
-        color_weight_table_7_ce0,
-        color_weight_table_7_q0,
-        color_weight_table_8_address0,
-        color_weight_table_8_ce0,
-        color_weight_table_8_q0,
-        color_weight_table_9_address0,
-        color_weight_table_9_ce0,
-        color_weight_table_9_q0,
-        color_weight_table_10_address0,
-        color_weight_table_10_ce0,
-        color_weight_table_10_q0,
-        color_weight_table_11_address0,
-        color_weight_table_11_ce0,
-        color_weight_table_11_q0,
-        color_weight_table_12_address0,
-        color_weight_table_12_ce0,
-        color_weight_table_12_q0,
-        color_weight_table_13_address0,
-        color_weight_table_13_ce0,
-        color_weight_table_13_q0,
-        color_weight_table_14_address0,
-        color_weight_table_14_ce0,
-        color_weight_table_14_q0,
-        color_weight_table_15_address0,
-        color_weight_table_15_ce0,
-        color_weight_table_15_q0,
-        color_weight_table_16_address0,
-        color_weight_table_16_ce0,
-        color_weight_table_16_q0,
-        color_weight_table_17_address0,
-        color_weight_table_17_ce0,
-        color_weight_table_17_q0,
-        color_weight_table_18_address0,
-        color_weight_table_18_ce0,
-        color_weight_table_18_q0,
-        color_weight_table_19_address0,
-        color_weight_table_19_ce0,
-        color_weight_table_19_q0,
-        color_weight_table_20_address0,
-        color_weight_table_20_ce0,
-        color_weight_table_20_q0,
-        color_weight_table_21_address0,
-        color_weight_table_21_ce0,
-        color_weight_table_21_q0,
-        color_weight_table_22_address0,
-        color_weight_table_22_ce0,
-        color_weight_table_22_q0,
-        color_weight_table_23_address0,
-        color_weight_table_23_ce0,
-        color_weight_table_23_q0,
-        color_weight_table_24_address0,
-        color_weight_table_24_ce0,
-        color_weight_table_24_q0,
-        color_weight_table_25_address0,
-        color_weight_table_25_ce0,
-        color_weight_table_25_q0,
-        color_weight_table_26_address0,
-        color_weight_table_26_ce0,
-        color_weight_table_26_q0,
-        color_weight_table_27_address0,
-        color_weight_table_27_ce0,
-        color_weight_table_27_q0,
-        color_weight_table_28_address0,
-        color_weight_table_28_ce0,
-        color_weight_table_28_q0,
-        color_weight_table_29_address0,
-        color_weight_table_29_ce0,
-        color_weight_table_29_q0,
-        color_weight_table_30_address0,
-        color_weight_table_30_ce0,
-        color_weight_table_30_q0,
-        color_weight_table_31_address0,
-        color_weight_table_31_ce0,
-        color_weight_table_31_q0,
-        color_weight_table_32_address0,
-        color_weight_table_32_ce0,
-        color_weight_table_32_q0,
-        color_weight_table_33_address0,
-        color_weight_table_33_ce0,
-        color_weight_table_33_q0,
-        color_weight_table_34_address0,
-        color_weight_table_34_ce0,
-        color_weight_table_34_q0,
-        color_weight_table_35_address0,
-        color_weight_table_35_ce0,
-        color_weight_table_35_q0,
-        color_weight_table_36_address0,
-        color_weight_table_36_ce0,
-        color_weight_table_36_q0,
-        color_weight_table_37_address0,
-        color_weight_table_37_ce0,
-        color_weight_table_37_q0,
-        color_weight_table_38_address0,
-        color_weight_table_38_ce0,
-        color_weight_table_38_q0,
-        color_weight_table_39_address0,
-        color_weight_table_39_ce0,
-        color_weight_table_39_q0,
-        color_weight_table_40_address0,
-        color_weight_table_40_ce0,
-        color_weight_table_40_q0,
-        color_weight_table_41_address0,
-        color_weight_table_41_ce0,
-        color_weight_table_41_q0,
-        color_weight_table_42_address0,
-        color_weight_table_42_ce0,
-        color_weight_table_42_q0,
-        color_weight_table_43_address0,
-        color_weight_table_43_ce0,
-        color_weight_table_43_q0,
-        color_weight_table_44_address0,
-        color_weight_table_44_ce0,
-        color_weight_table_44_q0,
-        color_weight_table_45_address0,
-        color_weight_table_45_ce0,
-        color_weight_table_45_q0,
-        color_weight_table_46_address0,
-        color_weight_table_46_ce0,
-        color_weight_table_46_q0,
-        color_weight_table_47_address0,
-        color_weight_table_47_ce0,
-        color_weight_table_47_q0,
-        color_weight_table_48_address0,
-        color_weight_table_48_ce0,
-        color_weight_table_48_q0,
+        range_weight_table_0_address0,
+        range_weight_table_0_ce0,
+        range_weight_table_0_q0,
+        range_weight_table_1_address0,
+        range_weight_table_1_ce0,
+        range_weight_table_1_q0,
+        range_weight_table_2_address0,
+        range_weight_table_2_ce0,
+        range_weight_table_2_q0,
+        range_weight_table_3_address0,
+        range_weight_table_3_ce0,
+        range_weight_table_3_q0,
+        range_weight_table_4_address0,
+        range_weight_table_4_ce0,
+        range_weight_table_4_q0,
+        range_weight_table_5_address0,
+        range_weight_table_5_ce0,
+        range_weight_table_5_q0,
+        range_weight_table_6_address0,
+        range_weight_table_6_ce0,
+        range_weight_table_6_q0,
+        range_weight_table_7_address0,
+        range_weight_table_7_ce0,
+        range_weight_table_7_q0,
+        range_weight_table_8_address0,
+        range_weight_table_8_ce0,
+        range_weight_table_8_q0,
+        range_weight_table_9_address0,
+        range_weight_table_9_ce0,
+        range_weight_table_9_q0,
+        range_weight_table_10_address0,
+        range_weight_table_10_ce0,
+        range_weight_table_10_q0,
+        range_weight_table_11_address0,
+        range_weight_table_11_ce0,
+        range_weight_table_11_q0,
+        range_weight_table_12_address0,
+        range_weight_table_12_ce0,
+        range_weight_table_12_q0,
+        range_weight_table_13_address0,
+        range_weight_table_13_ce0,
+        range_weight_table_13_q0,
+        range_weight_table_14_address0,
+        range_weight_table_14_ce0,
+        range_weight_table_14_q0,
+        range_weight_table_15_address0,
+        range_weight_table_15_ce0,
+        range_weight_table_15_q0,
+        range_weight_table_16_address0,
+        range_weight_table_16_ce0,
+        range_weight_table_16_q0,
+        range_weight_table_17_address0,
+        range_weight_table_17_ce0,
+        range_weight_table_17_q0,
+        range_weight_table_18_address0,
+        range_weight_table_18_ce0,
+        range_weight_table_18_q0,
+        range_weight_table_19_address0,
+        range_weight_table_19_ce0,
+        range_weight_table_19_q0,
+        range_weight_table_20_address0,
+        range_weight_table_20_ce0,
+        range_weight_table_20_q0,
+        range_weight_table_21_address0,
+        range_weight_table_21_ce0,
+        range_weight_table_21_q0,
+        range_weight_table_22_address0,
+        range_weight_table_22_ce0,
+        range_weight_table_22_q0,
+        range_weight_table_23_address0,
+        range_weight_table_23_ce0,
+        range_weight_table_23_q0,
+        range_weight_table_24_address0,
+        range_weight_table_24_ce0,
+        range_weight_table_24_q0,
+        range_weight_table_25_address0,
+        range_weight_table_25_ce0,
+        range_weight_table_25_q0,
+        range_weight_table_26_address0,
+        range_weight_table_26_ce0,
+        range_weight_table_26_q0,
+        range_weight_table_27_address0,
+        range_weight_table_27_ce0,
+        range_weight_table_27_q0,
+        range_weight_table_28_address0,
+        range_weight_table_28_ce0,
+        range_weight_table_28_q0,
+        range_weight_table_29_address0,
+        range_weight_table_29_ce0,
+        range_weight_table_29_q0,
+        range_weight_table_30_address0,
+        range_weight_table_30_ce0,
+        range_weight_table_30_q0,
+        range_weight_table_31_address0,
+        range_weight_table_31_ce0,
+        range_weight_table_31_q0,
+        range_weight_table_32_address0,
+        range_weight_table_32_ce0,
+        range_weight_table_32_q0,
+        range_weight_table_33_address0,
+        range_weight_table_33_ce0,
+        range_weight_table_33_q0,
+        range_weight_table_34_address0,
+        range_weight_table_34_ce0,
+        range_weight_table_34_q0,
+        range_weight_table_35_address0,
+        range_weight_table_35_ce0,
+        range_weight_table_35_q0,
+        range_weight_table_36_address0,
+        range_weight_table_36_ce0,
+        range_weight_table_36_q0,
+        range_weight_table_37_address0,
+        range_weight_table_37_ce0,
+        range_weight_table_37_q0,
+        range_weight_table_38_address0,
+        range_weight_table_38_ce0,
+        range_weight_table_38_q0,
+        range_weight_table_39_address0,
+        range_weight_table_39_ce0,
+        range_weight_table_39_q0,
+        range_weight_table_40_address0,
+        range_weight_table_40_ce0,
+        range_weight_table_40_q0,
+        range_weight_table_41_address0,
+        range_weight_table_41_ce0,
+        range_weight_table_41_q0,
+        range_weight_table_42_address0,
+        range_weight_table_42_ce0,
+        range_weight_table_42_q0,
+        range_weight_table_43_address0,
+        range_weight_table_43_ce0,
+        range_weight_table_43_q0,
+        range_weight_table_44_address0,
+        range_weight_table_44_ce0,
+        range_weight_table_44_q0,
+        range_weight_table_45_address0,
+        range_weight_table_45_ce0,
+        range_weight_table_45_q0,
+        range_weight_table_46_address0,
+        range_weight_table_46_ce0,
+        range_weight_table_46_q0,
+        range_weight_table_47_address0,
+        range_weight_table_47_ce0,
+        range_weight_table_47_q0,
+        range_weight_table_48_address0,
+        range_weight_table_48_ce0,
+        range_weight_table_48_q0,
         ap_return
 );
 
@@ -370,207 +370,207 @@ input  [4:0] p_read95;
 input  [4:0] p_read96;
 input  [4:0] p_read97;
 input  [4:0] p_read98;
-output  [7:0] color_weight_table_0_address0;
-output   color_weight_table_0_ce0;
-input  [4:0] color_weight_table_0_q0;
-output  [7:0] color_weight_table_1_address0;
-output   color_weight_table_1_ce0;
-input  [4:0] color_weight_table_1_q0;
-output  [7:0] color_weight_table_2_address0;
-output   color_weight_table_2_ce0;
-input  [4:0] color_weight_table_2_q0;
-output  [7:0] color_weight_table_3_address0;
-output   color_weight_table_3_ce0;
-input  [4:0] color_weight_table_3_q0;
-output  [7:0] color_weight_table_4_address0;
-output   color_weight_table_4_ce0;
-input  [4:0] color_weight_table_4_q0;
-output  [7:0] color_weight_table_5_address0;
-output   color_weight_table_5_ce0;
-input  [4:0] color_weight_table_5_q0;
-output  [7:0] color_weight_table_6_address0;
-output   color_weight_table_6_ce0;
-input  [4:0] color_weight_table_6_q0;
-output  [7:0] color_weight_table_7_address0;
-output   color_weight_table_7_ce0;
-input  [4:0] color_weight_table_7_q0;
-output  [7:0] color_weight_table_8_address0;
-output   color_weight_table_8_ce0;
-input  [4:0] color_weight_table_8_q0;
-output  [7:0] color_weight_table_9_address0;
-output   color_weight_table_9_ce0;
-input  [4:0] color_weight_table_9_q0;
-output  [7:0] color_weight_table_10_address0;
-output   color_weight_table_10_ce0;
-input  [4:0] color_weight_table_10_q0;
-output  [7:0] color_weight_table_11_address0;
-output   color_weight_table_11_ce0;
-input  [4:0] color_weight_table_11_q0;
-output  [7:0] color_weight_table_12_address0;
-output   color_weight_table_12_ce0;
-input  [4:0] color_weight_table_12_q0;
-output  [7:0] color_weight_table_13_address0;
-output   color_weight_table_13_ce0;
-input  [4:0] color_weight_table_13_q0;
-output  [7:0] color_weight_table_14_address0;
-output   color_weight_table_14_ce0;
-input  [4:0] color_weight_table_14_q0;
-output  [7:0] color_weight_table_15_address0;
-output   color_weight_table_15_ce0;
-input  [4:0] color_weight_table_15_q0;
-output  [7:0] color_weight_table_16_address0;
-output   color_weight_table_16_ce0;
-input  [4:0] color_weight_table_16_q0;
-output  [7:0] color_weight_table_17_address0;
-output   color_weight_table_17_ce0;
-input  [4:0] color_weight_table_17_q0;
-output  [7:0] color_weight_table_18_address0;
-output   color_weight_table_18_ce0;
-input  [4:0] color_weight_table_18_q0;
-output  [7:0] color_weight_table_19_address0;
-output   color_weight_table_19_ce0;
-input  [4:0] color_weight_table_19_q0;
-output  [7:0] color_weight_table_20_address0;
-output   color_weight_table_20_ce0;
-input  [4:0] color_weight_table_20_q0;
-output  [7:0] color_weight_table_21_address0;
-output   color_weight_table_21_ce0;
-input  [4:0] color_weight_table_21_q0;
-output  [7:0] color_weight_table_22_address0;
-output   color_weight_table_22_ce0;
-input  [4:0] color_weight_table_22_q0;
-output  [7:0] color_weight_table_23_address0;
-output   color_weight_table_23_ce0;
-input  [4:0] color_weight_table_23_q0;
-output  [7:0] color_weight_table_24_address0;
-output   color_weight_table_24_ce0;
-input  [4:0] color_weight_table_24_q0;
-output  [7:0] color_weight_table_25_address0;
-output   color_weight_table_25_ce0;
-input  [4:0] color_weight_table_25_q0;
-output  [7:0] color_weight_table_26_address0;
-output   color_weight_table_26_ce0;
-input  [4:0] color_weight_table_26_q0;
-output  [7:0] color_weight_table_27_address0;
-output   color_weight_table_27_ce0;
-input  [4:0] color_weight_table_27_q0;
-output  [7:0] color_weight_table_28_address0;
-output   color_weight_table_28_ce0;
-input  [4:0] color_weight_table_28_q0;
-output  [7:0] color_weight_table_29_address0;
-output   color_weight_table_29_ce0;
-input  [4:0] color_weight_table_29_q0;
-output  [7:0] color_weight_table_30_address0;
-output   color_weight_table_30_ce0;
-input  [4:0] color_weight_table_30_q0;
-output  [7:0] color_weight_table_31_address0;
-output   color_weight_table_31_ce0;
-input  [4:0] color_weight_table_31_q0;
-output  [7:0] color_weight_table_32_address0;
-output   color_weight_table_32_ce0;
-input  [4:0] color_weight_table_32_q0;
-output  [7:0] color_weight_table_33_address0;
-output   color_weight_table_33_ce0;
-input  [4:0] color_weight_table_33_q0;
-output  [7:0] color_weight_table_34_address0;
-output   color_weight_table_34_ce0;
-input  [4:0] color_weight_table_34_q0;
-output  [7:0] color_weight_table_35_address0;
-output   color_weight_table_35_ce0;
-input  [4:0] color_weight_table_35_q0;
-output  [7:0] color_weight_table_36_address0;
-output   color_weight_table_36_ce0;
-input  [4:0] color_weight_table_36_q0;
-output  [7:0] color_weight_table_37_address0;
-output   color_weight_table_37_ce0;
-input  [4:0] color_weight_table_37_q0;
-output  [7:0] color_weight_table_38_address0;
-output   color_weight_table_38_ce0;
-input  [4:0] color_weight_table_38_q0;
-output  [7:0] color_weight_table_39_address0;
-output   color_weight_table_39_ce0;
-input  [4:0] color_weight_table_39_q0;
-output  [7:0] color_weight_table_40_address0;
-output   color_weight_table_40_ce0;
-input  [4:0] color_weight_table_40_q0;
-output  [7:0] color_weight_table_41_address0;
-output   color_weight_table_41_ce0;
-input  [4:0] color_weight_table_41_q0;
-output  [7:0] color_weight_table_42_address0;
-output   color_weight_table_42_ce0;
-input  [4:0] color_weight_table_42_q0;
-output  [7:0] color_weight_table_43_address0;
-output   color_weight_table_43_ce0;
-input  [4:0] color_weight_table_43_q0;
-output  [7:0] color_weight_table_44_address0;
-output   color_weight_table_44_ce0;
-input  [4:0] color_weight_table_44_q0;
-output  [7:0] color_weight_table_45_address0;
-output   color_weight_table_45_ce0;
-input  [4:0] color_weight_table_45_q0;
-output  [7:0] color_weight_table_46_address0;
-output   color_weight_table_46_ce0;
-input  [4:0] color_weight_table_46_q0;
-output  [7:0] color_weight_table_47_address0;
-output   color_weight_table_47_ce0;
-input  [4:0] color_weight_table_47_q0;
-output  [7:0] color_weight_table_48_address0;
-output   color_weight_table_48_ce0;
-input  [4:0] color_weight_table_48_q0;
+output  [7:0] range_weight_table_0_address0;
+output   range_weight_table_0_ce0;
+input  [4:0] range_weight_table_0_q0;
+output  [7:0] range_weight_table_1_address0;
+output   range_weight_table_1_ce0;
+input  [4:0] range_weight_table_1_q0;
+output  [7:0] range_weight_table_2_address0;
+output   range_weight_table_2_ce0;
+input  [4:0] range_weight_table_2_q0;
+output  [7:0] range_weight_table_3_address0;
+output   range_weight_table_3_ce0;
+input  [4:0] range_weight_table_3_q0;
+output  [7:0] range_weight_table_4_address0;
+output   range_weight_table_4_ce0;
+input  [4:0] range_weight_table_4_q0;
+output  [7:0] range_weight_table_5_address0;
+output   range_weight_table_5_ce0;
+input  [4:0] range_weight_table_5_q0;
+output  [7:0] range_weight_table_6_address0;
+output   range_weight_table_6_ce0;
+input  [4:0] range_weight_table_6_q0;
+output  [7:0] range_weight_table_7_address0;
+output   range_weight_table_7_ce0;
+input  [4:0] range_weight_table_7_q0;
+output  [7:0] range_weight_table_8_address0;
+output   range_weight_table_8_ce0;
+input  [4:0] range_weight_table_8_q0;
+output  [7:0] range_weight_table_9_address0;
+output   range_weight_table_9_ce0;
+input  [4:0] range_weight_table_9_q0;
+output  [7:0] range_weight_table_10_address0;
+output   range_weight_table_10_ce0;
+input  [4:0] range_weight_table_10_q0;
+output  [7:0] range_weight_table_11_address0;
+output   range_weight_table_11_ce0;
+input  [4:0] range_weight_table_11_q0;
+output  [7:0] range_weight_table_12_address0;
+output   range_weight_table_12_ce0;
+input  [4:0] range_weight_table_12_q0;
+output  [7:0] range_weight_table_13_address0;
+output   range_weight_table_13_ce0;
+input  [4:0] range_weight_table_13_q0;
+output  [7:0] range_weight_table_14_address0;
+output   range_weight_table_14_ce0;
+input  [4:0] range_weight_table_14_q0;
+output  [7:0] range_weight_table_15_address0;
+output   range_weight_table_15_ce0;
+input  [4:0] range_weight_table_15_q0;
+output  [7:0] range_weight_table_16_address0;
+output   range_weight_table_16_ce0;
+input  [4:0] range_weight_table_16_q0;
+output  [7:0] range_weight_table_17_address0;
+output   range_weight_table_17_ce0;
+input  [4:0] range_weight_table_17_q0;
+output  [7:0] range_weight_table_18_address0;
+output   range_weight_table_18_ce0;
+input  [4:0] range_weight_table_18_q0;
+output  [7:0] range_weight_table_19_address0;
+output   range_weight_table_19_ce0;
+input  [4:0] range_weight_table_19_q0;
+output  [7:0] range_weight_table_20_address0;
+output   range_weight_table_20_ce0;
+input  [4:0] range_weight_table_20_q0;
+output  [7:0] range_weight_table_21_address0;
+output   range_weight_table_21_ce0;
+input  [4:0] range_weight_table_21_q0;
+output  [7:0] range_weight_table_22_address0;
+output   range_weight_table_22_ce0;
+input  [4:0] range_weight_table_22_q0;
+output  [7:0] range_weight_table_23_address0;
+output   range_weight_table_23_ce0;
+input  [4:0] range_weight_table_23_q0;
+output  [7:0] range_weight_table_24_address0;
+output   range_weight_table_24_ce0;
+input  [4:0] range_weight_table_24_q0;
+output  [7:0] range_weight_table_25_address0;
+output   range_weight_table_25_ce0;
+input  [4:0] range_weight_table_25_q0;
+output  [7:0] range_weight_table_26_address0;
+output   range_weight_table_26_ce0;
+input  [4:0] range_weight_table_26_q0;
+output  [7:0] range_weight_table_27_address0;
+output   range_weight_table_27_ce0;
+input  [4:0] range_weight_table_27_q0;
+output  [7:0] range_weight_table_28_address0;
+output   range_weight_table_28_ce0;
+input  [4:0] range_weight_table_28_q0;
+output  [7:0] range_weight_table_29_address0;
+output   range_weight_table_29_ce0;
+input  [4:0] range_weight_table_29_q0;
+output  [7:0] range_weight_table_30_address0;
+output   range_weight_table_30_ce0;
+input  [4:0] range_weight_table_30_q0;
+output  [7:0] range_weight_table_31_address0;
+output   range_weight_table_31_ce0;
+input  [4:0] range_weight_table_31_q0;
+output  [7:0] range_weight_table_32_address0;
+output   range_weight_table_32_ce0;
+input  [4:0] range_weight_table_32_q0;
+output  [7:0] range_weight_table_33_address0;
+output   range_weight_table_33_ce0;
+input  [4:0] range_weight_table_33_q0;
+output  [7:0] range_weight_table_34_address0;
+output   range_weight_table_34_ce0;
+input  [4:0] range_weight_table_34_q0;
+output  [7:0] range_weight_table_35_address0;
+output   range_weight_table_35_ce0;
+input  [4:0] range_weight_table_35_q0;
+output  [7:0] range_weight_table_36_address0;
+output   range_weight_table_36_ce0;
+input  [4:0] range_weight_table_36_q0;
+output  [7:0] range_weight_table_37_address0;
+output   range_weight_table_37_ce0;
+input  [4:0] range_weight_table_37_q0;
+output  [7:0] range_weight_table_38_address0;
+output   range_weight_table_38_ce0;
+input  [4:0] range_weight_table_38_q0;
+output  [7:0] range_weight_table_39_address0;
+output   range_weight_table_39_ce0;
+input  [4:0] range_weight_table_39_q0;
+output  [7:0] range_weight_table_40_address0;
+output   range_weight_table_40_ce0;
+input  [4:0] range_weight_table_40_q0;
+output  [7:0] range_weight_table_41_address0;
+output   range_weight_table_41_ce0;
+input  [4:0] range_weight_table_41_q0;
+output  [7:0] range_weight_table_42_address0;
+output   range_weight_table_42_ce0;
+input  [4:0] range_weight_table_42_q0;
+output  [7:0] range_weight_table_43_address0;
+output   range_weight_table_43_ce0;
+input  [4:0] range_weight_table_43_q0;
+output  [7:0] range_weight_table_44_address0;
+output   range_weight_table_44_ce0;
+input  [4:0] range_weight_table_44_q0;
+output  [7:0] range_weight_table_45_address0;
+output   range_weight_table_45_ce0;
+input  [4:0] range_weight_table_45_q0;
+output  [7:0] range_weight_table_46_address0;
+output   range_weight_table_46_ce0;
+input  [4:0] range_weight_table_46_q0;
+output  [7:0] range_weight_table_47_address0;
+output   range_weight_table_47_ce0;
+input  [4:0] range_weight_table_47_q0;
+output  [7:0] range_weight_table_48_address0;
+output   range_weight_table_48_ce0;
+input  [4:0] range_weight_table_48_q0;
 output  [7:0] ap_return;
 
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg color_weight_table_0_ce0;
-reg color_weight_table_1_ce0;
-reg color_weight_table_2_ce0;
-reg color_weight_table_3_ce0;
-reg color_weight_table_4_ce0;
-reg color_weight_table_5_ce0;
-reg color_weight_table_6_ce0;
-reg color_weight_table_7_ce0;
-reg color_weight_table_8_ce0;
-reg color_weight_table_9_ce0;
-reg color_weight_table_10_ce0;
-reg color_weight_table_11_ce0;
-reg color_weight_table_12_ce0;
-reg color_weight_table_13_ce0;
-reg color_weight_table_14_ce0;
-reg color_weight_table_15_ce0;
-reg color_weight_table_16_ce0;
-reg color_weight_table_17_ce0;
-reg color_weight_table_18_ce0;
-reg color_weight_table_19_ce0;
-reg color_weight_table_20_ce0;
-reg color_weight_table_21_ce0;
-reg color_weight_table_22_ce0;
-reg color_weight_table_23_ce0;
-reg color_weight_table_24_ce0;
-reg color_weight_table_25_ce0;
-reg color_weight_table_26_ce0;
-reg color_weight_table_27_ce0;
-reg color_weight_table_28_ce0;
-reg color_weight_table_29_ce0;
-reg color_weight_table_30_ce0;
-reg color_weight_table_31_ce0;
-reg color_weight_table_32_ce0;
-reg color_weight_table_33_ce0;
-reg color_weight_table_34_ce0;
-reg color_weight_table_35_ce0;
-reg color_weight_table_36_ce0;
-reg color_weight_table_37_ce0;
-reg color_weight_table_38_ce0;
-reg color_weight_table_39_ce0;
-reg color_weight_table_40_ce0;
-reg color_weight_table_41_ce0;
-reg color_weight_table_42_ce0;
-reg color_weight_table_43_ce0;
-reg color_weight_table_44_ce0;
-reg color_weight_table_45_ce0;
-reg color_weight_table_46_ce0;
-reg color_weight_table_47_ce0;
-reg color_weight_table_48_ce0;
+reg range_weight_table_0_ce0;
+reg range_weight_table_1_ce0;
+reg range_weight_table_2_ce0;
+reg range_weight_table_3_ce0;
+reg range_weight_table_4_ce0;
+reg range_weight_table_5_ce0;
+reg range_weight_table_6_ce0;
+reg range_weight_table_7_ce0;
+reg range_weight_table_8_ce0;
+reg range_weight_table_9_ce0;
+reg range_weight_table_10_ce0;
+reg range_weight_table_11_ce0;
+reg range_weight_table_12_ce0;
+reg range_weight_table_13_ce0;
+reg range_weight_table_14_ce0;
+reg range_weight_table_15_ce0;
+reg range_weight_table_16_ce0;
+reg range_weight_table_17_ce0;
+reg range_weight_table_18_ce0;
+reg range_weight_table_19_ce0;
+reg range_weight_table_20_ce0;
+reg range_weight_table_21_ce0;
+reg range_weight_table_22_ce0;
+reg range_weight_table_23_ce0;
+reg range_weight_table_24_ce0;
+reg range_weight_table_25_ce0;
+reg range_weight_table_26_ce0;
+reg range_weight_table_27_ce0;
+reg range_weight_table_28_ce0;
+reg range_weight_table_29_ce0;
+reg range_weight_table_30_ce0;
+reg range_weight_table_31_ce0;
+reg range_weight_table_32_ce0;
+reg range_weight_table_33_ce0;
+reg range_weight_table_34_ce0;
+reg range_weight_table_35_ce0;
+reg range_weight_table_36_ce0;
+reg range_weight_table_37_ce0;
+reg range_weight_table_38_ce0;
+reg range_weight_table_39_ce0;
+reg range_weight_table_40_ce0;
+reg range_weight_table_41_ce0;
+reg range_weight_table_42_ce0;
+reg range_weight_table_43_ce0;
+reg range_weight_table_44_ce0;
+reg range_weight_table_45_ce0;
+reg range_weight_table_46_ce0;
+reg range_weight_table_47_ce0;
+reg range_weight_table_48_ce0;
 
 (* fsm_encoding = "none" *) reg   [0:0] ap_CS_fsm;
 wire    ap_CS_fsm_pp0_stage0;
@@ -4088,398 +4088,6 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_0_ce0 = 1'b1;
-    end else begin
-        color_weight_table_0_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_10_ce0 = 1'b1;
-    end else begin
-        color_weight_table_10_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_11_ce0 = 1'b1;
-    end else begin
-        color_weight_table_11_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_12_ce0 = 1'b1;
-    end else begin
-        color_weight_table_12_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_13_ce0 = 1'b1;
-    end else begin
-        color_weight_table_13_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_14_ce0 = 1'b1;
-    end else begin
-        color_weight_table_14_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_15_ce0 = 1'b1;
-    end else begin
-        color_weight_table_15_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_16_ce0 = 1'b1;
-    end else begin
-        color_weight_table_16_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_17_ce0 = 1'b1;
-    end else begin
-        color_weight_table_17_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_18_ce0 = 1'b1;
-    end else begin
-        color_weight_table_18_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_19_ce0 = 1'b1;
-    end else begin
-        color_weight_table_19_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_1_ce0 = 1'b1;
-    end else begin
-        color_weight_table_1_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_20_ce0 = 1'b1;
-    end else begin
-        color_weight_table_20_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_21_ce0 = 1'b1;
-    end else begin
-        color_weight_table_21_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_22_ce0 = 1'b1;
-    end else begin
-        color_weight_table_22_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_23_ce0 = 1'b1;
-    end else begin
-        color_weight_table_23_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_24_ce0 = 1'b1;
-    end else begin
-        color_weight_table_24_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_25_ce0 = 1'b1;
-    end else begin
-        color_weight_table_25_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_26_ce0 = 1'b1;
-    end else begin
-        color_weight_table_26_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_27_ce0 = 1'b1;
-    end else begin
-        color_weight_table_27_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_28_ce0 = 1'b1;
-    end else begin
-        color_weight_table_28_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_29_ce0 = 1'b1;
-    end else begin
-        color_weight_table_29_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_2_ce0 = 1'b1;
-    end else begin
-        color_weight_table_2_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_30_ce0 = 1'b1;
-    end else begin
-        color_weight_table_30_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_31_ce0 = 1'b1;
-    end else begin
-        color_weight_table_31_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_32_ce0 = 1'b1;
-    end else begin
-        color_weight_table_32_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_33_ce0 = 1'b1;
-    end else begin
-        color_weight_table_33_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_34_ce0 = 1'b1;
-    end else begin
-        color_weight_table_34_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_35_ce0 = 1'b1;
-    end else begin
-        color_weight_table_35_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_36_ce0 = 1'b1;
-    end else begin
-        color_weight_table_36_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_37_ce0 = 1'b1;
-    end else begin
-        color_weight_table_37_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_38_ce0 = 1'b1;
-    end else begin
-        color_weight_table_38_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_39_ce0 = 1'b1;
-    end else begin
-        color_weight_table_39_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_3_ce0 = 1'b1;
-    end else begin
-        color_weight_table_3_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_40_ce0 = 1'b1;
-    end else begin
-        color_weight_table_40_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_41_ce0 = 1'b1;
-    end else begin
-        color_weight_table_41_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_42_ce0 = 1'b1;
-    end else begin
-        color_weight_table_42_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_43_ce0 = 1'b1;
-    end else begin
-        color_weight_table_43_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_44_ce0 = 1'b1;
-    end else begin
-        color_weight_table_44_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_45_ce0 = 1'b1;
-    end else begin
-        color_weight_table_45_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_46_ce0 = 1'b1;
-    end else begin
-        color_weight_table_46_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_47_ce0 = 1'b1;
-    end else begin
-        color_weight_table_47_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_48_ce0 = 1'b1;
-    end else begin
-        color_weight_table_48_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_4_ce0 = 1'b1;
-    end else begin
-        color_weight_table_4_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_5_ce0 = 1'b1;
-    end else begin
-        color_weight_table_5_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_6_ce0 = 1'b1;
-    end else begin
-        color_weight_table_6_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_7_ce0 = 1'b1;
-    end else begin
-        color_weight_table_7_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_8_ce0 = 1'b1;
-    end else begin
-        color_weight_table_8_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        color_weight_table_9_ce0 = 1'b1;
-    end else begin
-        color_weight_table_9_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         grp_fu_3708_ce = 1'b1;
     end else begin
@@ -5280,6 +4888,398 @@ always @ (*) begin
 end
 
 always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_0_ce0 = 1'b1;
+    end else begin
+        range_weight_table_0_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_10_ce0 = 1'b1;
+    end else begin
+        range_weight_table_10_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_11_ce0 = 1'b1;
+    end else begin
+        range_weight_table_11_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_12_ce0 = 1'b1;
+    end else begin
+        range_weight_table_12_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_13_ce0 = 1'b1;
+    end else begin
+        range_weight_table_13_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_14_ce0 = 1'b1;
+    end else begin
+        range_weight_table_14_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_15_ce0 = 1'b1;
+    end else begin
+        range_weight_table_15_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_16_ce0 = 1'b1;
+    end else begin
+        range_weight_table_16_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_17_ce0 = 1'b1;
+    end else begin
+        range_weight_table_17_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_18_ce0 = 1'b1;
+    end else begin
+        range_weight_table_18_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_19_ce0 = 1'b1;
+    end else begin
+        range_weight_table_19_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_1_ce0 = 1'b1;
+    end else begin
+        range_weight_table_1_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_20_ce0 = 1'b1;
+    end else begin
+        range_weight_table_20_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_21_ce0 = 1'b1;
+    end else begin
+        range_weight_table_21_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_22_ce0 = 1'b1;
+    end else begin
+        range_weight_table_22_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_23_ce0 = 1'b1;
+    end else begin
+        range_weight_table_23_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_24_ce0 = 1'b1;
+    end else begin
+        range_weight_table_24_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_25_ce0 = 1'b1;
+    end else begin
+        range_weight_table_25_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_26_ce0 = 1'b1;
+    end else begin
+        range_weight_table_26_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_27_ce0 = 1'b1;
+    end else begin
+        range_weight_table_27_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_28_ce0 = 1'b1;
+    end else begin
+        range_weight_table_28_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_29_ce0 = 1'b1;
+    end else begin
+        range_weight_table_29_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_2_ce0 = 1'b1;
+    end else begin
+        range_weight_table_2_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_30_ce0 = 1'b1;
+    end else begin
+        range_weight_table_30_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_31_ce0 = 1'b1;
+    end else begin
+        range_weight_table_31_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_32_ce0 = 1'b1;
+    end else begin
+        range_weight_table_32_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_33_ce0 = 1'b1;
+    end else begin
+        range_weight_table_33_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_34_ce0 = 1'b1;
+    end else begin
+        range_weight_table_34_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_35_ce0 = 1'b1;
+    end else begin
+        range_weight_table_35_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_36_ce0 = 1'b1;
+    end else begin
+        range_weight_table_36_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_37_ce0 = 1'b1;
+    end else begin
+        range_weight_table_37_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_38_ce0 = 1'b1;
+    end else begin
+        range_weight_table_38_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_39_ce0 = 1'b1;
+    end else begin
+        range_weight_table_39_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_3_ce0 = 1'b1;
+    end else begin
+        range_weight_table_3_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_40_ce0 = 1'b1;
+    end else begin
+        range_weight_table_40_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_41_ce0 = 1'b1;
+    end else begin
+        range_weight_table_41_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_42_ce0 = 1'b1;
+    end else begin
+        range_weight_table_42_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_43_ce0 = 1'b1;
+    end else begin
+        range_weight_table_43_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_44_ce0 = 1'b1;
+    end else begin
+        range_weight_table_44_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_45_ce0 = 1'b1;
+    end else begin
+        range_weight_table_45_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_46_ce0 = 1'b1;
+    end else begin
+        range_weight_table_46_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_47_ce0 = 1'b1;
+    end else begin
+        range_weight_table_47_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_48_ce0 = 1'b1;
+    end else begin
+        range_weight_table_48_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_4_ce0 = 1'b1;
+    end else begin
+        range_weight_table_4_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_5_ce0 = 1'b1;
+    end else begin
+        range_weight_table_5_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_6_ce0 = 1'b1;
+    end else begin
+        range_weight_table_6_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_7_ce0 = 1'b1;
+    end else begin
+        range_weight_table_7_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_8_ce0 = 1'b1;
+    end else begin
+        range_weight_table_8_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_ce) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        range_weight_table_9_ce0 = 1'b1;
+    end else begin
+        range_weight_table_9_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
     case (ap_CS_fsm)
         ap_ST_fsm_pp0_stage0 : begin
             ap_NS_fsm = ap_ST_fsm_pp0_stage0;
@@ -5399,104 +5399,6 @@ assign ap_enable_pp0 = (ap_idle_pp0 ^ 1'b1);
 assign ap_enable_reg_pp0_iter0 = ap_start;
 
 assign ap_return = ((icmp_ln1073_fu_5872_p2[0:0] == 1'b1) ? trunc_ln_reg_8417 : 8'd255);
-
-assign color_weight_table_0_address0 = zext_ln111_fu_1769_p1;
-
-assign color_weight_table_10_address0 = zext_ln111_10_fu_2179_p1;
-
-assign color_weight_table_11_address0 = zext_ln111_11_fu_2220_p1;
-
-assign color_weight_table_12_address0 = zext_ln111_12_fu_2261_p1;
-
-assign color_weight_table_13_address0 = zext_ln111_13_fu_2302_p1;
-
-assign color_weight_table_14_address0 = zext_ln111_14_fu_2343_p1;
-
-assign color_weight_table_15_address0 = zext_ln111_15_fu_2384_p1;
-
-assign color_weight_table_16_address0 = zext_ln111_16_fu_2425_p1;
-
-assign color_weight_table_17_address0 = zext_ln111_17_fu_2466_p1;
-
-assign color_weight_table_18_address0 = zext_ln111_18_fu_2507_p1;
-
-assign color_weight_table_19_address0 = zext_ln111_19_fu_2548_p1;
-
-assign color_weight_table_1_address0 = zext_ln111_1_fu_1810_p1;
-
-assign color_weight_table_20_address0 = zext_ln111_20_fu_2589_p1;
-
-assign color_weight_table_21_address0 = zext_ln111_21_fu_2630_p1;
-
-assign color_weight_table_22_address0 = zext_ln111_22_fu_2671_p1;
-
-assign color_weight_table_23_address0 = zext_ln111_23_fu_2712_p1;
-
-assign color_weight_table_24_address0 = 64'd0;
-
-assign color_weight_table_25_address0 = zext_ln111_24_fu_2753_p1;
-
-assign color_weight_table_26_address0 = zext_ln111_25_fu_2794_p1;
-
-assign color_weight_table_27_address0 = zext_ln111_26_fu_2835_p1;
-
-assign color_weight_table_28_address0 = zext_ln111_27_fu_2876_p1;
-
-assign color_weight_table_29_address0 = zext_ln111_28_fu_2917_p1;
-
-assign color_weight_table_2_address0 = zext_ln111_2_fu_1851_p1;
-
-assign color_weight_table_30_address0 = zext_ln111_29_fu_2958_p1;
-
-assign color_weight_table_31_address0 = zext_ln111_30_fu_2999_p1;
-
-assign color_weight_table_32_address0 = zext_ln111_31_fu_3040_p1;
-
-assign color_weight_table_33_address0 = zext_ln111_32_fu_3081_p1;
-
-assign color_weight_table_34_address0 = zext_ln111_33_fu_3122_p1;
-
-assign color_weight_table_35_address0 = zext_ln111_34_fu_3163_p1;
-
-assign color_weight_table_36_address0 = zext_ln111_35_fu_3204_p1;
-
-assign color_weight_table_37_address0 = zext_ln111_36_fu_3245_p1;
-
-assign color_weight_table_38_address0 = zext_ln111_37_fu_3286_p1;
-
-assign color_weight_table_39_address0 = zext_ln111_38_fu_3327_p1;
-
-assign color_weight_table_3_address0 = zext_ln111_3_fu_1892_p1;
-
-assign color_weight_table_40_address0 = zext_ln111_39_fu_3368_p1;
-
-assign color_weight_table_41_address0 = zext_ln111_40_fu_3409_p1;
-
-assign color_weight_table_42_address0 = zext_ln111_41_fu_3450_p1;
-
-assign color_weight_table_43_address0 = zext_ln111_42_fu_3491_p1;
-
-assign color_weight_table_44_address0 = zext_ln111_43_fu_3532_p1;
-
-assign color_weight_table_45_address0 = zext_ln111_44_fu_3573_p1;
-
-assign color_weight_table_46_address0 = zext_ln111_45_fu_3614_p1;
-
-assign color_weight_table_47_address0 = zext_ln111_46_fu_3655_p1;
-
-assign color_weight_table_48_address0 = zext_ln111_47_fu_3696_p1;
-
-assign color_weight_table_4_address0 = zext_ln111_4_fu_1933_p1;
-
-assign color_weight_table_5_address0 = zext_ln111_5_fu_1974_p1;
-
-assign color_weight_table_6_address0 = zext_ln111_6_fu_2015_p1;
-
-assign color_weight_table_7_address0 = zext_ln111_7_fu_2056_p1;
-
-assign color_weight_table_8_address0 = zext_ln111_8_fu_2097_p1;
-
-assign color_weight_table_9_address0 = zext_ln111_9_fu_2138_p1;
 
 assign diff_V_100_fu_3032_p3 = ((p_Result_49_fu_3014_p3[0:0] == 1'b1) ? diff_V_99_fu_3026_p2 : diff_V_98_fu_3022_p1);
 
@@ -5792,7 +5694,7 @@ assign grp_fu_3708_p00 = p_read_61_reg_6516;
 
 assign grp_fu_3708_p1 = grp_fu_3708_p10;
 
-assign grp_fu_3708_p10 = color_weight_table_0_q0;
+assign grp_fu_3708_p10 = range_weight_table_0_q0;
 
 assign grp_fu_3721_p0 = grp_fu_3721_p00;
 
@@ -5800,7 +5702,7 @@ assign grp_fu_3721_p00 = p_read_60_reg_6511;
 
 assign grp_fu_3721_p1 = grp_fu_3721_p10;
 
-assign grp_fu_3721_p10 = color_weight_table_1_q0;
+assign grp_fu_3721_p10 = range_weight_table_1_q0;
 
 assign grp_fu_3734_p0 = grp_fu_3734_p00;
 
@@ -5808,7 +5710,7 @@ assign grp_fu_3734_p00 = p_read_59_reg_6506;
 
 assign grp_fu_3734_p1 = grp_fu_3734_p10;
 
-assign grp_fu_3734_p10 = color_weight_table_2_q0;
+assign grp_fu_3734_p10 = range_weight_table_2_q0;
 
 assign grp_fu_3747_p0 = grp_fu_3747_p00;
 
@@ -5816,7 +5718,7 @@ assign grp_fu_3747_p00 = p_read_58_reg_6501;
 
 assign grp_fu_3747_p1 = grp_fu_3747_p10;
 
-assign grp_fu_3747_p10 = color_weight_table_3_q0;
+assign grp_fu_3747_p10 = range_weight_table_3_q0;
 
 assign grp_fu_3760_p0 = grp_fu_3760_p00;
 
@@ -5824,7 +5726,7 @@ assign grp_fu_3760_p00 = p_read_57_reg_6496;
 
 assign grp_fu_3760_p1 = grp_fu_3760_p10;
 
-assign grp_fu_3760_p10 = color_weight_table_4_q0;
+assign grp_fu_3760_p10 = range_weight_table_4_q0;
 
 assign grp_fu_3773_p0 = grp_fu_3773_p00;
 
@@ -5832,7 +5734,7 @@ assign grp_fu_3773_p00 = p_read_56_reg_6491;
 
 assign grp_fu_3773_p1 = grp_fu_3773_p10;
 
-assign grp_fu_3773_p10 = color_weight_table_5_q0;
+assign grp_fu_3773_p10 = range_weight_table_5_q0;
 
 assign grp_fu_3786_p0 = grp_fu_3786_p00;
 
@@ -5840,7 +5742,7 @@ assign grp_fu_3786_p00 = p_read_55_reg_6486;
 
 assign grp_fu_3786_p1 = grp_fu_3786_p10;
 
-assign grp_fu_3786_p10 = color_weight_table_6_q0;
+assign grp_fu_3786_p10 = range_weight_table_6_q0;
 
 assign grp_fu_3799_p0 = grp_fu_3799_p00;
 
@@ -5848,7 +5750,7 @@ assign grp_fu_3799_p00 = p_read_54_reg_6481;
 
 assign grp_fu_3799_p1 = grp_fu_3799_p10;
 
-assign grp_fu_3799_p10 = color_weight_table_7_q0;
+assign grp_fu_3799_p10 = range_weight_table_7_q0;
 
 assign grp_fu_3812_p0 = grp_fu_3812_p00;
 
@@ -5856,7 +5758,7 @@ assign grp_fu_3812_p00 = p_read_53_reg_6476;
 
 assign grp_fu_3812_p1 = grp_fu_3812_p10;
 
-assign grp_fu_3812_p10 = color_weight_table_8_q0;
+assign grp_fu_3812_p10 = range_weight_table_8_q0;
 
 assign grp_fu_3825_p0 = grp_fu_3825_p00;
 
@@ -5864,7 +5766,7 @@ assign grp_fu_3825_p00 = p_read_52_reg_6471;
 
 assign grp_fu_3825_p1 = grp_fu_3825_p10;
 
-assign grp_fu_3825_p10 = color_weight_table_9_q0;
+assign grp_fu_3825_p10 = range_weight_table_9_q0;
 
 assign grp_fu_3838_p0 = grp_fu_3838_p00;
 
@@ -5872,7 +5774,7 @@ assign grp_fu_3838_p00 = p_read_51_reg_6466;
 
 assign grp_fu_3838_p1 = grp_fu_3838_p10;
 
-assign grp_fu_3838_p10 = color_weight_table_10_q0;
+assign grp_fu_3838_p10 = range_weight_table_10_q0;
 
 assign grp_fu_3851_p0 = grp_fu_3851_p00;
 
@@ -5880,7 +5782,7 @@ assign grp_fu_3851_p00 = p_read_50_reg_6461;
 
 assign grp_fu_3851_p1 = grp_fu_3851_p10;
 
-assign grp_fu_3851_p10 = color_weight_table_11_q0;
+assign grp_fu_3851_p10 = range_weight_table_11_q0;
 
 assign grp_fu_3864_p0 = grp_fu_3864_p00;
 
@@ -5888,7 +5790,7 @@ assign grp_fu_3864_p00 = p_read_49_reg_6456;
 
 assign grp_fu_3864_p1 = grp_fu_3864_p10;
 
-assign grp_fu_3864_p10 = color_weight_table_12_q0;
+assign grp_fu_3864_p10 = range_weight_table_12_q0;
 
 assign grp_fu_3877_p0 = grp_fu_3877_p00;
 
@@ -5896,7 +5798,7 @@ assign grp_fu_3877_p00 = p_read_48_reg_6451;
 
 assign grp_fu_3877_p1 = grp_fu_3877_p10;
 
-assign grp_fu_3877_p10 = color_weight_table_13_q0;
+assign grp_fu_3877_p10 = range_weight_table_13_q0;
 
 assign grp_fu_3890_p0 = grp_fu_3890_p00;
 
@@ -5904,7 +5806,7 @@ assign grp_fu_3890_p00 = p_read_47_reg_6446;
 
 assign grp_fu_3890_p1 = grp_fu_3890_p10;
 
-assign grp_fu_3890_p10 = color_weight_table_14_q0;
+assign grp_fu_3890_p10 = range_weight_table_14_q0;
 
 assign grp_fu_3903_p0 = grp_fu_3903_p00;
 
@@ -5912,7 +5814,7 @@ assign grp_fu_3903_p00 = p_read_46_reg_6441;
 
 assign grp_fu_3903_p1 = grp_fu_3903_p10;
 
-assign grp_fu_3903_p10 = color_weight_table_15_q0;
+assign grp_fu_3903_p10 = range_weight_table_15_q0;
 
 assign grp_fu_3916_p0 = grp_fu_3916_p00;
 
@@ -5920,7 +5822,7 @@ assign grp_fu_3916_p00 = p_read_45_reg_6436;
 
 assign grp_fu_3916_p1 = grp_fu_3916_p10;
 
-assign grp_fu_3916_p10 = color_weight_table_16_q0;
+assign grp_fu_3916_p10 = range_weight_table_16_q0;
 
 assign grp_fu_3929_p0 = grp_fu_3929_p00;
 
@@ -5928,7 +5830,7 @@ assign grp_fu_3929_p00 = p_read_44_reg_6431;
 
 assign grp_fu_3929_p1 = grp_fu_3929_p10;
 
-assign grp_fu_3929_p10 = color_weight_table_17_q0;
+assign grp_fu_3929_p10 = range_weight_table_17_q0;
 
 assign grp_fu_3942_p0 = grp_fu_3942_p00;
 
@@ -5936,7 +5838,7 @@ assign grp_fu_3942_p00 = p_read_43_reg_6426;
 
 assign grp_fu_3942_p1 = grp_fu_3942_p10;
 
-assign grp_fu_3942_p10 = color_weight_table_18_q0;
+assign grp_fu_3942_p10 = range_weight_table_18_q0;
 
 assign grp_fu_3955_p0 = grp_fu_3955_p00;
 
@@ -5944,7 +5846,7 @@ assign grp_fu_3955_p00 = p_read_42_reg_6421;
 
 assign grp_fu_3955_p1 = grp_fu_3955_p10;
 
-assign grp_fu_3955_p10 = color_weight_table_19_q0;
+assign grp_fu_3955_p10 = range_weight_table_19_q0;
 
 assign grp_fu_3968_p0 = grp_fu_3968_p00;
 
@@ -5952,7 +5854,7 @@ assign grp_fu_3968_p00 = p_read_41_reg_6416;
 
 assign grp_fu_3968_p1 = grp_fu_3968_p10;
 
-assign grp_fu_3968_p10 = color_weight_table_20_q0;
+assign grp_fu_3968_p10 = range_weight_table_20_q0;
 
 assign grp_fu_3981_p0 = grp_fu_3981_p00;
 
@@ -5960,7 +5862,7 @@ assign grp_fu_3981_p00 = p_read_40_reg_6411;
 
 assign grp_fu_3981_p1 = grp_fu_3981_p10;
 
-assign grp_fu_3981_p10 = color_weight_table_21_q0;
+assign grp_fu_3981_p10 = range_weight_table_21_q0;
 
 assign grp_fu_3994_p0 = grp_fu_3994_p00;
 
@@ -5968,7 +5870,7 @@ assign grp_fu_3994_p00 = p_read_39_reg_6406;
 
 assign grp_fu_3994_p1 = grp_fu_3994_p10;
 
-assign grp_fu_3994_p10 = color_weight_table_22_q0;
+assign grp_fu_3994_p10 = range_weight_table_22_q0;
 
 assign grp_fu_4007_p0 = grp_fu_4007_p00;
 
@@ -5976,7 +5878,7 @@ assign grp_fu_4007_p00 = p_read_38_reg_6401;
 
 assign grp_fu_4007_p1 = grp_fu_4007_p10;
 
-assign grp_fu_4007_p10 = color_weight_table_23_q0;
+assign grp_fu_4007_p10 = range_weight_table_23_q0;
 
 assign grp_fu_4020_p0 = grp_fu_4020_p00;
 
@@ -5984,7 +5886,7 @@ assign grp_fu_4020_p00 = p_read_37_reg_6396;
 
 assign grp_fu_4020_p1 = grp_fu_4020_p10;
 
-assign grp_fu_4020_p10 = color_weight_table_24_q0;
+assign grp_fu_4020_p10 = range_weight_table_24_q0;
 
 assign grp_fu_4033_p0 = grp_fu_4033_p00;
 
@@ -5992,7 +5894,7 @@ assign grp_fu_4033_p00 = p_read_36_reg_6391;
 
 assign grp_fu_4033_p1 = grp_fu_4033_p10;
 
-assign grp_fu_4033_p10 = color_weight_table_25_q0;
+assign grp_fu_4033_p10 = range_weight_table_25_q0;
 
 assign grp_fu_4046_p0 = grp_fu_4046_p00;
 
@@ -6000,7 +5902,7 @@ assign grp_fu_4046_p00 = p_read_35_reg_6386;
 
 assign grp_fu_4046_p1 = grp_fu_4046_p10;
 
-assign grp_fu_4046_p10 = color_weight_table_26_q0;
+assign grp_fu_4046_p10 = range_weight_table_26_q0;
 
 assign grp_fu_4059_p0 = grp_fu_4059_p00;
 
@@ -6008,7 +5910,7 @@ assign grp_fu_4059_p00 = p_read_34_reg_6381;
 
 assign grp_fu_4059_p1 = grp_fu_4059_p10;
 
-assign grp_fu_4059_p10 = color_weight_table_27_q0;
+assign grp_fu_4059_p10 = range_weight_table_27_q0;
 
 assign grp_fu_4072_p0 = grp_fu_4072_p00;
 
@@ -6016,7 +5918,7 @@ assign grp_fu_4072_p00 = p_read_33_reg_6376;
 
 assign grp_fu_4072_p1 = grp_fu_4072_p10;
 
-assign grp_fu_4072_p10 = color_weight_table_28_q0;
+assign grp_fu_4072_p10 = range_weight_table_28_q0;
 
 assign grp_fu_4085_p0 = grp_fu_4085_p00;
 
@@ -6024,7 +5926,7 @@ assign grp_fu_4085_p00 = p_read_32_reg_6371;
 
 assign grp_fu_4085_p1 = grp_fu_4085_p10;
 
-assign grp_fu_4085_p10 = color_weight_table_29_q0;
+assign grp_fu_4085_p10 = range_weight_table_29_q0;
 
 assign grp_fu_4098_p0 = grp_fu_4098_p00;
 
@@ -6032,7 +5934,7 @@ assign grp_fu_4098_p00 = p_read_31_reg_6366;
 
 assign grp_fu_4098_p1 = grp_fu_4098_p10;
 
-assign grp_fu_4098_p10 = color_weight_table_30_q0;
+assign grp_fu_4098_p10 = range_weight_table_30_q0;
 
 assign grp_fu_4111_p0 = grp_fu_4111_p00;
 
@@ -6040,7 +5942,7 @@ assign grp_fu_4111_p00 = p_read_30_reg_6361;
 
 assign grp_fu_4111_p1 = grp_fu_4111_p10;
 
-assign grp_fu_4111_p10 = color_weight_table_31_q0;
+assign grp_fu_4111_p10 = range_weight_table_31_q0;
 
 assign grp_fu_4124_p0 = grp_fu_4124_p00;
 
@@ -6048,7 +5950,7 @@ assign grp_fu_4124_p00 = p_read_29_reg_6356;
 
 assign grp_fu_4124_p1 = grp_fu_4124_p10;
 
-assign grp_fu_4124_p10 = color_weight_table_32_q0;
+assign grp_fu_4124_p10 = range_weight_table_32_q0;
 
 assign grp_fu_4137_p0 = grp_fu_4137_p00;
 
@@ -6056,7 +5958,7 @@ assign grp_fu_4137_p00 = p_read_28_reg_6351;
 
 assign grp_fu_4137_p1 = grp_fu_4137_p10;
 
-assign grp_fu_4137_p10 = color_weight_table_33_q0;
+assign grp_fu_4137_p10 = range_weight_table_33_q0;
 
 assign grp_fu_4150_p0 = grp_fu_4150_p00;
 
@@ -6064,7 +5966,7 @@ assign grp_fu_4150_p00 = p_read_27_reg_6346;
 
 assign grp_fu_4150_p1 = grp_fu_4150_p10;
 
-assign grp_fu_4150_p10 = color_weight_table_34_q0;
+assign grp_fu_4150_p10 = range_weight_table_34_q0;
 
 assign grp_fu_4163_p0 = grp_fu_4163_p00;
 
@@ -6072,7 +5974,7 @@ assign grp_fu_4163_p00 = p_read_26_reg_6341;
 
 assign grp_fu_4163_p1 = grp_fu_4163_p10;
 
-assign grp_fu_4163_p10 = color_weight_table_35_q0;
+assign grp_fu_4163_p10 = range_weight_table_35_q0;
 
 assign grp_fu_4176_p0 = grp_fu_4176_p00;
 
@@ -6080,7 +5982,7 @@ assign grp_fu_4176_p00 = p_read_25_reg_6336;
 
 assign grp_fu_4176_p1 = grp_fu_4176_p10;
 
-assign grp_fu_4176_p10 = color_weight_table_36_q0;
+assign grp_fu_4176_p10 = range_weight_table_36_q0;
 
 assign grp_fu_4189_p0 = grp_fu_4189_p00;
 
@@ -6088,7 +5990,7 @@ assign grp_fu_4189_p00 = p_read_24_reg_6331;
 
 assign grp_fu_4189_p1 = grp_fu_4189_p10;
 
-assign grp_fu_4189_p10 = color_weight_table_37_q0;
+assign grp_fu_4189_p10 = range_weight_table_37_q0;
 
 assign grp_fu_4202_p0 = grp_fu_4202_p00;
 
@@ -6096,7 +5998,7 @@ assign grp_fu_4202_p00 = p_read_23_reg_6326;
 
 assign grp_fu_4202_p1 = grp_fu_4202_p10;
 
-assign grp_fu_4202_p10 = color_weight_table_38_q0;
+assign grp_fu_4202_p10 = range_weight_table_38_q0;
 
 assign grp_fu_4215_p0 = grp_fu_4215_p00;
 
@@ -6104,7 +6006,7 @@ assign grp_fu_4215_p00 = p_read_22_reg_6321;
 
 assign grp_fu_4215_p1 = grp_fu_4215_p10;
 
-assign grp_fu_4215_p10 = color_weight_table_39_q0;
+assign grp_fu_4215_p10 = range_weight_table_39_q0;
 
 assign grp_fu_4228_p0 = grp_fu_4228_p00;
 
@@ -6112,7 +6014,7 @@ assign grp_fu_4228_p00 = p_read_21_reg_6316;
 
 assign grp_fu_4228_p1 = grp_fu_4228_p10;
 
-assign grp_fu_4228_p10 = color_weight_table_40_q0;
+assign grp_fu_4228_p10 = range_weight_table_40_q0;
 
 assign grp_fu_4241_p0 = grp_fu_4241_p00;
 
@@ -6120,7 +6022,7 @@ assign grp_fu_4241_p00 = p_read_20_reg_6311;
 
 assign grp_fu_4241_p1 = grp_fu_4241_p10;
 
-assign grp_fu_4241_p10 = color_weight_table_41_q0;
+assign grp_fu_4241_p10 = range_weight_table_41_q0;
 
 assign grp_fu_4254_p0 = grp_fu_4254_p00;
 
@@ -6128,7 +6030,7 @@ assign grp_fu_4254_p00 = p_read_19_reg_6306;
 
 assign grp_fu_4254_p1 = grp_fu_4254_p10;
 
-assign grp_fu_4254_p10 = color_weight_table_42_q0;
+assign grp_fu_4254_p10 = range_weight_table_42_q0;
 
 assign grp_fu_4267_p0 = grp_fu_4267_p00;
 
@@ -6136,7 +6038,7 @@ assign grp_fu_4267_p00 = p_read_18_reg_6301;
 
 assign grp_fu_4267_p1 = grp_fu_4267_p10;
 
-assign grp_fu_4267_p10 = color_weight_table_43_q0;
+assign grp_fu_4267_p10 = range_weight_table_43_q0;
 
 assign grp_fu_4280_p0 = grp_fu_4280_p00;
 
@@ -6144,7 +6046,7 @@ assign grp_fu_4280_p00 = p_read_17_reg_6296;
 
 assign grp_fu_4280_p1 = grp_fu_4280_p10;
 
-assign grp_fu_4280_p10 = color_weight_table_44_q0;
+assign grp_fu_4280_p10 = range_weight_table_44_q0;
 
 assign grp_fu_4293_p0 = grp_fu_4293_p00;
 
@@ -6152,7 +6054,7 @@ assign grp_fu_4293_p00 = p_read_16_reg_6291;
 
 assign grp_fu_4293_p1 = grp_fu_4293_p10;
 
-assign grp_fu_4293_p10 = color_weight_table_45_q0;
+assign grp_fu_4293_p10 = range_weight_table_45_q0;
 
 assign grp_fu_4306_p0 = grp_fu_4306_p00;
 
@@ -6160,7 +6062,7 @@ assign grp_fu_4306_p00 = p_read_15_reg_6286;
 
 assign grp_fu_4306_p1 = grp_fu_4306_p10;
 
-assign grp_fu_4306_p10 = color_weight_table_46_q0;
+assign grp_fu_4306_p10 = range_weight_table_46_q0;
 
 assign grp_fu_4319_p0 = grp_fu_4319_p00;
 
@@ -6168,7 +6070,7 @@ assign grp_fu_4319_p00 = p_read_14_reg_6281;
 
 assign grp_fu_4319_p1 = grp_fu_4319_p10;
 
-assign grp_fu_4319_p10 = color_weight_table_47_q0;
+assign grp_fu_4319_p10 = range_weight_table_47_q0;
 
 assign grp_fu_4332_p0 = grp_fu_4332_p00;
 
@@ -6176,7 +6078,7 @@ assign grp_fu_4332_p00 = p_read_reg_6276;
 
 assign grp_fu_4332_p1 = grp_fu_4332_p10;
 
-assign grp_fu_4332_p10 = color_weight_table_48_q0;
+assign grp_fu_4332_p10 = range_weight_table_48_q0;
 
 assign grp_fu_5827_p0 = grp_fu_5827_p00;
 
@@ -6813,6 +6715,104 @@ assign p_Result_s_fu_1743_p3 = s_V_fu_1737_p2[32'd8];
 assign pixel_weight_sum_V_fu_5813_p2 = (zext_ln232_289_fu_5810_p1 + add_ln232_92_fu_5804_p2);
 
 assign r_V_fu_5836_p2 = grp_fu_5827_p2 >> zext_ln994_fu_5833_p1;
+
+assign range_weight_table_0_address0 = zext_ln111_fu_1769_p1;
+
+assign range_weight_table_10_address0 = zext_ln111_10_fu_2179_p1;
+
+assign range_weight_table_11_address0 = zext_ln111_11_fu_2220_p1;
+
+assign range_weight_table_12_address0 = zext_ln111_12_fu_2261_p1;
+
+assign range_weight_table_13_address0 = zext_ln111_13_fu_2302_p1;
+
+assign range_weight_table_14_address0 = zext_ln111_14_fu_2343_p1;
+
+assign range_weight_table_15_address0 = zext_ln111_15_fu_2384_p1;
+
+assign range_weight_table_16_address0 = zext_ln111_16_fu_2425_p1;
+
+assign range_weight_table_17_address0 = zext_ln111_17_fu_2466_p1;
+
+assign range_weight_table_18_address0 = zext_ln111_18_fu_2507_p1;
+
+assign range_weight_table_19_address0 = zext_ln111_19_fu_2548_p1;
+
+assign range_weight_table_1_address0 = zext_ln111_1_fu_1810_p1;
+
+assign range_weight_table_20_address0 = zext_ln111_20_fu_2589_p1;
+
+assign range_weight_table_21_address0 = zext_ln111_21_fu_2630_p1;
+
+assign range_weight_table_22_address0 = zext_ln111_22_fu_2671_p1;
+
+assign range_weight_table_23_address0 = zext_ln111_23_fu_2712_p1;
+
+assign range_weight_table_24_address0 = 64'd0;
+
+assign range_weight_table_25_address0 = zext_ln111_24_fu_2753_p1;
+
+assign range_weight_table_26_address0 = zext_ln111_25_fu_2794_p1;
+
+assign range_weight_table_27_address0 = zext_ln111_26_fu_2835_p1;
+
+assign range_weight_table_28_address0 = zext_ln111_27_fu_2876_p1;
+
+assign range_weight_table_29_address0 = zext_ln111_28_fu_2917_p1;
+
+assign range_weight_table_2_address0 = zext_ln111_2_fu_1851_p1;
+
+assign range_weight_table_30_address0 = zext_ln111_29_fu_2958_p1;
+
+assign range_weight_table_31_address0 = zext_ln111_30_fu_2999_p1;
+
+assign range_weight_table_32_address0 = zext_ln111_31_fu_3040_p1;
+
+assign range_weight_table_33_address0 = zext_ln111_32_fu_3081_p1;
+
+assign range_weight_table_34_address0 = zext_ln111_33_fu_3122_p1;
+
+assign range_weight_table_35_address0 = zext_ln111_34_fu_3163_p1;
+
+assign range_weight_table_36_address0 = zext_ln111_35_fu_3204_p1;
+
+assign range_weight_table_37_address0 = zext_ln111_36_fu_3245_p1;
+
+assign range_weight_table_38_address0 = zext_ln111_37_fu_3286_p1;
+
+assign range_weight_table_39_address0 = zext_ln111_38_fu_3327_p1;
+
+assign range_weight_table_3_address0 = zext_ln111_3_fu_1892_p1;
+
+assign range_weight_table_40_address0 = zext_ln111_39_fu_3368_p1;
+
+assign range_weight_table_41_address0 = zext_ln111_40_fu_3409_p1;
+
+assign range_weight_table_42_address0 = zext_ln111_41_fu_3450_p1;
+
+assign range_weight_table_43_address0 = zext_ln111_42_fu_3491_p1;
+
+assign range_weight_table_44_address0 = zext_ln111_43_fu_3532_p1;
+
+assign range_weight_table_45_address0 = zext_ln111_44_fu_3573_p1;
+
+assign range_weight_table_46_address0 = zext_ln111_45_fu_3614_p1;
+
+assign range_weight_table_47_address0 = zext_ln111_46_fu_3655_p1;
+
+assign range_weight_table_48_address0 = zext_ln111_47_fu_3696_p1;
+
+assign range_weight_table_4_address0 = zext_ln111_4_fu_1933_p1;
+
+assign range_weight_table_5_address0 = zext_ln111_5_fu_1974_p1;
+
+assign range_weight_table_6_address0 = zext_ln111_6_fu_2015_p1;
+
+assign range_weight_table_7_address0 = zext_ln111_7_fu_2056_p1;
+
+assign range_weight_table_8_address0 = zext_ln111_8_fu_2097_p1;
+
+assign range_weight_table_9_address0 = zext_ln111_9_fu_2138_p1;
 
 assign ret_V_587_fu_4493_p2 = (zext_ln232_181_fu_4489_p1 + zext_ln232_180_fu_4485_p1);
 

@@ -67,52 +67,52 @@ port (
     hdr_sat_th : IN STD_LOGIC_VECTOR (11 downto 0);
     hdr_noise_th : IN STD_LOGIC_VECTOR (11 downto 0);
     hdr_motion_th : IN STD_LOGIC_VECTOR (15 downto 0);
-    bnr_space_kernel_1_0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_1 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_2 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_3 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_4 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_5 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_6 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_7 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_8 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_9 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_10 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_11 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_12 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_13 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_14 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_15 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_16 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_17 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_18 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_19 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_20 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_21 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_22 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_23 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_1_24 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_1 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_2 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_3 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_4 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_5 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_6 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_7 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_8 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_9 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_10 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_11 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_12 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_13 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_14 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_space_kernel_2_15 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    bnr_color_weight_table_ce0 : OUT STD_LOGIC;
-    bnr_color_weight_table_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_weight_table_we0 : OUT STD_LOGIC;
+    bnr_spatial_weight_kernel_1_0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_1 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_2 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_3 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_4 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_5 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_6 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_7 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_8 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_9 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_10 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_11 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_12 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_13 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_14 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_15 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_16 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_17 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_18 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_19 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_20 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_21 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_22 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_23 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_1_24 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_1 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_2 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_3 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_4 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_5 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_6 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_7 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_8 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_9 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_10 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_11 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_12 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_13 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_14 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_spatial_weight_kernel_2_15 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_range_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    bnr_range_weight_table_ce0 : OUT STD_LOGIC;
+    bnr_range_weight_table_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+    bnr_range_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_range_weight_table_we0 : OUT STD_LOGIC;
     dgain_gain : IN STD_LOGIC_VECTOR (11 downto 0);
     lsc_grid_width : IN STD_LOGIC_VECTOR (13 downto 0);
     lsc_grid_height : IN STD_LOGIC_VECTOR (13 downto 0);
@@ -192,60 +192,60 @@ port (
     stat_af_out_fv_1 : OUT STD_LOGIC_VECTOR (39 downto 0);
     stat_af_out_cnt_0 : OUT STD_LOGIC_VECTOR (39 downto 0);
     stat_af_out_cnt_1 : OUT STD_LOGIC_VECTOR (39 downto 0);
-    ynr_space_kernel_0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_1 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_2 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_3 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_4 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_5 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_6 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_7 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_8 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_9 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_10 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_11 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_12 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_13 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_14 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_15 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_16 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_17 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_18 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_19 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_20 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_21 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_22 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_23 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_24 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_25 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_26 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_27 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_28 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_29 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_30 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_31 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_32 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_33 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_34 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_35 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_36 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_37 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_38 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_39 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_40 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_41 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_42 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_43 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_44 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_45 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_46 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_47 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_space_kernel_48 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_color_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    ynr_color_weight_table_ce0 : OUT STD_LOGIC;
-    ynr_color_weight_table_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-    ynr_color_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    ynr_color_weight_table_we0 : OUT STD_LOGIC;
+    ynr_spatial_weight_kernel_0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_1 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_2 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_3 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_4 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_5 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_6 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_7 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_8 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_9 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_10 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_11 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_12 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_13 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_14 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_15 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_16 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_17 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_18 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_19 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_20 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_21 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_22 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_23 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_24 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_25 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_26 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_27 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_28 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_29 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_30 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_31 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_32 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_33 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_34 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_35 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_36 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_37 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_38 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_39 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_40 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_41 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_42 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_43 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_44 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_45 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_46 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_47 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_spatial_weight_kernel_48 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_range_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    ynr_range_weight_table_ce0 : OUT STD_LOGIC;
+    ynr_range_weight_table_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+    ynr_range_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    ynr_range_weight_table_we0 : OUT STD_LOGIC;
     ynr_cnr_level : IN STD_LOGIC_VECTOR (3 downto 0);
     ee_strength : IN STD_LOGIC_VECTOR (7 downto 0);
     tdn_alpha_lut_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
@@ -364,47 +364,47 @@ port (
     hdr_sat_th_ap_vld : IN STD_LOGIC;
     hdr_noise_th_ap_vld : IN STD_LOGIC;
     hdr_motion_th_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_0_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_1_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_2_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_3_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_4_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_5_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_6_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_7_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_8_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_9_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_10_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_11_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_12_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_13_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_14_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_15_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_16_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_17_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_18_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_19_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_20_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_21_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_22_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_23_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_1_24_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_0_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_1_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_2_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_3_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_4_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_5_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_6_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_7_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_8_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_9_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_10_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_11_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_12_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_13_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_14_ap_vld : IN STD_LOGIC;
-    bnr_space_kernel_2_15_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_0_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_1_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_2_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_3_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_4_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_5_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_6_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_7_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_8_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_9_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_10_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_11_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_12_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_13_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_14_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_15_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_16_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_17_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_18_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_19_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_20_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_21_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_22_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_23_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_1_24_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_0_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_1_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_2_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_3_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_4_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_5_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_6_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_7_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_8_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_9_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_10_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_11_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_12_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_13_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_14_ap_vld : IN STD_LOGIC;
+    bnr_spatial_weight_kernel_2_15_ap_vld : IN STD_LOGIC;
     dgain_gain_ap_vld : IN STD_LOGIC;
     lsc_grid_width_ap_vld : IN STD_LOGIC;
     lsc_grid_height_ap_vld : IN STD_LOGIC;
@@ -452,55 +452,55 @@ port (
     stat_af_out_fv_1_ap_vld : OUT STD_LOGIC;
     stat_af_out_cnt_0_ap_vld : OUT STD_LOGIC;
     stat_af_out_cnt_1_ap_vld : OUT STD_LOGIC;
-    ynr_space_kernel_0_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_1_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_2_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_3_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_4_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_5_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_6_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_7_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_8_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_9_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_10_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_11_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_12_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_13_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_14_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_15_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_16_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_17_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_18_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_19_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_20_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_21_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_22_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_23_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_24_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_25_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_26_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_27_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_28_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_29_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_30_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_31_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_32_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_33_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_34_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_35_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_36_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_37_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_38_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_39_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_40_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_41_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_42_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_43_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_44_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_45_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_46_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_47_ap_vld : IN STD_LOGIC;
-    ynr_space_kernel_48_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_0_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_1_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_2_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_3_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_4_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_5_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_6_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_7_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_8_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_9_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_10_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_11_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_12_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_13_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_14_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_15_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_16_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_17_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_18_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_19_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_20_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_21_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_22_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_23_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_24_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_25_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_26_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_27_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_28_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_29_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_30_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_31_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_32_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_33_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_34_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_35_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_36_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_37_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_38_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_39_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_40_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_41_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_42_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_43_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_44_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_45_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_46_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_47_ap_vld : IN STD_LOGIC;
+    ynr_spatial_weight_kernel_48_ap_vld : IN STD_LOGIC;
     ynr_cnr_level_ap_vld : IN STD_LOGIC;
     tdn_sad3_ap_vld : IN STD_LOGIC;
     tdn_sad_shift_ap_vld : IN STD_LOGIC;
@@ -733,8 +733,8 @@ attribute shreg_extract : string;
     signal top_bnr_i_U0_strm_hdr_out_read : STD_LOGIC;
     signal top_bnr_i_U0_strm_bnr_out_din : STD_LOGIC_VECTOR (31 downto 0);
     signal top_bnr_i_U0_strm_bnr_out_write : STD_LOGIC;
-    signal top_bnr_i_U0_bnr_color_weight_table_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal top_bnr_i_U0_bnr_color_weight_table_ce0 : STD_LOGIC;
+    signal top_bnr_i_U0_bnr_range_weight_table_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal top_bnr_i_U0_bnr_range_weight_table_ce0 : STD_LOGIC;
     signal top_dgain_i_U0_ap_start : STD_LOGIC;
     signal top_dgain_i_U0_ap_done : STD_LOGIC;
     signal top_dgain_i_U0_ap_continue : STD_LOGIC;
@@ -918,8 +918,8 @@ attribute shreg_extract : string;
     signal top_ynr_i_U0_strm_csc_out_y_copy_read : STD_LOGIC;
     signal top_ynr_i_U0_strm_ynr_out_y_din : STD_LOGIC_VECTOR (15 downto 0);
     signal top_ynr_i_U0_strm_ynr_out_y_write : STD_LOGIC;
-    signal top_ynr_i_U0_ynr_color_weight_table_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal top_ynr_i_U0_ynr_color_weight_table_ce0 : STD_LOGIC;
+    signal top_ynr_i_U0_ynr_range_weight_table_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal top_ynr_i_U0_ynr_range_weight_table_ce0 : STD_LOGIC;
     signal top_cnr_i_U0_ap_start : STD_LOGIC;
     signal top_cnr_i_U0_ap_done : STD_LOGIC;
     signal top_cnr_i_U0_ap_continue : STD_LOGIC;
@@ -1959,50 +1959,50 @@ attribute shreg_extract : string;
         bayer : IN STD_LOGIC_VECTOR (1 downto 0);
         width : IN STD_LOGIC_VECTOR (13 downto 0);
         height : IN STD_LOGIC_VECTOR (13 downto 0);
-        bnr_space_kernel_1_0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_1 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_2 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_3 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_4 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_5 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_6 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_7 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_8 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_9 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_10 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_11 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_12 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_13 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_14 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_15 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_16 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_17 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_18 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_19 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_20 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_21 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_22 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_23 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_1_24 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_1 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_2 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_3 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_4 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_5 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_6 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_7 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_8 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_9 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_10 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_11 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_12 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_13 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_14 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_space_kernel_2_15 : IN STD_LOGIC_VECTOR (4 downto 0);
-        bnr_color_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        bnr_color_weight_table_ce0 : OUT STD_LOGIC;
-        bnr_color_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0) );
+        bnr_spatial_weight_kernel_1_0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_1 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_2 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_3 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_4 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_5 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_6 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_7 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_8 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_9 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_10 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_11 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_12 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_13 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_14 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_15 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_16 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_17 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_18 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_19 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_20 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_21 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_22 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_23 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_1_24 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_1 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_2 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_3 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_4 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_5 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_6 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_7 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_8 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_9 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_10 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_11 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_12 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_13 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_14 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_spatial_weight_kernel_2_15 : IN STD_LOGIC_VECTOR (4 downto 0);
+        bnr_range_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        bnr_range_weight_table_ce0 : OUT STD_LOGIC;
+        bnr_range_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0) );
     end component;
 
 
@@ -2479,58 +2479,58 @@ attribute shreg_extract : string;
         strm_ynr_out_y_write : OUT STD_LOGIC;
         width : IN STD_LOGIC_VECTOR (13 downto 0);
         height : IN STD_LOGIC_VECTOR (13 downto 0);
-        ynr_space_kernel_0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_1 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_2 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_3 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_4 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_5 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_6 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_7 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_8 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_9 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_10 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_11 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_12 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_13 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_14 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_15 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_16 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_17 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_18 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_19 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_20 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_21 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_22 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_23 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_24 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_25 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_26 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_27 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_28 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_29 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_30 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_31 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_32 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_33 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_34 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_35 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_36 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_37 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_38 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_39 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_40 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_41 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_42 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_43 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_44 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_45 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_46 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_47 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_space_kernel_48 : IN STD_LOGIC_VECTOR (4 downto 0);
-        ynr_color_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        ynr_color_weight_table_ce0 : OUT STD_LOGIC;
-        ynr_color_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0) );
+        ynr_spatial_weight_kernel_0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_1 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_2 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_3 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_4 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_5 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_6 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_7 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_8 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_9 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_10 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_11 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_12 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_13 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_14 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_15 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_16 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_17 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_18 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_19 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_20 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_21 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_22 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_23 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_24 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_25 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_26 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_27 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_28 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_29 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_30 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_31 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_32 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_33 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_34 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_35 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_36 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_37 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_38 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_39 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_40 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_41 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_42 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_43 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_44 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_45 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_46 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_47 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_spatial_weight_kernel_48 : IN STD_LOGIC_VECTOR (4 downto 0);
+        ynr_range_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        ynr_range_weight_table_ce0 : OUT STD_LOGIC;
+        ynr_range_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0) );
     end component;
 
 
@@ -4263,50 +4263,50 @@ begin
         bayer => bayer,
         width => width,
         height => height,
-        bnr_space_kernel_1_0 => bnr_space_kernel_1_0,
-        bnr_space_kernel_1_1 => bnr_space_kernel_1_1,
-        bnr_space_kernel_1_2 => bnr_space_kernel_1_2,
-        bnr_space_kernel_1_3 => bnr_space_kernel_1_3,
-        bnr_space_kernel_1_4 => bnr_space_kernel_1_4,
-        bnr_space_kernel_1_5 => bnr_space_kernel_1_5,
-        bnr_space_kernel_1_6 => bnr_space_kernel_1_6,
-        bnr_space_kernel_1_7 => bnr_space_kernel_1_7,
-        bnr_space_kernel_1_8 => bnr_space_kernel_1_8,
-        bnr_space_kernel_1_9 => bnr_space_kernel_1_9,
-        bnr_space_kernel_1_10 => bnr_space_kernel_1_10,
-        bnr_space_kernel_1_11 => bnr_space_kernel_1_11,
-        bnr_space_kernel_1_12 => bnr_space_kernel_1_12,
-        bnr_space_kernel_1_13 => bnr_space_kernel_1_13,
-        bnr_space_kernel_1_14 => bnr_space_kernel_1_14,
-        bnr_space_kernel_1_15 => bnr_space_kernel_1_15,
-        bnr_space_kernel_1_16 => bnr_space_kernel_1_16,
-        bnr_space_kernel_1_17 => bnr_space_kernel_1_17,
-        bnr_space_kernel_1_18 => bnr_space_kernel_1_18,
-        bnr_space_kernel_1_19 => bnr_space_kernel_1_19,
-        bnr_space_kernel_1_20 => bnr_space_kernel_1_20,
-        bnr_space_kernel_1_21 => bnr_space_kernel_1_21,
-        bnr_space_kernel_1_22 => bnr_space_kernel_1_22,
-        bnr_space_kernel_1_23 => bnr_space_kernel_1_23,
-        bnr_space_kernel_1_24 => bnr_space_kernel_1_24,
-        bnr_space_kernel_2_0 => bnr_space_kernel_2_0,
-        bnr_space_kernel_2_1 => bnr_space_kernel_2_1,
-        bnr_space_kernel_2_2 => bnr_space_kernel_2_2,
-        bnr_space_kernel_2_3 => bnr_space_kernel_2_3,
-        bnr_space_kernel_2_4 => bnr_space_kernel_2_4,
-        bnr_space_kernel_2_5 => bnr_space_kernel_2_5,
-        bnr_space_kernel_2_6 => bnr_space_kernel_2_6,
-        bnr_space_kernel_2_7 => bnr_space_kernel_2_7,
-        bnr_space_kernel_2_8 => bnr_space_kernel_2_8,
-        bnr_space_kernel_2_9 => bnr_space_kernel_2_9,
-        bnr_space_kernel_2_10 => bnr_space_kernel_2_10,
-        bnr_space_kernel_2_11 => bnr_space_kernel_2_11,
-        bnr_space_kernel_2_12 => bnr_space_kernel_2_12,
-        bnr_space_kernel_2_13 => bnr_space_kernel_2_13,
-        bnr_space_kernel_2_14 => bnr_space_kernel_2_14,
-        bnr_space_kernel_2_15 => bnr_space_kernel_2_15,
-        bnr_color_weight_table_address0 => top_bnr_i_U0_bnr_color_weight_table_address0,
-        bnr_color_weight_table_ce0 => top_bnr_i_U0_bnr_color_weight_table_ce0,
-        bnr_color_weight_table_q0 => bnr_color_weight_table_q0);
+        bnr_spatial_weight_kernel_1_0 => bnr_spatial_weight_kernel_1_0,
+        bnr_spatial_weight_kernel_1_1 => bnr_spatial_weight_kernel_1_1,
+        bnr_spatial_weight_kernel_1_2 => bnr_spatial_weight_kernel_1_2,
+        bnr_spatial_weight_kernel_1_3 => bnr_spatial_weight_kernel_1_3,
+        bnr_spatial_weight_kernel_1_4 => bnr_spatial_weight_kernel_1_4,
+        bnr_spatial_weight_kernel_1_5 => bnr_spatial_weight_kernel_1_5,
+        bnr_spatial_weight_kernel_1_6 => bnr_spatial_weight_kernel_1_6,
+        bnr_spatial_weight_kernel_1_7 => bnr_spatial_weight_kernel_1_7,
+        bnr_spatial_weight_kernel_1_8 => bnr_spatial_weight_kernel_1_8,
+        bnr_spatial_weight_kernel_1_9 => bnr_spatial_weight_kernel_1_9,
+        bnr_spatial_weight_kernel_1_10 => bnr_spatial_weight_kernel_1_10,
+        bnr_spatial_weight_kernel_1_11 => bnr_spatial_weight_kernel_1_11,
+        bnr_spatial_weight_kernel_1_12 => bnr_spatial_weight_kernel_1_12,
+        bnr_spatial_weight_kernel_1_13 => bnr_spatial_weight_kernel_1_13,
+        bnr_spatial_weight_kernel_1_14 => bnr_spatial_weight_kernel_1_14,
+        bnr_spatial_weight_kernel_1_15 => bnr_spatial_weight_kernel_1_15,
+        bnr_spatial_weight_kernel_1_16 => bnr_spatial_weight_kernel_1_16,
+        bnr_spatial_weight_kernel_1_17 => bnr_spatial_weight_kernel_1_17,
+        bnr_spatial_weight_kernel_1_18 => bnr_spatial_weight_kernel_1_18,
+        bnr_spatial_weight_kernel_1_19 => bnr_spatial_weight_kernel_1_19,
+        bnr_spatial_weight_kernel_1_20 => bnr_spatial_weight_kernel_1_20,
+        bnr_spatial_weight_kernel_1_21 => bnr_spatial_weight_kernel_1_21,
+        bnr_spatial_weight_kernel_1_22 => bnr_spatial_weight_kernel_1_22,
+        bnr_spatial_weight_kernel_1_23 => bnr_spatial_weight_kernel_1_23,
+        bnr_spatial_weight_kernel_1_24 => bnr_spatial_weight_kernel_1_24,
+        bnr_spatial_weight_kernel_2_0 => bnr_spatial_weight_kernel_2_0,
+        bnr_spatial_weight_kernel_2_1 => bnr_spatial_weight_kernel_2_1,
+        bnr_spatial_weight_kernel_2_2 => bnr_spatial_weight_kernel_2_2,
+        bnr_spatial_weight_kernel_2_3 => bnr_spatial_weight_kernel_2_3,
+        bnr_spatial_weight_kernel_2_4 => bnr_spatial_weight_kernel_2_4,
+        bnr_spatial_weight_kernel_2_5 => bnr_spatial_weight_kernel_2_5,
+        bnr_spatial_weight_kernel_2_6 => bnr_spatial_weight_kernel_2_6,
+        bnr_spatial_weight_kernel_2_7 => bnr_spatial_weight_kernel_2_7,
+        bnr_spatial_weight_kernel_2_8 => bnr_spatial_weight_kernel_2_8,
+        bnr_spatial_weight_kernel_2_9 => bnr_spatial_weight_kernel_2_9,
+        bnr_spatial_weight_kernel_2_10 => bnr_spatial_weight_kernel_2_10,
+        bnr_spatial_weight_kernel_2_11 => bnr_spatial_weight_kernel_2_11,
+        bnr_spatial_weight_kernel_2_12 => bnr_spatial_weight_kernel_2_12,
+        bnr_spatial_weight_kernel_2_13 => bnr_spatial_weight_kernel_2_13,
+        bnr_spatial_weight_kernel_2_14 => bnr_spatial_weight_kernel_2_14,
+        bnr_spatial_weight_kernel_2_15 => bnr_spatial_weight_kernel_2_15,
+        bnr_range_weight_table_address0 => top_bnr_i_U0_bnr_range_weight_table_address0,
+        bnr_range_weight_table_ce0 => top_bnr_i_U0_bnr_range_weight_table_ce0,
+        bnr_range_weight_table_q0 => bnr_range_weight_table_q0);
 
     top_dgain_i_U0 : component cisp_lite_top_dgain_i
     port map (
@@ -4755,58 +4755,58 @@ begin
         strm_ynr_out_y_write => top_ynr_i_U0_strm_ynr_out_y_write,
         width => width,
         height => height,
-        ynr_space_kernel_0 => ynr_space_kernel_0,
-        ynr_space_kernel_1 => ynr_space_kernel_1,
-        ynr_space_kernel_2 => ynr_space_kernel_2,
-        ynr_space_kernel_3 => ynr_space_kernel_3,
-        ynr_space_kernel_4 => ynr_space_kernel_4,
-        ynr_space_kernel_5 => ynr_space_kernel_5,
-        ynr_space_kernel_6 => ynr_space_kernel_6,
-        ynr_space_kernel_7 => ynr_space_kernel_7,
-        ynr_space_kernel_8 => ynr_space_kernel_8,
-        ynr_space_kernel_9 => ynr_space_kernel_9,
-        ynr_space_kernel_10 => ynr_space_kernel_10,
-        ynr_space_kernel_11 => ynr_space_kernel_11,
-        ynr_space_kernel_12 => ynr_space_kernel_12,
-        ynr_space_kernel_13 => ynr_space_kernel_13,
-        ynr_space_kernel_14 => ynr_space_kernel_14,
-        ynr_space_kernel_15 => ynr_space_kernel_15,
-        ynr_space_kernel_16 => ynr_space_kernel_16,
-        ynr_space_kernel_17 => ynr_space_kernel_17,
-        ynr_space_kernel_18 => ynr_space_kernel_18,
-        ynr_space_kernel_19 => ynr_space_kernel_19,
-        ynr_space_kernel_20 => ynr_space_kernel_20,
-        ynr_space_kernel_21 => ynr_space_kernel_21,
-        ynr_space_kernel_22 => ynr_space_kernel_22,
-        ynr_space_kernel_23 => ynr_space_kernel_23,
-        ynr_space_kernel_24 => ynr_space_kernel_24,
-        ynr_space_kernel_25 => ynr_space_kernel_25,
-        ynr_space_kernel_26 => ynr_space_kernel_26,
-        ynr_space_kernel_27 => ynr_space_kernel_27,
-        ynr_space_kernel_28 => ynr_space_kernel_28,
-        ynr_space_kernel_29 => ynr_space_kernel_29,
-        ynr_space_kernel_30 => ynr_space_kernel_30,
-        ynr_space_kernel_31 => ynr_space_kernel_31,
-        ynr_space_kernel_32 => ynr_space_kernel_32,
-        ynr_space_kernel_33 => ynr_space_kernel_33,
-        ynr_space_kernel_34 => ynr_space_kernel_34,
-        ynr_space_kernel_35 => ynr_space_kernel_35,
-        ynr_space_kernel_36 => ynr_space_kernel_36,
-        ynr_space_kernel_37 => ynr_space_kernel_37,
-        ynr_space_kernel_38 => ynr_space_kernel_38,
-        ynr_space_kernel_39 => ynr_space_kernel_39,
-        ynr_space_kernel_40 => ynr_space_kernel_40,
-        ynr_space_kernel_41 => ynr_space_kernel_41,
-        ynr_space_kernel_42 => ynr_space_kernel_42,
-        ynr_space_kernel_43 => ynr_space_kernel_43,
-        ynr_space_kernel_44 => ynr_space_kernel_44,
-        ynr_space_kernel_45 => ynr_space_kernel_45,
-        ynr_space_kernel_46 => ynr_space_kernel_46,
-        ynr_space_kernel_47 => ynr_space_kernel_47,
-        ynr_space_kernel_48 => ynr_space_kernel_48,
-        ynr_color_weight_table_address0 => top_ynr_i_U0_ynr_color_weight_table_address0,
-        ynr_color_weight_table_ce0 => top_ynr_i_U0_ynr_color_weight_table_ce0,
-        ynr_color_weight_table_q0 => ynr_color_weight_table_q0);
+        ynr_spatial_weight_kernel_0 => ynr_spatial_weight_kernel_0,
+        ynr_spatial_weight_kernel_1 => ynr_spatial_weight_kernel_1,
+        ynr_spatial_weight_kernel_2 => ynr_spatial_weight_kernel_2,
+        ynr_spatial_weight_kernel_3 => ynr_spatial_weight_kernel_3,
+        ynr_spatial_weight_kernel_4 => ynr_spatial_weight_kernel_4,
+        ynr_spatial_weight_kernel_5 => ynr_spatial_weight_kernel_5,
+        ynr_spatial_weight_kernel_6 => ynr_spatial_weight_kernel_6,
+        ynr_spatial_weight_kernel_7 => ynr_spatial_weight_kernel_7,
+        ynr_spatial_weight_kernel_8 => ynr_spatial_weight_kernel_8,
+        ynr_spatial_weight_kernel_9 => ynr_spatial_weight_kernel_9,
+        ynr_spatial_weight_kernel_10 => ynr_spatial_weight_kernel_10,
+        ynr_spatial_weight_kernel_11 => ynr_spatial_weight_kernel_11,
+        ynr_spatial_weight_kernel_12 => ynr_spatial_weight_kernel_12,
+        ynr_spatial_weight_kernel_13 => ynr_spatial_weight_kernel_13,
+        ynr_spatial_weight_kernel_14 => ynr_spatial_weight_kernel_14,
+        ynr_spatial_weight_kernel_15 => ynr_spatial_weight_kernel_15,
+        ynr_spatial_weight_kernel_16 => ynr_spatial_weight_kernel_16,
+        ynr_spatial_weight_kernel_17 => ynr_spatial_weight_kernel_17,
+        ynr_spatial_weight_kernel_18 => ynr_spatial_weight_kernel_18,
+        ynr_spatial_weight_kernel_19 => ynr_spatial_weight_kernel_19,
+        ynr_spatial_weight_kernel_20 => ynr_spatial_weight_kernel_20,
+        ynr_spatial_weight_kernel_21 => ynr_spatial_weight_kernel_21,
+        ynr_spatial_weight_kernel_22 => ynr_spatial_weight_kernel_22,
+        ynr_spatial_weight_kernel_23 => ynr_spatial_weight_kernel_23,
+        ynr_spatial_weight_kernel_24 => ynr_spatial_weight_kernel_24,
+        ynr_spatial_weight_kernel_25 => ynr_spatial_weight_kernel_25,
+        ynr_spatial_weight_kernel_26 => ynr_spatial_weight_kernel_26,
+        ynr_spatial_weight_kernel_27 => ynr_spatial_weight_kernel_27,
+        ynr_spatial_weight_kernel_28 => ynr_spatial_weight_kernel_28,
+        ynr_spatial_weight_kernel_29 => ynr_spatial_weight_kernel_29,
+        ynr_spatial_weight_kernel_30 => ynr_spatial_weight_kernel_30,
+        ynr_spatial_weight_kernel_31 => ynr_spatial_weight_kernel_31,
+        ynr_spatial_weight_kernel_32 => ynr_spatial_weight_kernel_32,
+        ynr_spatial_weight_kernel_33 => ynr_spatial_weight_kernel_33,
+        ynr_spatial_weight_kernel_34 => ynr_spatial_weight_kernel_34,
+        ynr_spatial_weight_kernel_35 => ynr_spatial_weight_kernel_35,
+        ynr_spatial_weight_kernel_36 => ynr_spatial_weight_kernel_36,
+        ynr_spatial_weight_kernel_37 => ynr_spatial_weight_kernel_37,
+        ynr_spatial_weight_kernel_38 => ynr_spatial_weight_kernel_38,
+        ynr_spatial_weight_kernel_39 => ynr_spatial_weight_kernel_39,
+        ynr_spatial_weight_kernel_40 => ynr_spatial_weight_kernel_40,
+        ynr_spatial_weight_kernel_41 => ynr_spatial_weight_kernel_41,
+        ynr_spatial_weight_kernel_42 => ynr_spatial_weight_kernel_42,
+        ynr_spatial_weight_kernel_43 => ynr_spatial_weight_kernel_43,
+        ynr_spatial_weight_kernel_44 => ynr_spatial_weight_kernel_44,
+        ynr_spatial_weight_kernel_45 => ynr_spatial_weight_kernel_45,
+        ynr_spatial_weight_kernel_46 => ynr_spatial_weight_kernel_46,
+        ynr_spatial_weight_kernel_47 => ynr_spatial_weight_kernel_47,
+        ynr_spatial_weight_kernel_48 => ynr_spatial_weight_kernel_48,
+        ynr_range_weight_table_address0 => top_ynr_i_U0_ynr_range_weight_table_address0,
+        ynr_range_weight_table_ce0 => top_ynr_i_U0_ynr_range_weight_table_ce0,
+        ynr_range_weight_table_q0 => ynr_range_weight_table_q0);
 
     top_cnr_i_U0 : component cisp_lite_top_cnr_i
     port map (
@@ -6684,10 +6684,10 @@ begin
     ap_sync_top_axis_video_to_stream_12_1_4096_4096_1_U0_ap_ready <= (top_axis_video_to_stream_12_1_4096_4096_1_U0_ap_ready or ap_sync_reg_top_axis_video_to_stream_12_1_4096_4096_1_U0_ap_ready);
     ap_sync_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready <= (top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready or ap_sync_reg_top_axis_video_to_stream_12_1_4096_4096_U0_ap_ready);
     ap_sync_top_axis_yuv_to_stream_8_1_4096_4096_U0_ap_ready <= (top_axis_yuv_to_stream_8_1_4096_4096_U0_ap_ready or ap_sync_reg_top_axis_yuv_to_stream_8_1_4096_4096_U0_ap_ready);
-    bnr_color_weight_table_address0 <= top_bnr_i_U0_bnr_color_weight_table_address0;
-    bnr_color_weight_table_ce0 <= top_bnr_i_U0_bnr_color_weight_table_ce0;
-    bnr_color_weight_table_d0 <= ap_const_lv5_0;
-    bnr_color_weight_table_we0 <= ap_const_logic_0;
+    bnr_range_weight_table_address0 <= top_bnr_i_U0_bnr_range_weight_table_address0;
+    bnr_range_weight_table_ce0 <= top_bnr_i_U0_bnr_range_weight_table_ce0;
+    bnr_range_weight_table_d0 <= ap_const_lv5_0;
+    bnr_range_weight_table_we0 <= ap_const_logic_0;
     drc_lut_table_address0 <= top_drc_i_U0_drc_lut_table_address0;
     drc_lut_table_ce0 <= top_drc_i_U0_drc_lut_table_ce0;
     drc_lut_table_d0 <= ap_const_lv8_0;
@@ -7972,8 +7972,8 @@ begin
     top_yuv444to422_i_10_U0_ap_start <= start_for_top_yuv444to422_i_10_U0_empty_n;
     top_yuv444to422_i_U0_ap_continue <= ap_const_logic_1;
     top_yuv444to422_i_U0_ap_start <= start_for_top_yuv444to422_i_U0_empty_n;
-    ynr_color_weight_table_address0 <= top_ynr_i_U0_ynr_color_weight_table_address0;
-    ynr_color_weight_table_ce0 <= top_ynr_i_U0_ynr_color_weight_table_ce0;
-    ynr_color_weight_table_d0 <= ap_const_lv5_0;
-    ynr_color_weight_table_we0 <= ap_const_logic_0;
+    ynr_range_weight_table_address0 <= top_ynr_i_U0_ynr_range_weight_table_address0;
+    ynr_range_weight_table_ce0 <= top_ynr_i_U0_ynr_range_weight_table_ce0;
+    ynr_range_weight_table_d0 <= ap_const_lv5_0;
+    ynr_range_weight_table_we0 <= ap_const_logic_0;
 end behav;

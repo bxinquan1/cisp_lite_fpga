@@ -44,8 +44,8 @@
 #define TOP_CFG_HDR_TH                       64 /* [15:0] th_lo, [31:16] th_hi */
 #define TOP_CFG_HDR_SAT_NOISE                68 /* [15:0] sat_th, [31:16] noise_th */
 #define TOP_CFG_HDR_MOTION_TH                72
-#define TOP_CFG_BNR_SPACE_KERNEL_1           76  /* 5x5, 25 bytes */
-#define TOP_CFG_BNR_SPACE_KERNEL_2           104 /* 4x4, 16 bytes */
+#define TOP_CFG_BNR_SPATIAL_WEIGHT_KERNEL_1  76  /* 5x5, 25 bytes */
+#define TOP_CFG_BNR_SPATIAL_WEIGHT_KERNEL_2  104 /* 4x4, 16 bytes */
 #define TOP_CFG_DGAIN_GAIN                   124
 #define TOP_CFG_LSC_GRID_WIDTH               128
 #define TOP_CFG_LSC_GRID_HEIGHT              132
@@ -62,7 +62,7 @@
 #define TOP_CFG_WB_GAIN                      196
 #define TOP_CFG_CCM_MATRIX                   204
 #define TOP_CFG_CCM_OFFSET                   224
-#define TOP_CFG_YNR_SPACE_KERNEL             232
+#define TOP_CFG_YNR_SPATIAL_WEIGHT_KERNEL    232
 #define TOP_CFG_YNR_CNR_LEVEL                284
 #define TOP_CFG_EE_STRENGTH                  288
 #define TOP_CFG_VIP0_CROP_RECT               292

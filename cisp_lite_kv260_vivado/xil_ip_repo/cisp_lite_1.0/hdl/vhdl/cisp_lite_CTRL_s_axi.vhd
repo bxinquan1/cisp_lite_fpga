@@ -33,18 +33,18 @@ port (
     RVALID                :out  STD_LOGIC;
     RREADY                :in   STD_LOGIC;
     interrupt             :out  STD_LOGIC;
-    bnr_color_weight_table_address0 :in   STD_LOGIC_VECTOR(7 downto 0);
-    bnr_color_weight_table_ce0 :in   STD_LOGIC;
-    bnr_color_weight_table_q0 :out  STD_LOGIC_VECTOR(4 downto 0);
+    bnr_range_weight_table_address0 :in   STD_LOGIC_VECTOR(7 downto 0);
+    bnr_range_weight_table_ce0 :in   STD_LOGIC;
+    bnr_range_weight_table_q0 :out  STD_LOGIC_VECTOR(4 downto 0);
     isp_cfg_address0      :in   STD_LOGIC_VECTOR(6 downto 0);
     isp_cfg_ce0           :in   STD_LOGIC;
     isp_cfg_q0            :out  STD_LOGIC_VECTOR(31 downto 0);
     drc_lut_table_address0 :in   STD_LOGIC_VECTOR(7 downto 0);
     drc_lut_table_ce0     :in   STD_LOGIC;
     drc_lut_table_q0      :out  STD_LOGIC_VECTOR(7 downto 0);
-    ynr_color_weight_table_address0 :in   STD_LOGIC_VECTOR(7 downto 0);
-    ynr_color_weight_table_ce0 :in   STD_LOGIC;
-    ynr_color_weight_table_q0 :out  STD_LOGIC_VECTOR(4 downto 0);
+    ynr_range_weight_table_address0 :in   STD_LOGIC_VECTOR(7 downto 0);
+    ynr_range_weight_table_ce0 :in   STD_LOGIC;
+    ynr_range_weight_table_q0 :out  STD_LOGIC_VECTOR(4 downto 0);
     tdn_alpha_lut_address0 :in   STD_LOGIC_VECTOR(7 downto 0);
     tdn_alpha_lut_ce0     :in   STD_LOGIC;
     tdn_alpha_lut_q0      :out  STD_LOGIC_VECTOR(7 downto 0);
@@ -96,11 +96,11 @@ end entity cisp_lite_CTRL_s_axi;
 --          bit 1 - ap_ready (Read/COR)
 --          others - reserved
 -- 0x0100 ~
--- 0x01ff : Memory 'bnr_color_weight_table' (256 * 5b)
---          Word n : bit [ 4: 0] - bnr_color_weight_table[4n]
---                   bit [12: 8] - bnr_color_weight_table[4n+1]
---                   bit [20:16] - bnr_color_weight_table[4n+2]
---                   bit [28:24] - bnr_color_weight_table[4n+3]
+-- 0x01ff : Memory 'bnr_range_weight_table' (256 * 5b)
+--          Word n : bit [ 4: 0] - bnr_range_weight_table[4n]
+--                   bit [12: 8] - bnr_range_weight_table[4n+1]
+--                   bit [20:16] - bnr_range_weight_table[4n+2]
+--                   bit [28:24] - bnr_range_weight_table[4n+3]
 --                   others      - reserved
 -- 0x0200 ~
 -- 0x03ff : Memory 'isp_cfg' (92 * 32b)
@@ -112,11 +112,11 @@ end entity cisp_lite_CTRL_s_axi;
 --                   bit [23:16] - drc_lut_table[4n+2]
 --                   bit [31:24] - drc_lut_table[4n+3]
 -- 0x0500 ~
--- 0x05ff : Memory 'ynr_color_weight_table' (256 * 5b)
---          Word n : bit [ 4: 0] - ynr_color_weight_table[4n]
---                   bit [12: 8] - ynr_color_weight_table[4n+1]
---                   bit [20:16] - ynr_color_weight_table[4n+2]
---                   bit [28:24] - ynr_color_weight_table[4n+3]
+-- 0x05ff : Memory 'ynr_range_weight_table' (256 * 5b)
+--          Word n : bit [ 4: 0] - ynr_range_weight_table[4n]
+--                   bit [12: 8] - ynr_range_weight_table[4n+1]
+--                   bit [20:16] - ynr_range_weight_table[4n+2]
+--                   bit [28:24] - ynr_range_weight_table[4n+3]
 --                   others      - reserved
 -- 0x0600 ~
 -- 0x06ff : Memory 'tdn_alpha_lut' (256 * 8b)
@@ -166,14 +166,14 @@ architecture behave of cisp_lite_CTRL_s_axi is
     constant ADDR_GIE                         : INTEGER := 16#0004#;
     constant ADDR_IER                         : INTEGER := 16#0008#;
     constant ADDR_ISR                         : INTEGER := 16#000c#;
-    constant ADDR_BNR_COLOR_WEIGHT_TABLE_BASE : INTEGER := 16#0100#;
-    constant ADDR_BNR_COLOR_WEIGHT_TABLE_HIGH : INTEGER := 16#01ff#;
+    constant ADDR_BNR_RANGE_WEIGHT_TABLE_BASE : INTEGER := 16#0100#;
+    constant ADDR_BNR_RANGE_WEIGHT_TABLE_HIGH : INTEGER := 16#01ff#;
     constant ADDR_ISP_CFG_BASE                : INTEGER := 16#0200#;
     constant ADDR_ISP_CFG_HIGH                : INTEGER := 16#03ff#;
     constant ADDR_DRC_LUT_TABLE_BASE          : INTEGER := 16#0400#;
     constant ADDR_DRC_LUT_TABLE_HIGH          : INTEGER := 16#04ff#;
-    constant ADDR_YNR_COLOR_WEIGHT_TABLE_BASE : INTEGER := 16#0500#;
-    constant ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH : INTEGER := 16#05ff#;
+    constant ADDR_YNR_RANGE_WEIGHT_TABLE_BASE : INTEGER := 16#0500#;
+    constant ADDR_YNR_RANGE_WEIGHT_TABLE_HIGH : INTEGER := 16#05ff#;
     constant ADDR_TDN_ALPHA_LUT_BASE          : INTEGER := 16#0600#;
     constant ADDR_TDN_ALPHA_LUT_HIGH          : INTEGER := 16#06ff#;
     constant ADDR_STAT_OUT_BASE               : INTEGER := 16#0700#;
@@ -217,18 +217,18 @@ architecture behave of cisp_lite_CTRL_s_axi is
     signal int_ier             : UNSIGNED(1 downto 0) := (others => '0');
     signal int_isr             : UNSIGNED(1 downto 0) := (others => '0');
     -- memory signals
-    signal int_bnr_color_weight_table_address0 : UNSIGNED(5 downto 0);
-    signal int_bnr_color_weight_table_ce0 : STD_LOGIC;
-    signal int_bnr_color_weight_table_q0 : UNSIGNED(31 downto 0);
-    signal int_bnr_color_weight_table_address1 : UNSIGNED(5 downto 0);
-    signal int_bnr_color_weight_table_ce1 : STD_LOGIC;
-    signal int_bnr_color_weight_table_we1 : STD_LOGIC;
-    signal int_bnr_color_weight_table_be1 : UNSIGNED(3 downto 0);
-    signal int_bnr_color_weight_table_d1 : UNSIGNED(31 downto 0);
-    signal int_bnr_color_weight_table_q1 : UNSIGNED(31 downto 0);
-    signal int_bnr_color_weight_table_read : STD_LOGIC;
-    signal int_bnr_color_weight_table_write : STD_LOGIC;
-    signal int_bnr_color_weight_table_shift0 : UNSIGNED(1 downto 0);
+    signal int_bnr_range_weight_table_address0 : UNSIGNED(5 downto 0);
+    signal int_bnr_range_weight_table_ce0 : STD_LOGIC;
+    signal int_bnr_range_weight_table_q0 : UNSIGNED(31 downto 0);
+    signal int_bnr_range_weight_table_address1 : UNSIGNED(5 downto 0);
+    signal int_bnr_range_weight_table_ce1 : STD_LOGIC;
+    signal int_bnr_range_weight_table_we1 : STD_LOGIC;
+    signal int_bnr_range_weight_table_be1 : UNSIGNED(3 downto 0);
+    signal int_bnr_range_weight_table_d1 : UNSIGNED(31 downto 0);
+    signal int_bnr_range_weight_table_q1 : UNSIGNED(31 downto 0);
+    signal int_bnr_range_weight_table_read : STD_LOGIC;
+    signal int_bnr_range_weight_table_write : STD_LOGIC;
+    signal int_bnr_range_weight_table_shift0 : UNSIGNED(1 downto 0);
     signal int_isp_cfg_address0 : UNSIGNED(6 downto 0);
     signal int_isp_cfg_ce0     : STD_LOGIC;
     signal int_isp_cfg_q0      : UNSIGNED(31 downto 0);
@@ -252,18 +252,18 @@ architecture behave of cisp_lite_CTRL_s_axi is
     signal int_drc_lut_table_read : STD_LOGIC;
     signal int_drc_lut_table_write : STD_LOGIC;
     signal int_drc_lut_table_shift0 : UNSIGNED(1 downto 0);
-    signal int_ynr_color_weight_table_address0 : UNSIGNED(5 downto 0);
-    signal int_ynr_color_weight_table_ce0 : STD_LOGIC;
-    signal int_ynr_color_weight_table_q0 : UNSIGNED(31 downto 0);
-    signal int_ynr_color_weight_table_address1 : UNSIGNED(5 downto 0);
-    signal int_ynr_color_weight_table_ce1 : STD_LOGIC;
-    signal int_ynr_color_weight_table_we1 : STD_LOGIC;
-    signal int_ynr_color_weight_table_be1 : UNSIGNED(3 downto 0);
-    signal int_ynr_color_weight_table_d1 : UNSIGNED(31 downto 0);
-    signal int_ynr_color_weight_table_q1 : UNSIGNED(31 downto 0);
-    signal int_ynr_color_weight_table_read : STD_LOGIC;
-    signal int_ynr_color_weight_table_write : STD_LOGIC;
-    signal int_ynr_color_weight_table_shift0 : UNSIGNED(1 downto 0);
+    signal int_ynr_range_weight_table_address0 : UNSIGNED(5 downto 0);
+    signal int_ynr_range_weight_table_ce0 : STD_LOGIC;
+    signal int_ynr_range_weight_table_q0 : UNSIGNED(31 downto 0);
+    signal int_ynr_range_weight_table_address1 : UNSIGNED(5 downto 0);
+    signal int_ynr_range_weight_table_ce1 : STD_LOGIC;
+    signal int_ynr_range_weight_table_we1 : STD_LOGIC;
+    signal int_ynr_range_weight_table_be1 : UNSIGNED(3 downto 0);
+    signal int_ynr_range_weight_table_d1 : UNSIGNED(31 downto 0);
+    signal int_ynr_range_weight_table_q1 : UNSIGNED(31 downto 0);
+    signal int_ynr_range_weight_table_read : STD_LOGIC;
+    signal int_ynr_range_weight_table_write : STD_LOGIC;
+    signal int_ynr_range_weight_table_shift0 : UNSIGNED(1 downto 0);
     signal int_tdn_alpha_lut_address0 : UNSIGNED(5 downto 0);
     signal int_tdn_alpha_lut_ce0 : STD_LOGIC;
     signal int_tdn_alpha_lut_q0 : UNSIGNED(31 downto 0);
@@ -380,8 +380,8 @@ architecture behave of cisp_lite_CTRL_s_axi is
 
 begin
 -- ----------------------- Instantiation------------------
--- int_bnr_color_weight_table
-int_bnr_color_weight_table : cisp_lite_CTRL_s_axi_ram
+-- int_bnr_range_weight_table
+int_bnr_range_weight_table : cisp_lite_CTRL_s_axi_ram
 generic map (
      MEM_STYLE => "auto",
      MEM_TYPE  => "2P",
@@ -390,17 +390,17 @@ generic map (
      AWIDTH    => log2(64))
 port map (
      clk0      => ACLK,
-     address0  => int_bnr_color_weight_table_address0,
-     ce0       => int_bnr_color_weight_table_ce0,
+     address0  => int_bnr_range_weight_table_address0,
+     ce0       => int_bnr_range_weight_table_ce0,
      we0       => (others=>'0'),
      d0        => (others=>'0'),
-     q0        => int_bnr_color_weight_table_q0,
+     q0        => int_bnr_range_weight_table_q0,
      clk1      => ACLK,
-     address1  => int_bnr_color_weight_table_address1,
-     ce1       => int_bnr_color_weight_table_ce1,
-     we1       => int_bnr_color_weight_table_be1,
-     d1        => int_bnr_color_weight_table_d1,
-     q1        => int_bnr_color_weight_table_q1);
+     address1  => int_bnr_range_weight_table_address1,
+     ce1       => int_bnr_range_weight_table_ce1,
+     we1       => int_bnr_range_weight_table_be1,
+     d1        => int_bnr_range_weight_table_d1,
+     q1        => int_bnr_range_weight_table_q1);
 -- int_isp_cfg
 int_isp_cfg : cisp_lite_CTRL_s_axi_ram
 generic map (
@@ -443,8 +443,8 @@ port map (
      we1       => int_drc_lut_table_be1,
      d1        => int_drc_lut_table_d1,
      q1        => int_drc_lut_table_q1);
--- int_ynr_color_weight_table
-int_ynr_color_weight_table : cisp_lite_CTRL_s_axi_ram
+-- int_ynr_range_weight_table
+int_ynr_range_weight_table : cisp_lite_CTRL_s_axi_ram
 generic map (
      MEM_STYLE => "auto",
      MEM_TYPE  => "2P",
@@ -453,17 +453,17 @@ generic map (
      AWIDTH    => log2(64))
 port map (
      clk0      => ACLK,
-     address0  => int_ynr_color_weight_table_address0,
-     ce0       => int_ynr_color_weight_table_ce0,
+     address0  => int_ynr_range_weight_table_address0,
+     ce0       => int_ynr_range_weight_table_ce0,
      we0       => (others=>'0'),
      d0        => (others=>'0'),
-     q0        => int_ynr_color_weight_table_q0,
+     q0        => int_ynr_range_weight_table_q0,
      clk1      => ACLK,
-     address1  => int_ynr_color_weight_table_address1,
-     ce1       => int_ynr_color_weight_table_ce1,
-     we1       => int_ynr_color_weight_table_be1,
-     d1        => int_ynr_color_weight_table_d1,
-     q1        => int_ynr_color_weight_table_q1);
+     address1  => int_ynr_range_weight_table_address1,
+     ce1       => int_ynr_range_weight_table_ce1,
+     we1       => int_ynr_range_weight_table_be1,
+     d1        => int_ynr_range_weight_table_d1,
+     q1        => int_ynr_range_weight_table_q1);
 -- int_tdn_alpha_lut
 int_tdn_alpha_lut : cisp_lite_CTRL_s_axi_ram
 generic map (
@@ -678,7 +678,7 @@ port map (
     ARREADY <= ARREADY_t;
     RDATA   <= STD_LOGIC_VECTOR(rdata_data);
     RRESP   <= "00";  -- OKAY
-    RVALID_t  <= '1' when (rstate = rddata) and (int_bnr_color_weight_table_read = '0') and (int_isp_cfg_read = '0') and (int_drc_lut_table_read = '0') and (int_ynr_color_weight_table_read = '0') and (int_tdn_alpha_lut_read = '0') and (int_stat_out_read = '0') and (int_lsc_grid_gain_table_read = '0') and (int_gamma_lut_table_read = '0') and (int_osd_ram_read = '0') and (int_stat_ae_out_hist_read = '0') and (int_osd_ram_1_read = '0') else '0';
+    RVALID_t  <= '1' when (rstate = rddata) and (int_bnr_range_weight_table_read = '0') and (int_isp_cfg_read = '0') and (int_drc_lut_table_read = '0') and (int_ynr_range_weight_table_read = '0') and (int_tdn_alpha_lut_read = '0') and (int_stat_out_read = '0') and (int_lsc_grid_gain_table_read = '0') and (int_gamma_lut_table_read = '0') and (int_osd_ram_read = '0') and (int_stat_ae_out_hist_read = '0') and (int_osd_ram_1_read = '0') else '0';
     RVALID    <= RVALID_t;
     ar_hs   <= ARVALID and ARREADY_t;
     raddr   <= UNSIGNED(ARADDR(ADDR_BITS-1 downto 0));
@@ -738,14 +738,14 @@ port map (
                     when others =>
                         NULL;
                     end case;
-                elsif (int_bnr_color_weight_table_read = '1') then
-                    rdata_data <= int_bnr_color_weight_table_q1;
+                elsif (int_bnr_range_weight_table_read = '1') then
+                    rdata_data <= int_bnr_range_weight_table_q1;
                 elsif (int_isp_cfg_read = '1') then
                     rdata_data <= int_isp_cfg_q1;
                 elsif (int_drc_lut_table_read = '1') then
                     rdata_data <= int_drc_lut_table_q1;
-                elsif (int_ynr_color_weight_table_read = '1') then
-                    rdata_data <= int_ynr_color_weight_table_q1;
+                elsif (int_ynr_range_weight_table_read = '1') then
+                    rdata_data <= int_ynr_range_weight_table_q1;
                 elsif (int_tdn_alpha_lut_read = '1') then
                     rdata_data <= int_tdn_alpha_lut_q1;
                 elsif (int_stat_out_read = '1') then
@@ -944,15 +944,15 @@ port map (
 
 
 -- ----------------------- Memory logic ------------------
-    -- bnr_color_weight_table
-    int_bnr_color_weight_table_address0 <= SHIFT_RIGHT(UNSIGNED(bnr_color_weight_table_address0), 2)(5 downto 0);
-    int_bnr_color_weight_table_ce0 <= bnr_color_weight_table_ce0;
-    bnr_color_weight_table_q0 <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_bnr_color_weight_table_q0, TO_INTEGER(int_bnr_color_weight_table_shift0) * 8)(4 downto 0));
-    int_bnr_color_weight_table_address1 <= raddr(7 downto 2) when ar_hs = '1' else waddr(7 downto 2);
-    int_bnr_color_weight_table_ce1 <= '1' when ar_hs = '1' or (int_bnr_color_weight_table_write = '1' and WVALID  = '1') else '0';
-    int_bnr_color_weight_table_we1 <= '1' when int_bnr_color_weight_table_write = '1' and w_hs = '1' else '0';
-    int_bnr_color_weight_table_be1 <= UNSIGNED(WSTRB) when int_bnr_color_weight_table_we1 = '1' else (others=>'0');
-    int_bnr_color_weight_table_d1 <= UNSIGNED(WDATA);
+    -- bnr_range_weight_table
+    int_bnr_range_weight_table_address0 <= SHIFT_RIGHT(UNSIGNED(bnr_range_weight_table_address0), 2)(5 downto 0);
+    int_bnr_range_weight_table_ce0 <= bnr_range_weight_table_ce0;
+    bnr_range_weight_table_q0 <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_bnr_range_weight_table_q0, TO_INTEGER(int_bnr_range_weight_table_shift0) * 8)(4 downto 0));
+    int_bnr_range_weight_table_address1 <= raddr(7 downto 2) when ar_hs = '1' else waddr(7 downto 2);
+    int_bnr_range_weight_table_ce1 <= '1' when ar_hs = '1' or (int_bnr_range_weight_table_write = '1' and WVALID  = '1') else '0';
+    int_bnr_range_weight_table_we1 <= '1' when int_bnr_range_weight_table_write = '1' and w_hs = '1' else '0';
+    int_bnr_range_weight_table_be1 <= UNSIGNED(WSTRB) when int_bnr_range_weight_table_we1 = '1' else (others=>'0');
+    int_bnr_range_weight_table_d1 <= UNSIGNED(WDATA);
     -- isp_cfg
     int_isp_cfg_address0 <= UNSIGNED(isp_cfg_address0);
     int_isp_cfg_ce0      <= isp_cfg_ce0;
@@ -971,15 +971,15 @@ port map (
     int_drc_lut_table_we1 <= '1' when int_drc_lut_table_write = '1' and w_hs = '1' else '0';
     int_drc_lut_table_be1 <= UNSIGNED(WSTRB) when int_drc_lut_table_we1 = '1' else (others=>'0');
     int_drc_lut_table_d1 <= UNSIGNED(WDATA);
-    -- ynr_color_weight_table
-    int_ynr_color_weight_table_address0 <= SHIFT_RIGHT(UNSIGNED(ynr_color_weight_table_address0), 2)(5 downto 0);
-    int_ynr_color_weight_table_ce0 <= ynr_color_weight_table_ce0;
-    ynr_color_weight_table_q0 <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_ynr_color_weight_table_q0, TO_INTEGER(int_ynr_color_weight_table_shift0) * 8)(4 downto 0));
-    int_ynr_color_weight_table_address1 <= raddr(7 downto 2) when ar_hs = '1' else waddr(7 downto 2);
-    int_ynr_color_weight_table_ce1 <= '1' when ar_hs = '1' or (int_ynr_color_weight_table_write = '1' and WVALID  = '1') else '0';
-    int_ynr_color_weight_table_we1 <= '1' when int_ynr_color_weight_table_write = '1' and w_hs = '1' else '0';
-    int_ynr_color_weight_table_be1 <= UNSIGNED(WSTRB) when int_ynr_color_weight_table_we1 = '1' else (others=>'0');
-    int_ynr_color_weight_table_d1 <= UNSIGNED(WDATA);
+    -- ynr_range_weight_table
+    int_ynr_range_weight_table_address0 <= SHIFT_RIGHT(UNSIGNED(ynr_range_weight_table_address0), 2)(5 downto 0);
+    int_ynr_range_weight_table_ce0 <= ynr_range_weight_table_ce0;
+    ynr_range_weight_table_q0 <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_ynr_range_weight_table_q0, TO_INTEGER(int_ynr_range_weight_table_shift0) * 8)(4 downto 0));
+    int_ynr_range_weight_table_address1 <= raddr(7 downto 2) when ar_hs = '1' else waddr(7 downto 2);
+    int_ynr_range_weight_table_ce1 <= '1' when ar_hs = '1' or (int_ynr_range_weight_table_write = '1' and WVALID  = '1') else '0';
+    int_ynr_range_weight_table_we1 <= '1' when int_ynr_range_weight_table_write = '1' and w_hs = '1' else '0';
+    int_ynr_range_weight_table_be1 <= UNSIGNED(WSTRB) when int_ynr_range_weight_table_we1 = '1' else (others=>'0');
+    int_ynr_range_weight_table_d1 <= UNSIGNED(WDATA);
     -- tdn_alpha_lut
     int_tdn_alpha_lut_address0 <= SHIFT_RIGHT(UNSIGNED(tdn_alpha_lut_address0), 2)(5 downto 0);
     int_tdn_alpha_lut_ce0 <= tdn_alpha_lut_ce0;
@@ -1044,12 +1044,12 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_bnr_color_weight_table_read <= '0';
+                int_bnr_range_weight_table_read <= '0';
             elsif (ACLK_EN = '1') then
-                if (ar_hs = '1' and raddr >= ADDR_BNR_COLOR_WEIGHT_TABLE_BASE and raddr <= ADDR_BNR_COLOR_WEIGHT_TABLE_HIGH) then
-                    int_bnr_color_weight_table_read <= '1';
+                if (ar_hs = '1' and raddr >= ADDR_BNR_RANGE_WEIGHT_TABLE_BASE and raddr <= ADDR_BNR_RANGE_WEIGHT_TABLE_HIGH) then
+                    int_bnr_range_weight_table_read <= '1';
                 else
-                    int_bnr_color_weight_table_read <= '0';
+                    int_bnr_range_weight_table_read <= '0';
                 end if;
             end if;
         end if;
@@ -1059,12 +1059,12 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_bnr_color_weight_table_write <= '0';
+                int_bnr_range_weight_table_write <= '0';
             elsif (ACLK_EN = '1') then
-                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_BNR_COLOR_WEIGHT_TABLE_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_BNR_COLOR_WEIGHT_TABLE_HIGH) then
-                    int_bnr_color_weight_table_write <= '1';
+                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_BNR_RANGE_WEIGHT_TABLE_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_BNR_RANGE_WEIGHT_TABLE_HIGH) then
+                    int_bnr_range_weight_table_write <= '1';
                 elsif (w_hs = '1') then
-                    int_bnr_color_weight_table_write <= '0';
+                    int_bnr_range_weight_table_write <= '0';
                 end if;
             end if;
         end if;
@@ -1074,10 +1074,10 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_bnr_color_weight_table_shift0 <= (others=>'0');
+                int_bnr_range_weight_table_shift0 <= (others=>'0');
             elsif (ACLK_EN = '1') then
-                if (bnr_color_weight_table_ce0 = '1') then
-                    int_bnr_color_weight_table_shift0 <= UNSIGNED(bnr_color_weight_table_address0(1 downto 0));
+                if (bnr_range_weight_table_ce0 = '1') then
+                    int_bnr_range_weight_table_shift0 <= UNSIGNED(bnr_range_weight_table_address0(1 downto 0));
                 end if;
             end if;
         end if;
@@ -1160,12 +1160,12 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_ynr_color_weight_table_read <= '0';
+                int_ynr_range_weight_table_read <= '0';
             elsif (ACLK_EN = '1') then
-                if (ar_hs = '1' and raddr >= ADDR_YNR_COLOR_WEIGHT_TABLE_BASE and raddr <= ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH) then
-                    int_ynr_color_weight_table_read <= '1';
+                if (ar_hs = '1' and raddr >= ADDR_YNR_RANGE_WEIGHT_TABLE_BASE and raddr <= ADDR_YNR_RANGE_WEIGHT_TABLE_HIGH) then
+                    int_ynr_range_weight_table_read <= '1';
                 else
-                    int_ynr_color_weight_table_read <= '0';
+                    int_ynr_range_weight_table_read <= '0';
                 end if;
             end if;
         end if;
@@ -1175,12 +1175,12 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_ynr_color_weight_table_write <= '0';
+                int_ynr_range_weight_table_write <= '0';
             elsif (ACLK_EN = '1') then
-                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_YNR_COLOR_WEIGHT_TABLE_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_YNR_COLOR_WEIGHT_TABLE_HIGH) then
-                    int_ynr_color_weight_table_write <= '1';
+                if (aw_hs = '1' and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) >= ADDR_YNR_RANGE_WEIGHT_TABLE_BASE and UNSIGNED(AWADDR(ADDR_BITS-1 downto 0)) <= ADDR_YNR_RANGE_WEIGHT_TABLE_HIGH) then
+                    int_ynr_range_weight_table_write <= '1';
                 elsif (w_hs = '1') then
-                    int_ynr_color_weight_table_write <= '0';
+                    int_ynr_range_weight_table_write <= '0';
                 end if;
             end if;
         end if;
@@ -1190,10 +1190,10 @@ port map (
     begin
         if (ACLK'event and ACLK = '1') then
             if (ARESET = '1') then
-                int_ynr_color_weight_table_shift0 <= (others=>'0');
+                int_ynr_range_weight_table_shift0 <= (others=>'0');
             elsif (ACLK_EN = '1') then
-                if (ynr_color_weight_table_ce0 = '1') then
-                    int_ynr_color_weight_table_shift0 <= UNSIGNED(ynr_color_weight_table_address0(1 downto 0));
+                if (ynr_range_weight_table_ce0 = '1') then
+                    int_ynr_range_weight_table_shift0 <= UNSIGNED(ynr_range_weight_table_address0(1 downto 0));
                 end if;
             end if;
         end if;

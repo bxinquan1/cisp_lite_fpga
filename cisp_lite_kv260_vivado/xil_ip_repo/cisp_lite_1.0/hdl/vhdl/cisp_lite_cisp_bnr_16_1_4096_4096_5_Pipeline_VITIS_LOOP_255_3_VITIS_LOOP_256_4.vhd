@@ -17,22 +17,22 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    space_kernel_2_0_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_1_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_2_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_3_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_4_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_5_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_6_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_7_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_8_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_9_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_10_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_11_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_12_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_13_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_14_load : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_15_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_0_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_1_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_2_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_3_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_4_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_5_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_6_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_7_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_8_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_9_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_10_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_11_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_12_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_13_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_14_load : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_15_load : IN STD_LOGIC_VECTOR (4 downto 0);
     p_0_0_0471166_out : OUT STD_LOGIC_VECTOR (4 downto 0);
     p_0_0_0471166_out_ap_vld : OUT STD_LOGIC;
     p_0_0_0471163_out : OUT STD_LOGIC_VECTOR (4 downto 0);
@@ -227,22 +227,22 @@ begin
         din16_WIDTH => 4,
         dout_WIDTH => 5)
     port map (
-        din0 => space_kernel_2_0_load,
-        din1 => space_kernel_2_1_load,
-        din2 => space_kernel_2_2_load,
-        din3 => space_kernel_2_3_load,
-        din4 => space_kernel_2_4_load,
-        din5 => space_kernel_2_5_load,
-        din6 => space_kernel_2_6_load,
-        din7 => space_kernel_2_7_load,
-        din8 => space_kernel_2_8_load,
-        din9 => space_kernel_2_9_load,
-        din10 => space_kernel_2_10_load,
-        din11 => space_kernel_2_11_load,
-        din12 => space_kernel_2_12_load,
-        din13 => space_kernel_2_13_load,
-        din14 => space_kernel_2_14_load,
-        din15 => space_kernel_2_15_load,
+        din0 => spatial_weight_kernel_2_0_load,
+        din1 => spatial_weight_kernel_2_1_load,
+        din2 => spatial_weight_kernel_2_2_load,
+        din3 => spatial_weight_kernel_2_3_load,
+        din4 => spatial_weight_kernel_2_4_load,
+        din5 => spatial_weight_kernel_2_5_load,
+        din6 => spatial_weight_kernel_2_6_load,
+        din7 => spatial_weight_kernel_2_7_load,
+        din8 => spatial_weight_kernel_2_8_load,
+        din9 => spatial_weight_kernel_2_9_load,
+        din10 => spatial_weight_kernel_2_10_load,
+        din11 => spatial_weight_kernel_2_11_load,
+        din12 => spatial_weight_kernel_2_12_load,
+        din13 => spatial_weight_kernel_2_13_load,
+        din14 => spatial_weight_kernel_2_14_load,
+        din15 => spatial_weight_kernel_2_15_load,
         din16 => tmp_s_fu_480_p17,
         dout => tmp_s_fu_480_p18);
 

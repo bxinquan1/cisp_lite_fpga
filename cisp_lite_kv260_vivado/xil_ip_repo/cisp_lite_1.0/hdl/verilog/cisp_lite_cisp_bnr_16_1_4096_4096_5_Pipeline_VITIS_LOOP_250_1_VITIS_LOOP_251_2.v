@@ -14,31 +14,31 @@ module cisp_lite_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_
         ap_done,
         ap_idle,
         ap_ready,
-        space_kernel_1_0_load,
-        space_kernel_1_1_load,
-        space_kernel_1_2_load,
-        space_kernel_1_3_load,
-        space_kernel_1_4_load,
-        space_kernel_1_5_load,
-        space_kernel_1_6_load,
-        space_kernel_1_7_load,
-        space_kernel_1_8_load,
-        space_kernel_1_9_load,
-        space_kernel_1_10_load,
-        space_kernel_1_11_load,
-        space_kernel_1_12_load,
-        space_kernel_1_13_load,
-        space_kernel_1_14_load,
-        space_kernel_1_15_load,
-        space_kernel_1_16_load,
-        space_kernel_1_17_load,
-        space_kernel_1_18_load,
-        space_kernel_1_19_load,
-        space_kernel_1_20_load,
-        space_kernel_1_21_load,
-        space_kernel_1_22_load,
-        space_kernel_1_23_load,
-        space_kernel_1_24_load,
+        spatial_weight_kernel_1_0_load,
+        spatial_weight_kernel_1_1_load,
+        spatial_weight_kernel_1_2_load,
+        spatial_weight_kernel_1_3_load,
+        spatial_weight_kernel_1_4_load,
+        spatial_weight_kernel_1_5_load,
+        spatial_weight_kernel_1_6_load,
+        spatial_weight_kernel_1_7_load,
+        spatial_weight_kernel_1_8_load,
+        spatial_weight_kernel_1_9_load,
+        spatial_weight_kernel_1_10_load,
+        spatial_weight_kernel_1_11_load,
+        spatial_weight_kernel_1_12_load,
+        spatial_weight_kernel_1_13_load,
+        spatial_weight_kernel_1_14_load,
+        spatial_weight_kernel_1_15_load,
+        spatial_weight_kernel_1_16_load,
+        spatial_weight_kernel_1_17_load,
+        spatial_weight_kernel_1_18_load,
+        spatial_weight_kernel_1_19_load,
+        spatial_weight_kernel_1_20_load,
+        spatial_weight_kernel_1_21_load,
+        spatial_weight_kernel_1_22_load,
+        spatial_weight_kernel_1_23_load,
+        spatial_weight_kernel_1_24_load,
         p_0_0_0472273_out,
         p_0_0_0472273_out_ap_vld,
         p_0_0_0472270_out,
@@ -99,31 +99,31 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [4:0] space_kernel_1_0_load;
-input  [4:0] space_kernel_1_1_load;
-input  [4:0] space_kernel_1_2_load;
-input  [4:0] space_kernel_1_3_load;
-input  [4:0] space_kernel_1_4_load;
-input  [4:0] space_kernel_1_5_load;
-input  [4:0] space_kernel_1_6_load;
-input  [4:0] space_kernel_1_7_load;
-input  [4:0] space_kernel_1_8_load;
-input  [4:0] space_kernel_1_9_load;
-input  [4:0] space_kernel_1_10_load;
-input  [4:0] space_kernel_1_11_load;
-input  [4:0] space_kernel_1_12_load;
-input  [4:0] space_kernel_1_13_load;
-input  [4:0] space_kernel_1_14_load;
-input  [4:0] space_kernel_1_15_load;
-input  [4:0] space_kernel_1_16_load;
-input  [4:0] space_kernel_1_17_load;
-input  [4:0] space_kernel_1_18_load;
-input  [4:0] space_kernel_1_19_load;
-input  [4:0] space_kernel_1_20_load;
-input  [4:0] space_kernel_1_21_load;
-input  [4:0] space_kernel_1_22_load;
-input  [4:0] space_kernel_1_23_load;
-input  [4:0] space_kernel_1_24_load;
+input  [4:0] spatial_weight_kernel_1_0_load;
+input  [4:0] spatial_weight_kernel_1_1_load;
+input  [4:0] spatial_weight_kernel_1_2_load;
+input  [4:0] spatial_weight_kernel_1_3_load;
+input  [4:0] spatial_weight_kernel_1_4_load;
+input  [4:0] spatial_weight_kernel_1_5_load;
+input  [4:0] spatial_weight_kernel_1_6_load;
+input  [4:0] spatial_weight_kernel_1_7_load;
+input  [4:0] spatial_weight_kernel_1_8_load;
+input  [4:0] spatial_weight_kernel_1_9_load;
+input  [4:0] spatial_weight_kernel_1_10_load;
+input  [4:0] spatial_weight_kernel_1_11_load;
+input  [4:0] spatial_weight_kernel_1_12_load;
+input  [4:0] spatial_weight_kernel_1_13_load;
+input  [4:0] spatial_weight_kernel_1_14_load;
+input  [4:0] spatial_weight_kernel_1_15_load;
+input  [4:0] spatial_weight_kernel_1_16_load;
+input  [4:0] spatial_weight_kernel_1_17_load;
+input  [4:0] spatial_weight_kernel_1_18_load;
+input  [4:0] spatial_weight_kernel_1_19_load;
+input  [4:0] spatial_weight_kernel_1_20_load;
+input  [4:0] spatial_weight_kernel_1_21_load;
+input  [4:0] spatial_weight_kernel_1_22_load;
+input  [4:0] spatial_weight_kernel_1_23_load;
+input  [4:0] spatial_weight_kernel_1_24_load;
 output  [4:0] p_0_0_0472273_out;
 output   p_0_0_0472273_out_ap_vld;
 output  [4:0] p_0_0_0472270_out;
@@ -299,31 +299,31 @@ cisp_lite_mux_255_5_1_1 #(
     .din25_WIDTH( 5 ),
     .dout_WIDTH( 5 ))
 mux_255_5_1_1_U548(
-    .din0(space_kernel_1_0_load),
-    .din1(space_kernel_1_1_load),
-    .din2(space_kernel_1_2_load),
-    .din3(space_kernel_1_3_load),
-    .din4(space_kernel_1_4_load),
-    .din5(space_kernel_1_5_load),
-    .din6(space_kernel_1_6_load),
-    .din7(space_kernel_1_7_load),
-    .din8(space_kernel_1_8_load),
-    .din9(space_kernel_1_9_load),
-    .din10(space_kernel_1_10_load),
-    .din11(space_kernel_1_11_load),
-    .din12(space_kernel_1_12_load),
-    .din13(space_kernel_1_13_load),
-    .din14(space_kernel_1_14_load),
-    .din15(space_kernel_1_15_load),
-    .din16(space_kernel_1_16_load),
-    .din17(space_kernel_1_17_load),
-    .din18(space_kernel_1_18_load),
-    .din19(space_kernel_1_19_load),
-    .din20(space_kernel_1_20_load),
-    .din21(space_kernel_1_21_load),
-    .din22(space_kernel_1_22_load),
-    .din23(space_kernel_1_23_load),
-    .din24(space_kernel_1_24_load),
+    .din0(spatial_weight_kernel_1_0_load),
+    .din1(spatial_weight_kernel_1_1_load),
+    .din2(spatial_weight_kernel_1_2_load),
+    .din3(spatial_weight_kernel_1_3_load),
+    .din4(spatial_weight_kernel_1_4_load),
+    .din5(spatial_weight_kernel_1_5_load),
+    .din6(spatial_weight_kernel_1_6_load),
+    .din7(spatial_weight_kernel_1_7_load),
+    .din8(spatial_weight_kernel_1_8_load),
+    .din9(spatial_weight_kernel_1_9_load),
+    .din10(spatial_weight_kernel_1_10_load),
+    .din11(spatial_weight_kernel_1_11_load),
+    .din12(spatial_weight_kernel_1_12_load),
+    .din13(spatial_weight_kernel_1_13_load),
+    .din14(spatial_weight_kernel_1_14_load),
+    .din15(spatial_weight_kernel_1_15_load),
+    .din16(spatial_weight_kernel_1_16_load),
+    .din17(spatial_weight_kernel_1_17_load),
+    .din18(spatial_weight_kernel_1_18_load),
+    .din19(spatial_weight_kernel_1_19_load),
+    .din20(spatial_weight_kernel_1_20_load),
+    .din21(spatial_weight_kernel_1_21_load),
+    .din22(spatial_weight_kernel_1_22_load),
+    .din23(spatial_weight_kernel_1_23_load),
+    .din24(spatial_weight_kernel_1_24_load),
     .din25(tmp_fu_679_p26),
     .dout(tmp_fu_679_p27)
 );

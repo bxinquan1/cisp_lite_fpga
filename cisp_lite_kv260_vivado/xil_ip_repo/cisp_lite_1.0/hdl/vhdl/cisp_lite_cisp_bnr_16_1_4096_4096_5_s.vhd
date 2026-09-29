@@ -30,50 +30,50 @@ port (
     bayer : IN STD_LOGIC_VECTOR (1 downto 0);
     cols : IN STD_LOGIC_VECTOR (13 downto 0);
     rows : IN STD_LOGIC_VECTOR (13 downto 0);
-    space_kernel_1_0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_1 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_2 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_3 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_4 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_5 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_6 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_7 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_8 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_9 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_10 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_11 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_12 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_13 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_14 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_15 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_16 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_17 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_18 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_19 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_20 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_21 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_22 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_23 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_1_24 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_1 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_2 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_3 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_4 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_5 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_6 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_7 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_8 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_9 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_10 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_11 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_12 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_13 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_14 : IN STD_LOGIC_VECTOR (4 downto 0);
-    space_kernel_2_15 : IN STD_LOGIC_VECTOR (4 downto 0);
-    bnr_color_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    bnr_color_weight_table_ce0 : OUT STD_LOGIC;
-    bnr_color_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0) );
+    spatial_weight_kernel_1_0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_1 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_2 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_3 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_4 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_5 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_6 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_7 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_8 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_9 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_10 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_11 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_12 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_13 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_14 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_15 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_16 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_17 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_18 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_19 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_20 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_21 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_22 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_23 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_1_24 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_1 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_2 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_3 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_4 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_5 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_6 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_7 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_8 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_9 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_10 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_11 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_12 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_13 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_14 : IN STD_LOGIC_VECTOR (4 downto 0);
+    spatial_weight_kernel_2_15 : IN STD_LOGIC_VECTOR (4 downto 0);
+    bnr_range_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    bnr_range_weight_table_ce0 : OUT STD_LOGIC;
+    bnr_range_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0) );
 end;
 
 
@@ -179,270 +179,270 @@ attribute shreg_extract : string;
     attribute fsm_encoding of ap_CS_fsm_state24 : signal is "none";
     signal is_grgb_t_V_2_fu_3019_p2 : STD_LOGIC_VECTOR (0 downto 0);
     signal is_grgb_t_V_2_reg_4986 : STD_LOGIC_VECTOR (0 downto 0);
-    signal p_color_weight_table_1_V_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_1_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_1_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_1_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_2_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_2_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_2_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_3_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_3_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_3_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_4_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_4_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_4_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_5_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_5_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_5_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_6_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_6_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_6_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_7_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_7_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_7_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_8_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_8_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_8_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_9_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_9_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_9_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_10_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_10_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_10_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_11_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_11_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_11_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_12_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_12_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_12_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_13_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_13_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_13_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_14_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_14_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_14_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_15_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_15_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_15_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_16_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_16_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_16_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_16_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_17_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_17_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_17_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_17_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_18_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_18_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_18_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_18_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_19_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_19_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_19_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_19_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_20_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_20_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_20_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_20_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_21_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_21_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_21_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_21_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_22_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_22_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_22_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_22_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_23_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_23_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_23_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_23_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_24_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_24_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_24_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_24_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_25_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_25_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_25_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_25_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_26_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_26_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_26_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_26_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_27_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_27_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_27_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_27_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_28_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_28_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_28_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_28_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_29_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_29_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_29_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_29_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_30_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_30_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_30_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_30_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_31_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_31_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_31_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_31_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_32_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_32_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_32_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_32_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_33_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_33_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_33_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_33_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_34_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_34_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_34_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_34_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_35_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_35_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_35_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_35_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_36_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_36_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_36_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_36_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_37_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_37_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_37_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_37_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_38_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_38_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_38_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_38_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_39_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_39_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_39_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_39_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_40_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_40_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_40_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_40_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_41_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_41_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_41_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_41_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_42_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_42_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_42_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_42_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_43_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_43_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_43_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_43_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_44_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_44_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_44_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_44_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_45_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_45_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_45_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_45_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_46_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_46_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_46_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_46_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_47_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_47_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_47_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_47_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_48_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_48_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_48_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_48_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_1_V_49_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_1_V_49_ce0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_49_we0 : STD_LOGIC;
-    signal p_color_weight_table_1_V_49_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_1_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_1_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_1_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_2_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_2_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_2_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_3_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_3_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_3_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_4_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_4_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_4_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_5_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_5_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_5_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_6_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_6_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_6_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_7_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_7_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_7_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_8_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_8_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_8_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_9_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_9_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_9_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_10_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_10_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_10_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_11_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_11_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_11_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_12_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_12_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_12_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_13_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_13_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_13_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_14_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_14_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_14_q0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal p_color_weight_table_2_V_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal p_color_weight_table_2_V_15_ce0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_15_we0 : STD_LOGIC;
-    signal p_color_weight_table_2_V_15_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_1_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_1_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_1_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_2_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_2_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_2_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_3_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_3_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_3_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_4_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_4_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_4_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_5_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_5_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_5_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_6_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_6_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_6_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_7_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_7_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_7_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_8_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_8_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_8_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_9_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_9_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_9_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_10_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_10_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_10_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_11_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_11_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_11_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_12_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_12_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_12_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_13_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_13_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_13_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_14_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_14_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_14_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_15_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_15_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_15_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_16_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_16_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_16_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_16_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_17_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_17_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_17_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_17_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_18_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_18_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_18_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_18_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_19_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_19_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_19_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_19_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_20_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_20_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_20_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_20_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_21_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_21_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_21_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_21_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_22_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_22_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_22_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_22_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_23_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_23_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_23_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_23_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_24_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_24_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_24_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_24_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_25_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_25_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_25_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_25_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_26_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_26_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_26_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_26_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_27_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_27_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_27_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_27_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_28_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_28_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_28_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_28_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_29_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_29_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_29_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_29_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_30_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_30_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_30_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_30_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_31_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_31_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_31_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_31_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_32_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_32_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_32_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_32_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_33_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_33_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_33_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_33_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_34_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_34_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_34_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_34_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_35_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_35_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_35_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_35_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_36_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_36_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_36_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_36_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_37_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_37_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_37_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_37_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_38_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_38_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_38_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_38_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_39_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_39_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_39_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_39_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_40_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_40_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_40_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_40_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_41_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_41_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_41_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_41_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_42_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_42_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_42_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_42_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_43_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_43_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_43_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_43_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_44_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_44_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_44_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_44_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_45_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_45_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_45_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_45_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_46_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_46_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_46_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_46_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_47_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_47_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_47_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_47_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_48_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_48_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_48_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_48_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_1_V_49_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_1_V_49_ce0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_49_we0 : STD_LOGIC;
+    signal p_range_weight_table_1_V_49_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_1_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_1_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_1_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_2_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_2_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_2_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_3_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_3_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_3_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_4_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_4_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_4_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_5_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_5_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_5_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_6_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_6_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_6_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_7_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_7_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_7_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_8_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_8_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_8_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_9_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_9_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_9_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_10_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_10_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_10_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_11_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_11_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_11_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_12_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_12_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_12_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_13_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_13_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_13_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_14_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_14_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_14_q0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal p_range_weight_table_2_V_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal p_range_weight_table_2_V_15_ce0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_15_we0 : STD_LOGIC;
+    signal p_range_weight_table_2_V_15_q0 : STD_LOGIC_VECTOR (4 downto 0);
     signal linebuffer_V_address0 : STD_LOGIC_VECTOR (10 downto 0);
     signal linebuffer_V_ce0 : STD_LOGIC;
     signal linebuffer_V_we0 : STD_LOGIC;
@@ -589,276 +589,276 @@ attribute shreg_extract : string;
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_p_0_0_0471124_out_ap_vld : STD_LOGIC;
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_p_0_0_0471121_out : STD_LOGIC_VECTOR (4 downto 0);
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_p_0_0_0471121_out_ap_vld : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_start : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_done : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_idle : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_ready : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_bnr_color_weight_table_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_bnr_color_weight_table_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_d0 : STD_LOGIC_VECTOR (4 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_we0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_start : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_done : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_idle : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_ready : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_bnr_range_weight_table_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_bnr_range_weight_table_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_d0 : STD_LOGIC_VECTOR (4 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_we0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_d0 : STD_LOGIC_VECTOR (4 downto 0);
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_linebuffer_init_inner_loop_fu_2007_ap_start : STD_LOGIC;
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_linebuffer_init_inner_loop_fu_2007_ap_done : STD_LOGIC;
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_linebuffer_init_inner_loop_fu_2007_ap_idle : STD_LOGIC;
@@ -1174,138 +1174,138 @@ attribute shreg_extract : string;
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_strm_bnr_out_i8_din : STD_LOGIC_VECTOR (31 downto 0);
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_strm_bnr_out_i8_write : STD_LOGIC;
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_col_loop_cnt_V : STD_LOGIC_VECTOR (13 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_1_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_2_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_3_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_4_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_5_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_6_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_7_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_8_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_9_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_10_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_11_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_12_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_13_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_14_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_15_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_1_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_2_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_3_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_4_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_5_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_6_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_7_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_8_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_9_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_10_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_11_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_12_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_13_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_14_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_15_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_16_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_16_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_17_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_17_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_18_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_18_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_19_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_19_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_20_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_20_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_21_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_21_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_22_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_22_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_23_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_23_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_24_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_24_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_25_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_25_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_26_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_26_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_27_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_27_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_28_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_28_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_29_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_29_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_30_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_30_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_31_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_31_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_32_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_32_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_33_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_33_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_34_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_34_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_35_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_35_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_36_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_36_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_37_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_37_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_38_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_38_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_39_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_39_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_40_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_40_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_41_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_41_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_42_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_42_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_43_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_43_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_44_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_44_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_45_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_45_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_46_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_46_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_47_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_47_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_48_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_48_ce0 : STD_LOGIC;
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_49_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_49_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_1_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_2_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_3_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_4_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_5_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_6_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_7_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_8_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_9_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_10_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_11_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_12_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_13_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_14_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_15_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_1_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_2_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_3_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_4_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_5_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_6_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_7_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_8_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_9_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_10_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_11_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_12_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_13_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_14_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_15_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_16_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_16_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_17_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_17_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_18_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_18_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_19_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_19_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_20_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_20_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_21_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_21_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_22_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_22_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_23_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_23_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_24_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_24_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_25_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_25_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_26_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_26_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_27_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_27_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_28_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_28_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_29_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_29_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_30_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_30_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_31_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_31_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_32_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_32_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_33_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_33_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_34_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_34_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_35_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_35_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_36_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_36_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_37_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_37_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_38_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_38_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_39_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_39_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_40_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_40_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_41_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_41_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_42_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_42_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_43_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_43_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_44_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_44_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_45_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_45_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_46_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_46_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_47_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_47_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_48_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_48_ce0 : STD_LOGIC;
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_49_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_49_ce0 : STD_LOGIC;
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_linebuffer_V_address0 : STD_LOGIC_VECTOR (10 downto 0);
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_linebuffer_V_ce0 : STD_LOGIC;
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_linebuffer_V_we0 : STD_LOGIC;
@@ -1505,7 +1505,7 @@ attribute shreg_extract : string;
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_ap_start_reg : STD_LOGIC := '0';
-    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_start_reg : STD_LOGIC := '0';
+    signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_start_reg : STD_LOGIC := '0';
     signal grp_cisp_bnr_16_1_4096_4096_5_Pipeline_linebuffer_init_inner_loop_fu_2007_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state5 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state5 : signal is "none";
@@ -1656,31 +1656,31 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        space_kernel_1_0_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_1_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_2_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_3_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_4_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_5_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_6_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_7_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_8_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_9_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_10_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_11_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_12_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_13_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_14_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_15_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_16_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_17_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_18_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_19_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_20_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_21_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_22_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_23_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_1_24_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_0_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_1_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_2_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_3_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_4_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_5_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_6_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_7_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_8_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_9_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_10_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_11_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_12_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_13_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_14_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_15_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_16_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_17_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_18_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_19_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_20_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_21_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_22_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_23_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_1_24_load : IN STD_LOGIC_VECTOR (4 downto 0);
         p_0_0_0472273_out : OUT STD_LOGIC_VECTOR (4 downto 0);
         p_0_0_0472273_out_ap_vld : OUT STD_LOGIC;
         p_0_0_0472270_out : OUT STD_LOGIC_VECTOR (4 downto 0);
@@ -1742,22 +1742,22 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        space_kernel_2_0_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_1_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_2_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_3_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_4_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_5_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_6_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_7_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_8_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_9_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_10_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_11_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_12_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_13_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_14_load : IN STD_LOGIC_VECTOR (4 downto 0);
-        space_kernel_2_15_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_0_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_1_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_2_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_3_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_4_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_5_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_6_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_7_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_8_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_9_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_10_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_11_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_12_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_13_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_14_load : IN STD_LOGIC_VECTOR (4 downto 0);
+        spatial_weight_kernel_2_15_load : IN STD_LOGIC_VECTOR (4 downto 0);
         p_0_0_0471166_out : OUT STD_LOGIC_VECTOR (4 downto 0);
         p_0_0_0471166_out_ap_vld : OUT STD_LOGIC;
         p_0_0_0471163_out : OUT STD_LOGIC_VECTOR (4 downto 0);
@@ -1793,7 +1793,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop IS
+    component cisp_lite_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop IS
     port (
         ap_clk : IN STD_LOGIC;
         ap_rst : IN STD_LOGIC;
@@ -1801,273 +1801,273 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        p_color_weight_table_1_V_49_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_49_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_49_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_49_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_48_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_48_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_48_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_48_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_47_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_47_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_47_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_47_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_46_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_46_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_46_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_46_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_45_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_45_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_45_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_45_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_44_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_44_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_44_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_44_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_43_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_43_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_43_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_43_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_42_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_42_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_42_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_42_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_41_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_41_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_41_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_41_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_40_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_40_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_40_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_40_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_39_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_39_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_39_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_39_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_38_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_38_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_38_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_38_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_37_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_37_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_37_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_37_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_36_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_36_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_36_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_36_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_35_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_35_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_35_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_35_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_34_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_34_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_34_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_34_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_33_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_33_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_33_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_33_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_32_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_32_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_32_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_32_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_31_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_31_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_31_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_31_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_30_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_30_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_30_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_30_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_29_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_29_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_29_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_29_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_28_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_28_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_28_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_28_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_27_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_27_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_27_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_27_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_26_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_26_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_26_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_26_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_25_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_25_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_25_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_25_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_24_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_24_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_24_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_24_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_23_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_23_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_23_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_23_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_22_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_22_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_22_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_22_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_21_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_21_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_21_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_21_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_20_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_20_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_20_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_20_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_19_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_19_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_19_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_19_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_18_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_18_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_18_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_18_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_17_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_17_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_17_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_17_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_16_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_16_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_16_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_16_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_15_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_15_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_15_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_14_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_14_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_14_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_13_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_13_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_13_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_12_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_12_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_12_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_11_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_11_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_11_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_10_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_10_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_10_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_9_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_9_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_9_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_8_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_8_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_8_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_7_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_7_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_7_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_6_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_6_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_6_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_5_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_5_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_5_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_4_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_4_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_4_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_3_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_3_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_3_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_2_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_2_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_2_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_1_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_1_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_1_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_we0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        bnr_color_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        bnr_color_weight_table_ce0 : OUT STD_LOGIC;
-        bnr_color_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_1_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_1_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_1_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_2_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_2_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_2_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_3_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_3_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_3_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_4_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_4_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_4_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_5_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_5_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_5_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_6_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_6_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_6_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_7_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_7_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_7_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_8_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_8_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_8_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_9_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_9_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_9_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_10_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_10_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_10_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_11_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_11_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_11_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_12_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_12_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_12_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_13_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_13_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_13_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_14_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_14_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_14_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_15_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_15_we0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_15_d0 : OUT STD_LOGIC_VECTOR (4 downto 0) );
+        p_range_weight_table_1_V_49_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_49_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_49_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_49_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_48_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_48_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_48_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_48_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_47_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_47_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_47_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_47_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_46_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_46_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_46_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_46_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_45_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_45_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_45_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_45_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_44_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_44_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_44_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_44_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_43_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_43_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_43_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_43_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_42_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_42_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_42_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_42_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_41_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_41_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_41_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_41_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_40_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_40_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_40_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_40_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_39_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_39_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_39_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_39_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_38_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_38_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_38_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_38_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_37_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_37_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_37_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_37_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_36_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_36_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_36_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_36_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_35_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_35_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_35_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_35_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_34_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_34_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_34_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_34_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_33_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_33_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_33_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_33_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_32_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_32_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_32_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_32_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_31_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_31_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_31_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_31_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_30_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_30_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_30_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_30_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_29_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_29_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_29_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_29_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_28_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_28_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_28_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_28_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_27_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_27_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_27_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_27_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_26_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_26_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_26_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_26_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_25_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_25_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_25_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_25_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_24_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_24_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_24_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_24_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_23_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_23_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_23_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_23_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_22_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_22_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_22_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_22_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_21_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_21_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_21_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_21_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_20_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_20_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_20_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_20_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_19_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_19_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_19_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_19_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_18_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_18_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_18_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_18_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_17_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_17_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_17_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_17_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_16_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_16_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_16_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_16_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_15_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_15_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_15_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_14_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_14_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_14_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_13_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_13_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_13_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_12_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_12_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_12_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_11_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_11_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_11_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_10_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_10_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_10_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_9_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_9_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_9_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_8_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_8_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_8_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_7_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_7_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_7_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_6_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_6_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_6_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_5_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_5_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_5_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_4_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_4_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_4_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_3_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_3_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_3_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_2_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_2_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_2_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_1_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_1_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_1_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_we0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        bnr_range_weight_table_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        bnr_range_weight_table_ce0 : OUT STD_LOGIC;
+        bnr_range_weight_table_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_1_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_1_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_1_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_2_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_2_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_2_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_3_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_3_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_3_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_4_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_4_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_4_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_5_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_5_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_5_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_6_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_6_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_6_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_7_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_7_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_7_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_8_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_8_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_8_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_9_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_9_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_9_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_10_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_10_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_10_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_11_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_11_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_11_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_12_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_12_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_12_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_13_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_13_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_13_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_14_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_14_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_14_d0 : OUT STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_15_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_15_we0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_15_d0 : OUT STD_LOGIC_VECTOR (4 downto 0) );
     end component;
 
 
@@ -2639,54 +2639,54 @@ attribute shreg_extract : string;
         p_0_0_0471160_reload : IN STD_LOGIC_VECTOR (4 downto 0);
         p_0_0_0471157_reload : IN STD_LOGIC_VECTOR (4 downto 0);
         p_0_0_0471166_reload : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_1_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_1_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_2_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_2_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_3_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_3_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_4_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_4_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_5_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_5_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_6_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_6_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_7_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_7_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_8_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_8_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_9_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_9_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_10_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_10_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_11_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_11_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_12_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_12_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_13_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_13_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_14_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_14_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_2_V_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_2_V_15_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_2_V_15_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_1_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_1_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_2_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_2_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_3_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_3_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_4_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_4_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_5_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_5_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_6_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_6_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_7_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_7_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_8_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_8_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_9_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_9_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_10_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_10_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_11_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_11_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_12_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_12_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_13_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_13_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_14_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_14_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_2_V_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_2_V_15_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_2_V_15_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
         is_grgb_t_V : IN STD_LOGIC_VECTOR (0 downto 0);
         p_0_0_0472253_reload : IN STD_LOGIC_VECTOR (4 downto 0);
         p_0_0_0472250_reload : IN STD_LOGIC_VECTOR (4 downto 0);
@@ -2713,156 +2713,156 @@ attribute shreg_extract : string;
         p_0_0_0472264_reload : IN STD_LOGIC_VECTOR (4 downto 0);
         p_0_0_0472261_reload : IN STD_LOGIC_VECTOR (4 downto 0);
         p_0_0_0472273_reload : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_1_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_1_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_2_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_2_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_3_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_3_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_4_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_4_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_5_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_5_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_6_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_6_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_7_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_7_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_8_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_8_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_9_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_9_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_10_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_10_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_11_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_11_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_12_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_12_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_13_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_13_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_14_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_14_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_15_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_15_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_16_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_16_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_16_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_17_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_17_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_17_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_18_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_18_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_18_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_19_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_19_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_19_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_20_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_20_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_20_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_21_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_21_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_21_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_22_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_22_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_22_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_23_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_23_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_23_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_24_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_24_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_24_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_25_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_25_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_25_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_26_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_26_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_26_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_27_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_27_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_27_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_28_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_28_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_28_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_29_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_29_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_29_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_30_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_30_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_30_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_31_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_31_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_31_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_32_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_32_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_32_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_33_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_33_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_33_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_34_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_34_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_34_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_35_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_35_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_35_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_36_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_36_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_36_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_37_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_37_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_37_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_38_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_38_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_38_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_39_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_39_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_39_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_40_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_40_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_40_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_41_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_41_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_41_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_42_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_42_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_42_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_43_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_43_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_43_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_44_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_44_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_44_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_45_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_45_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_45_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_46_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_46_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_46_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_47_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_47_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_47_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_48_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_48_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_48_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        p_color_weight_table_1_V_49_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        p_color_weight_table_1_V_49_ce0 : OUT STD_LOGIC;
-        p_color_weight_table_1_V_49_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_1_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_1_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_2_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_2_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_3_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_3_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_4_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_4_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_5_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_5_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_6_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_6_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_7_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_7_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_8_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_8_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_9_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_9_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_10_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_10_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_11_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_11_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_12_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_12_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_13_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_13_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_14_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_14_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_15_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_15_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_16_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_16_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_16_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_17_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_17_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_17_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_18_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_18_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_18_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_19_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_19_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_19_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_20_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_20_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_20_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_21_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_21_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_21_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_22_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_22_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_22_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_23_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_23_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_23_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_24_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_24_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_24_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_25_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_25_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_25_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_26_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_26_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_26_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_27_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_27_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_27_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_28_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_28_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_28_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_29_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_29_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_29_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_30_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_30_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_30_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_31_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_31_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_31_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_32_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_32_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_32_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_33_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_33_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_33_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_34_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_34_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_34_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_35_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_35_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_35_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_36_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_36_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_36_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_37_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_37_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_37_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_38_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_38_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_38_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_39_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_39_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_39_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_40_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_40_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_40_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_41_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_41_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_41_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_42_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_42_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_42_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_43_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_43_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_43_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_44_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_44_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_44_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_45_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_45_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_45_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_46_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_46_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_46_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_47_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_47_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_47_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_48_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_48_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_48_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        p_range_weight_table_1_V_49_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        p_range_weight_table_1_V_49_ce0 : OUT STD_LOGIC;
+        p_range_weight_table_1_V_49_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
         linebuffer_V_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
         linebuffer_V_ce0 : OUT STD_LOGIC;
         linebuffer_V_we0 : OUT STD_LOGIC;
@@ -3005,7 +3005,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W IS
+    component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W IS
     generic (
         DataWidth : INTEGER;
         AddressRange : INTEGER;
@@ -3042,7 +3042,7 @@ attribute shreg_extract : string;
 
 
 begin
-    p_color_weight_table_1_V_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3050,13 +3050,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_address0,
-        ce0 => p_color_weight_table_1_V_ce0,
-        we0 => p_color_weight_table_1_V_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_d0,
-        q0 => p_color_weight_table_1_V_q0);
+        address0 => p_range_weight_table_1_V_address0,
+        ce0 => p_range_weight_table_1_V_ce0,
+        we0 => p_range_weight_table_1_V_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_d0,
+        q0 => p_range_weight_table_1_V_q0);
 
-    p_color_weight_table_1_V_1_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_1_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3064,13 +3064,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_1_address0,
-        ce0 => p_color_weight_table_1_V_1_ce0,
-        we0 => p_color_weight_table_1_V_1_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_d0,
-        q0 => p_color_weight_table_1_V_1_q0);
+        address0 => p_range_weight_table_1_V_1_address0,
+        ce0 => p_range_weight_table_1_V_1_ce0,
+        we0 => p_range_weight_table_1_V_1_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_d0,
+        q0 => p_range_weight_table_1_V_1_q0);
 
-    p_color_weight_table_1_V_2_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_2_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3078,13 +3078,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_2_address0,
-        ce0 => p_color_weight_table_1_V_2_ce0,
-        we0 => p_color_weight_table_1_V_2_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_d0,
-        q0 => p_color_weight_table_1_V_2_q0);
+        address0 => p_range_weight_table_1_V_2_address0,
+        ce0 => p_range_weight_table_1_V_2_ce0,
+        we0 => p_range_weight_table_1_V_2_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_d0,
+        q0 => p_range_weight_table_1_V_2_q0);
 
-    p_color_weight_table_1_V_3_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_3_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3092,13 +3092,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_3_address0,
-        ce0 => p_color_weight_table_1_V_3_ce0,
-        we0 => p_color_weight_table_1_V_3_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_d0,
-        q0 => p_color_weight_table_1_V_3_q0);
+        address0 => p_range_weight_table_1_V_3_address0,
+        ce0 => p_range_weight_table_1_V_3_ce0,
+        we0 => p_range_weight_table_1_V_3_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_d0,
+        q0 => p_range_weight_table_1_V_3_q0);
 
-    p_color_weight_table_1_V_4_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_4_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3106,13 +3106,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_4_address0,
-        ce0 => p_color_weight_table_1_V_4_ce0,
-        we0 => p_color_weight_table_1_V_4_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_d0,
-        q0 => p_color_weight_table_1_V_4_q0);
+        address0 => p_range_weight_table_1_V_4_address0,
+        ce0 => p_range_weight_table_1_V_4_ce0,
+        we0 => p_range_weight_table_1_V_4_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_d0,
+        q0 => p_range_weight_table_1_V_4_q0);
 
-    p_color_weight_table_1_V_5_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_5_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3120,13 +3120,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_5_address0,
-        ce0 => p_color_weight_table_1_V_5_ce0,
-        we0 => p_color_weight_table_1_V_5_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_d0,
-        q0 => p_color_weight_table_1_V_5_q0);
+        address0 => p_range_weight_table_1_V_5_address0,
+        ce0 => p_range_weight_table_1_V_5_ce0,
+        we0 => p_range_weight_table_1_V_5_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_d0,
+        q0 => p_range_weight_table_1_V_5_q0);
 
-    p_color_weight_table_1_V_6_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_6_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3134,13 +3134,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_6_address0,
-        ce0 => p_color_weight_table_1_V_6_ce0,
-        we0 => p_color_weight_table_1_V_6_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_d0,
-        q0 => p_color_weight_table_1_V_6_q0);
+        address0 => p_range_weight_table_1_V_6_address0,
+        ce0 => p_range_weight_table_1_V_6_ce0,
+        we0 => p_range_weight_table_1_V_6_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_d0,
+        q0 => p_range_weight_table_1_V_6_q0);
 
-    p_color_weight_table_1_V_7_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_7_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3148,13 +3148,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_7_address0,
-        ce0 => p_color_weight_table_1_V_7_ce0,
-        we0 => p_color_weight_table_1_V_7_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_d0,
-        q0 => p_color_weight_table_1_V_7_q0);
+        address0 => p_range_weight_table_1_V_7_address0,
+        ce0 => p_range_weight_table_1_V_7_ce0,
+        we0 => p_range_weight_table_1_V_7_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_d0,
+        q0 => p_range_weight_table_1_V_7_q0);
 
-    p_color_weight_table_1_V_8_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_8_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3162,13 +3162,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_8_address0,
-        ce0 => p_color_weight_table_1_V_8_ce0,
-        we0 => p_color_weight_table_1_V_8_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_d0,
-        q0 => p_color_weight_table_1_V_8_q0);
+        address0 => p_range_weight_table_1_V_8_address0,
+        ce0 => p_range_weight_table_1_V_8_ce0,
+        we0 => p_range_weight_table_1_V_8_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_d0,
+        q0 => p_range_weight_table_1_V_8_q0);
 
-    p_color_weight_table_1_V_9_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_9_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3176,13 +3176,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_9_address0,
-        ce0 => p_color_weight_table_1_V_9_ce0,
-        we0 => p_color_weight_table_1_V_9_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_d0,
-        q0 => p_color_weight_table_1_V_9_q0);
+        address0 => p_range_weight_table_1_V_9_address0,
+        ce0 => p_range_weight_table_1_V_9_ce0,
+        we0 => p_range_weight_table_1_V_9_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_d0,
+        q0 => p_range_weight_table_1_V_9_q0);
 
-    p_color_weight_table_1_V_10_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_10_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3190,13 +3190,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_10_address0,
-        ce0 => p_color_weight_table_1_V_10_ce0,
-        we0 => p_color_weight_table_1_V_10_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_d0,
-        q0 => p_color_weight_table_1_V_10_q0);
+        address0 => p_range_weight_table_1_V_10_address0,
+        ce0 => p_range_weight_table_1_V_10_ce0,
+        we0 => p_range_weight_table_1_V_10_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_d0,
+        q0 => p_range_weight_table_1_V_10_q0);
 
-    p_color_weight_table_1_V_11_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_11_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3204,13 +3204,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_11_address0,
-        ce0 => p_color_weight_table_1_V_11_ce0,
-        we0 => p_color_weight_table_1_V_11_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_d0,
-        q0 => p_color_weight_table_1_V_11_q0);
+        address0 => p_range_weight_table_1_V_11_address0,
+        ce0 => p_range_weight_table_1_V_11_ce0,
+        we0 => p_range_weight_table_1_V_11_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_d0,
+        q0 => p_range_weight_table_1_V_11_q0);
 
-    p_color_weight_table_1_V_12_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_12_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3218,13 +3218,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_12_address0,
-        ce0 => p_color_weight_table_1_V_12_ce0,
-        we0 => p_color_weight_table_1_V_12_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_d0,
-        q0 => p_color_weight_table_1_V_12_q0);
+        address0 => p_range_weight_table_1_V_12_address0,
+        ce0 => p_range_weight_table_1_V_12_ce0,
+        we0 => p_range_weight_table_1_V_12_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_d0,
+        q0 => p_range_weight_table_1_V_12_q0);
 
-    p_color_weight_table_1_V_13_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_13_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3232,13 +3232,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_13_address0,
-        ce0 => p_color_weight_table_1_V_13_ce0,
-        we0 => p_color_weight_table_1_V_13_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_d0,
-        q0 => p_color_weight_table_1_V_13_q0);
+        address0 => p_range_weight_table_1_V_13_address0,
+        ce0 => p_range_weight_table_1_V_13_ce0,
+        we0 => p_range_weight_table_1_V_13_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_d0,
+        q0 => p_range_weight_table_1_V_13_q0);
 
-    p_color_weight_table_1_V_14_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_14_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3246,13 +3246,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_14_address0,
-        ce0 => p_color_weight_table_1_V_14_ce0,
-        we0 => p_color_weight_table_1_V_14_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_d0,
-        q0 => p_color_weight_table_1_V_14_q0);
+        address0 => p_range_weight_table_1_V_14_address0,
+        ce0 => p_range_weight_table_1_V_14_ce0,
+        we0 => p_range_weight_table_1_V_14_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_d0,
+        q0 => p_range_weight_table_1_V_14_q0);
 
-    p_color_weight_table_1_V_15_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_15_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3260,13 +3260,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_15_address0,
-        ce0 => p_color_weight_table_1_V_15_ce0,
-        we0 => p_color_weight_table_1_V_15_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_d0,
-        q0 => p_color_weight_table_1_V_15_q0);
+        address0 => p_range_weight_table_1_V_15_address0,
+        ce0 => p_range_weight_table_1_V_15_ce0,
+        we0 => p_range_weight_table_1_V_15_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_d0,
+        q0 => p_range_weight_table_1_V_15_q0);
 
-    p_color_weight_table_1_V_16_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_16_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3274,13 +3274,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_16_address0,
-        ce0 => p_color_weight_table_1_V_16_ce0,
-        we0 => p_color_weight_table_1_V_16_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_d0,
-        q0 => p_color_weight_table_1_V_16_q0);
+        address0 => p_range_weight_table_1_V_16_address0,
+        ce0 => p_range_weight_table_1_V_16_ce0,
+        we0 => p_range_weight_table_1_V_16_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_d0,
+        q0 => p_range_weight_table_1_V_16_q0);
 
-    p_color_weight_table_1_V_17_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_17_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3288,13 +3288,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_17_address0,
-        ce0 => p_color_weight_table_1_V_17_ce0,
-        we0 => p_color_weight_table_1_V_17_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_d0,
-        q0 => p_color_weight_table_1_V_17_q0);
+        address0 => p_range_weight_table_1_V_17_address0,
+        ce0 => p_range_weight_table_1_V_17_ce0,
+        we0 => p_range_weight_table_1_V_17_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_d0,
+        q0 => p_range_weight_table_1_V_17_q0);
 
-    p_color_weight_table_1_V_18_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_18_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3302,13 +3302,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_18_address0,
-        ce0 => p_color_weight_table_1_V_18_ce0,
-        we0 => p_color_weight_table_1_V_18_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_d0,
-        q0 => p_color_weight_table_1_V_18_q0);
+        address0 => p_range_weight_table_1_V_18_address0,
+        ce0 => p_range_weight_table_1_V_18_ce0,
+        we0 => p_range_weight_table_1_V_18_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_d0,
+        q0 => p_range_weight_table_1_V_18_q0);
 
-    p_color_weight_table_1_V_19_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_19_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3316,13 +3316,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_19_address0,
-        ce0 => p_color_weight_table_1_V_19_ce0,
-        we0 => p_color_weight_table_1_V_19_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_d0,
-        q0 => p_color_weight_table_1_V_19_q0);
+        address0 => p_range_weight_table_1_V_19_address0,
+        ce0 => p_range_weight_table_1_V_19_ce0,
+        we0 => p_range_weight_table_1_V_19_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_d0,
+        q0 => p_range_weight_table_1_V_19_q0);
 
-    p_color_weight_table_1_V_20_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_20_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3330,13 +3330,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_20_address0,
-        ce0 => p_color_weight_table_1_V_20_ce0,
-        we0 => p_color_weight_table_1_V_20_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_d0,
-        q0 => p_color_weight_table_1_V_20_q0);
+        address0 => p_range_weight_table_1_V_20_address0,
+        ce0 => p_range_weight_table_1_V_20_ce0,
+        we0 => p_range_weight_table_1_V_20_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_d0,
+        q0 => p_range_weight_table_1_V_20_q0);
 
-    p_color_weight_table_1_V_21_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_21_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3344,13 +3344,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_21_address0,
-        ce0 => p_color_weight_table_1_V_21_ce0,
-        we0 => p_color_weight_table_1_V_21_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_d0,
-        q0 => p_color_weight_table_1_V_21_q0);
+        address0 => p_range_weight_table_1_V_21_address0,
+        ce0 => p_range_weight_table_1_V_21_ce0,
+        we0 => p_range_weight_table_1_V_21_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_d0,
+        q0 => p_range_weight_table_1_V_21_q0);
 
-    p_color_weight_table_1_V_22_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_22_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3358,13 +3358,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_22_address0,
-        ce0 => p_color_weight_table_1_V_22_ce0,
-        we0 => p_color_weight_table_1_V_22_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_d0,
-        q0 => p_color_weight_table_1_V_22_q0);
+        address0 => p_range_weight_table_1_V_22_address0,
+        ce0 => p_range_weight_table_1_V_22_ce0,
+        we0 => p_range_weight_table_1_V_22_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_d0,
+        q0 => p_range_weight_table_1_V_22_q0);
 
-    p_color_weight_table_1_V_23_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_23_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3372,13 +3372,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_23_address0,
-        ce0 => p_color_weight_table_1_V_23_ce0,
-        we0 => p_color_weight_table_1_V_23_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_d0,
-        q0 => p_color_weight_table_1_V_23_q0);
+        address0 => p_range_weight_table_1_V_23_address0,
+        ce0 => p_range_weight_table_1_V_23_ce0,
+        we0 => p_range_weight_table_1_V_23_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_d0,
+        q0 => p_range_weight_table_1_V_23_q0);
 
-    p_color_weight_table_1_V_24_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_24_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3386,13 +3386,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_24_address0,
-        ce0 => p_color_weight_table_1_V_24_ce0,
-        we0 => p_color_weight_table_1_V_24_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_d0,
-        q0 => p_color_weight_table_1_V_24_q0);
+        address0 => p_range_weight_table_1_V_24_address0,
+        ce0 => p_range_weight_table_1_V_24_ce0,
+        we0 => p_range_weight_table_1_V_24_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_d0,
+        q0 => p_range_weight_table_1_V_24_q0);
 
-    p_color_weight_table_1_V_25_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_25_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3400,13 +3400,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_25_address0,
-        ce0 => p_color_weight_table_1_V_25_ce0,
-        we0 => p_color_weight_table_1_V_25_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_d0,
-        q0 => p_color_weight_table_1_V_25_q0);
+        address0 => p_range_weight_table_1_V_25_address0,
+        ce0 => p_range_weight_table_1_V_25_ce0,
+        we0 => p_range_weight_table_1_V_25_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_d0,
+        q0 => p_range_weight_table_1_V_25_q0);
 
-    p_color_weight_table_1_V_26_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_26_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3414,13 +3414,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_26_address0,
-        ce0 => p_color_weight_table_1_V_26_ce0,
-        we0 => p_color_weight_table_1_V_26_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_d0,
-        q0 => p_color_weight_table_1_V_26_q0);
+        address0 => p_range_weight_table_1_V_26_address0,
+        ce0 => p_range_weight_table_1_V_26_ce0,
+        we0 => p_range_weight_table_1_V_26_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_d0,
+        q0 => p_range_weight_table_1_V_26_q0);
 
-    p_color_weight_table_1_V_27_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_27_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3428,13 +3428,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_27_address0,
-        ce0 => p_color_weight_table_1_V_27_ce0,
-        we0 => p_color_weight_table_1_V_27_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_d0,
-        q0 => p_color_weight_table_1_V_27_q0);
+        address0 => p_range_weight_table_1_V_27_address0,
+        ce0 => p_range_weight_table_1_V_27_ce0,
+        we0 => p_range_weight_table_1_V_27_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_d0,
+        q0 => p_range_weight_table_1_V_27_q0);
 
-    p_color_weight_table_1_V_28_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_28_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3442,13 +3442,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_28_address0,
-        ce0 => p_color_weight_table_1_V_28_ce0,
-        we0 => p_color_weight_table_1_V_28_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_d0,
-        q0 => p_color_weight_table_1_V_28_q0);
+        address0 => p_range_weight_table_1_V_28_address0,
+        ce0 => p_range_weight_table_1_V_28_ce0,
+        we0 => p_range_weight_table_1_V_28_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_d0,
+        q0 => p_range_weight_table_1_V_28_q0);
 
-    p_color_weight_table_1_V_29_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_29_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3456,13 +3456,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_29_address0,
-        ce0 => p_color_weight_table_1_V_29_ce0,
-        we0 => p_color_weight_table_1_V_29_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_d0,
-        q0 => p_color_weight_table_1_V_29_q0);
+        address0 => p_range_weight_table_1_V_29_address0,
+        ce0 => p_range_weight_table_1_V_29_ce0,
+        we0 => p_range_weight_table_1_V_29_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_d0,
+        q0 => p_range_weight_table_1_V_29_q0);
 
-    p_color_weight_table_1_V_30_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_30_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3470,13 +3470,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_30_address0,
-        ce0 => p_color_weight_table_1_V_30_ce0,
-        we0 => p_color_weight_table_1_V_30_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_d0,
-        q0 => p_color_weight_table_1_V_30_q0);
+        address0 => p_range_weight_table_1_V_30_address0,
+        ce0 => p_range_weight_table_1_V_30_ce0,
+        we0 => p_range_weight_table_1_V_30_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_d0,
+        q0 => p_range_weight_table_1_V_30_q0);
 
-    p_color_weight_table_1_V_31_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_31_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3484,13 +3484,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_31_address0,
-        ce0 => p_color_weight_table_1_V_31_ce0,
-        we0 => p_color_weight_table_1_V_31_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_d0,
-        q0 => p_color_weight_table_1_V_31_q0);
+        address0 => p_range_weight_table_1_V_31_address0,
+        ce0 => p_range_weight_table_1_V_31_ce0,
+        we0 => p_range_weight_table_1_V_31_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_d0,
+        q0 => p_range_weight_table_1_V_31_q0);
 
-    p_color_weight_table_1_V_32_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_32_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3498,13 +3498,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_32_address0,
-        ce0 => p_color_weight_table_1_V_32_ce0,
-        we0 => p_color_weight_table_1_V_32_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_d0,
-        q0 => p_color_weight_table_1_V_32_q0);
+        address0 => p_range_weight_table_1_V_32_address0,
+        ce0 => p_range_weight_table_1_V_32_ce0,
+        we0 => p_range_weight_table_1_V_32_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_d0,
+        q0 => p_range_weight_table_1_V_32_q0);
 
-    p_color_weight_table_1_V_33_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_33_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3512,13 +3512,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_33_address0,
-        ce0 => p_color_weight_table_1_V_33_ce0,
-        we0 => p_color_weight_table_1_V_33_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_d0,
-        q0 => p_color_weight_table_1_V_33_q0);
+        address0 => p_range_weight_table_1_V_33_address0,
+        ce0 => p_range_weight_table_1_V_33_ce0,
+        we0 => p_range_weight_table_1_V_33_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_d0,
+        q0 => p_range_weight_table_1_V_33_q0);
 
-    p_color_weight_table_1_V_34_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_34_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3526,13 +3526,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_34_address0,
-        ce0 => p_color_weight_table_1_V_34_ce0,
-        we0 => p_color_weight_table_1_V_34_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_d0,
-        q0 => p_color_weight_table_1_V_34_q0);
+        address0 => p_range_weight_table_1_V_34_address0,
+        ce0 => p_range_weight_table_1_V_34_ce0,
+        we0 => p_range_weight_table_1_V_34_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_d0,
+        q0 => p_range_weight_table_1_V_34_q0);
 
-    p_color_weight_table_1_V_35_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_35_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3540,13 +3540,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_35_address0,
-        ce0 => p_color_weight_table_1_V_35_ce0,
-        we0 => p_color_weight_table_1_V_35_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_d0,
-        q0 => p_color_weight_table_1_V_35_q0);
+        address0 => p_range_weight_table_1_V_35_address0,
+        ce0 => p_range_weight_table_1_V_35_ce0,
+        we0 => p_range_weight_table_1_V_35_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_d0,
+        q0 => p_range_weight_table_1_V_35_q0);
 
-    p_color_weight_table_1_V_36_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_36_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3554,13 +3554,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_36_address0,
-        ce0 => p_color_weight_table_1_V_36_ce0,
-        we0 => p_color_weight_table_1_V_36_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_d0,
-        q0 => p_color_weight_table_1_V_36_q0);
+        address0 => p_range_weight_table_1_V_36_address0,
+        ce0 => p_range_weight_table_1_V_36_ce0,
+        we0 => p_range_weight_table_1_V_36_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_d0,
+        q0 => p_range_weight_table_1_V_36_q0);
 
-    p_color_weight_table_1_V_37_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_37_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3568,13 +3568,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_37_address0,
-        ce0 => p_color_weight_table_1_V_37_ce0,
-        we0 => p_color_weight_table_1_V_37_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_d0,
-        q0 => p_color_weight_table_1_V_37_q0);
+        address0 => p_range_weight_table_1_V_37_address0,
+        ce0 => p_range_weight_table_1_V_37_ce0,
+        we0 => p_range_weight_table_1_V_37_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_d0,
+        q0 => p_range_weight_table_1_V_37_q0);
 
-    p_color_weight_table_1_V_38_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_38_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3582,13 +3582,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_38_address0,
-        ce0 => p_color_weight_table_1_V_38_ce0,
-        we0 => p_color_weight_table_1_V_38_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_d0,
-        q0 => p_color_weight_table_1_V_38_q0);
+        address0 => p_range_weight_table_1_V_38_address0,
+        ce0 => p_range_weight_table_1_V_38_ce0,
+        we0 => p_range_weight_table_1_V_38_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_d0,
+        q0 => p_range_weight_table_1_V_38_q0);
 
-    p_color_weight_table_1_V_39_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_39_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3596,13 +3596,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_39_address0,
-        ce0 => p_color_weight_table_1_V_39_ce0,
-        we0 => p_color_weight_table_1_V_39_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_d0,
-        q0 => p_color_weight_table_1_V_39_q0);
+        address0 => p_range_weight_table_1_V_39_address0,
+        ce0 => p_range_weight_table_1_V_39_ce0,
+        we0 => p_range_weight_table_1_V_39_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_d0,
+        q0 => p_range_weight_table_1_V_39_q0);
 
-    p_color_weight_table_1_V_40_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_40_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3610,13 +3610,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_40_address0,
-        ce0 => p_color_weight_table_1_V_40_ce0,
-        we0 => p_color_weight_table_1_V_40_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_d0,
-        q0 => p_color_weight_table_1_V_40_q0);
+        address0 => p_range_weight_table_1_V_40_address0,
+        ce0 => p_range_weight_table_1_V_40_ce0,
+        we0 => p_range_weight_table_1_V_40_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_d0,
+        q0 => p_range_weight_table_1_V_40_q0);
 
-    p_color_weight_table_1_V_41_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_41_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3624,13 +3624,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_41_address0,
-        ce0 => p_color_weight_table_1_V_41_ce0,
-        we0 => p_color_weight_table_1_V_41_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_d0,
-        q0 => p_color_weight_table_1_V_41_q0);
+        address0 => p_range_weight_table_1_V_41_address0,
+        ce0 => p_range_weight_table_1_V_41_ce0,
+        we0 => p_range_weight_table_1_V_41_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_d0,
+        q0 => p_range_weight_table_1_V_41_q0);
 
-    p_color_weight_table_1_V_42_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_42_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3638,13 +3638,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_42_address0,
-        ce0 => p_color_weight_table_1_V_42_ce0,
-        we0 => p_color_weight_table_1_V_42_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_d0,
-        q0 => p_color_weight_table_1_V_42_q0);
+        address0 => p_range_weight_table_1_V_42_address0,
+        ce0 => p_range_weight_table_1_V_42_ce0,
+        we0 => p_range_weight_table_1_V_42_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_d0,
+        q0 => p_range_weight_table_1_V_42_q0);
 
-    p_color_weight_table_1_V_43_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_43_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3652,13 +3652,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_43_address0,
-        ce0 => p_color_weight_table_1_V_43_ce0,
-        we0 => p_color_weight_table_1_V_43_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_d0,
-        q0 => p_color_weight_table_1_V_43_q0);
+        address0 => p_range_weight_table_1_V_43_address0,
+        ce0 => p_range_weight_table_1_V_43_ce0,
+        we0 => p_range_weight_table_1_V_43_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_d0,
+        q0 => p_range_weight_table_1_V_43_q0);
 
-    p_color_weight_table_1_V_44_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_44_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3666,13 +3666,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_44_address0,
-        ce0 => p_color_weight_table_1_V_44_ce0,
-        we0 => p_color_weight_table_1_V_44_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_d0,
-        q0 => p_color_weight_table_1_V_44_q0);
+        address0 => p_range_weight_table_1_V_44_address0,
+        ce0 => p_range_weight_table_1_V_44_ce0,
+        we0 => p_range_weight_table_1_V_44_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_d0,
+        q0 => p_range_weight_table_1_V_44_q0);
 
-    p_color_weight_table_1_V_45_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_45_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3680,13 +3680,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_45_address0,
-        ce0 => p_color_weight_table_1_V_45_ce0,
-        we0 => p_color_weight_table_1_V_45_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_d0,
-        q0 => p_color_weight_table_1_V_45_q0);
+        address0 => p_range_weight_table_1_V_45_address0,
+        ce0 => p_range_weight_table_1_V_45_ce0,
+        we0 => p_range_weight_table_1_V_45_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_d0,
+        q0 => p_range_weight_table_1_V_45_q0);
 
-    p_color_weight_table_1_V_46_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_46_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3694,13 +3694,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_46_address0,
-        ce0 => p_color_weight_table_1_V_46_ce0,
-        we0 => p_color_weight_table_1_V_46_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_d0,
-        q0 => p_color_weight_table_1_V_46_q0);
+        address0 => p_range_weight_table_1_V_46_address0,
+        ce0 => p_range_weight_table_1_V_46_ce0,
+        we0 => p_range_weight_table_1_V_46_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_d0,
+        q0 => p_range_weight_table_1_V_46_q0);
 
-    p_color_weight_table_1_V_47_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_47_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3708,13 +3708,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_47_address0,
-        ce0 => p_color_weight_table_1_V_47_ce0,
-        we0 => p_color_weight_table_1_V_47_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_d0,
-        q0 => p_color_weight_table_1_V_47_q0);
+        address0 => p_range_weight_table_1_V_47_address0,
+        ce0 => p_range_weight_table_1_V_47_ce0,
+        we0 => p_range_weight_table_1_V_47_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_d0,
+        q0 => p_range_weight_table_1_V_47_q0);
 
-    p_color_weight_table_1_V_48_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_48_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3722,13 +3722,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_48_address0,
-        ce0 => p_color_weight_table_1_V_48_ce0,
-        we0 => p_color_weight_table_1_V_48_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_d0,
-        q0 => p_color_weight_table_1_V_48_q0);
+        address0 => p_range_weight_table_1_V_48_address0,
+        ce0 => p_range_weight_table_1_V_48_ce0,
+        we0 => p_range_weight_table_1_V_48_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_d0,
+        q0 => p_range_weight_table_1_V_48_q0);
 
-    p_color_weight_table_1_V_49_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_1_V_49_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3736,13 +3736,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_1_V_49_address0,
-        ce0 => p_color_weight_table_1_V_49_ce0,
-        we0 => p_color_weight_table_1_V_49_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_d0,
-        q0 => p_color_weight_table_1_V_49_q0);
+        address0 => p_range_weight_table_1_V_49_address0,
+        ce0 => p_range_weight_table_1_V_49_ce0,
+        we0 => p_range_weight_table_1_V_49_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_d0,
+        q0 => p_range_weight_table_1_V_49_q0);
 
-    p_color_weight_table_2_V_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3750,13 +3750,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_address0,
-        ce0 => p_color_weight_table_2_V_ce0,
-        we0 => p_color_weight_table_2_V_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_d0,
-        q0 => p_color_weight_table_2_V_q0);
+        address0 => p_range_weight_table_2_V_address0,
+        ce0 => p_range_weight_table_2_V_ce0,
+        we0 => p_range_weight_table_2_V_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_d0,
+        q0 => p_range_weight_table_2_V_q0);
 
-    p_color_weight_table_2_V_1_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_1_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3764,13 +3764,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_1_address0,
-        ce0 => p_color_weight_table_2_V_1_ce0,
-        we0 => p_color_weight_table_2_V_1_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_d0,
-        q0 => p_color_weight_table_2_V_1_q0);
+        address0 => p_range_weight_table_2_V_1_address0,
+        ce0 => p_range_weight_table_2_V_1_ce0,
+        we0 => p_range_weight_table_2_V_1_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_d0,
+        q0 => p_range_weight_table_2_V_1_q0);
 
-    p_color_weight_table_2_V_2_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_2_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3778,13 +3778,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_2_address0,
-        ce0 => p_color_weight_table_2_V_2_ce0,
-        we0 => p_color_weight_table_2_V_2_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_d0,
-        q0 => p_color_weight_table_2_V_2_q0);
+        address0 => p_range_weight_table_2_V_2_address0,
+        ce0 => p_range_weight_table_2_V_2_ce0,
+        we0 => p_range_weight_table_2_V_2_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_d0,
+        q0 => p_range_weight_table_2_V_2_q0);
 
-    p_color_weight_table_2_V_3_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_3_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3792,13 +3792,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_3_address0,
-        ce0 => p_color_weight_table_2_V_3_ce0,
-        we0 => p_color_weight_table_2_V_3_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_d0,
-        q0 => p_color_weight_table_2_V_3_q0);
+        address0 => p_range_weight_table_2_V_3_address0,
+        ce0 => p_range_weight_table_2_V_3_ce0,
+        we0 => p_range_weight_table_2_V_3_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_d0,
+        q0 => p_range_weight_table_2_V_3_q0);
 
-    p_color_weight_table_2_V_4_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_4_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3806,13 +3806,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_4_address0,
-        ce0 => p_color_weight_table_2_V_4_ce0,
-        we0 => p_color_weight_table_2_V_4_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_d0,
-        q0 => p_color_weight_table_2_V_4_q0);
+        address0 => p_range_weight_table_2_V_4_address0,
+        ce0 => p_range_weight_table_2_V_4_ce0,
+        we0 => p_range_weight_table_2_V_4_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_d0,
+        q0 => p_range_weight_table_2_V_4_q0);
 
-    p_color_weight_table_2_V_5_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_5_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3820,13 +3820,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_5_address0,
-        ce0 => p_color_weight_table_2_V_5_ce0,
-        we0 => p_color_weight_table_2_V_5_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_d0,
-        q0 => p_color_weight_table_2_V_5_q0);
+        address0 => p_range_weight_table_2_V_5_address0,
+        ce0 => p_range_weight_table_2_V_5_ce0,
+        we0 => p_range_weight_table_2_V_5_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_d0,
+        q0 => p_range_weight_table_2_V_5_q0);
 
-    p_color_weight_table_2_V_6_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_6_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3834,13 +3834,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_6_address0,
-        ce0 => p_color_weight_table_2_V_6_ce0,
-        we0 => p_color_weight_table_2_V_6_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_d0,
-        q0 => p_color_weight_table_2_V_6_q0);
+        address0 => p_range_weight_table_2_V_6_address0,
+        ce0 => p_range_weight_table_2_V_6_ce0,
+        we0 => p_range_weight_table_2_V_6_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_d0,
+        q0 => p_range_weight_table_2_V_6_q0);
 
-    p_color_weight_table_2_V_7_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_7_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3848,13 +3848,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_7_address0,
-        ce0 => p_color_weight_table_2_V_7_ce0,
-        we0 => p_color_weight_table_2_V_7_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_d0,
-        q0 => p_color_weight_table_2_V_7_q0);
+        address0 => p_range_weight_table_2_V_7_address0,
+        ce0 => p_range_weight_table_2_V_7_ce0,
+        we0 => p_range_weight_table_2_V_7_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_d0,
+        q0 => p_range_weight_table_2_V_7_q0);
 
-    p_color_weight_table_2_V_8_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_8_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3862,13 +3862,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_8_address0,
-        ce0 => p_color_weight_table_2_V_8_ce0,
-        we0 => p_color_weight_table_2_V_8_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_d0,
-        q0 => p_color_weight_table_2_V_8_q0);
+        address0 => p_range_weight_table_2_V_8_address0,
+        ce0 => p_range_weight_table_2_V_8_ce0,
+        we0 => p_range_weight_table_2_V_8_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_d0,
+        q0 => p_range_weight_table_2_V_8_q0);
 
-    p_color_weight_table_2_V_9_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_9_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3876,13 +3876,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_9_address0,
-        ce0 => p_color_weight_table_2_V_9_ce0,
-        we0 => p_color_weight_table_2_V_9_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_d0,
-        q0 => p_color_weight_table_2_V_9_q0);
+        address0 => p_range_weight_table_2_V_9_address0,
+        ce0 => p_range_weight_table_2_V_9_ce0,
+        we0 => p_range_weight_table_2_V_9_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_d0,
+        q0 => p_range_weight_table_2_V_9_q0);
 
-    p_color_weight_table_2_V_10_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_10_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3890,13 +3890,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_10_address0,
-        ce0 => p_color_weight_table_2_V_10_ce0,
-        we0 => p_color_weight_table_2_V_10_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_d0,
-        q0 => p_color_weight_table_2_V_10_q0);
+        address0 => p_range_weight_table_2_V_10_address0,
+        ce0 => p_range_weight_table_2_V_10_ce0,
+        we0 => p_range_weight_table_2_V_10_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_d0,
+        q0 => p_range_weight_table_2_V_10_q0);
 
-    p_color_weight_table_2_V_11_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_11_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3904,13 +3904,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_11_address0,
-        ce0 => p_color_weight_table_2_V_11_ce0,
-        we0 => p_color_weight_table_2_V_11_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_d0,
-        q0 => p_color_weight_table_2_V_11_q0);
+        address0 => p_range_weight_table_2_V_11_address0,
+        ce0 => p_range_weight_table_2_V_11_ce0,
+        we0 => p_range_weight_table_2_V_11_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_d0,
+        q0 => p_range_weight_table_2_V_11_q0);
 
-    p_color_weight_table_2_V_12_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_12_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3918,13 +3918,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_12_address0,
-        ce0 => p_color_weight_table_2_V_12_ce0,
-        we0 => p_color_weight_table_2_V_12_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_d0,
-        q0 => p_color_weight_table_2_V_12_q0);
+        address0 => p_range_weight_table_2_V_12_address0,
+        ce0 => p_range_weight_table_2_V_12_ce0,
+        we0 => p_range_weight_table_2_V_12_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_d0,
+        q0 => p_range_weight_table_2_V_12_q0);
 
-    p_color_weight_table_2_V_13_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_13_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3932,13 +3932,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_13_address0,
-        ce0 => p_color_weight_table_2_V_13_ce0,
-        we0 => p_color_weight_table_2_V_13_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_d0,
-        q0 => p_color_weight_table_2_V_13_q0);
+        address0 => p_range_weight_table_2_V_13_address0,
+        ce0 => p_range_weight_table_2_V_13_ce0,
+        we0 => p_range_weight_table_2_V_13_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_d0,
+        q0 => p_range_weight_table_2_V_13_q0);
 
-    p_color_weight_table_2_V_14_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_14_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3946,13 +3946,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_14_address0,
-        ce0 => p_color_weight_table_2_V_14_ce0,
-        we0 => p_color_weight_table_2_V_14_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_d0,
-        q0 => p_color_weight_table_2_V_14_q0);
+        address0 => p_range_weight_table_2_V_14_address0,
+        ce0 => p_range_weight_table_2_V_14_ce0,
+        we0 => p_range_weight_table_2_V_14_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_d0,
+        q0 => p_range_weight_table_2_V_14_q0);
 
-    p_color_weight_table_2_V_15_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W
+    p_range_weight_table_2_V_15_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W
     generic map (
         DataWidth => 5,
         AddressRange => 256,
@@ -3960,11 +3960,11 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        address0 => p_color_weight_table_2_V_15_address0,
-        ce0 => p_color_weight_table_2_V_15_ce0,
-        we0 => p_color_weight_table_2_V_15_we0,
-        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_d0,
-        q0 => p_color_weight_table_2_V_15_q0);
+        address0 => p_range_weight_table_2_V_15_address0,
+        ce0 => p_range_weight_table_2_V_15_ce0,
+        we0 => p_range_weight_table_2_V_15_we0,
+        d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_d0,
+        q0 => p_range_weight_table_2_V_15_q0);
 
     linebuffer_V_U : component cisp_lite_cisp_bnr_16_1_4096_4096_5_s_linebuffer_V_RAM_T2P_BRAM_1R1W
     generic map (
@@ -4110,31 +4110,31 @@ begin
         ap_done => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_ap_done,
         ap_idle => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_ap_idle,
         ap_ready => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_ap_ready,
-        space_kernel_1_0_load => space_kernel_1_0,
-        space_kernel_1_1_load => space_kernel_1_1,
-        space_kernel_1_2_load => space_kernel_1_2,
-        space_kernel_1_3_load => space_kernel_1_3,
-        space_kernel_1_4_load => space_kernel_1_4,
-        space_kernel_1_5_load => space_kernel_1_5,
-        space_kernel_1_6_load => space_kernel_1_6,
-        space_kernel_1_7_load => space_kernel_1_7,
-        space_kernel_1_8_load => space_kernel_1_8,
-        space_kernel_1_9_load => space_kernel_1_9,
-        space_kernel_1_10_load => space_kernel_1_10,
-        space_kernel_1_11_load => space_kernel_1_11,
-        space_kernel_1_12_load => space_kernel_1_12,
-        space_kernel_1_13_load => space_kernel_1_13,
-        space_kernel_1_14_load => space_kernel_1_14,
-        space_kernel_1_15_load => space_kernel_1_15,
-        space_kernel_1_16_load => space_kernel_1_16,
-        space_kernel_1_17_load => space_kernel_1_17,
-        space_kernel_1_18_load => space_kernel_1_18,
-        space_kernel_1_19_load => space_kernel_1_19,
-        space_kernel_1_20_load => space_kernel_1_20,
-        space_kernel_1_21_load => space_kernel_1_21,
-        space_kernel_1_22_load => space_kernel_1_22,
-        space_kernel_1_23_load => space_kernel_1_23,
-        space_kernel_1_24_load => space_kernel_1_24,
+        spatial_weight_kernel_1_0_load => spatial_weight_kernel_1_0,
+        spatial_weight_kernel_1_1_load => spatial_weight_kernel_1_1,
+        spatial_weight_kernel_1_2_load => spatial_weight_kernel_1_2,
+        spatial_weight_kernel_1_3_load => spatial_weight_kernel_1_3,
+        spatial_weight_kernel_1_4_load => spatial_weight_kernel_1_4,
+        spatial_weight_kernel_1_5_load => spatial_weight_kernel_1_5,
+        spatial_weight_kernel_1_6_load => spatial_weight_kernel_1_6,
+        spatial_weight_kernel_1_7_load => spatial_weight_kernel_1_7,
+        spatial_weight_kernel_1_8_load => spatial_weight_kernel_1_8,
+        spatial_weight_kernel_1_9_load => spatial_weight_kernel_1_9,
+        spatial_weight_kernel_1_10_load => spatial_weight_kernel_1_10,
+        spatial_weight_kernel_1_11_load => spatial_weight_kernel_1_11,
+        spatial_weight_kernel_1_12_load => spatial_weight_kernel_1_12,
+        spatial_weight_kernel_1_13_load => spatial_weight_kernel_1_13,
+        spatial_weight_kernel_1_14_load => spatial_weight_kernel_1_14,
+        spatial_weight_kernel_1_15_load => spatial_weight_kernel_1_15,
+        spatial_weight_kernel_1_16_load => spatial_weight_kernel_1_16,
+        spatial_weight_kernel_1_17_load => spatial_weight_kernel_1_17,
+        spatial_weight_kernel_1_18_load => spatial_weight_kernel_1_18,
+        spatial_weight_kernel_1_19_load => spatial_weight_kernel_1_19,
+        spatial_weight_kernel_1_20_load => spatial_weight_kernel_1_20,
+        spatial_weight_kernel_1_21_load => spatial_weight_kernel_1_21,
+        spatial_weight_kernel_1_22_load => spatial_weight_kernel_1_22,
+        spatial_weight_kernel_1_23_load => spatial_weight_kernel_1_23,
+        spatial_weight_kernel_1_24_load => spatial_weight_kernel_1_24,
         p_0_0_0472273_out => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_p_0_0_0472273_out,
         p_0_0_0472273_out_ap_vld => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_p_0_0_0472273_out_ap_vld,
         p_0_0_0472270_out => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_p_0_0_0472270_out,
@@ -4194,22 +4194,22 @@ begin
         ap_done => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_ap_done,
         ap_idle => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_ap_idle,
         ap_ready => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_ap_ready,
-        space_kernel_2_0_load => space_kernel_2_0,
-        space_kernel_2_1_load => space_kernel_2_1,
-        space_kernel_2_2_load => space_kernel_2_2,
-        space_kernel_2_3_load => space_kernel_2_3,
-        space_kernel_2_4_load => space_kernel_2_4,
-        space_kernel_2_5_load => space_kernel_2_5,
-        space_kernel_2_6_load => space_kernel_2_6,
-        space_kernel_2_7_load => space_kernel_2_7,
-        space_kernel_2_8_load => space_kernel_2_8,
-        space_kernel_2_9_load => space_kernel_2_9,
-        space_kernel_2_10_load => space_kernel_2_10,
-        space_kernel_2_11_load => space_kernel_2_11,
-        space_kernel_2_12_load => space_kernel_2_12,
-        space_kernel_2_13_load => space_kernel_2_13,
-        space_kernel_2_14_load => space_kernel_2_14,
-        space_kernel_2_15_load => space_kernel_2_15,
+        spatial_weight_kernel_2_0_load => spatial_weight_kernel_2_0,
+        spatial_weight_kernel_2_1_load => spatial_weight_kernel_2_1,
+        spatial_weight_kernel_2_2_load => spatial_weight_kernel_2_2,
+        spatial_weight_kernel_2_3_load => spatial_weight_kernel_2_3,
+        spatial_weight_kernel_2_4_load => spatial_weight_kernel_2_4,
+        spatial_weight_kernel_2_5_load => spatial_weight_kernel_2_5,
+        spatial_weight_kernel_2_6_load => spatial_weight_kernel_2_6,
+        spatial_weight_kernel_2_7_load => spatial_weight_kernel_2_7,
+        spatial_weight_kernel_2_8_load => spatial_weight_kernel_2_8,
+        spatial_weight_kernel_2_9_load => spatial_weight_kernel_2_9,
+        spatial_weight_kernel_2_10_load => spatial_weight_kernel_2_10,
+        spatial_weight_kernel_2_11_load => spatial_weight_kernel_2_11,
+        spatial_weight_kernel_2_12_load => spatial_weight_kernel_2_12,
+        spatial_weight_kernel_2_13_load => spatial_weight_kernel_2_13,
+        spatial_weight_kernel_2_14_load => spatial_weight_kernel_2_14,
+        spatial_weight_kernel_2_15_load => spatial_weight_kernel_2_15,
         p_0_0_0471166_out => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_p_0_0_0471166_out,
         p_0_0_0471166_out_ap_vld => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_p_0_0_0471166_out_ap_vld,
         p_0_0_0471163_out => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_p_0_0_0471163_out,
@@ -4243,281 +4243,281 @@ begin
         p_0_0_0471121_out => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_p_0_0_0471121_out,
         p_0_0_0471121_out_ap_vld => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_p_0_0_0471121_out_ap_vld);
 
-    grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869 : component cisp_lite_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop
+    grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869 : component cisp_lite_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst,
-        ap_start => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_start,
-        ap_done => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_done,
-        ap_idle => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_idle,
-        ap_ready => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_ready,
-        p_color_weight_table_1_V_49_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_address0,
-        p_color_weight_table_1_V_49_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_ce0,
-        p_color_weight_table_1_V_49_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_we0,
-        p_color_weight_table_1_V_49_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_d0,
-        p_color_weight_table_1_V_48_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_address0,
-        p_color_weight_table_1_V_48_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_ce0,
-        p_color_weight_table_1_V_48_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_we0,
-        p_color_weight_table_1_V_48_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_d0,
-        p_color_weight_table_1_V_47_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_address0,
-        p_color_weight_table_1_V_47_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_ce0,
-        p_color_weight_table_1_V_47_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_we0,
-        p_color_weight_table_1_V_47_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_d0,
-        p_color_weight_table_1_V_46_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_address0,
-        p_color_weight_table_1_V_46_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_ce0,
-        p_color_weight_table_1_V_46_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_we0,
-        p_color_weight_table_1_V_46_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_d0,
-        p_color_weight_table_1_V_45_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_address0,
-        p_color_weight_table_1_V_45_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_ce0,
-        p_color_weight_table_1_V_45_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_we0,
-        p_color_weight_table_1_V_45_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_d0,
-        p_color_weight_table_1_V_44_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_address0,
-        p_color_weight_table_1_V_44_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_ce0,
-        p_color_weight_table_1_V_44_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_we0,
-        p_color_weight_table_1_V_44_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_d0,
-        p_color_weight_table_1_V_43_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_address0,
-        p_color_weight_table_1_V_43_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_ce0,
-        p_color_weight_table_1_V_43_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_we0,
-        p_color_weight_table_1_V_43_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_d0,
-        p_color_weight_table_1_V_42_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_address0,
-        p_color_weight_table_1_V_42_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_ce0,
-        p_color_weight_table_1_V_42_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_we0,
-        p_color_weight_table_1_V_42_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_d0,
-        p_color_weight_table_1_V_41_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_address0,
-        p_color_weight_table_1_V_41_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_ce0,
-        p_color_weight_table_1_V_41_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_we0,
-        p_color_weight_table_1_V_41_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_d0,
-        p_color_weight_table_1_V_40_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_address0,
-        p_color_weight_table_1_V_40_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_ce0,
-        p_color_weight_table_1_V_40_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_we0,
-        p_color_weight_table_1_V_40_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_d0,
-        p_color_weight_table_1_V_39_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_address0,
-        p_color_weight_table_1_V_39_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_ce0,
-        p_color_weight_table_1_V_39_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_we0,
-        p_color_weight_table_1_V_39_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_d0,
-        p_color_weight_table_1_V_38_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_address0,
-        p_color_weight_table_1_V_38_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_ce0,
-        p_color_weight_table_1_V_38_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_we0,
-        p_color_weight_table_1_V_38_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_d0,
-        p_color_weight_table_1_V_37_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_address0,
-        p_color_weight_table_1_V_37_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_ce0,
-        p_color_weight_table_1_V_37_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_we0,
-        p_color_weight_table_1_V_37_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_d0,
-        p_color_weight_table_1_V_36_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_address0,
-        p_color_weight_table_1_V_36_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_ce0,
-        p_color_weight_table_1_V_36_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_we0,
-        p_color_weight_table_1_V_36_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_d0,
-        p_color_weight_table_1_V_35_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_address0,
-        p_color_weight_table_1_V_35_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_ce0,
-        p_color_weight_table_1_V_35_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_we0,
-        p_color_weight_table_1_V_35_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_d0,
-        p_color_weight_table_1_V_34_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_address0,
-        p_color_weight_table_1_V_34_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_ce0,
-        p_color_weight_table_1_V_34_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_we0,
-        p_color_weight_table_1_V_34_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_d0,
-        p_color_weight_table_1_V_33_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_address0,
-        p_color_weight_table_1_V_33_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_ce0,
-        p_color_weight_table_1_V_33_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_we0,
-        p_color_weight_table_1_V_33_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_d0,
-        p_color_weight_table_1_V_32_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_address0,
-        p_color_weight_table_1_V_32_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_ce0,
-        p_color_weight_table_1_V_32_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_we0,
-        p_color_weight_table_1_V_32_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_d0,
-        p_color_weight_table_1_V_31_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_address0,
-        p_color_weight_table_1_V_31_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_ce0,
-        p_color_weight_table_1_V_31_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_we0,
-        p_color_weight_table_1_V_31_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_d0,
-        p_color_weight_table_1_V_30_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_address0,
-        p_color_weight_table_1_V_30_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_ce0,
-        p_color_weight_table_1_V_30_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_we0,
-        p_color_weight_table_1_V_30_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_d0,
-        p_color_weight_table_1_V_29_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_address0,
-        p_color_weight_table_1_V_29_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_ce0,
-        p_color_weight_table_1_V_29_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_we0,
-        p_color_weight_table_1_V_29_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_d0,
-        p_color_weight_table_1_V_28_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_address0,
-        p_color_weight_table_1_V_28_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_ce0,
-        p_color_weight_table_1_V_28_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_we0,
-        p_color_weight_table_1_V_28_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_d0,
-        p_color_weight_table_1_V_27_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_address0,
-        p_color_weight_table_1_V_27_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_ce0,
-        p_color_weight_table_1_V_27_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_we0,
-        p_color_weight_table_1_V_27_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_d0,
-        p_color_weight_table_1_V_26_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_address0,
-        p_color_weight_table_1_V_26_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_ce0,
-        p_color_weight_table_1_V_26_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_we0,
-        p_color_weight_table_1_V_26_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_d0,
-        p_color_weight_table_1_V_25_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_address0,
-        p_color_weight_table_1_V_25_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_ce0,
-        p_color_weight_table_1_V_25_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_we0,
-        p_color_weight_table_1_V_25_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_d0,
-        p_color_weight_table_1_V_24_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_address0,
-        p_color_weight_table_1_V_24_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_ce0,
-        p_color_weight_table_1_V_24_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_we0,
-        p_color_weight_table_1_V_24_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_d0,
-        p_color_weight_table_1_V_23_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_address0,
-        p_color_weight_table_1_V_23_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_ce0,
-        p_color_weight_table_1_V_23_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_we0,
-        p_color_weight_table_1_V_23_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_d0,
-        p_color_weight_table_1_V_22_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_address0,
-        p_color_weight_table_1_V_22_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_ce0,
-        p_color_weight_table_1_V_22_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_we0,
-        p_color_weight_table_1_V_22_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_d0,
-        p_color_weight_table_1_V_21_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_address0,
-        p_color_weight_table_1_V_21_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_ce0,
-        p_color_weight_table_1_V_21_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_we0,
-        p_color_weight_table_1_V_21_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_d0,
-        p_color_weight_table_1_V_20_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_address0,
-        p_color_weight_table_1_V_20_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_ce0,
-        p_color_weight_table_1_V_20_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_we0,
-        p_color_weight_table_1_V_20_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_d0,
-        p_color_weight_table_1_V_19_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_address0,
-        p_color_weight_table_1_V_19_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_ce0,
-        p_color_weight_table_1_V_19_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_we0,
-        p_color_weight_table_1_V_19_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_d0,
-        p_color_weight_table_1_V_18_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_address0,
-        p_color_weight_table_1_V_18_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_ce0,
-        p_color_weight_table_1_V_18_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_we0,
-        p_color_weight_table_1_V_18_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_d0,
-        p_color_weight_table_1_V_17_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_address0,
-        p_color_weight_table_1_V_17_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_ce0,
-        p_color_weight_table_1_V_17_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_we0,
-        p_color_weight_table_1_V_17_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_d0,
-        p_color_weight_table_1_V_16_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_address0,
-        p_color_weight_table_1_V_16_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_ce0,
-        p_color_weight_table_1_V_16_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_we0,
-        p_color_weight_table_1_V_16_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_d0,
-        p_color_weight_table_1_V_15_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_address0,
-        p_color_weight_table_1_V_15_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_ce0,
-        p_color_weight_table_1_V_15_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_we0,
-        p_color_weight_table_1_V_15_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_d0,
-        p_color_weight_table_1_V_14_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_address0,
-        p_color_weight_table_1_V_14_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_ce0,
-        p_color_weight_table_1_V_14_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_we0,
-        p_color_weight_table_1_V_14_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_d0,
-        p_color_weight_table_1_V_13_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_address0,
-        p_color_weight_table_1_V_13_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_ce0,
-        p_color_weight_table_1_V_13_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_we0,
-        p_color_weight_table_1_V_13_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_d0,
-        p_color_weight_table_1_V_12_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_address0,
-        p_color_weight_table_1_V_12_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_ce0,
-        p_color_weight_table_1_V_12_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_we0,
-        p_color_weight_table_1_V_12_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_d0,
-        p_color_weight_table_1_V_11_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_address0,
-        p_color_weight_table_1_V_11_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_ce0,
-        p_color_weight_table_1_V_11_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_we0,
-        p_color_weight_table_1_V_11_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_d0,
-        p_color_weight_table_1_V_10_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_address0,
-        p_color_weight_table_1_V_10_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_ce0,
-        p_color_weight_table_1_V_10_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_we0,
-        p_color_weight_table_1_V_10_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_d0,
-        p_color_weight_table_1_V_9_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_address0,
-        p_color_weight_table_1_V_9_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_ce0,
-        p_color_weight_table_1_V_9_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_we0,
-        p_color_weight_table_1_V_9_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_d0,
-        p_color_weight_table_1_V_8_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_address0,
-        p_color_weight_table_1_V_8_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_ce0,
-        p_color_weight_table_1_V_8_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_we0,
-        p_color_weight_table_1_V_8_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_d0,
-        p_color_weight_table_1_V_7_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_address0,
-        p_color_weight_table_1_V_7_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_ce0,
-        p_color_weight_table_1_V_7_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_we0,
-        p_color_weight_table_1_V_7_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_d0,
-        p_color_weight_table_1_V_6_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_address0,
-        p_color_weight_table_1_V_6_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_ce0,
-        p_color_weight_table_1_V_6_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_we0,
-        p_color_weight_table_1_V_6_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_d0,
-        p_color_weight_table_1_V_5_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_address0,
-        p_color_weight_table_1_V_5_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_ce0,
-        p_color_weight_table_1_V_5_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_we0,
-        p_color_weight_table_1_V_5_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_d0,
-        p_color_weight_table_1_V_4_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_address0,
-        p_color_weight_table_1_V_4_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_ce0,
-        p_color_weight_table_1_V_4_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_we0,
-        p_color_weight_table_1_V_4_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_d0,
-        p_color_weight_table_1_V_3_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_address0,
-        p_color_weight_table_1_V_3_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_ce0,
-        p_color_weight_table_1_V_3_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_we0,
-        p_color_weight_table_1_V_3_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_d0,
-        p_color_weight_table_1_V_2_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_address0,
-        p_color_weight_table_1_V_2_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_ce0,
-        p_color_weight_table_1_V_2_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_we0,
-        p_color_weight_table_1_V_2_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_d0,
-        p_color_weight_table_1_V_1_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_address0,
-        p_color_weight_table_1_V_1_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_ce0,
-        p_color_weight_table_1_V_1_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_we0,
-        p_color_weight_table_1_V_1_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_d0,
-        p_color_weight_table_1_V_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_address0,
-        p_color_weight_table_1_V_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_ce0,
-        p_color_weight_table_1_V_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_we0,
-        p_color_weight_table_1_V_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_d0,
-        bnr_color_weight_table_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_bnr_color_weight_table_address0,
-        bnr_color_weight_table_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_bnr_color_weight_table_ce0,
-        bnr_color_weight_table_q0 => bnr_color_weight_table_q0,
-        p_color_weight_table_2_V_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_address0,
-        p_color_weight_table_2_V_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_ce0,
-        p_color_weight_table_2_V_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_we0,
-        p_color_weight_table_2_V_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_d0,
-        p_color_weight_table_2_V_1_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_address0,
-        p_color_weight_table_2_V_1_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_ce0,
-        p_color_weight_table_2_V_1_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_we0,
-        p_color_weight_table_2_V_1_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_d0,
-        p_color_weight_table_2_V_2_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_address0,
-        p_color_weight_table_2_V_2_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_ce0,
-        p_color_weight_table_2_V_2_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_we0,
-        p_color_weight_table_2_V_2_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_d0,
-        p_color_weight_table_2_V_3_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_address0,
-        p_color_weight_table_2_V_3_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_ce0,
-        p_color_weight_table_2_V_3_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_we0,
-        p_color_weight_table_2_V_3_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_d0,
-        p_color_weight_table_2_V_4_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_address0,
-        p_color_weight_table_2_V_4_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_ce0,
-        p_color_weight_table_2_V_4_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_we0,
-        p_color_weight_table_2_V_4_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_d0,
-        p_color_weight_table_2_V_5_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_address0,
-        p_color_weight_table_2_V_5_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_ce0,
-        p_color_weight_table_2_V_5_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_we0,
-        p_color_weight_table_2_V_5_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_d0,
-        p_color_weight_table_2_V_6_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_address0,
-        p_color_weight_table_2_V_6_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_ce0,
-        p_color_weight_table_2_V_6_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_we0,
-        p_color_weight_table_2_V_6_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_d0,
-        p_color_weight_table_2_V_7_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_address0,
-        p_color_weight_table_2_V_7_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_ce0,
-        p_color_weight_table_2_V_7_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_we0,
-        p_color_weight_table_2_V_7_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_d0,
-        p_color_weight_table_2_V_8_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_address0,
-        p_color_weight_table_2_V_8_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_ce0,
-        p_color_weight_table_2_V_8_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_we0,
-        p_color_weight_table_2_V_8_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_d0,
-        p_color_weight_table_2_V_9_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_address0,
-        p_color_weight_table_2_V_9_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_ce0,
-        p_color_weight_table_2_V_9_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_we0,
-        p_color_weight_table_2_V_9_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_d0,
-        p_color_weight_table_2_V_10_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_address0,
-        p_color_weight_table_2_V_10_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_ce0,
-        p_color_weight_table_2_V_10_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_we0,
-        p_color_weight_table_2_V_10_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_d0,
-        p_color_weight_table_2_V_11_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_address0,
-        p_color_weight_table_2_V_11_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_ce0,
-        p_color_weight_table_2_V_11_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_we0,
-        p_color_weight_table_2_V_11_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_d0,
-        p_color_weight_table_2_V_12_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_address0,
-        p_color_weight_table_2_V_12_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_ce0,
-        p_color_weight_table_2_V_12_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_we0,
-        p_color_weight_table_2_V_12_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_d0,
-        p_color_weight_table_2_V_13_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_address0,
-        p_color_weight_table_2_V_13_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_ce0,
-        p_color_weight_table_2_V_13_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_we0,
-        p_color_weight_table_2_V_13_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_d0,
-        p_color_weight_table_2_V_14_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_address0,
-        p_color_weight_table_2_V_14_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_ce0,
-        p_color_weight_table_2_V_14_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_we0,
-        p_color_weight_table_2_V_14_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_d0,
-        p_color_weight_table_2_V_15_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_address0,
-        p_color_weight_table_2_V_15_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_ce0,
-        p_color_weight_table_2_V_15_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_we0,
-        p_color_weight_table_2_V_15_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_d0);
+        ap_start => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_start,
+        ap_done => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_done,
+        ap_idle => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_idle,
+        ap_ready => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_ready,
+        p_range_weight_table_1_V_49_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_address0,
+        p_range_weight_table_1_V_49_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_ce0,
+        p_range_weight_table_1_V_49_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_we0,
+        p_range_weight_table_1_V_49_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_d0,
+        p_range_weight_table_1_V_48_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_address0,
+        p_range_weight_table_1_V_48_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_ce0,
+        p_range_weight_table_1_V_48_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_we0,
+        p_range_weight_table_1_V_48_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_d0,
+        p_range_weight_table_1_V_47_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_address0,
+        p_range_weight_table_1_V_47_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_ce0,
+        p_range_weight_table_1_V_47_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_we0,
+        p_range_weight_table_1_V_47_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_d0,
+        p_range_weight_table_1_V_46_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_address0,
+        p_range_weight_table_1_V_46_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_ce0,
+        p_range_weight_table_1_V_46_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_we0,
+        p_range_weight_table_1_V_46_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_d0,
+        p_range_weight_table_1_V_45_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_address0,
+        p_range_weight_table_1_V_45_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_ce0,
+        p_range_weight_table_1_V_45_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_we0,
+        p_range_weight_table_1_V_45_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_d0,
+        p_range_weight_table_1_V_44_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_address0,
+        p_range_weight_table_1_V_44_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_ce0,
+        p_range_weight_table_1_V_44_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_we0,
+        p_range_weight_table_1_V_44_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_d0,
+        p_range_weight_table_1_V_43_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_address0,
+        p_range_weight_table_1_V_43_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_ce0,
+        p_range_weight_table_1_V_43_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_we0,
+        p_range_weight_table_1_V_43_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_d0,
+        p_range_weight_table_1_V_42_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_address0,
+        p_range_weight_table_1_V_42_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_ce0,
+        p_range_weight_table_1_V_42_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_we0,
+        p_range_weight_table_1_V_42_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_d0,
+        p_range_weight_table_1_V_41_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_address0,
+        p_range_weight_table_1_V_41_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_ce0,
+        p_range_weight_table_1_V_41_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_we0,
+        p_range_weight_table_1_V_41_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_d0,
+        p_range_weight_table_1_V_40_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_address0,
+        p_range_weight_table_1_V_40_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_ce0,
+        p_range_weight_table_1_V_40_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_we0,
+        p_range_weight_table_1_V_40_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_d0,
+        p_range_weight_table_1_V_39_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_address0,
+        p_range_weight_table_1_V_39_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_ce0,
+        p_range_weight_table_1_V_39_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_we0,
+        p_range_weight_table_1_V_39_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_d0,
+        p_range_weight_table_1_V_38_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_address0,
+        p_range_weight_table_1_V_38_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_ce0,
+        p_range_weight_table_1_V_38_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_we0,
+        p_range_weight_table_1_V_38_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_d0,
+        p_range_weight_table_1_V_37_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_address0,
+        p_range_weight_table_1_V_37_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_ce0,
+        p_range_weight_table_1_V_37_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_we0,
+        p_range_weight_table_1_V_37_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_d0,
+        p_range_weight_table_1_V_36_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_address0,
+        p_range_weight_table_1_V_36_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_ce0,
+        p_range_weight_table_1_V_36_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_we0,
+        p_range_weight_table_1_V_36_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_d0,
+        p_range_weight_table_1_V_35_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_address0,
+        p_range_weight_table_1_V_35_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_ce0,
+        p_range_weight_table_1_V_35_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_we0,
+        p_range_weight_table_1_V_35_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_d0,
+        p_range_weight_table_1_V_34_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_address0,
+        p_range_weight_table_1_V_34_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_ce0,
+        p_range_weight_table_1_V_34_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_we0,
+        p_range_weight_table_1_V_34_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_d0,
+        p_range_weight_table_1_V_33_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_address0,
+        p_range_weight_table_1_V_33_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_ce0,
+        p_range_weight_table_1_V_33_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_we0,
+        p_range_weight_table_1_V_33_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_d0,
+        p_range_weight_table_1_V_32_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_address0,
+        p_range_weight_table_1_V_32_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_ce0,
+        p_range_weight_table_1_V_32_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_we0,
+        p_range_weight_table_1_V_32_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_d0,
+        p_range_weight_table_1_V_31_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_address0,
+        p_range_weight_table_1_V_31_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_ce0,
+        p_range_weight_table_1_V_31_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_we0,
+        p_range_weight_table_1_V_31_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_d0,
+        p_range_weight_table_1_V_30_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_address0,
+        p_range_weight_table_1_V_30_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_ce0,
+        p_range_weight_table_1_V_30_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_we0,
+        p_range_weight_table_1_V_30_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_d0,
+        p_range_weight_table_1_V_29_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_address0,
+        p_range_weight_table_1_V_29_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_ce0,
+        p_range_weight_table_1_V_29_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_we0,
+        p_range_weight_table_1_V_29_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_d0,
+        p_range_weight_table_1_V_28_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_address0,
+        p_range_weight_table_1_V_28_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_ce0,
+        p_range_weight_table_1_V_28_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_we0,
+        p_range_weight_table_1_V_28_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_d0,
+        p_range_weight_table_1_V_27_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_address0,
+        p_range_weight_table_1_V_27_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_ce0,
+        p_range_weight_table_1_V_27_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_we0,
+        p_range_weight_table_1_V_27_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_d0,
+        p_range_weight_table_1_V_26_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_address0,
+        p_range_weight_table_1_V_26_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_ce0,
+        p_range_weight_table_1_V_26_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_we0,
+        p_range_weight_table_1_V_26_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_d0,
+        p_range_weight_table_1_V_25_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_address0,
+        p_range_weight_table_1_V_25_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_ce0,
+        p_range_weight_table_1_V_25_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_we0,
+        p_range_weight_table_1_V_25_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_d0,
+        p_range_weight_table_1_V_24_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_address0,
+        p_range_weight_table_1_V_24_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_ce0,
+        p_range_weight_table_1_V_24_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_we0,
+        p_range_weight_table_1_V_24_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_d0,
+        p_range_weight_table_1_V_23_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_address0,
+        p_range_weight_table_1_V_23_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_ce0,
+        p_range_weight_table_1_V_23_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_we0,
+        p_range_weight_table_1_V_23_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_d0,
+        p_range_weight_table_1_V_22_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_address0,
+        p_range_weight_table_1_V_22_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_ce0,
+        p_range_weight_table_1_V_22_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_we0,
+        p_range_weight_table_1_V_22_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_d0,
+        p_range_weight_table_1_V_21_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_address0,
+        p_range_weight_table_1_V_21_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_ce0,
+        p_range_weight_table_1_V_21_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_we0,
+        p_range_weight_table_1_V_21_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_d0,
+        p_range_weight_table_1_V_20_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_address0,
+        p_range_weight_table_1_V_20_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_ce0,
+        p_range_weight_table_1_V_20_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_we0,
+        p_range_weight_table_1_V_20_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_d0,
+        p_range_weight_table_1_V_19_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_address0,
+        p_range_weight_table_1_V_19_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_ce0,
+        p_range_weight_table_1_V_19_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_we0,
+        p_range_weight_table_1_V_19_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_d0,
+        p_range_weight_table_1_V_18_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_address0,
+        p_range_weight_table_1_V_18_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_ce0,
+        p_range_weight_table_1_V_18_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_we0,
+        p_range_weight_table_1_V_18_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_d0,
+        p_range_weight_table_1_V_17_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_address0,
+        p_range_weight_table_1_V_17_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_ce0,
+        p_range_weight_table_1_V_17_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_we0,
+        p_range_weight_table_1_V_17_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_d0,
+        p_range_weight_table_1_V_16_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_address0,
+        p_range_weight_table_1_V_16_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_ce0,
+        p_range_weight_table_1_V_16_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_we0,
+        p_range_weight_table_1_V_16_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_d0,
+        p_range_weight_table_1_V_15_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_address0,
+        p_range_weight_table_1_V_15_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_ce0,
+        p_range_weight_table_1_V_15_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_we0,
+        p_range_weight_table_1_V_15_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_d0,
+        p_range_weight_table_1_V_14_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_address0,
+        p_range_weight_table_1_V_14_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_ce0,
+        p_range_weight_table_1_V_14_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_we0,
+        p_range_weight_table_1_V_14_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_d0,
+        p_range_weight_table_1_V_13_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_address0,
+        p_range_weight_table_1_V_13_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_ce0,
+        p_range_weight_table_1_V_13_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_we0,
+        p_range_weight_table_1_V_13_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_d0,
+        p_range_weight_table_1_V_12_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_address0,
+        p_range_weight_table_1_V_12_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_ce0,
+        p_range_weight_table_1_V_12_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_we0,
+        p_range_weight_table_1_V_12_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_d0,
+        p_range_weight_table_1_V_11_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_address0,
+        p_range_weight_table_1_V_11_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_ce0,
+        p_range_weight_table_1_V_11_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_we0,
+        p_range_weight_table_1_V_11_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_d0,
+        p_range_weight_table_1_V_10_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_address0,
+        p_range_weight_table_1_V_10_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_ce0,
+        p_range_weight_table_1_V_10_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_we0,
+        p_range_weight_table_1_V_10_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_d0,
+        p_range_weight_table_1_V_9_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_address0,
+        p_range_weight_table_1_V_9_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_ce0,
+        p_range_weight_table_1_V_9_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_we0,
+        p_range_weight_table_1_V_9_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_d0,
+        p_range_weight_table_1_V_8_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_address0,
+        p_range_weight_table_1_V_8_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_ce0,
+        p_range_weight_table_1_V_8_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_we0,
+        p_range_weight_table_1_V_8_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_d0,
+        p_range_weight_table_1_V_7_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_address0,
+        p_range_weight_table_1_V_7_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_ce0,
+        p_range_weight_table_1_V_7_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_we0,
+        p_range_weight_table_1_V_7_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_d0,
+        p_range_weight_table_1_V_6_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_address0,
+        p_range_weight_table_1_V_6_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_ce0,
+        p_range_weight_table_1_V_6_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_we0,
+        p_range_weight_table_1_V_6_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_d0,
+        p_range_weight_table_1_V_5_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_address0,
+        p_range_weight_table_1_V_5_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_ce0,
+        p_range_weight_table_1_V_5_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_we0,
+        p_range_weight_table_1_V_5_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_d0,
+        p_range_weight_table_1_V_4_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_address0,
+        p_range_weight_table_1_V_4_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_ce0,
+        p_range_weight_table_1_V_4_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_we0,
+        p_range_weight_table_1_V_4_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_d0,
+        p_range_weight_table_1_V_3_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_address0,
+        p_range_weight_table_1_V_3_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_ce0,
+        p_range_weight_table_1_V_3_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_we0,
+        p_range_weight_table_1_V_3_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_d0,
+        p_range_weight_table_1_V_2_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_address0,
+        p_range_weight_table_1_V_2_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_ce0,
+        p_range_weight_table_1_V_2_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_we0,
+        p_range_weight_table_1_V_2_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_d0,
+        p_range_weight_table_1_V_1_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_address0,
+        p_range_weight_table_1_V_1_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_ce0,
+        p_range_weight_table_1_V_1_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_we0,
+        p_range_weight_table_1_V_1_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_d0,
+        p_range_weight_table_1_V_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_address0,
+        p_range_weight_table_1_V_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_ce0,
+        p_range_weight_table_1_V_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_we0,
+        p_range_weight_table_1_V_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_d0,
+        bnr_range_weight_table_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_bnr_range_weight_table_address0,
+        bnr_range_weight_table_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_bnr_range_weight_table_ce0,
+        bnr_range_weight_table_q0 => bnr_range_weight_table_q0,
+        p_range_weight_table_2_V_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_address0,
+        p_range_weight_table_2_V_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_ce0,
+        p_range_weight_table_2_V_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_we0,
+        p_range_weight_table_2_V_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_d0,
+        p_range_weight_table_2_V_1_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_address0,
+        p_range_weight_table_2_V_1_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_ce0,
+        p_range_weight_table_2_V_1_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_we0,
+        p_range_weight_table_2_V_1_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_d0,
+        p_range_weight_table_2_V_2_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_address0,
+        p_range_weight_table_2_V_2_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_ce0,
+        p_range_weight_table_2_V_2_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_we0,
+        p_range_weight_table_2_V_2_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_d0,
+        p_range_weight_table_2_V_3_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_address0,
+        p_range_weight_table_2_V_3_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_ce0,
+        p_range_weight_table_2_V_3_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_we0,
+        p_range_weight_table_2_V_3_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_d0,
+        p_range_weight_table_2_V_4_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_address0,
+        p_range_weight_table_2_V_4_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_ce0,
+        p_range_weight_table_2_V_4_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_we0,
+        p_range_weight_table_2_V_4_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_d0,
+        p_range_weight_table_2_V_5_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_address0,
+        p_range_weight_table_2_V_5_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_ce0,
+        p_range_weight_table_2_V_5_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_we0,
+        p_range_weight_table_2_V_5_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_d0,
+        p_range_weight_table_2_V_6_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_address0,
+        p_range_weight_table_2_V_6_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_ce0,
+        p_range_weight_table_2_V_6_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_we0,
+        p_range_weight_table_2_V_6_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_d0,
+        p_range_weight_table_2_V_7_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_address0,
+        p_range_weight_table_2_V_7_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_ce0,
+        p_range_weight_table_2_V_7_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_we0,
+        p_range_weight_table_2_V_7_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_d0,
+        p_range_weight_table_2_V_8_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_address0,
+        p_range_weight_table_2_V_8_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_ce0,
+        p_range_weight_table_2_V_8_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_we0,
+        p_range_weight_table_2_V_8_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_d0,
+        p_range_weight_table_2_V_9_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_address0,
+        p_range_weight_table_2_V_9_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_ce0,
+        p_range_weight_table_2_V_9_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_we0,
+        p_range_weight_table_2_V_9_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_d0,
+        p_range_weight_table_2_V_10_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_address0,
+        p_range_weight_table_2_V_10_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_ce0,
+        p_range_weight_table_2_V_10_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_we0,
+        p_range_weight_table_2_V_10_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_d0,
+        p_range_weight_table_2_V_11_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_address0,
+        p_range_weight_table_2_V_11_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_ce0,
+        p_range_weight_table_2_V_11_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_we0,
+        p_range_weight_table_2_V_11_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_d0,
+        p_range_weight_table_2_V_12_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_address0,
+        p_range_weight_table_2_V_12_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_ce0,
+        p_range_weight_table_2_V_12_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_we0,
+        p_range_weight_table_2_V_12_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_d0,
+        p_range_weight_table_2_V_13_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_address0,
+        p_range_weight_table_2_V_13_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_ce0,
+        p_range_weight_table_2_V_13_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_we0,
+        p_range_weight_table_2_V_13_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_d0,
+        p_range_weight_table_2_V_14_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_address0,
+        p_range_weight_table_2_V_14_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_ce0,
+        p_range_weight_table_2_V_14_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_we0,
+        p_range_weight_table_2_V_14_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_d0,
+        p_range_weight_table_2_V_15_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_address0,
+        p_range_weight_table_2_V_15_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_ce0,
+        p_range_weight_table_2_V_15_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_we0,
+        p_range_weight_table_2_V_15_d0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_d0);
 
     grp_cisp_bnr_16_1_4096_4096_5_Pipeline_linebuffer_init_inner_loop_fu_2007 : component cisp_lite_cisp_bnr_16_1_4096_4096_5_Pipeline_linebuffer_init_inner_loop
     port map (
@@ -5067,54 +5067,54 @@ begin
         p_0_0_0471160_reload => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_p_0_0_0471160_out,
         p_0_0_0471157_reload => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_p_0_0_0471157_out,
         p_0_0_0471166_reload => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_p_0_0_0471166_out,
-        p_color_weight_table_2_V_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_address0,
-        p_color_weight_table_2_V_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_ce0,
-        p_color_weight_table_2_V_q0 => p_color_weight_table_2_V_q0,
-        p_color_weight_table_2_V_1_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_1_address0,
-        p_color_weight_table_2_V_1_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_1_ce0,
-        p_color_weight_table_2_V_1_q0 => p_color_weight_table_2_V_1_q0,
-        p_color_weight_table_2_V_2_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_2_address0,
-        p_color_weight_table_2_V_2_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_2_ce0,
-        p_color_weight_table_2_V_2_q0 => p_color_weight_table_2_V_2_q0,
-        p_color_weight_table_2_V_3_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_3_address0,
-        p_color_weight_table_2_V_3_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_3_ce0,
-        p_color_weight_table_2_V_3_q0 => p_color_weight_table_2_V_3_q0,
-        p_color_weight_table_2_V_4_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_4_address0,
-        p_color_weight_table_2_V_4_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_4_ce0,
-        p_color_weight_table_2_V_4_q0 => p_color_weight_table_2_V_4_q0,
-        p_color_weight_table_2_V_5_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_5_address0,
-        p_color_weight_table_2_V_5_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_5_ce0,
-        p_color_weight_table_2_V_5_q0 => p_color_weight_table_2_V_5_q0,
-        p_color_weight_table_2_V_6_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_6_address0,
-        p_color_weight_table_2_V_6_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_6_ce0,
-        p_color_weight_table_2_V_6_q0 => p_color_weight_table_2_V_6_q0,
-        p_color_weight_table_2_V_7_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_7_address0,
-        p_color_weight_table_2_V_7_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_7_ce0,
-        p_color_weight_table_2_V_7_q0 => p_color_weight_table_2_V_7_q0,
-        p_color_weight_table_2_V_8_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_8_address0,
-        p_color_weight_table_2_V_8_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_8_ce0,
-        p_color_weight_table_2_V_8_q0 => p_color_weight_table_2_V_8_q0,
-        p_color_weight_table_2_V_9_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_9_address0,
-        p_color_weight_table_2_V_9_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_9_ce0,
-        p_color_weight_table_2_V_9_q0 => p_color_weight_table_2_V_9_q0,
-        p_color_weight_table_2_V_10_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_10_address0,
-        p_color_weight_table_2_V_10_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_10_ce0,
-        p_color_weight_table_2_V_10_q0 => p_color_weight_table_2_V_10_q0,
-        p_color_weight_table_2_V_11_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_11_address0,
-        p_color_weight_table_2_V_11_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_11_ce0,
-        p_color_weight_table_2_V_11_q0 => p_color_weight_table_2_V_11_q0,
-        p_color_weight_table_2_V_12_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_12_address0,
-        p_color_weight_table_2_V_12_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_12_ce0,
-        p_color_weight_table_2_V_12_q0 => p_color_weight_table_2_V_12_q0,
-        p_color_weight_table_2_V_13_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_13_address0,
-        p_color_weight_table_2_V_13_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_13_ce0,
-        p_color_weight_table_2_V_13_q0 => p_color_weight_table_2_V_13_q0,
-        p_color_weight_table_2_V_14_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_14_address0,
-        p_color_weight_table_2_V_14_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_14_ce0,
-        p_color_weight_table_2_V_14_q0 => p_color_weight_table_2_V_14_q0,
-        p_color_weight_table_2_V_15_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_15_address0,
-        p_color_weight_table_2_V_15_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_15_ce0,
-        p_color_weight_table_2_V_15_q0 => p_color_weight_table_2_V_15_q0,
+        p_range_weight_table_2_V_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_address0,
+        p_range_weight_table_2_V_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_ce0,
+        p_range_weight_table_2_V_q0 => p_range_weight_table_2_V_q0,
+        p_range_weight_table_2_V_1_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_1_address0,
+        p_range_weight_table_2_V_1_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_1_ce0,
+        p_range_weight_table_2_V_1_q0 => p_range_weight_table_2_V_1_q0,
+        p_range_weight_table_2_V_2_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_2_address0,
+        p_range_weight_table_2_V_2_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_2_ce0,
+        p_range_weight_table_2_V_2_q0 => p_range_weight_table_2_V_2_q0,
+        p_range_weight_table_2_V_3_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_3_address0,
+        p_range_weight_table_2_V_3_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_3_ce0,
+        p_range_weight_table_2_V_3_q0 => p_range_weight_table_2_V_3_q0,
+        p_range_weight_table_2_V_4_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_4_address0,
+        p_range_weight_table_2_V_4_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_4_ce0,
+        p_range_weight_table_2_V_4_q0 => p_range_weight_table_2_V_4_q0,
+        p_range_weight_table_2_V_5_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_5_address0,
+        p_range_weight_table_2_V_5_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_5_ce0,
+        p_range_weight_table_2_V_5_q0 => p_range_weight_table_2_V_5_q0,
+        p_range_weight_table_2_V_6_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_6_address0,
+        p_range_weight_table_2_V_6_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_6_ce0,
+        p_range_weight_table_2_V_6_q0 => p_range_weight_table_2_V_6_q0,
+        p_range_weight_table_2_V_7_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_7_address0,
+        p_range_weight_table_2_V_7_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_7_ce0,
+        p_range_weight_table_2_V_7_q0 => p_range_weight_table_2_V_7_q0,
+        p_range_weight_table_2_V_8_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_8_address0,
+        p_range_weight_table_2_V_8_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_8_ce0,
+        p_range_weight_table_2_V_8_q0 => p_range_weight_table_2_V_8_q0,
+        p_range_weight_table_2_V_9_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_9_address0,
+        p_range_weight_table_2_V_9_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_9_ce0,
+        p_range_weight_table_2_V_9_q0 => p_range_weight_table_2_V_9_q0,
+        p_range_weight_table_2_V_10_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_10_address0,
+        p_range_weight_table_2_V_10_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_10_ce0,
+        p_range_weight_table_2_V_10_q0 => p_range_weight_table_2_V_10_q0,
+        p_range_weight_table_2_V_11_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_11_address0,
+        p_range_weight_table_2_V_11_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_11_ce0,
+        p_range_weight_table_2_V_11_q0 => p_range_weight_table_2_V_11_q0,
+        p_range_weight_table_2_V_12_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_12_address0,
+        p_range_weight_table_2_V_12_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_12_ce0,
+        p_range_weight_table_2_V_12_q0 => p_range_weight_table_2_V_12_q0,
+        p_range_weight_table_2_V_13_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_13_address0,
+        p_range_weight_table_2_V_13_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_13_ce0,
+        p_range_weight_table_2_V_13_q0 => p_range_weight_table_2_V_13_q0,
+        p_range_weight_table_2_V_14_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_14_address0,
+        p_range_weight_table_2_V_14_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_14_ce0,
+        p_range_weight_table_2_V_14_q0 => p_range_weight_table_2_V_14_q0,
+        p_range_weight_table_2_V_15_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_15_address0,
+        p_range_weight_table_2_V_15_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_15_ce0,
+        p_range_weight_table_2_V_15_q0 => p_range_weight_table_2_V_15_q0,
         is_grgb_t_V => is_grgb_t_V_reg_4981,
         p_0_0_0472253_reload => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_p_0_0_0472253_out,
         p_0_0_0472250_reload => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_p_0_0_0472250_out,
@@ -5141,156 +5141,156 @@ begin
         p_0_0_0472264_reload => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_p_0_0_0472264_out,
         p_0_0_0472261_reload => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_p_0_0_0472261_out,
         p_0_0_0472273_reload => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_p_0_0_0472273_out,
-        p_color_weight_table_1_V_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_address0,
-        p_color_weight_table_1_V_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_ce0,
-        p_color_weight_table_1_V_q0 => p_color_weight_table_1_V_q0,
-        p_color_weight_table_1_V_1_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_1_address0,
-        p_color_weight_table_1_V_1_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_1_ce0,
-        p_color_weight_table_1_V_1_q0 => p_color_weight_table_1_V_1_q0,
-        p_color_weight_table_1_V_2_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_2_address0,
-        p_color_weight_table_1_V_2_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_2_ce0,
-        p_color_weight_table_1_V_2_q0 => p_color_weight_table_1_V_2_q0,
-        p_color_weight_table_1_V_3_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_3_address0,
-        p_color_weight_table_1_V_3_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_3_ce0,
-        p_color_weight_table_1_V_3_q0 => p_color_weight_table_1_V_3_q0,
-        p_color_weight_table_1_V_4_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_4_address0,
-        p_color_weight_table_1_V_4_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_4_ce0,
-        p_color_weight_table_1_V_4_q0 => p_color_weight_table_1_V_4_q0,
-        p_color_weight_table_1_V_5_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_5_address0,
-        p_color_weight_table_1_V_5_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_5_ce0,
-        p_color_weight_table_1_V_5_q0 => p_color_weight_table_1_V_5_q0,
-        p_color_weight_table_1_V_6_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_6_address0,
-        p_color_weight_table_1_V_6_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_6_ce0,
-        p_color_weight_table_1_V_6_q0 => p_color_weight_table_1_V_6_q0,
-        p_color_weight_table_1_V_7_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_7_address0,
-        p_color_weight_table_1_V_7_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_7_ce0,
-        p_color_weight_table_1_V_7_q0 => p_color_weight_table_1_V_7_q0,
-        p_color_weight_table_1_V_8_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_8_address0,
-        p_color_weight_table_1_V_8_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_8_ce0,
-        p_color_weight_table_1_V_8_q0 => p_color_weight_table_1_V_8_q0,
-        p_color_weight_table_1_V_9_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_9_address0,
-        p_color_weight_table_1_V_9_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_9_ce0,
-        p_color_weight_table_1_V_9_q0 => p_color_weight_table_1_V_9_q0,
-        p_color_weight_table_1_V_10_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_10_address0,
-        p_color_weight_table_1_V_10_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_10_ce0,
-        p_color_weight_table_1_V_10_q0 => p_color_weight_table_1_V_10_q0,
-        p_color_weight_table_1_V_11_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_11_address0,
-        p_color_weight_table_1_V_11_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_11_ce0,
-        p_color_weight_table_1_V_11_q0 => p_color_weight_table_1_V_11_q0,
-        p_color_weight_table_1_V_12_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_12_address0,
-        p_color_weight_table_1_V_12_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_12_ce0,
-        p_color_weight_table_1_V_12_q0 => p_color_weight_table_1_V_12_q0,
-        p_color_weight_table_1_V_13_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_13_address0,
-        p_color_weight_table_1_V_13_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_13_ce0,
-        p_color_weight_table_1_V_13_q0 => p_color_weight_table_1_V_13_q0,
-        p_color_weight_table_1_V_14_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_14_address0,
-        p_color_weight_table_1_V_14_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_14_ce0,
-        p_color_weight_table_1_V_14_q0 => p_color_weight_table_1_V_14_q0,
-        p_color_weight_table_1_V_15_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_15_address0,
-        p_color_weight_table_1_V_15_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_15_ce0,
-        p_color_weight_table_1_V_15_q0 => p_color_weight_table_1_V_15_q0,
-        p_color_weight_table_1_V_16_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_16_address0,
-        p_color_weight_table_1_V_16_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_16_ce0,
-        p_color_weight_table_1_V_16_q0 => p_color_weight_table_1_V_16_q0,
-        p_color_weight_table_1_V_17_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_17_address0,
-        p_color_weight_table_1_V_17_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_17_ce0,
-        p_color_weight_table_1_V_17_q0 => p_color_weight_table_1_V_17_q0,
-        p_color_weight_table_1_V_18_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_18_address0,
-        p_color_weight_table_1_V_18_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_18_ce0,
-        p_color_weight_table_1_V_18_q0 => p_color_weight_table_1_V_18_q0,
-        p_color_weight_table_1_V_19_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_19_address0,
-        p_color_weight_table_1_V_19_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_19_ce0,
-        p_color_weight_table_1_V_19_q0 => p_color_weight_table_1_V_19_q0,
-        p_color_weight_table_1_V_20_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_20_address0,
-        p_color_weight_table_1_V_20_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_20_ce0,
-        p_color_weight_table_1_V_20_q0 => p_color_weight_table_1_V_20_q0,
-        p_color_weight_table_1_V_21_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_21_address0,
-        p_color_weight_table_1_V_21_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_21_ce0,
-        p_color_weight_table_1_V_21_q0 => p_color_weight_table_1_V_21_q0,
-        p_color_weight_table_1_V_22_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_22_address0,
-        p_color_weight_table_1_V_22_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_22_ce0,
-        p_color_weight_table_1_V_22_q0 => p_color_weight_table_1_V_22_q0,
-        p_color_weight_table_1_V_23_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_23_address0,
-        p_color_weight_table_1_V_23_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_23_ce0,
-        p_color_weight_table_1_V_23_q0 => p_color_weight_table_1_V_23_q0,
-        p_color_weight_table_1_V_24_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_24_address0,
-        p_color_weight_table_1_V_24_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_24_ce0,
-        p_color_weight_table_1_V_24_q0 => p_color_weight_table_1_V_24_q0,
-        p_color_weight_table_1_V_25_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_25_address0,
-        p_color_weight_table_1_V_25_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_25_ce0,
-        p_color_weight_table_1_V_25_q0 => p_color_weight_table_1_V_25_q0,
-        p_color_weight_table_1_V_26_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_26_address0,
-        p_color_weight_table_1_V_26_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_26_ce0,
-        p_color_weight_table_1_V_26_q0 => p_color_weight_table_1_V_26_q0,
-        p_color_weight_table_1_V_27_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_27_address0,
-        p_color_weight_table_1_V_27_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_27_ce0,
-        p_color_weight_table_1_V_27_q0 => p_color_weight_table_1_V_27_q0,
-        p_color_weight_table_1_V_28_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_28_address0,
-        p_color_weight_table_1_V_28_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_28_ce0,
-        p_color_weight_table_1_V_28_q0 => p_color_weight_table_1_V_28_q0,
-        p_color_weight_table_1_V_29_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_29_address0,
-        p_color_weight_table_1_V_29_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_29_ce0,
-        p_color_weight_table_1_V_29_q0 => p_color_weight_table_1_V_29_q0,
-        p_color_weight_table_1_V_30_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_30_address0,
-        p_color_weight_table_1_V_30_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_30_ce0,
-        p_color_weight_table_1_V_30_q0 => p_color_weight_table_1_V_30_q0,
-        p_color_weight_table_1_V_31_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_31_address0,
-        p_color_weight_table_1_V_31_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_31_ce0,
-        p_color_weight_table_1_V_31_q0 => p_color_weight_table_1_V_31_q0,
-        p_color_weight_table_1_V_32_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_32_address0,
-        p_color_weight_table_1_V_32_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_32_ce0,
-        p_color_weight_table_1_V_32_q0 => p_color_weight_table_1_V_32_q0,
-        p_color_weight_table_1_V_33_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_33_address0,
-        p_color_weight_table_1_V_33_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_33_ce0,
-        p_color_weight_table_1_V_33_q0 => p_color_weight_table_1_V_33_q0,
-        p_color_weight_table_1_V_34_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_34_address0,
-        p_color_weight_table_1_V_34_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_34_ce0,
-        p_color_weight_table_1_V_34_q0 => p_color_weight_table_1_V_34_q0,
-        p_color_weight_table_1_V_35_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_35_address0,
-        p_color_weight_table_1_V_35_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_35_ce0,
-        p_color_weight_table_1_V_35_q0 => p_color_weight_table_1_V_35_q0,
-        p_color_weight_table_1_V_36_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_36_address0,
-        p_color_weight_table_1_V_36_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_36_ce0,
-        p_color_weight_table_1_V_36_q0 => p_color_weight_table_1_V_36_q0,
-        p_color_weight_table_1_V_37_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_37_address0,
-        p_color_weight_table_1_V_37_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_37_ce0,
-        p_color_weight_table_1_V_37_q0 => p_color_weight_table_1_V_37_q0,
-        p_color_weight_table_1_V_38_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_38_address0,
-        p_color_weight_table_1_V_38_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_38_ce0,
-        p_color_weight_table_1_V_38_q0 => p_color_weight_table_1_V_38_q0,
-        p_color_weight_table_1_V_39_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_39_address0,
-        p_color_weight_table_1_V_39_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_39_ce0,
-        p_color_weight_table_1_V_39_q0 => p_color_weight_table_1_V_39_q0,
-        p_color_weight_table_1_V_40_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_40_address0,
-        p_color_weight_table_1_V_40_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_40_ce0,
-        p_color_weight_table_1_V_40_q0 => p_color_weight_table_1_V_40_q0,
-        p_color_weight_table_1_V_41_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_41_address0,
-        p_color_weight_table_1_V_41_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_41_ce0,
-        p_color_weight_table_1_V_41_q0 => p_color_weight_table_1_V_41_q0,
-        p_color_weight_table_1_V_42_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_42_address0,
-        p_color_weight_table_1_V_42_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_42_ce0,
-        p_color_weight_table_1_V_42_q0 => p_color_weight_table_1_V_42_q0,
-        p_color_weight_table_1_V_43_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_43_address0,
-        p_color_weight_table_1_V_43_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_43_ce0,
-        p_color_weight_table_1_V_43_q0 => p_color_weight_table_1_V_43_q0,
-        p_color_weight_table_1_V_44_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_44_address0,
-        p_color_weight_table_1_V_44_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_44_ce0,
-        p_color_weight_table_1_V_44_q0 => p_color_weight_table_1_V_44_q0,
-        p_color_weight_table_1_V_45_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_45_address0,
-        p_color_weight_table_1_V_45_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_45_ce0,
-        p_color_weight_table_1_V_45_q0 => p_color_weight_table_1_V_45_q0,
-        p_color_weight_table_1_V_46_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_46_address0,
-        p_color_weight_table_1_V_46_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_46_ce0,
-        p_color_weight_table_1_V_46_q0 => p_color_weight_table_1_V_46_q0,
-        p_color_weight_table_1_V_47_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_47_address0,
-        p_color_weight_table_1_V_47_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_47_ce0,
-        p_color_weight_table_1_V_47_q0 => p_color_weight_table_1_V_47_q0,
-        p_color_weight_table_1_V_48_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_48_address0,
-        p_color_weight_table_1_V_48_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_48_ce0,
-        p_color_weight_table_1_V_48_q0 => p_color_weight_table_1_V_48_q0,
-        p_color_weight_table_1_V_49_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_49_address0,
-        p_color_weight_table_1_V_49_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_49_ce0,
-        p_color_weight_table_1_V_49_q0 => p_color_weight_table_1_V_49_q0,
+        p_range_weight_table_1_V_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_address0,
+        p_range_weight_table_1_V_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_ce0,
+        p_range_weight_table_1_V_q0 => p_range_weight_table_1_V_q0,
+        p_range_weight_table_1_V_1_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_1_address0,
+        p_range_weight_table_1_V_1_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_1_ce0,
+        p_range_weight_table_1_V_1_q0 => p_range_weight_table_1_V_1_q0,
+        p_range_weight_table_1_V_2_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_2_address0,
+        p_range_weight_table_1_V_2_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_2_ce0,
+        p_range_weight_table_1_V_2_q0 => p_range_weight_table_1_V_2_q0,
+        p_range_weight_table_1_V_3_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_3_address0,
+        p_range_weight_table_1_V_3_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_3_ce0,
+        p_range_weight_table_1_V_3_q0 => p_range_weight_table_1_V_3_q0,
+        p_range_weight_table_1_V_4_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_4_address0,
+        p_range_weight_table_1_V_4_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_4_ce0,
+        p_range_weight_table_1_V_4_q0 => p_range_weight_table_1_V_4_q0,
+        p_range_weight_table_1_V_5_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_5_address0,
+        p_range_weight_table_1_V_5_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_5_ce0,
+        p_range_weight_table_1_V_5_q0 => p_range_weight_table_1_V_5_q0,
+        p_range_weight_table_1_V_6_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_6_address0,
+        p_range_weight_table_1_V_6_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_6_ce0,
+        p_range_weight_table_1_V_6_q0 => p_range_weight_table_1_V_6_q0,
+        p_range_weight_table_1_V_7_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_7_address0,
+        p_range_weight_table_1_V_7_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_7_ce0,
+        p_range_weight_table_1_V_7_q0 => p_range_weight_table_1_V_7_q0,
+        p_range_weight_table_1_V_8_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_8_address0,
+        p_range_weight_table_1_V_8_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_8_ce0,
+        p_range_weight_table_1_V_8_q0 => p_range_weight_table_1_V_8_q0,
+        p_range_weight_table_1_V_9_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_9_address0,
+        p_range_weight_table_1_V_9_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_9_ce0,
+        p_range_weight_table_1_V_9_q0 => p_range_weight_table_1_V_9_q0,
+        p_range_weight_table_1_V_10_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_10_address0,
+        p_range_weight_table_1_V_10_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_10_ce0,
+        p_range_weight_table_1_V_10_q0 => p_range_weight_table_1_V_10_q0,
+        p_range_weight_table_1_V_11_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_11_address0,
+        p_range_weight_table_1_V_11_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_11_ce0,
+        p_range_weight_table_1_V_11_q0 => p_range_weight_table_1_V_11_q0,
+        p_range_weight_table_1_V_12_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_12_address0,
+        p_range_weight_table_1_V_12_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_12_ce0,
+        p_range_weight_table_1_V_12_q0 => p_range_weight_table_1_V_12_q0,
+        p_range_weight_table_1_V_13_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_13_address0,
+        p_range_weight_table_1_V_13_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_13_ce0,
+        p_range_weight_table_1_V_13_q0 => p_range_weight_table_1_V_13_q0,
+        p_range_weight_table_1_V_14_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_14_address0,
+        p_range_weight_table_1_V_14_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_14_ce0,
+        p_range_weight_table_1_V_14_q0 => p_range_weight_table_1_V_14_q0,
+        p_range_weight_table_1_V_15_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_15_address0,
+        p_range_weight_table_1_V_15_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_15_ce0,
+        p_range_weight_table_1_V_15_q0 => p_range_weight_table_1_V_15_q0,
+        p_range_weight_table_1_V_16_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_16_address0,
+        p_range_weight_table_1_V_16_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_16_ce0,
+        p_range_weight_table_1_V_16_q0 => p_range_weight_table_1_V_16_q0,
+        p_range_weight_table_1_V_17_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_17_address0,
+        p_range_weight_table_1_V_17_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_17_ce0,
+        p_range_weight_table_1_V_17_q0 => p_range_weight_table_1_V_17_q0,
+        p_range_weight_table_1_V_18_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_18_address0,
+        p_range_weight_table_1_V_18_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_18_ce0,
+        p_range_weight_table_1_V_18_q0 => p_range_weight_table_1_V_18_q0,
+        p_range_weight_table_1_V_19_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_19_address0,
+        p_range_weight_table_1_V_19_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_19_ce0,
+        p_range_weight_table_1_V_19_q0 => p_range_weight_table_1_V_19_q0,
+        p_range_weight_table_1_V_20_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_20_address0,
+        p_range_weight_table_1_V_20_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_20_ce0,
+        p_range_weight_table_1_V_20_q0 => p_range_weight_table_1_V_20_q0,
+        p_range_weight_table_1_V_21_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_21_address0,
+        p_range_weight_table_1_V_21_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_21_ce0,
+        p_range_weight_table_1_V_21_q0 => p_range_weight_table_1_V_21_q0,
+        p_range_weight_table_1_V_22_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_22_address0,
+        p_range_weight_table_1_V_22_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_22_ce0,
+        p_range_weight_table_1_V_22_q0 => p_range_weight_table_1_V_22_q0,
+        p_range_weight_table_1_V_23_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_23_address0,
+        p_range_weight_table_1_V_23_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_23_ce0,
+        p_range_weight_table_1_V_23_q0 => p_range_weight_table_1_V_23_q0,
+        p_range_weight_table_1_V_24_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_24_address0,
+        p_range_weight_table_1_V_24_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_24_ce0,
+        p_range_weight_table_1_V_24_q0 => p_range_weight_table_1_V_24_q0,
+        p_range_weight_table_1_V_25_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_25_address0,
+        p_range_weight_table_1_V_25_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_25_ce0,
+        p_range_weight_table_1_V_25_q0 => p_range_weight_table_1_V_25_q0,
+        p_range_weight_table_1_V_26_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_26_address0,
+        p_range_weight_table_1_V_26_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_26_ce0,
+        p_range_weight_table_1_V_26_q0 => p_range_weight_table_1_V_26_q0,
+        p_range_weight_table_1_V_27_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_27_address0,
+        p_range_weight_table_1_V_27_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_27_ce0,
+        p_range_weight_table_1_V_27_q0 => p_range_weight_table_1_V_27_q0,
+        p_range_weight_table_1_V_28_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_28_address0,
+        p_range_weight_table_1_V_28_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_28_ce0,
+        p_range_weight_table_1_V_28_q0 => p_range_weight_table_1_V_28_q0,
+        p_range_weight_table_1_V_29_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_29_address0,
+        p_range_weight_table_1_V_29_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_29_ce0,
+        p_range_weight_table_1_V_29_q0 => p_range_weight_table_1_V_29_q0,
+        p_range_weight_table_1_V_30_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_30_address0,
+        p_range_weight_table_1_V_30_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_30_ce0,
+        p_range_weight_table_1_V_30_q0 => p_range_weight_table_1_V_30_q0,
+        p_range_weight_table_1_V_31_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_31_address0,
+        p_range_weight_table_1_V_31_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_31_ce0,
+        p_range_weight_table_1_V_31_q0 => p_range_weight_table_1_V_31_q0,
+        p_range_weight_table_1_V_32_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_32_address0,
+        p_range_weight_table_1_V_32_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_32_ce0,
+        p_range_weight_table_1_V_32_q0 => p_range_weight_table_1_V_32_q0,
+        p_range_weight_table_1_V_33_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_33_address0,
+        p_range_weight_table_1_V_33_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_33_ce0,
+        p_range_weight_table_1_V_33_q0 => p_range_weight_table_1_V_33_q0,
+        p_range_weight_table_1_V_34_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_34_address0,
+        p_range_weight_table_1_V_34_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_34_ce0,
+        p_range_weight_table_1_V_34_q0 => p_range_weight_table_1_V_34_q0,
+        p_range_weight_table_1_V_35_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_35_address0,
+        p_range_weight_table_1_V_35_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_35_ce0,
+        p_range_weight_table_1_V_35_q0 => p_range_weight_table_1_V_35_q0,
+        p_range_weight_table_1_V_36_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_36_address0,
+        p_range_weight_table_1_V_36_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_36_ce0,
+        p_range_weight_table_1_V_36_q0 => p_range_weight_table_1_V_36_q0,
+        p_range_weight_table_1_V_37_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_37_address0,
+        p_range_weight_table_1_V_37_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_37_ce0,
+        p_range_weight_table_1_V_37_q0 => p_range_weight_table_1_V_37_q0,
+        p_range_weight_table_1_V_38_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_38_address0,
+        p_range_weight_table_1_V_38_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_38_ce0,
+        p_range_weight_table_1_V_38_q0 => p_range_weight_table_1_V_38_q0,
+        p_range_weight_table_1_V_39_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_39_address0,
+        p_range_weight_table_1_V_39_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_39_ce0,
+        p_range_weight_table_1_V_39_q0 => p_range_weight_table_1_V_39_q0,
+        p_range_weight_table_1_V_40_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_40_address0,
+        p_range_weight_table_1_V_40_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_40_ce0,
+        p_range_weight_table_1_V_40_q0 => p_range_weight_table_1_V_40_q0,
+        p_range_weight_table_1_V_41_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_41_address0,
+        p_range_weight_table_1_V_41_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_41_ce0,
+        p_range_weight_table_1_V_41_q0 => p_range_weight_table_1_V_41_q0,
+        p_range_weight_table_1_V_42_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_42_address0,
+        p_range_weight_table_1_V_42_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_42_ce0,
+        p_range_weight_table_1_V_42_q0 => p_range_weight_table_1_V_42_q0,
+        p_range_weight_table_1_V_43_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_43_address0,
+        p_range_weight_table_1_V_43_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_43_ce0,
+        p_range_weight_table_1_V_43_q0 => p_range_weight_table_1_V_43_q0,
+        p_range_weight_table_1_V_44_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_44_address0,
+        p_range_weight_table_1_V_44_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_44_ce0,
+        p_range_weight_table_1_V_44_q0 => p_range_weight_table_1_V_44_q0,
+        p_range_weight_table_1_V_45_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_45_address0,
+        p_range_weight_table_1_V_45_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_45_ce0,
+        p_range_weight_table_1_V_45_q0 => p_range_weight_table_1_V_45_q0,
+        p_range_weight_table_1_V_46_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_46_address0,
+        p_range_weight_table_1_V_46_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_46_ce0,
+        p_range_weight_table_1_V_46_q0 => p_range_weight_table_1_V_46_q0,
+        p_range_weight_table_1_V_47_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_47_address0,
+        p_range_weight_table_1_V_47_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_47_ce0,
+        p_range_weight_table_1_V_47_q0 => p_range_weight_table_1_V_47_q0,
+        p_range_weight_table_1_V_48_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_48_address0,
+        p_range_weight_table_1_V_48_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_48_ce0,
+        p_range_weight_table_1_V_48_q0 => p_range_weight_table_1_V_48_q0,
+        p_range_weight_table_1_V_49_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_49_address0,
+        p_range_weight_table_1_V_49_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_49_ce0,
+        p_range_weight_table_1_V_49_q0 => p_range_weight_table_1_V_49_q0,
         linebuffer_V_address0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_linebuffer_V_address0,
         linebuffer_V_ce0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_linebuffer_V_ce0,
         linebuffer_V_we0 => grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_linebuffer_V_we0,
@@ -5607,22 +5607,6 @@ begin
     end process;
 
 
-    grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_start_reg_assign_proc : process(ap_clk)
-    begin
-        if (ap_clk'event and ap_clk =  '1') then
-            if (ap_rst = '1') then
-                grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_start_reg <= ap_const_logic_0;
-            else
-                if (((ap_start = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-                    grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_ready = ap_const_logic_1)) then 
-                    grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_start_reg <= ap_const_logic_0;
-                end if; 
-            end if;
-        end if;
-    end process;
-
-
     grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
@@ -5665,6 +5649,22 @@ begin
                     grp_cisp_bnr_16_1_4096_4096_5_Pipeline_linebuffer_init_inner_loop_fu_2007_ap_start_reg <= ap_const_logic_1;
                 elsif ((grp_cisp_bnr_16_1_4096_4096_5_Pipeline_linebuffer_init_inner_loop_fu_2007_ap_ready = ap_const_logic_1)) then 
                     grp_cisp_bnr_16_1_4096_4096_5_Pipeline_linebuffer_init_inner_loop_fu_2007_ap_start_reg <= ap_const_logic_0;
+                end if; 
+            end if;
+        end if;
+    end process;
+
+
+    grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_start_reg_assign_proc : process(ap_clk)
+    begin
+        if (ap_clk'event and ap_clk =  '1') then
+            if (ap_rst = '1') then
+                grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_start_reg <= ap_const_logic_0;
+            else
+                if (((ap_start = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
+                    grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_ready = ap_const_logic_1)) then 
+                    grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
@@ -6552,9 +6552,9 @@ begin
     end process;
 
 
-    ap_block_state2_on_subcall_done_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_ap_done, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_ap_done, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_done)
+    ap_block_state2_on_subcall_done_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_ap_done, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_ap_done, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_done)
     begin
-                ap_block_state2_on_subcall_done <= ((grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_ap_done = ap_const_logic_0) or (grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_ap_done = ap_const_logic_0) or (grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_done = ap_const_logic_0));
+                ap_block_state2_on_subcall_done <= ((grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_255_3_VITIS_LOOP_256_4_fu_1817_ap_done = ap_const_logic_0) or (grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_250_1_VITIS_LOOP_251_2_fu_1738_ap_done = ap_const_logic_0) or (grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_done = ap_const_logic_0));
     end process;
 
 
@@ -6949,8 +6949,8 @@ begin
 
     bformat_V_3_fu_3002_p2 <= (empty_410_fu_2996_p2 xor bayer);
     bformat_V_fu_2973_p2 <= (tmp_s_fu_2965_p3 xor bayer);
-    bnr_color_weight_table_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_bnr_color_weight_table_address0;
-    bnr_color_weight_table_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_bnr_color_weight_table_ce0;
+    bnr_range_weight_table_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_bnr_range_weight_table_address0;
+    bnr_range_weight_table_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_bnr_range_weight_table_ce0;
     cmp_i_i111_1_fu_3013_p2 <= "1" when (bformat_V_3_fu_3002_p2 = ap_const_lv2_2) else "0";
     cmp_i_i111_fu_2984_p2 <= "1" when (bformat_V_fu_2973_p2 = ap_const_lv2_2) else "0";
     cmp_i_i118_1_fu_3007_p2 <= "1" when (bformat_V_3_fu_3002_p2 = ap_const_lv2_1) else "0";
@@ -6970,13 +6970,13 @@ begin
     grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_339_1149_fu_2149_ap_start <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_339_1149_fu_2149_ap_start_reg;
     grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_339_1150_fu_2170_ap_start <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_339_1150_fu_2170_ap_start_reg;
     grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_339_11_fu_2023_ap_start <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_VITIS_LOOP_339_11_fu_2023_ap_start_reg;
-    grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_start <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_ap_start_reg;
     grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_ap_start <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_ap_start_reg;
     grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_col_loop_cnt_V <= ret_V_fu_2562_p2(14 downto 1);
     grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_zext_ln308 <= ret_V_fu_2562_p2(14 downto 1);
     grp_cisp_bnr_16_1_4096_4096_5_Pipeline_kern_fill_right_half_last_row_loop_fu_2191_ap_start <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_kern_fill_right_half_last_row_loop_fu_2191_ap_start_reg;
     grp_cisp_bnr_16_1_4096_4096_5_Pipeline_linebuffer_init_inner_loop_fu_2007_ap_start <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_linebuffer_init_inner_loop_fu_2007_ap_start_reg;
     grp_cisp_bnr_16_1_4096_4096_5_Pipeline_linebuffer_init_inner_loop_fu_2007_col_loop_cnt_V <= ret_V_fu_2562_p2(14 downto 1);
+    grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_start <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_ap_start_reg;
     i_73_fu_2689_p2 <= std_logic_vector(unsigned(i_44_fu_970) + unsigned(ap_const_lv14_1));
     i_op_assign_fu_2711_p2 <= std_logic_vector(unsigned(zext_ln1073_fu_2680_p1) + unsigned(ap_const_lv15_4));
     icmp_ln1073_43_fu_2684_p2 <= "1" when (i_44_fu_970 = rows) else "0";
@@ -7769,2246 +7769,2246 @@ begin
     end process;
 
 
-    p_color_weight_table_1_V_10_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_10_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_10_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_10_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_10_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_10_address0;
+            p_range_weight_table_1_V_10_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_10_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_10_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_address0;
+            p_range_weight_table_1_V_10_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_address0;
         else 
-            p_color_weight_table_1_V_10_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_10_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_10_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_10_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_10_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_10_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_10_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_10_ce0;
+            p_range_weight_table_1_V_10_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_10_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_10_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_ce0;
+            p_range_weight_table_1_V_10_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_ce0;
         else 
-            p_color_weight_table_1_V_10_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_10_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_10_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_10_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_10_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_10_we0;
+            p_range_weight_table_1_V_10_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_10_we0;
         else 
-            p_color_weight_table_1_V_10_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_10_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_11_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_11_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_11_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_11_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_11_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_11_address0;
+            p_range_weight_table_1_V_11_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_11_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_11_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_address0;
+            p_range_weight_table_1_V_11_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_address0;
         else 
-            p_color_weight_table_1_V_11_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_11_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_11_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_11_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_11_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_11_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_11_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_11_ce0;
+            p_range_weight_table_1_V_11_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_11_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_11_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_ce0;
+            p_range_weight_table_1_V_11_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_ce0;
         else 
-            p_color_weight_table_1_V_11_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_11_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_11_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_11_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_11_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_11_we0;
+            p_range_weight_table_1_V_11_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_11_we0;
         else 
-            p_color_weight_table_1_V_11_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_11_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_12_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_12_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_12_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_12_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_12_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_12_address0;
+            p_range_weight_table_1_V_12_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_12_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_12_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_address0;
+            p_range_weight_table_1_V_12_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_address0;
         else 
-            p_color_weight_table_1_V_12_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_12_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_12_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_12_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_12_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_12_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_12_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_12_ce0;
+            p_range_weight_table_1_V_12_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_12_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_12_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_ce0;
+            p_range_weight_table_1_V_12_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_ce0;
         else 
-            p_color_weight_table_1_V_12_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_12_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_12_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_12_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_12_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_12_we0;
+            p_range_weight_table_1_V_12_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_12_we0;
         else 
-            p_color_weight_table_1_V_12_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_12_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_13_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_13_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_13_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_13_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_13_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_13_address0;
+            p_range_weight_table_1_V_13_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_13_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_13_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_address0;
+            p_range_weight_table_1_V_13_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_address0;
         else 
-            p_color_weight_table_1_V_13_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_13_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_13_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_13_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_13_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_13_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_13_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_13_ce0;
+            p_range_weight_table_1_V_13_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_13_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_13_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_ce0;
+            p_range_weight_table_1_V_13_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_ce0;
         else 
-            p_color_weight_table_1_V_13_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_13_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_13_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_13_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_13_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_13_we0;
+            p_range_weight_table_1_V_13_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_13_we0;
         else 
-            p_color_weight_table_1_V_13_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_13_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_14_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_14_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_14_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_14_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_14_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_14_address0;
+            p_range_weight_table_1_V_14_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_14_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_14_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_address0;
+            p_range_weight_table_1_V_14_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_address0;
         else 
-            p_color_weight_table_1_V_14_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_14_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_14_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_14_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_14_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_14_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_14_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_14_ce0;
+            p_range_weight_table_1_V_14_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_14_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_14_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_ce0;
+            p_range_weight_table_1_V_14_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_ce0;
         else 
-            p_color_weight_table_1_V_14_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_14_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_14_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_14_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_14_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_14_we0;
+            p_range_weight_table_1_V_14_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_14_we0;
         else 
-            p_color_weight_table_1_V_14_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_14_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_15_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_15_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_15_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_15_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_15_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_15_address0;
+            p_range_weight_table_1_V_15_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_15_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_15_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_address0;
+            p_range_weight_table_1_V_15_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_address0;
         else 
-            p_color_weight_table_1_V_15_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_15_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_15_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_15_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_15_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_15_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_15_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_15_ce0;
+            p_range_weight_table_1_V_15_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_15_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_15_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_ce0;
+            p_range_weight_table_1_V_15_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_ce0;
         else 
-            p_color_weight_table_1_V_15_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_15_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_15_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_15_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_15_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_15_we0;
+            p_range_weight_table_1_V_15_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_15_we0;
         else 
-            p_color_weight_table_1_V_15_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_15_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_16_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_16_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_16_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_16_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_16_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_16_address0;
+            p_range_weight_table_1_V_16_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_16_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_16_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_address0;
+            p_range_weight_table_1_V_16_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_address0;
         else 
-            p_color_weight_table_1_V_16_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_16_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_16_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_16_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_16_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_16_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_16_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_16_ce0;
+            p_range_weight_table_1_V_16_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_16_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_16_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_ce0;
+            p_range_weight_table_1_V_16_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_ce0;
         else 
-            p_color_weight_table_1_V_16_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_16_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_16_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_16_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_16_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_16_we0;
+            p_range_weight_table_1_V_16_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_16_we0;
         else 
-            p_color_weight_table_1_V_16_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_16_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_17_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_17_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_17_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_17_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_17_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_17_address0;
+            p_range_weight_table_1_V_17_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_17_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_17_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_address0;
+            p_range_weight_table_1_V_17_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_address0;
         else 
-            p_color_weight_table_1_V_17_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_17_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_17_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_17_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_17_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_17_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_17_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_17_ce0;
+            p_range_weight_table_1_V_17_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_17_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_17_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_ce0;
+            p_range_weight_table_1_V_17_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_ce0;
         else 
-            p_color_weight_table_1_V_17_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_17_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_17_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_17_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_17_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_17_we0;
+            p_range_weight_table_1_V_17_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_17_we0;
         else 
-            p_color_weight_table_1_V_17_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_17_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_18_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_18_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_18_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_18_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_18_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_18_address0;
+            p_range_weight_table_1_V_18_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_18_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_18_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_address0;
+            p_range_weight_table_1_V_18_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_address0;
         else 
-            p_color_weight_table_1_V_18_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_18_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_18_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_18_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_18_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_18_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_18_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_18_ce0;
+            p_range_weight_table_1_V_18_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_18_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_18_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_ce0;
+            p_range_weight_table_1_V_18_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_ce0;
         else 
-            p_color_weight_table_1_V_18_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_18_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_18_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_18_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_18_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_18_we0;
+            p_range_weight_table_1_V_18_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_18_we0;
         else 
-            p_color_weight_table_1_V_18_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_18_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_19_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_19_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_19_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_19_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_19_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_19_address0;
+            p_range_weight_table_1_V_19_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_19_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_19_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_address0;
+            p_range_weight_table_1_V_19_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_address0;
         else 
-            p_color_weight_table_1_V_19_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_19_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_19_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_19_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_19_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_19_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_19_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_19_ce0;
+            p_range_weight_table_1_V_19_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_19_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_19_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_ce0;
+            p_range_weight_table_1_V_19_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_ce0;
         else 
-            p_color_weight_table_1_V_19_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_19_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_19_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_19_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_19_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_19_we0;
+            p_range_weight_table_1_V_19_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_19_we0;
         else 
-            p_color_weight_table_1_V_19_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_19_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_1_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_1_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_1_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_1_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_1_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_1_address0;
+            p_range_weight_table_1_V_1_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_1_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_1_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_address0;
+            p_range_weight_table_1_V_1_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_address0;
         else 
-            p_color_weight_table_1_V_1_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_1_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_1_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_1_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_1_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_1_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_1_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_1_ce0;
+            p_range_weight_table_1_V_1_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_1_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_1_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_ce0;
+            p_range_weight_table_1_V_1_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_ce0;
         else 
-            p_color_weight_table_1_V_1_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_1_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_1_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_1_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_1_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_1_we0;
+            p_range_weight_table_1_V_1_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_1_we0;
         else 
-            p_color_weight_table_1_V_1_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_1_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_20_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_20_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_20_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_20_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_20_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_20_address0;
+            p_range_weight_table_1_V_20_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_20_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_20_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_address0;
+            p_range_weight_table_1_V_20_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_address0;
         else 
-            p_color_weight_table_1_V_20_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_20_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_20_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_20_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_20_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_20_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_20_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_20_ce0;
+            p_range_weight_table_1_V_20_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_20_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_20_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_ce0;
+            p_range_weight_table_1_V_20_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_ce0;
         else 
-            p_color_weight_table_1_V_20_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_20_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_20_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_20_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_20_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_20_we0;
+            p_range_weight_table_1_V_20_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_20_we0;
         else 
-            p_color_weight_table_1_V_20_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_20_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_21_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_21_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_21_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_21_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_21_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_21_address0;
+            p_range_weight_table_1_V_21_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_21_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_21_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_address0;
+            p_range_weight_table_1_V_21_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_address0;
         else 
-            p_color_weight_table_1_V_21_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_21_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_21_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_21_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_21_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_21_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_21_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_21_ce0;
+            p_range_weight_table_1_V_21_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_21_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_21_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_ce0;
+            p_range_weight_table_1_V_21_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_ce0;
         else 
-            p_color_weight_table_1_V_21_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_21_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_21_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_21_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_21_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_21_we0;
+            p_range_weight_table_1_V_21_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_21_we0;
         else 
-            p_color_weight_table_1_V_21_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_21_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_22_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_22_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_22_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_22_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_22_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_22_address0;
+            p_range_weight_table_1_V_22_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_22_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_22_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_address0;
+            p_range_weight_table_1_V_22_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_address0;
         else 
-            p_color_weight_table_1_V_22_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_22_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_22_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_22_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_22_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_22_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_22_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_22_ce0;
+            p_range_weight_table_1_V_22_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_22_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_22_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_ce0;
+            p_range_weight_table_1_V_22_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_ce0;
         else 
-            p_color_weight_table_1_V_22_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_22_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_22_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_22_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_22_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_22_we0;
+            p_range_weight_table_1_V_22_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_22_we0;
         else 
-            p_color_weight_table_1_V_22_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_22_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_23_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_23_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_23_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_23_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_23_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_23_address0;
+            p_range_weight_table_1_V_23_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_23_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_23_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_address0;
+            p_range_weight_table_1_V_23_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_address0;
         else 
-            p_color_weight_table_1_V_23_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_23_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_23_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_23_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_23_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_23_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_23_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_23_ce0;
+            p_range_weight_table_1_V_23_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_23_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_23_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_ce0;
+            p_range_weight_table_1_V_23_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_ce0;
         else 
-            p_color_weight_table_1_V_23_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_23_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_23_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_23_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_23_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_23_we0;
+            p_range_weight_table_1_V_23_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_23_we0;
         else 
-            p_color_weight_table_1_V_23_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_23_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_24_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_24_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_24_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_24_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_24_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_24_address0;
+            p_range_weight_table_1_V_24_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_24_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_24_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_address0;
+            p_range_weight_table_1_V_24_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_address0;
         else 
-            p_color_weight_table_1_V_24_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_24_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_24_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_24_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_24_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_24_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_24_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_24_ce0;
+            p_range_weight_table_1_V_24_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_24_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_24_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_ce0;
+            p_range_weight_table_1_V_24_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_ce0;
         else 
-            p_color_weight_table_1_V_24_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_24_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_24_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_24_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_24_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_24_we0;
+            p_range_weight_table_1_V_24_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_24_we0;
         else 
-            p_color_weight_table_1_V_24_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_24_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_25_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_25_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_25_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_25_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_25_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_25_address0;
+            p_range_weight_table_1_V_25_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_25_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_25_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_address0;
+            p_range_weight_table_1_V_25_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_address0;
         else 
-            p_color_weight_table_1_V_25_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_25_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_25_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_25_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_25_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_25_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_25_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_25_ce0;
+            p_range_weight_table_1_V_25_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_25_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_25_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_ce0;
+            p_range_weight_table_1_V_25_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_ce0;
         else 
-            p_color_weight_table_1_V_25_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_25_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_25_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_25_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_25_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_25_we0;
+            p_range_weight_table_1_V_25_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_25_we0;
         else 
-            p_color_weight_table_1_V_25_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_25_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_26_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_26_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_26_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_26_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_26_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_26_address0;
+            p_range_weight_table_1_V_26_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_26_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_26_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_address0;
+            p_range_weight_table_1_V_26_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_address0;
         else 
-            p_color_weight_table_1_V_26_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_26_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_26_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_26_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_26_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_26_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_26_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_26_ce0;
+            p_range_weight_table_1_V_26_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_26_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_26_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_ce0;
+            p_range_weight_table_1_V_26_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_ce0;
         else 
-            p_color_weight_table_1_V_26_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_26_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_26_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_26_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_26_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_26_we0;
+            p_range_weight_table_1_V_26_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_26_we0;
         else 
-            p_color_weight_table_1_V_26_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_26_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_27_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_27_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_27_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_27_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_27_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_27_address0;
+            p_range_weight_table_1_V_27_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_27_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_27_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_address0;
+            p_range_weight_table_1_V_27_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_address0;
         else 
-            p_color_weight_table_1_V_27_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_27_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_27_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_27_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_27_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_27_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_27_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_27_ce0;
+            p_range_weight_table_1_V_27_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_27_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_27_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_ce0;
+            p_range_weight_table_1_V_27_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_ce0;
         else 
-            p_color_weight_table_1_V_27_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_27_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_27_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_27_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_27_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_27_we0;
+            p_range_weight_table_1_V_27_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_27_we0;
         else 
-            p_color_weight_table_1_V_27_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_27_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_28_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_28_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_28_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_28_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_28_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_28_address0;
+            p_range_weight_table_1_V_28_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_28_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_28_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_address0;
+            p_range_weight_table_1_V_28_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_address0;
         else 
-            p_color_weight_table_1_V_28_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_28_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_28_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_28_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_28_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_28_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_28_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_28_ce0;
+            p_range_weight_table_1_V_28_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_28_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_28_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_ce0;
+            p_range_weight_table_1_V_28_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_ce0;
         else 
-            p_color_weight_table_1_V_28_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_28_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_28_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_28_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_28_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_28_we0;
+            p_range_weight_table_1_V_28_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_28_we0;
         else 
-            p_color_weight_table_1_V_28_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_28_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_29_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_29_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_29_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_29_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_29_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_29_address0;
+            p_range_weight_table_1_V_29_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_29_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_29_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_address0;
+            p_range_weight_table_1_V_29_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_address0;
         else 
-            p_color_weight_table_1_V_29_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_29_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_29_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_29_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_29_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_29_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_29_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_29_ce0;
+            p_range_weight_table_1_V_29_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_29_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_29_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_ce0;
+            p_range_weight_table_1_V_29_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_ce0;
         else 
-            p_color_weight_table_1_V_29_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_29_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_29_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_29_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_29_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_29_we0;
+            p_range_weight_table_1_V_29_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_29_we0;
         else 
-            p_color_weight_table_1_V_29_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_29_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_2_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_2_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_2_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_2_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_2_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_2_address0;
+            p_range_weight_table_1_V_2_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_2_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_2_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_address0;
+            p_range_weight_table_1_V_2_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_address0;
         else 
-            p_color_weight_table_1_V_2_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_2_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_2_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_2_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_2_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_2_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_2_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_2_ce0;
+            p_range_weight_table_1_V_2_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_2_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_2_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_ce0;
+            p_range_weight_table_1_V_2_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_ce0;
         else 
-            p_color_weight_table_1_V_2_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_2_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_2_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_2_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_2_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_2_we0;
+            p_range_weight_table_1_V_2_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_2_we0;
         else 
-            p_color_weight_table_1_V_2_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_2_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_30_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_30_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_30_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_30_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_30_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_30_address0;
+            p_range_weight_table_1_V_30_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_30_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_30_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_address0;
+            p_range_weight_table_1_V_30_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_address0;
         else 
-            p_color_weight_table_1_V_30_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_30_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_30_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_30_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_30_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_30_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_30_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_30_ce0;
+            p_range_weight_table_1_V_30_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_30_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_30_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_ce0;
+            p_range_weight_table_1_V_30_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_ce0;
         else 
-            p_color_weight_table_1_V_30_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_30_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_30_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_30_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_30_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_30_we0;
+            p_range_weight_table_1_V_30_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_30_we0;
         else 
-            p_color_weight_table_1_V_30_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_30_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_31_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_31_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_31_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_31_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_31_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_31_address0;
+            p_range_weight_table_1_V_31_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_31_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_31_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_address0;
+            p_range_weight_table_1_V_31_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_address0;
         else 
-            p_color_weight_table_1_V_31_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_31_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_31_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_31_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_31_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_31_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_31_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_31_ce0;
+            p_range_weight_table_1_V_31_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_31_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_31_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_ce0;
+            p_range_weight_table_1_V_31_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_ce0;
         else 
-            p_color_weight_table_1_V_31_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_31_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_31_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_31_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_31_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_31_we0;
+            p_range_weight_table_1_V_31_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_31_we0;
         else 
-            p_color_weight_table_1_V_31_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_31_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_32_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_32_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_32_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_32_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_32_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_32_address0;
+            p_range_weight_table_1_V_32_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_32_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_32_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_address0;
+            p_range_weight_table_1_V_32_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_address0;
         else 
-            p_color_weight_table_1_V_32_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_32_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_32_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_32_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_32_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_32_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_32_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_32_ce0;
+            p_range_weight_table_1_V_32_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_32_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_32_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_ce0;
+            p_range_weight_table_1_V_32_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_ce0;
         else 
-            p_color_weight_table_1_V_32_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_32_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_32_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_32_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_32_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_32_we0;
+            p_range_weight_table_1_V_32_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_32_we0;
         else 
-            p_color_weight_table_1_V_32_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_32_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_33_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_33_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_33_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_33_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_33_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_33_address0;
+            p_range_weight_table_1_V_33_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_33_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_33_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_address0;
+            p_range_weight_table_1_V_33_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_address0;
         else 
-            p_color_weight_table_1_V_33_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_33_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_33_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_33_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_33_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_33_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_33_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_33_ce0;
+            p_range_weight_table_1_V_33_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_33_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_33_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_ce0;
+            p_range_weight_table_1_V_33_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_ce0;
         else 
-            p_color_weight_table_1_V_33_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_33_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_33_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_33_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_33_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_33_we0;
+            p_range_weight_table_1_V_33_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_33_we0;
         else 
-            p_color_weight_table_1_V_33_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_33_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_34_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_34_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_34_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_34_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_34_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_34_address0;
+            p_range_weight_table_1_V_34_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_34_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_34_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_address0;
+            p_range_weight_table_1_V_34_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_address0;
         else 
-            p_color_weight_table_1_V_34_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_34_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_34_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_34_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_34_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_34_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_34_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_34_ce0;
+            p_range_weight_table_1_V_34_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_34_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_34_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_ce0;
+            p_range_weight_table_1_V_34_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_ce0;
         else 
-            p_color_weight_table_1_V_34_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_34_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_34_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_34_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_34_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_34_we0;
+            p_range_weight_table_1_V_34_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_34_we0;
         else 
-            p_color_weight_table_1_V_34_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_34_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_35_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_35_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_35_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_35_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_35_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_35_address0;
+            p_range_weight_table_1_V_35_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_35_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_35_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_address0;
+            p_range_weight_table_1_V_35_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_address0;
         else 
-            p_color_weight_table_1_V_35_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_35_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_35_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_35_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_35_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_35_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_35_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_35_ce0;
+            p_range_weight_table_1_V_35_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_35_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_35_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_ce0;
+            p_range_weight_table_1_V_35_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_ce0;
         else 
-            p_color_weight_table_1_V_35_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_35_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_35_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_35_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_35_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_35_we0;
+            p_range_weight_table_1_V_35_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_35_we0;
         else 
-            p_color_weight_table_1_V_35_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_35_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_36_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_36_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_36_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_36_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_36_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_36_address0;
+            p_range_weight_table_1_V_36_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_36_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_36_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_address0;
+            p_range_weight_table_1_V_36_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_address0;
         else 
-            p_color_weight_table_1_V_36_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_36_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_36_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_36_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_36_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_36_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_36_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_36_ce0;
+            p_range_weight_table_1_V_36_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_36_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_36_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_ce0;
+            p_range_weight_table_1_V_36_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_ce0;
         else 
-            p_color_weight_table_1_V_36_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_36_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_36_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_36_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_36_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_36_we0;
+            p_range_weight_table_1_V_36_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_36_we0;
         else 
-            p_color_weight_table_1_V_36_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_36_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_37_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_37_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_37_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_37_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_37_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_37_address0;
+            p_range_weight_table_1_V_37_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_37_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_37_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_address0;
+            p_range_weight_table_1_V_37_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_address0;
         else 
-            p_color_weight_table_1_V_37_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_37_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_37_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_37_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_37_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_37_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_37_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_37_ce0;
+            p_range_weight_table_1_V_37_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_37_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_37_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_ce0;
+            p_range_weight_table_1_V_37_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_ce0;
         else 
-            p_color_weight_table_1_V_37_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_37_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_37_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_37_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_37_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_37_we0;
+            p_range_weight_table_1_V_37_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_37_we0;
         else 
-            p_color_weight_table_1_V_37_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_37_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_38_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_38_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_38_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_38_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_38_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_38_address0;
+            p_range_weight_table_1_V_38_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_38_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_38_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_address0;
+            p_range_weight_table_1_V_38_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_address0;
         else 
-            p_color_weight_table_1_V_38_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_38_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_38_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_38_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_38_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_38_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_38_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_38_ce0;
+            p_range_weight_table_1_V_38_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_38_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_38_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_ce0;
+            p_range_weight_table_1_V_38_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_ce0;
         else 
-            p_color_weight_table_1_V_38_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_38_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_38_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_38_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_38_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_38_we0;
+            p_range_weight_table_1_V_38_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_38_we0;
         else 
-            p_color_weight_table_1_V_38_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_38_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_39_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_39_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_39_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_39_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_39_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_39_address0;
+            p_range_weight_table_1_V_39_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_39_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_39_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_address0;
+            p_range_weight_table_1_V_39_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_address0;
         else 
-            p_color_weight_table_1_V_39_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_39_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_39_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_39_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_39_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_39_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_39_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_39_ce0;
+            p_range_weight_table_1_V_39_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_39_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_39_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_ce0;
+            p_range_weight_table_1_V_39_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_ce0;
         else 
-            p_color_weight_table_1_V_39_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_39_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_39_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_39_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_39_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_39_we0;
+            p_range_weight_table_1_V_39_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_39_we0;
         else 
-            p_color_weight_table_1_V_39_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_39_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_3_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_3_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_3_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_3_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_3_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_3_address0;
+            p_range_weight_table_1_V_3_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_3_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_3_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_address0;
+            p_range_weight_table_1_V_3_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_address0;
         else 
-            p_color_weight_table_1_V_3_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_3_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_3_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_3_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_3_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_3_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_3_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_3_ce0;
+            p_range_weight_table_1_V_3_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_3_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_3_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_ce0;
+            p_range_weight_table_1_V_3_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_ce0;
         else 
-            p_color_weight_table_1_V_3_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_3_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_3_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_3_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_3_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_3_we0;
+            p_range_weight_table_1_V_3_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_3_we0;
         else 
-            p_color_weight_table_1_V_3_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_3_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_40_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_40_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_40_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_40_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_40_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_40_address0;
+            p_range_weight_table_1_V_40_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_40_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_40_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_address0;
+            p_range_weight_table_1_V_40_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_address0;
         else 
-            p_color_weight_table_1_V_40_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_40_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_40_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_40_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_40_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_40_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_40_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_40_ce0;
+            p_range_weight_table_1_V_40_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_40_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_40_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_ce0;
+            p_range_weight_table_1_V_40_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_ce0;
         else 
-            p_color_weight_table_1_V_40_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_40_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_40_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_40_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_40_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_40_we0;
+            p_range_weight_table_1_V_40_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_40_we0;
         else 
-            p_color_weight_table_1_V_40_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_40_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_41_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_41_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_41_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_41_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_41_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_41_address0;
+            p_range_weight_table_1_V_41_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_41_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_41_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_address0;
+            p_range_weight_table_1_V_41_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_address0;
         else 
-            p_color_weight_table_1_V_41_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_41_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_41_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_41_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_41_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_41_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_41_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_41_ce0;
+            p_range_weight_table_1_V_41_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_41_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_41_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_ce0;
+            p_range_weight_table_1_V_41_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_ce0;
         else 
-            p_color_weight_table_1_V_41_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_41_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_41_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_41_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_41_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_41_we0;
+            p_range_weight_table_1_V_41_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_41_we0;
         else 
-            p_color_weight_table_1_V_41_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_41_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_42_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_42_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_42_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_42_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_42_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_42_address0;
+            p_range_weight_table_1_V_42_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_42_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_42_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_address0;
+            p_range_weight_table_1_V_42_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_address0;
         else 
-            p_color_weight_table_1_V_42_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_42_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_42_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_42_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_42_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_42_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_42_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_42_ce0;
+            p_range_weight_table_1_V_42_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_42_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_42_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_ce0;
+            p_range_weight_table_1_V_42_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_ce0;
         else 
-            p_color_weight_table_1_V_42_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_42_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_42_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_42_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_42_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_42_we0;
+            p_range_weight_table_1_V_42_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_42_we0;
         else 
-            p_color_weight_table_1_V_42_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_42_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_43_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_43_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_43_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_43_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_43_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_43_address0;
+            p_range_weight_table_1_V_43_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_43_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_43_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_address0;
+            p_range_weight_table_1_V_43_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_address0;
         else 
-            p_color_weight_table_1_V_43_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_43_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_43_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_43_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_43_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_43_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_43_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_43_ce0;
+            p_range_weight_table_1_V_43_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_43_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_43_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_ce0;
+            p_range_weight_table_1_V_43_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_ce0;
         else 
-            p_color_weight_table_1_V_43_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_43_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_43_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_43_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_43_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_43_we0;
+            p_range_weight_table_1_V_43_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_43_we0;
         else 
-            p_color_weight_table_1_V_43_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_43_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_44_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_44_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_44_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_44_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_44_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_44_address0;
+            p_range_weight_table_1_V_44_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_44_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_44_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_address0;
+            p_range_weight_table_1_V_44_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_address0;
         else 
-            p_color_weight_table_1_V_44_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_44_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_44_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_44_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_44_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_44_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_44_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_44_ce0;
+            p_range_weight_table_1_V_44_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_44_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_44_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_ce0;
+            p_range_weight_table_1_V_44_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_ce0;
         else 
-            p_color_weight_table_1_V_44_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_44_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_44_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_44_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_44_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_44_we0;
+            p_range_weight_table_1_V_44_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_44_we0;
         else 
-            p_color_weight_table_1_V_44_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_44_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_45_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_45_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_45_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_45_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_45_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_45_address0;
+            p_range_weight_table_1_V_45_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_45_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_45_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_address0;
+            p_range_weight_table_1_V_45_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_address0;
         else 
-            p_color_weight_table_1_V_45_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_45_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_45_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_45_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_45_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_45_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_45_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_45_ce0;
+            p_range_weight_table_1_V_45_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_45_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_45_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_ce0;
+            p_range_weight_table_1_V_45_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_ce0;
         else 
-            p_color_weight_table_1_V_45_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_45_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_45_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_45_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_45_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_45_we0;
+            p_range_weight_table_1_V_45_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_45_we0;
         else 
-            p_color_weight_table_1_V_45_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_45_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_46_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_46_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_46_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_46_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_46_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_46_address0;
+            p_range_weight_table_1_V_46_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_46_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_46_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_address0;
+            p_range_weight_table_1_V_46_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_address0;
         else 
-            p_color_weight_table_1_V_46_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_46_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_46_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_46_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_46_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_46_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_46_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_46_ce0;
+            p_range_weight_table_1_V_46_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_46_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_46_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_ce0;
+            p_range_weight_table_1_V_46_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_ce0;
         else 
-            p_color_weight_table_1_V_46_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_46_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_46_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_46_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_46_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_46_we0;
+            p_range_weight_table_1_V_46_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_46_we0;
         else 
-            p_color_weight_table_1_V_46_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_46_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_47_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_47_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_47_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_47_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_47_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_47_address0;
+            p_range_weight_table_1_V_47_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_47_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_47_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_address0;
+            p_range_weight_table_1_V_47_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_address0;
         else 
-            p_color_weight_table_1_V_47_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_47_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_47_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_47_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_47_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_47_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_47_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_47_ce0;
+            p_range_weight_table_1_V_47_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_47_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_47_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_ce0;
+            p_range_weight_table_1_V_47_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_ce0;
         else 
-            p_color_weight_table_1_V_47_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_47_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_47_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_47_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_47_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_47_we0;
+            p_range_weight_table_1_V_47_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_47_we0;
         else 
-            p_color_weight_table_1_V_47_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_47_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_48_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_48_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_48_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_48_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_48_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_48_address0;
+            p_range_weight_table_1_V_48_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_48_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_48_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_address0;
+            p_range_weight_table_1_V_48_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_address0;
         else 
-            p_color_weight_table_1_V_48_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_48_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_48_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_48_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_48_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_48_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_48_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_48_ce0;
+            p_range_weight_table_1_V_48_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_48_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_48_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_ce0;
+            p_range_weight_table_1_V_48_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_ce0;
         else 
-            p_color_weight_table_1_V_48_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_48_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_48_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_48_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_48_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_48_we0;
+            p_range_weight_table_1_V_48_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_48_we0;
         else 
-            p_color_weight_table_1_V_48_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_48_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_49_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_49_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_49_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_49_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_49_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_49_address0;
+            p_range_weight_table_1_V_49_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_49_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_49_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_address0;
+            p_range_weight_table_1_V_49_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_address0;
         else 
-            p_color_weight_table_1_V_49_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_49_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_49_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_49_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_49_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_49_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_49_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_49_ce0;
+            p_range_weight_table_1_V_49_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_49_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_49_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_ce0;
+            p_range_weight_table_1_V_49_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_ce0;
         else 
-            p_color_weight_table_1_V_49_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_49_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_49_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_49_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_49_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_49_we0;
+            p_range_weight_table_1_V_49_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_49_we0;
         else 
-            p_color_weight_table_1_V_49_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_49_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_4_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_4_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_4_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_4_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_4_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_4_address0;
+            p_range_weight_table_1_V_4_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_4_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_4_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_address0;
+            p_range_weight_table_1_V_4_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_address0;
         else 
-            p_color_weight_table_1_V_4_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_4_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_4_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_4_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_4_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_4_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_4_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_4_ce0;
+            p_range_weight_table_1_V_4_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_4_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_4_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_ce0;
+            p_range_weight_table_1_V_4_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_ce0;
         else 
-            p_color_weight_table_1_V_4_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_4_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_4_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_4_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_4_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_4_we0;
+            p_range_weight_table_1_V_4_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_4_we0;
         else 
-            p_color_weight_table_1_V_4_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_4_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_5_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_5_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_5_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_5_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_5_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_5_address0;
+            p_range_weight_table_1_V_5_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_5_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_5_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_address0;
+            p_range_weight_table_1_V_5_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_address0;
         else 
-            p_color_weight_table_1_V_5_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_5_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_5_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_5_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_5_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_5_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_5_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_5_ce0;
+            p_range_weight_table_1_V_5_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_5_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_5_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_ce0;
+            p_range_weight_table_1_V_5_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_ce0;
         else 
-            p_color_weight_table_1_V_5_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_5_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_5_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_5_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_5_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_5_we0;
+            p_range_weight_table_1_V_5_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_5_we0;
         else 
-            p_color_weight_table_1_V_5_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_5_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_6_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_6_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_6_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_6_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_6_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_6_address0;
+            p_range_weight_table_1_V_6_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_6_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_6_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_address0;
+            p_range_weight_table_1_V_6_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_address0;
         else 
-            p_color_weight_table_1_V_6_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_6_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_6_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_6_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_6_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_6_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_6_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_6_ce0;
+            p_range_weight_table_1_V_6_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_6_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_6_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_ce0;
+            p_range_weight_table_1_V_6_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_ce0;
         else 
-            p_color_weight_table_1_V_6_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_6_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_6_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_6_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_6_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_6_we0;
+            p_range_weight_table_1_V_6_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_6_we0;
         else 
-            p_color_weight_table_1_V_6_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_6_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_7_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_7_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_7_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_7_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_7_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_7_address0;
+            p_range_weight_table_1_V_7_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_7_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_7_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_address0;
+            p_range_weight_table_1_V_7_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_address0;
         else 
-            p_color_weight_table_1_V_7_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_7_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_7_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_7_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_7_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_7_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_7_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_7_ce0;
+            p_range_weight_table_1_V_7_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_7_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_7_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_ce0;
+            p_range_weight_table_1_V_7_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_ce0;
         else 
-            p_color_weight_table_1_V_7_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_7_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_7_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_7_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_7_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_7_we0;
+            p_range_weight_table_1_V_7_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_7_we0;
         else 
-            p_color_weight_table_1_V_7_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_7_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_8_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_8_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_8_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_8_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_8_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_8_address0;
+            p_range_weight_table_1_V_8_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_8_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_8_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_address0;
+            p_range_weight_table_1_V_8_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_address0;
         else 
-            p_color_weight_table_1_V_8_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_8_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_8_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_8_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_8_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_8_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_8_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_8_ce0;
+            p_range_weight_table_1_V_8_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_8_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_8_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_ce0;
+            p_range_weight_table_1_V_8_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_ce0;
         else 
-            p_color_weight_table_1_V_8_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_8_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_8_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_8_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_8_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_8_we0;
+            p_range_weight_table_1_V_8_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_8_we0;
         else 
-            p_color_weight_table_1_V_8_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_8_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_9_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_9_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_9_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_9_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_9_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_9_address0;
+            p_range_weight_table_1_V_9_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_9_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_9_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_address0;
+            p_range_weight_table_1_V_9_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_address0;
         else 
-            p_color_weight_table_1_V_9_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_9_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_9_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_9_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_9_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_9_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_9_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_9_ce0;
+            p_range_weight_table_1_V_9_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_9_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_9_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_ce0;
+            p_range_weight_table_1_V_9_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_ce0;
         else 
-            p_color_weight_table_1_V_9_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_9_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_9_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_9_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_9_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_9_we0;
+            p_range_weight_table_1_V_9_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_9_we0;
         else 
-            p_color_weight_table_1_V_9_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_9_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_address0;
+            p_range_weight_table_1_V_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_address0;
+            p_range_weight_table_1_V_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_address0;
         else 
-            p_color_weight_table_1_V_address0 <= "XXXXXXXX";
+            p_range_weight_table_1_V_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_1_V_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_1_V_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_1_V_ce0;
+            p_range_weight_table_1_V_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_1_V_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_ce0;
+            p_range_weight_table_1_V_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_ce0;
         else 
-            p_color_weight_table_1_V_ce0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_1_V_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_we0, ap_CS_fsm_state2)
+    p_range_weight_table_1_V_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_1_V_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_1_V_we0;
+            p_range_weight_table_1_V_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_1_V_we0;
         else 
-            p_color_weight_table_1_V_we0 <= ap_const_logic_0;
+            p_range_weight_table_1_V_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_10_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_10_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_10_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_10_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_10_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_10_address0;
+            p_range_weight_table_2_V_10_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_10_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_10_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_address0;
+            p_range_weight_table_2_V_10_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_address0;
         else 
-            p_color_weight_table_2_V_10_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_10_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_10_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_10_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_10_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_10_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_10_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_10_ce0;
+            p_range_weight_table_2_V_10_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_10_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_10_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_ce0;
+            p_range_weight_table_2_V_10_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_ce0;
         else 
-            p_color_weight_table_2_V_10_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_10_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_10_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_10_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_10_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_10_we0;
+            p_range_weight_table_2_V_10_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_10_we0;
         else 
-            p_color_weight_table_2_V_10_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_10_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_11_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_11_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_11_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_11_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_11_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_11_address0;
+            p_range_weight_table_2_V_11_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_11_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_11_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_address0;
+            p_range_weight_table_2_V_11_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_address0;
         else 
-            p_color_weight_table_2_V_11_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_11_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_11_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_11_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_11_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_11_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_11_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_11_ce0;
+            p_range_weight_table_2_V_11_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_11_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_11_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_ce0;
+            p_range_weight_table_2_V_11_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_ce0;
         else 
-            p_color_weight_table_2_V_11_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_11_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_11_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_11_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_11_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_11_we0;
+            p_range_weight_table_2_V_11_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_11_we0;
         else 
-            p_color_weight_table_2_V_11_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_11_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_12_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_12_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_12_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_12_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_12_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_12_address0;
+            p_range_weight_table_2_V_12_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_12_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_12_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_address0;
+            p_range_weight_table_2_V_12_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_address0;
         else 
-            p_color_weight_table_2_V_12_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_12_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_12_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_12_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_12_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_12_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_12_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_12_ce0;
+            p_range_weight_table_2_V_12_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_12_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_12_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_ce0;
+            p_range_weight_table_2_V_12_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_ce0;
         else 
-            p_color_weight_table_2_V_12_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_12_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_12_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_12_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_12_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_12_we0;
+            p_range_weight_table_2_V_12_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_12_we0;
         else 
-            p_color_weight_table_2_V_12_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_12_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_13_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_13_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_13_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_13_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_13_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_13_address0;
+            p_range_weight_table_2_V_13_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_13_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_13_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_address0;
+            p_range_weight_table_2_V_13_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_address0;
         else 
-            p_color_weight_table_2_V_13_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_13_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_13_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_13_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_13_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_13_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_13_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_13_ce0;
+            p_range_weight_table_2_V_13_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_13_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_13_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_ce0;
+            p_range_weight_table_2_V_13_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_ce0;
         else 
-            p_color_weight_table_2_V_13_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_13_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_13_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_13_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_13_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_13_we0;
+            p_range_weight_table_2_V_13_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_13_we0;
         else 
-            p_color_weight_table_2_V_13_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_13_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_14_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_14_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_14_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_14_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_14_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_14_address0;
+            p_range_weight_table_2_V_14_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_14_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_14_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_address0;
+            p_range_weight_table_2_V_14_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_address0;
         else 
-            p_color_weight_table_2_V_14_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_14_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_14_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_14_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_14_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_14_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_14_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_14_ce0;
+            p_range_weight_table_2_V_14_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_14_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_14_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_ce0;
+            p_range_weight_table_2_V_14_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_ce0;
         else 
-            p_color_weight_table_2_V_14_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_14_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_14_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_14_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_14_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_14_we0;
+            p_range_weight_table_2_V_14_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_14_we0;
         else 
-            p_color_weight_table_2_V_14_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_14_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_15_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_15_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_15_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_15_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_15_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_15_address0;
+            p_range_weight_table_2_V_15_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_15_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_15_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_address0;
+            p_range_weight_table_2_V_15_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_address0;
         else 
-            p_color_weight_table_2_V_15_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_15_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_15_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_15_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_15_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_15_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_15_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_15_ce0;
+            p_range_weight_table_2_V_15_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_15_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_15_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_ce0;
+            p_range_weight_table_2_V_15_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_ce0;
         else 
-            p_color_weight_table_2_V_15_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_15_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_15_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_15_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_15_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_15_we0;
+            p_range_weight_table_2_V_15_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_15_we0;
         else 
-            p_color_weight_table_2_V_15_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_15_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_1_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_1_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_1_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_1_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_1_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_1_address0;
+            p_range_weight_table_2_V_1_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_1_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_1_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_address0;
+            p_range_weight_table_2_V_1_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_address0;
         else 
-            p_color_weight_table_2_V_1_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_1_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_1_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_1_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_1_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_1_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_1_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_1_ce0;
+            p_range_weight_table_2_V_1_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_1_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_1_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_ce0;
+            p_range_weight_table_2_V_1_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_ce0;
         else 
-            p_color_weight_table_2_V_1_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_1_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_1_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_1_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_1_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_1_we0;
+            p_range_weight_table_2_V_1_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_1_we0;
         else 
-            p_color_weight_table_2_V_1_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_1_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_2_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_2_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_2_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_2_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_2_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_2_address0;
+            p_range_weight_table_2_V_2_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_2_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_2_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_address0;
+            p_range_weight_table_2_V_2_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_address0;
         else 
-            p_color_weight_table_2_V_2_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_2_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_2_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_2_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_2_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_2_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_2_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_2_ce0;
+            p_range_weight_table_2_V_2_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_2_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_2_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_ce0;
+            p_range_weight_table_2_V_2_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_ce0;
         else 
-            p_color_weight_table_2_V_2_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_2_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_2_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_2_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_2_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_2_we0;
+            p_range_weight_table_2_V_2_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_2_we0;
         else 
-            p_color_weight_table_2_V_2_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_2_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_3_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_3_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_3_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_3_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_3_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_3_address0;
+            p_range_weight_table_2_V_3_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_3_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_3_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_address0;
+            p_range_weight_table_2_V_3_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_address0;
         else 
-            p_color_weight_table_2_V_3_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_3_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_3_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_3_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_3_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_3_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_3_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_3_ce0;
+            p_range_weight_table_2_V_3_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_3_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_3_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_ce0;
+            p_range_weight_table_2_V_3_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_ce0;
         else 
-            p_color_weight_table_2_V_3_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_3_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_3_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_3_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_3_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_3_we0;
+            p_range_weight_table_2_V_3_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_3_we0;
         else 
-            p_color_weight_table_2_V_3_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_3_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_4_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_4_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_4_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_4_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_4_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_4_address0;
+            p_range_weight_table_2_V_4_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_4_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_4_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_address0;
+            p_range_weight_table_2_V_4_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_address0;
         else 
-            p_color_weight_table_2_V_4_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_4_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_4_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_4_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_4_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_4_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_4_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_4_ce0;
+            p_range_weight_table_2_V_4_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_4_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_4_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_ce0;
+            p_range_weight_table_2_V_4_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_ce0;
         else 
-            p_color_weight_table_2_V_4_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_4_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_4_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_4_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_4_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_4_we0;
+            p_range_weight_table_2_V_4_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_4_we0;
         else 
-            p_color_weight_table_2_V_4_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_4_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_5_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_5_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_5_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_5_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_5_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_5_address0;
+            p_range_weight_table_2_V_5_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_5_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_5_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_address0;
+            p_range_weight_table_2_V_5_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_address0;
         else 
-            p_color_weight_table_2_V_5_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_5_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_5_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_5_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_5_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_5_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_5_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_5_ce0;
+            p_range_weight_table_2_V_5_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_5_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_5_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_ce0;
+            p_range_weight_table_2_V_5_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_ce0;
         else 
-            p_color_weight_table_2_V_5_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_5_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_5_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_5_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_5_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_5_we0;
+            p_range_weight_table_2_V_5_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_5_we0;
         else 
-            p_color_weight_table_2_V_5_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_5_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_6_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_6_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_6_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_6_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_6_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_6_address0;
+            p_range_weight_table_2_V_6_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_6_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_6_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_address0;
+            p_range_weight_table_2_V_6_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_address0;
         else 
-            p_color_weight_table_2_V_6_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_6_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_6_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_6_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_6_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_6_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_6_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_6_ce0;
+            p_range_weight_table_2_V_6_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_6_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_6_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_ce0;
+            p_range_weight_table_2_V_6_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_ce0;
         else 
-            p_color_weight_table_2_V_6_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_6_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_6_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_6_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_6_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_6_we0;
+            p_range_weight_table_2_V_6_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_6_we0;
         else 
-            p_color_weight_table_2_V_6_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_6_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_7_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_7_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_7_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_7_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_7_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_7_address0;
+            p_range_weight_table_2_V_7_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_7_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_7_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_address0;
+            p_range_weight_table_2_V_7_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_address0;
         else 
-            p_color_weight_table_2_V_7_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_7_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_7_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_7_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_7_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_7_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_7_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_7_ce0;
+            p_range_weight_table_2_V_7_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_7_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_7_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_ce0;
+            p_range_weight_table_2_V_7_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_ce0;
         else 
-            p_color_weight_table_2_V_7_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_7_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_7_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_7_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_7_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_7_we0;
+            p_range_weight_table_2_V_7_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_7_we0;
         else 
-            p_color_weight_table_2_V_7_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_7_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_8_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_8_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_8_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_8_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_8_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_8_address0;
+            p_range_weight_table_2_V_8_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_8_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_8_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_address0;
+            p_range_weight_table_2_V_8_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_address0;
         else 
-            p_color_weight_table_2_V_8_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_8_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_8_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_8_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_8_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_8_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_8_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_8_ce0;
+            p_range_weight_table_2_V_8_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_8_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_8_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_ce0;
+            p_range_weight_table_2_V_8_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_ce0;
         else 
-            p_color_weight_table_2_V_8_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_8_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_8_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_8_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_8_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_8_we0;
+            p_range_weight_table_2_V_8_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_8_we0;
         else 
-            p_color_weight_table_2_V_8_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_8_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_9_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_9_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_9_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_9_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_9_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_9_address0;
+            p_range_weight_table_2_V_9_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_9_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_9_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_address0;
+            p_range_weight_table_2_V_9_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_address0;
         else 
-            p_color_weight_table_2_V_9_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_9_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_9_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_9_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_9_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_9_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_9_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_9_ce0;
+            p_range_weight_table_2_V_9_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_9_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_9_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_ce0;
+            p_range_weight_table_2_V_9_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_ce0;
         else 
-            p_color_weight_table_2_V_9_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_9_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_9_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_9_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_9_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_9_we0;
+            p_range_weight_table_2_V_9_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_9_we0;
         else 
-            p_color_weight_table_2_V_9_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_9_we0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_address0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_address0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_address0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_address0;
+            p_range_weight_table_2_V_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_address0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_address0;
+            p_range_weight_table_2_V_address0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_address0;
         else 
-            p_color_weight_table_2_V_address0 <= "XXXXXXXX";
+            p_range_weight_table_2_V_address0 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
+    p_range_weight_table_2_V_ce0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_ce0, grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_ce0, ap_CS_fsm_state2, ap_CS_fsm_state26)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state26)) then 
-            p_color_weight_table_2_V_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_color_weight_table_2_V_ce0;
+            p_range_weight_table_2_V_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_cols_loop_fu_2215_p_range_weight_table_2_V_ce0;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_ce0;
+            p_range_weight_table_2_V_ce0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_ce0;
         else 
-            p_color_weight_table_2_V_ce0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    p_color_weight_table_2_V_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_we0, ap_CS_fsm_state2)
+    p_range_weight_table_2_V_we0_assign_proc : process(grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_we0, ap_CS_fsm_state2)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state2)) then 
-            p_color_weight_table_2_V_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_color_weight_table_init_loop_fu_1869_p_color_weight_table_2_V_we0;
+            p_range_weight_table_2_V_we0 <= grp_cisp_bnr_16_1_4096_4096_5_Pipeline_range_weight_table_init_loop_fu_1869_p_range_weight_table_2_V_we0;
         else 
-            p_color_weight_table_2_V_we0 <= ap_const_logic_0;
+            p_range_weight_table_2_V_we0 <= ap_const_logic_0;
         end if; 
     end process;
 

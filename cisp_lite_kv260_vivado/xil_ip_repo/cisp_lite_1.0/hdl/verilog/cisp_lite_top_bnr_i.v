@@ -32,50 +32,50 @@ module cisp_lite_top_bnr_i (
         bayer,
         width,
         height,
-        bnr_space_kernel_1_0,
-        bnr_space_kernel_1_1,
-        bnr_space_kernel_1_2,
-        bnr_space_kernel_1_3,
-        bnr_space_kernel_1_4,
-        bnr_space_kernel_1_5,
-        bnr_space_kernel_1_6,
-        bnr_space_kernel_1_7,
-        bnr_space_kernel_1_8,
-        bnr_space_kernel_1_9,
-        bnr_space_kernel_1_10,
-        bnr_space_kernel_1_11,
-        bnr_space_kernel_1_12,
-        bnr_space_kernel_1_13,
-        bnr_space_kernel_1_14,
-        bnr_space_kernel_1_15,
-        bnr_space_kernel_1_16,
-        bnr_space_kernel_1_17,
-        bnr_space_kernel_1_18,
-        bnr_space_kernel_1_19,
-        bnr_space_kernel_1_20,
-        bnr_space_kernel_1_21,
-        bnr_space_kernel_1_22,
-        bnr_space_kernel_1_23,
-        bnr_space_kernel_1_24,
-        bnr_space_kernel_2_0,
-        bnr_space_kernel_2_1,
-        bnr_space_kernel_2_2,
-        bnr_space_kernel_2_3,
-        bnr_space_kernel_2_4,
-        bnr_space_kernel_2_5,
-        bnr_space_kernel_2_6,
-        bnr_space_kernel_2_7,
-        bnr_space_kernel_2_8,
-        bnr_space_kernel_2_9,
-        bnr_space_kernel_2_10,
-        bnr_space_kernel_2_11,
-        bnr_space_kernel_2_12,
-        bnr_space_kernel_2_13,
-        bnr_space_kernel_2_14,
-        bnr_space_kernel_2_15,
-        bnr_color_weight_table_address0,
-        bnr_color_weight_table_ce0,
-        bnr_color_weight_table_q0
+        bnr_spatial_weight_kernel_1_0,
+        bnr_spatial_weight_kernel_1_1,
+        bnr_spatial_weight_kernel_1_2,
+        bnr_spatial_weight_kernel_1_3,
+        bnr_spatial_weight_kernel_1_4,
+        bnr_spatial_weight_kernel_1_5,
+        bnr_spatial_weight_kernel_1_6,
+        bnr_spatial_weight_kernel_1_7,
+        bnr_spatial_weight_kernel_1_8,
+        bnr_spatial_weight_kernel_1_9,
+        bnr_spatial_weight_kernel_1_10,
+        bnr_spatial_weight_kernel_1_11,
+        bnr_spatial_weight_kernel_1_12,
+        bnr_spatial_weight_kernel_1_13,
+        bnr_spatial_weight_kernel_1_14,
+        bnr_spatial_weight_kernel_1_15,
+        bnr_spatial_weight_kernel_1_16,
+        bnr_spatial_weight_kernel_1_17,
+        bnr_spatial_weight_kernel_1_18,
+        bnr_spatial_weight_kernel_1_19,
+        bnr_spatial_weight_kernel_1_20,
+        bnr_spatial_weight_kernel_1_21,
+        bnr_spatial_weight_kernel_1_22,
+        bnr_spatial_weight_kernel_1_23,
+        bnr_spatial_weight_kernel_1_24,
+        bnr_spatial_weight_kernel_2_0,
+        bnr_spatial_weight_kernel_2_1,
+        bnr_spatial_weight_kernel_2_2,
+        bnr_spatial_weight_kernel_2_3,
+        bnr_spatial_weight_kernel_2_4,
+        bnr_spatial_weight_kernel_2_5,
+        bnr_spatial_weight_kernel_2_6,
+        bnr_spatial_weight_kernel_2_7,
+        bnr_spatial_weight_kernel_2_8,
+        bnr_spatial_weight_kernel_2_9,
+        bnr_spatial_weight_kernel_2_10,
+        bnr_spatial_weight_kernel_2_11,
+        bnr_spatial_weight_kernel_2_12,
+        bnr_spatial_weight_kernel_2_13,
+        bnr_spatial_weight_kernel_2_14,
+        bnr_spatial_weight_kernel_2_15,
+        bnr_range_weight_table_address0,
+        bnr_range_weight_table_ce0,
+        bnr_range_weight_table_q0
 );
 
 parameter    ap_ST_fsm_state1 = 2'd1;
@@ -105,50 +105,50 @@ output   strm_bnr_out_write;
 input  [1:0] bayer;
 input  [13:0] width;
 input  [13:0] height;
-input  [4:0] bnr_space_kernel_1_0;
-input  [4:0] bnr_space_kernel_1_1;
-input  [4:0] bnr_space_kernel_1_2;
-input  [4:0] bnr_space_kernel_1_3;
-input  [4:0] bnr_space_kernel_1_4;
-input  [4:0] bnr_space_kernel_1_5;
-input  [4:0] bnr_space_kernel_1_6;
-input  [4:0] bnr_space_kernel_1_7;
-input  [4:0] bnr_space_kernel_1_8;
-input  [4:0] bnr_space_kernel_1_9;
-input  [4:0] bnr_space_kernel_1_10;
-input  [4:0] bnr_space_kernel_1_11;
-input  [4:0] bnr_space_kernel_1_12;
-input  [4:0] bnr_space_kernel_1_13;
-input  [4:0] bnr_space_kernel_1_14;
-input  [4:0] bnr_space_kernel_1_15;
-input  [4:0] bnr_space_kernel_1_16;
-input  [4:0] bnr_space_kernel_1_17;
-input  [4:0] bnr_space_kernel_1_18;
-input  [4:0] bnr_space_kernel_1_19;
-input  [4:0] bnr_space_kernel_1_20;
-input  [4:0] bnr_space_kernel_1_21;
-input  [4:0] bnr_space_kernel_1_22;
-input  [4:0] bnr_space_kernel_1_23;
-input  [4:0] bnr_space_kernel_1_24;
-input  [4:0] bnr_space_kernel_2_0;
-input  [4:0] bnr_space_kernel_2_1;
-input  [4:0] bnr_space_kernel_2_2;
-input  [4:0] bnr_space_kernel_2_3;
-input  [4:0] bnr_space_kernel_2_4;
-input  [4:0] bnr_space_kernel_2_5;
-input  [4:0] bnr_space_kernel_2_6;
-input  [4:0] bnr_space_kernel_2_7;
-input  [4:0] bnr_space_kernel_2_8;
-input  [4:0] bnr_space_kernel_2_9;
-input  [4:0] bnr_space_kernel_2_10;
-input  [4:0] bnr_space_kernel_2_11;
-input  [4:0] bnr_space_kernel_2_12;
-input  [4:0] bnr_space_kernel_2_13;
-input  [4:0] bnr_space_kernel_2_14;
-input  [4:0] bnr_space_kernel_2_15;
-output  [7:0] bnr_color_weight_table_address0;
-output   bnr_color_weight_table_ce0;
-input  [4:0] bnr_color_weight_table_q0;
+input  [4:0] bnr_spatial_weight_kernel_1_0;
+input  [4:0] bnr_spatial_weight_kernel_1_1;
+input  [4:0] bnr_spatial_weight_kernel_1_2;
+input  [4:0] bnr_spatial_weight_kernel_1_3;
+input  [4:0] bnr_spatial_weight_kernel_1_4;
+input  [4:0] bnr_spatial_weight_kernel_1_5;
+input  [4:0] bnr_spatial_weight_kernel_1_6;
+input  [4:0] bnr_spatial_weight_kernel_1_7;
+input  [4:0] bnr_spatial_weight_kernel_1_8;
+input  [4:0] bnr_spatial_weight_kernel_1_9;
+input  [4:0] bnr_spatial_weight_kernel_1_10;
+input  [4:0] bnr_spatial_weight_kernel_1_11;
+input  [4:0] bnr_spatial_weight_kernel_1_12;
+input  [4:0] bnr_spatial_weight_kernel_1_13;
+input  [4:0] bnr_spatial_weight_kernel_1_14;
+input  [4:0] bnr_spatial_weight_kernel_1_15;
+input  [4:0] bnr_spatial_weight_kernel_1_16;
+input  [4:0] bnr_spatial_weight_kernel_1_17;
+input  [4:0] bnr_spatial_weight_kernel_1_18;
+input  [4:0] bnr_spatial_weight_kernel_1_19;
+input  [4:0] bnr_spatial_weight_kernel_1_20;
+input  [4:0] bnr_spatial_weight_kernel_1_21;
+input  [4:0] bnr_spatial_weight_kernel_1_22;
+input  [4:0] bnr_spatial_weight_kernel_1_23;
+input  [4:0] bnr_spatial_weight_kernel_1_24;
+input  [4:0] bnr_spatial_weight_kernel_2_0;
+input  [4:0] bnr_spatial_weight_kernel_2_1;
+input  [4:0] bnr_spatial_weight_kernel_2_2;
+input  [4:0] bnr_spatial_weight_kernel_2_3;
+input  [4:0] bnr_spatial_weight_kernel_2_4;
+input  [4:0] bnr_spatial_weight_kernel_2_5;
+input  [4:0] bnr_spatial_weight_kernel_2_6;
+input  [4:0] bnr_spatial_weight_kernel_2_7;
+input  [4:0] bnr_spatial_weight_kernel_2_8;
+input  [4:0] bnr_spatial_weight_kernel_2_9;
+input  [4:0] bnr_spatial_weight_kernel_2_10;
+input  [4:0] bnr_spatial_weight_kernel_2_11;
+input  [4:0] bnr_spatial_weight_kernel_2_12;
+input  [4:0] bnr_spatial_weight_kernel_2_13;
+input  [4:0] bnr_spatial_weight_kernel_2_14;
+input  [4:0] bnr_spatial_weight_kernel_2_15;
+output  [7:0] bnr_range_weight_table_address0;
+output   bnr_range_weight_table_ce0;
+input  [4:0] bnr_range_weight_table_q0;
 
 reg ap_done;
 reg ap_idle;
@@ -178,8 +178,8 @@ wire    grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_ap_ready;
 wire    grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_strm_hdr_out_i7_read;
 wire   [31:0] grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_strm_bnr_out_i8_din;
 wire    grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_strm_bnr_out_i8_write;
-wire   [7:0] grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_bnr_color_weight_table_address0;
-wire    grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_bnr_color_weight_table_ce0;
+wire   [7:0] grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_bnr_range_weight_table_address0;
+wire    grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_bnr_range_weight_table_ce0;
 reg    grp_top_strm_copy_16_1_4096_4096_s_fu_162_ap_start_reg;
 reg    ap_block_state1_ignore_call0;
 wire    ap_CS_fsm_state2;
@@ -241,50 +241,50 @@ cisp_lite_cisp_bnr_16_1_4096_4096_5_s grp_cisp_bnr_16_1_4096_4096_5_s_fu_174(
     .bayer(bayer),
     .cols(width),
     .rows(height),
-    .space_kernel_1_0(bnr_space_kernel_1_0),
-    .space_kernel_1_1(bnr_space_kernel_1_1),
-    .space_kernel_1_2(bnr_space_kernel_1_2),
-    .space_kernel_1_3(bnr_space_kernel_1_3),
-    .space_kernel_1_4(bnr_space_kernel_1_4),
-    .space_kernel_1_5(bnr_space_kernel_1_5),
-    .space_kernel_1_6(bnr_space_kernel_1_6),
-    .space_kernel_1_7(bnr_space_kernel_1_7),
-    .space_kernel_1_8(bnr_space_kernel_1_8),
-    .space_kernel_1_9(bnr_space_kernel_1_9),
-    .space_kernel_1_10(bnr_space_kernel_1_10),
-    .space_kernel_1_11(bnr_space_kernel_1_11),
-    .space_kernel_1_12(bnr_space_kernel_1_12),
-    .space_kernel_1_13(bnr_space_kernel_1_13),
-    .space_kernel_1_14(bnr_space_kernel_1_14),
-    .space_kernel_1_15(bnr_space_kernel_1_15),
-    .space_kernel_1_16(bnr_space_kernel_1_16),
-    .space_kernel_1_17(bnr_space_kernel_1_17),
-    .space_kernel_1_18(bnr_space_kernel_1_18),
-    .space_kernel_1_19(bnr_space_kernel_1_19),
-    .space_kernel_1_20(bnr_space_kernel_1_20),
-    .space_kernel_1_21(bnr_space_kernel_1_21),
-    .space_kernel_1_22(bnr_space_kernel_1_22),
-    .space_kernel_1_23(bnr_space_kernel_1_23),
-    .space_kernel_1_24(bnr_space_kernel_1_24),
-    .space_kernel_2_0(bnr_space_kernel_2_0),
-    .space_kernel_2_1(bnr_space_kernel_2_1),
-    .space_kernel_2_2(bnr_space_kernel_2_2),
-    .space_kernel_2_3(bnr_space_kernel_2_3),
-    .space_kernel_2_4(bnr_space_kernel_2_4),
-    .space_kernel_2_5(bnr_space_kernel_2_5),
-    .space_kernel_2_6(bnr_space_kernel_2_6),
-    .space_kernel_2_7(bnr_space_kernel_2_7),
-    .space_kernel_2_8(bnr_space_kernel_2_8),
-    .space_kernel_2_9(bnr_space_kernel_2_9),
-    .space_kernel_2_10(bnr_space_kernel_2_10),
-    .space_kernel_2_11(bnr_space_kernel_2_11),
-    .space_kernel_2_12(bnr_space_kernel_2_12),
-    .space_kernel_2_13(bnr_space_kernel_2_13),
-    .space_kernel_2_14(bnr_space_kernel_2_14),
-    .space_kernel_2_15(bnr_space_kernel_2_15),
-    .bnr_color_weight_table_address0(grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_bnr_color_weight_table_address0),
-    .bnr_color_weight_table_ce0(grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_bnr_color_weight_table_ce0),
-    .bnr_color_weight_table_q0(bnr_color_weight_table_q0)
+    .spatial_weight_kernel_1_0(bnr_spatial_weight_kernel_1_0),
+    .spatial_weight_kernel_1_1(bnr_spatial_weight_kernel_1_1),
+    .spatial_weight_kernel_1_2(bnr_spatial_weight_kernel_1_2),
+    .spatial_weight_kernel_1_3(bnr_spatial_weight_kernel_1_3),
+    .spatial_weight_kernel_1_4(bnr_spatial_weight_kernel_1_4),
+    .spatial_weight_kernel_1_5(bnr_spatial_weight_kernel_1_5),
+    .spatial_weight_kernel_1_6(bnr_spatial_weight_kernel_1_6),
+    .spatial_weight_kernel_1_7(bnr_spatial_weight_kernel_1_7),
+    .spatial_weight_kernel_1_8(bnr_spatial_weight_kernel_1_8),
+    .spatial_weight_kernel_1_9(bnr_spatial_weight_kernel_1_9),
+    .spatial_weight_kernel_1_10(bnr_spatial_weight_kernel_1_10),
+    .spatial_weight_kernel_1_11(bnr_spatial_weight_kernel_1_11),
+    .spatial_weight_kernel_1_12(bnr_spatial_weight_kernel_1_12),
+    .spatial_weight_kernel_1_13(bnr_spatial_weight_kernel_1_13),
+    .spatial_weight_kernel_1_14(bnr_spatial_weight_kernel_1_14),
+    .spatial_weight_kernel_1_15(bnr_spatial_weight_kernel_1_15),
+    .spatial_weight_kernel_1_16(bnr_spatial_weight_kernel_1_16),
+    .spatial_weight_kernel_1_17(bnr_spatial_weight_kernel_1_17),
+    .spatial_weight_kernel_1_18(bnr_spatial_weight_kernel_1_18),
+    .spatial_weight_kernel_1_19(bnr_spatial_weight_kernel_1_19),
+    .spatial_weight_kernel_1_20(bnr_spatial_weight_kernel_1_20),
+    .spatial_weight_kernel_1_21(bnr_spatial_weight_kernel_1_21),
+    .spatial_weight_kernel_1_22(bnr_spatial_weight_kernel_1_22),
+    .spatial_weight_kernel_1_23(bnr_spatial_weight_kernel_1_23),
+    .spatial_weight_kernel_1_24(bnr_spatial_weight_kernel_1_24),
+    .spatial_weight_kernel_2_0(bnr_spatial_weight_kernel_2_0),
+    .spatial_weight_kernel_2_1(bnr_spatial_weight_kernel_2_1),
+    .spatial_weight_kernel_2_2(bnr_spatial_weight_kernel_2_2),
+    .spatial_weight_kernel_2_3(bnr_spatial_weight_kernel_2_3),
+    .spatial_weight_kernel_2_4(bnr_spatial_weight_kernel_2_4),
+    .spatial_weight_kernel_2_5(bnr_spatial_weight_kernel_2_5),
+    .spatial_weight_kernel_2_6(bnr_spatial_weight_kernel_2_6),
+    .spatial_weight_kernel_2_7(bnr_spatial_weight_kernel_2_7),
+    .spatial_weight_kernel_2_8(bnr_spatial_weight_kernel_2_8),
+    .spatial_weight_kernel_2_9(bnr_spatial_weight_kernel_2_9),
+    .spatial_weight_kernel_2_10(bnr_spatial_weight_kernel_2_10),
+    .spatial_weight_kernel_2_11(bnr_spatial_weight_kernel_2_11),
+    .spatial_weight_kernel_2_12(bnr_spatial_weight_kernel_2_12),
+    .spatial_weight_kernel_2_13(bnr_spatial_weight_kernel_2_13),
+    .spatial_weight_kernel_2_14(bnr_spatial_weight_kernel_2_14),
+    .spatial_weight_kernel_2_15(bnr_spatial_weight_kernel_2_15),
+    .bnr_range_weight_table_address0(grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_bnr_range_weight_table_address0),
+    .bnr_range_weight_table_ce0(grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_bnr_range_weight_table_ce0),
+    .bnr_range_weight_table_q0(bnr_range_weight_table_q0)
 );
 
 always @ (posedge ap_clk) begin
@@ -481,9 +481,9 @@ end
 
 assign ap_ready = internal_ap_ready;
 
-assign bnr_color_weight_table_address0 = grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_bnr_color_weight_table_address0;
+assign bnr_range_weight_table_address0 = grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_bnr_range_weight_table_address0;
 
-assign bnr_color_weight_table_ce0 = grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_bnr_color_weight_table_ce0;
+assign bnr_range_weight_table_ce0 = grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_bnr_range_weight_table_ce0;
 
 assign grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_ap_start = grp_cisp_bnr_16_1_4096_4096_5_s_fu_174_ap_start_reg;
 

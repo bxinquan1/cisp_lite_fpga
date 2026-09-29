@@ -11,8 +11,8 @@ module cisp_lite_hls_deadlock_idx5_monitor ( // for module cisp_lite_cisp_lite_i
 
 // signal declare
 reg monitor_find_block;
-wire idx6_block;
 wire idx7_block;
+wire idx6_block;
 wire sub_parallel_block;
 wire all_sub_parallel_has_block;
 wire all_sub_single_has_block;
@@ -20,10 +20,10 @@ wire cur_axis_has_block;
 wire seq_is_axis_block;
 
 assign block = monitor_find_block;
-assign idx6_block = axis_block_sigs[2];
 assign idx7_block = axis_block_sigs[3];
+assign idx6_block = axis_block_sigs[2];
 assign all_sub_parallel_has_block = 1'b0;
-assign all_sub_single_has_block = 1'b0 | (idx6_block & (axis_block_sigs[2])) | (idx7_block & (axis_block_sigs[3]));
+assign all_sub_single_has_block = 1'b0 | (idx7_block & (axis_block_sigs[3])) | (idx6_block & (axis_block_sigs[2]));
 assign cur_axis_has_block = 1'b0;
 assign seq_is_axis_block = all_sub_parallel_has_block | all_sub_single_has_block | cur_axis_has_block;
 

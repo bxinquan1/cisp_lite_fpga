@@ -8,7 +8,7 @@ library ieee;
 use ieee.std_logic_1164.all; 
 use ieee.std_logic_unsigned.all;
 
-entity cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W is 
+entity cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W is 
     generic(
             MEM_TYPE    : string := "distributed"; 
             DataWidth     : integer := 5; 
@@ -27,7 +27,7 @@ entity cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUT
 end entity; 
 
 
-architecture rtl of cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_color_weight_table_1_V_RAM_1P_LUTRAM_1R1W is 
+architecture rtl of cisp_lite_cisp_bnr_16_1_4096_4096_5_s_p_range_weight_table_1_V_RAM_1P_LUTRAM_1R1W is 
 
 signal address0_tmp : std_logic_vector(AddressWidth-1 downto 0); 
 type mem_array is array (0 to AddressRange-1) of std_logic_vector (DataWidth-1 downto 0); 

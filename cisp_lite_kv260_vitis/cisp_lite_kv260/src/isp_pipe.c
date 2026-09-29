@@ -323,9 +323,9 @@ static unsigned short hdr_noise_th = 32;
 static unsigned short hdr_motion_th = 8192;
 static float bnr_sigma_s = 3.0f;
 static float bnr_sigma_r = 8.0f;
-static unsigned char  bnr_space_kernel_1[5*5] = {0,};
-static unsigned char  bnr_space_kernel_2[4*4] = {0,};
-static unsigned char  bnr_color_weight_table[256]= {0,};
+static unsigned char  bnr_spatial_weight_kernel_1[5*5] = {0,};
+static unsigned char  bnr_spatial_weight_kernel_2[4*4] = {0,};
+static unsigned char  bnr_range_weight_table[256]= {0,};
 static unsigned short dgain_gain = 0x100;
 static unsigned short wb_gain[3] = {0x1e8,0x100,0x191};
 //static unsigned short ccm_matrix[3*3] = { 0,256,0,0,256,0,0,256,0 };
@@ -342,8 +342,8 @@ static unsigned char drc_lut_table[256] = {0,13,22,29,37,45,52,60,66,73,76,78,81
 static unsigned char gamma_lut_table[(1 << 8)*3] = {0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255,0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255,0,19,27,33,38,42,47,50,54,57,60,63,66,68,71,74,76,78,81,83,85,87,89,91,93,95,97,99,100,102,104,106,107,109,111,112,114,116,117,119,120,122,123,125,126,127,129,130,132,133,134,136,137,138,139,141,142,143,144,145,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,173,174,175,176,177,178,179,179,180,181,182,183,183,184,185,186,187,187,188,189,190,190,191,192,192,193,194,195,195,196,197,197,198,199,199,200,201,201,202,203,203,204,204,205,206,206,207,208,208,209,209,210,210,211,212,212,213,213,214,214,215,216,216,217,217,218,218,219,219,220,220,221,221,222,222,223,223,224,224,225,225,226,226,227,227,228,228,229,229,230,230,230,231,231,232,232,233,233,233,234,234,235,235,236,236,236,237,237,238,238,238,239,239,240,240,240,241,241,241,242,242,242,243,243,244,244,244,245,245,245,246,246,246,246,247,247,247,248,248,248,249,249,249,250,250,250,250,251,251,251,251,252,252,252,252,253,253,253,253,254,254,254,254,254,254,255,255,255,255};
 static float ynr_sigma_s = 3.0f;
 static float ynr_sigma_r = 8.0f;
-static unsigned char ynr_space_kernel[7*7] = {0,};
-static unsigned char ynr_color_weight_table[256] = {0,};
+static unsigned char ynr_spatial_weight_kernel[7*7] = {0,};
+static unsigned char ynr_range_weight_table[256] = {0,};
 static unsigned char ynr_cnr_level = 4;
 static unsigned char tdn_alpha_lut[256] = {0}; //tdn_make_alpha_lut fill
 static unsigned int  tdn_sad3 = 1;
@@ -440,8 +440,8 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	vip_enable |= 1 << TOP_VIP_EN_BIT_OSD       ;
 	// vip_enable |= 1 << TOP_VIP_EN_BIT_YUV444TO422;
 
-	bnr_gen_lut_table(bnr_space_kernel_1, bnr_space_kernel_2, bnr_color_weight_table, bnr_sigma_s, bnr_sigma_r);
-	ynr_gen_lut_table(ynr_space_kernel, ynr_color_weight_table, ynr_sigma_s, ynr_sigma_r);
+	bnr_gen_lut_table(bnr_spatial_weight_kernel_1, bnr_spatial_weight_kernel_2, bnr_range_weight_table, bnr_sigma_s, bnr_sigma_r);
+	ynr_gen_lut_table(ynr_spatial_weight_kernel, ynr_range_weight_table, ynr_sigma_s, ynr_sigma_r);
 
     unsigned short grid_width = (width + TOP_LSC_GRID_M / 2) / TOP_LSC_GRID_M;
     unsigned short grid_height = (height + TOP_LSC_GRID_N / 2) / TOP_LSC_GRID_N;
@@ -517,10 +517,10 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	isp_cfg_set_u(isp_cfg, TOP_CFG_DPC_THRESHOLD, 16, dpc_threshold);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_DPC_S_THRESHOLD, 16, dpc_threshold);
 	for (i = 0; i < 5*5; i++) {
-		isp_cfg_set_u(isp_cfg, TOP_CFG_BNR_SPACE_KERNEL_1 + i * 1, 8, bnr_space_kernel_1[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_BNR_SPATIAL_WEIGHT_KERNEL_1 + i * 1, 8, bnr_spatial_weight_kernel_1[i]);
 	}
 	for (i = 0; i < 4*4; i++) {
-		isp_cfg_set_u(isp_cfg, TOP_CFG_BNR_SPACE_KERNEL_2 + i * 1, 8, bnr_space_kernel_2[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_BNR_SPATIAL_WEIGHT_KERNEL_2 + i * 1, 8, bnr_spatial_weight_kernel_2[i]);
 	}
 	for (i = 0; i < 4; i++) {
 		isp_cfg_set_u(isp_cfg, TOP_CFG_BLC_BLACK_VAL + i * 2, 16, blc_black_val[i]);
@@ -557,7 +557,7 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	isp_cfg_set_u(isp_cfg, TOP_CFG_LSC_GRID_HEIGHT_RSHIFT, 8, grid_height_rshift);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_STAT_AF_THRESHOLD, 8, 5);
 	for (i = 0; i < 7*7; i++) {
-		isp_cfg_set_u(isp_cfg, TOP_CFG_YNR_SPACE_KERNEL + i * 1, 8, ynr_space_kernel[i]);
+		isp_cfg_set_u(isp_cfg, TOP_CFG_YNR_SPATIAL_WEIGHT_KERNEL + i * 1, 8, ynr_spatial_weight_kernel[i]);
 	}
 	isp_cfg_set_u(isp_cfg, TOP_CFG_YNR_CNR_LEVEL, 8, ynr_cnr_level);
 	isp_cfg_set_u(isp_cfg, TOP_CFG_TDN_CTRL, 8, (tdn_chroma << 4) | (tdn_sad_shift << 1) | tdn_sad3);
@@ -574,11 +574,11 @@ static void cisp_ppl_init_hw(unsigned bayer, unsigned width, unsigned height, un
 	isp_cfg_set_u(isp_cfg, TOP_CFG_VIP1_YUV444TO422_MODE, 8, 0);
 
 	XCisp_lite_Write_isp_cfg_Words(&cisp_inst, 0, isp_cfg, TOP_ISP_CFG_SIZE);
-	XCisp_lite_Write_bnr_color_weight_table_Bytes(&cisp_inst, 0, (char *)bnr_color_weight_table, sizeof(bnr_color_weight_table));
+	XCisp_lite_Write_bnr_range_weight_table_Bytes(&cisp_inst, 0, (char *)bnr_range_weight_table, sizeof(bnr_range_weight_table));
 	XCisp_lite_Write_lsc_grid_gain_table_Bytes(&cisp_inst, 0, (char *)grid_gain_table, sizeof(grid_gain_table));
 	XCisp_lite_Write_drc_lut_table_Bytes(&cisp_inst, 0, (char *)drc_lut_table, sizeof(drc_lut_table));
 	XCisp_lite_Write_gamma_lut_table_Bytes(&cisp_inst, 0, (char *)gamma_lut_table, sizeof(gamma_lut_table));
-	XCisp_lite_Write_ynr_color_weight_table_Bytes(&cisp_inst, 0, (char *)ynr_color_weight_table, sizeof(ynr_color_weight_table));
+	XCisp_lite_Write_ynr_range_weight_table_Bytes(&cisp_inst, 0, (char *)bnr_range_weight_table, sizeof(ynr_range_weight_table));
 	tdn_make_alpha_lut(tdn_still_floor, tdn_motion_clip, tdn_alpha_lut);
 	XCisp_lite_Write_tdn_alpha_lut_Bytes(&cisp_inst, 0, (char *)tdn_alpha_lut, sizeof(tdn_alpha_lut));
 	{

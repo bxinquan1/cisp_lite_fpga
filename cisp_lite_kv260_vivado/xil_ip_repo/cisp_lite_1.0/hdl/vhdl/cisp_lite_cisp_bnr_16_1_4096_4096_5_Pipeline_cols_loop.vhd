@@ -81,54 +81,54 @@ port (
     p_0_0_0471160_reload : IN STD_LOGIC_VECTOR (4 downto 0);
     p_0_0_0471157_reload : IN STD_LOGIC_VECTOR (4 downto 0);
     p_0_0_0471166_reload : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_1_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_1_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_2_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_2_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_3_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_3_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_4_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_4_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_5_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_5_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_6_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_6_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_7_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_7_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_8_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_8_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_9_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_9_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_10_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_10_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_11_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_11_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_12_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_12_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_13_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_13_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_14_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_14_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_2_V_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_2_V_15_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_2_V_15_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_1_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_1_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_2_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_2_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_3_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_3_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_4_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_4_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_5_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_5_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_6_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_6_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_7_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_7_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_8_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_8_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_9_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_9_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_10_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_10_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_11_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_11_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_12_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_12_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_13_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_13_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_14_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_14_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_2_V_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_2_V_15_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_2_V_15_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
     is_grgb_t_V : IN STD_LOGIC_VECTOR (0 downto 0);
     p_0_0_0472253_reload : IN STD_LOGIC_VECTOR (4 downto 0);
     p_0_0_0472250_reload : IN STD_LOGIC_VECTOR (4 downto 0);
@@ -155,156 +155,156 @@ port (
     p_0_0_0472264_reload : IN STD_LOGIC_VECTOR (4 downto 0);
     p_0_0_0472261_reload : IN STD_LOGIC_VECTOR (4 downto 0);
     p_0_0_0472273_reload : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_1_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_1_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_2_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_2_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_3_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_3_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_4_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_4_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_5_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_5_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_6_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_6_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_7_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_7_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_8_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_8_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_9_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_9_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_10_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_10_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_11_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_11_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_12_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_12_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_13_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_13_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_14_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_14_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_15_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_15_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_16_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_16_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_16_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_17_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_17_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_17_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_18_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_18_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_18_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_19_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_19_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_19_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_20_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_20_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_20_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_21_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_21_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_21_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_22_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_22_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_22_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_23_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_23_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_23_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_24_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_24_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_24_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_25_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_25_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_25_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_26_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_26_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_26_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_27_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_27_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_27_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_28_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_28_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_28_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_29_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_29_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_29_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_30_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_30_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_30_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_31_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_31_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_31_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_32_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_32_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_32_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_33_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_33_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_33_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_34_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_34_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_34_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_35_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_35_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_35_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_36_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_36_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_36_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_37_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_37_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_37_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_38_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_38_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_38_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_39_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_39_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_39_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_40_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_40_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_40_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_41_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_41_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_41_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_42_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_42_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_42_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_43_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_43_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_43_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_44_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_44_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_44_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_45_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_45_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_45_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_46_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_46_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_46_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_47_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_47_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_47_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_48_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_48_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_48_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-    p_color_weight_table_1_V_49_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-    p_color_weight_table_1_V_49_ce0 : OUT STD_LOGIC;
-    p_color_weight_table_1_V_49_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_1_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_1_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_2_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_2_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_3_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_3_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_4_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_4_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_5_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_5_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_6_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_6_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_7_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_7_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_8_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_8_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_9_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_9_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_10_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_10_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_11_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_11_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_12_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_12_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_13_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_13_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_14_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_14_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_15_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_15_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_16_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_16_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_16_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_17_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_17_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_17_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_18_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_18_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_18_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_19_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_19_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_19_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_20_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_20_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_20_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_21_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_21_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_21_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_22_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_22_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_22_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_23_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_23_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_23_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_24_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_24_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_24_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_25_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_25_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_25_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_26_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_26_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_26_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_27_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_27_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_27_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_28_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_28_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_28_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_29_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_29_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_29_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_30_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_30_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_30_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_31_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_31_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_31_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_32_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_32_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_32_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_33_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_33_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_33_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_34_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_34_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_34_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_35_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_35_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_35_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_36_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_36_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_36_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_37_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_37_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_37_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_38_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_38_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_38_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_39_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_39_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_39_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_40_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_40_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_40_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_41_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_41_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_41_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_42_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_42_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_42_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_43_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_43_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_43_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_44_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_44_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_44_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_45_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_45_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_45_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_46_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_46_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_46_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_47_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_47_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_47_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_48_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_48_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_48_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+    p_range_weight_table_1_V_49_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+    p_range_weight_table_1_V_49_ce0 : OUT STD_LOGIC;
+    p_range_weight_table_1_V_49_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
     linebuffer_V_address0 : OUT STD_LOGIC_VECTOR (10 downto 0);
     linebuffer_V_ce0 : OUT STD_LOGIC;
     linebuffer_V_we0 : OUT STD_LOGIC;
@@ -1279,38 +1279,38 @@ attribute shreg_extract : string;
     signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_ap_idle : STD_LOGIC;
     signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_ap_ready : STD_LOGIC;
     signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_ap_ce : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_0_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_0_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_1_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_2_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_3_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_4_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_5_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_6_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_7_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_8_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_9_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_10_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_11_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_12_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_13_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_14_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_15_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_0_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_0_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_1_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_2_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_3_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_4_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_5_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_6_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_7_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_8_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_9_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_10_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_11_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_12_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_13_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_14_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_15_ce0 : STD_LOGIC;
     signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_ap_return_0 : STD_LOGIC_VECTOR (13 downto 0);
     signal grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_ap_return_1 : STD_LOGIC_VECTOR (29 downto 0);
     signal ap_block_state1_pp0_stage0_iter0_ignore_call35 : BOOLEAN;
@@ -1338,56 +1338,56 @@ attribute shreg_extract : string;
     signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_ap_idle : STD_LOGIC;
     signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_ap_ready : STD_LOGIC;
     signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_ap_ce : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_0_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_0_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_1_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_2_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_3_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_4_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_5_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_6_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_7_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_8_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_9_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_10_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_11_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_12_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_13_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_14_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_15_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_16_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_16_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_17_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_17_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_18_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_18_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_19_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_19_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_20_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_20_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_21_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_21_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_22_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_22_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_23_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_23_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_24_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_24_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_0_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_0_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_1_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_2_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_3_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_4_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_5_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_6_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_7_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_8_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_9_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_10_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_11_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_12_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_13_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_14_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_15_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_16_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_16_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_17_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_17_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_18_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_18_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_19_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_19_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_20_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_20_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_21_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_21_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_22_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_22_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_23_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_23_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_24_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_24_ce0 : STD_LOGIC;
     signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_ap_return_0 : STD_LOGIC_VECTOR (14 downto 0);
     signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_ap_return_1 : STD_LOGIC_VECTOR (30 downto 0);
     signal ap_block_state1_pp0_stage0_iter0_ignore_call40 : BOOLEAN;
@@ -1415,56 +1415,56 @@ attribute shreg_extract : string;
     signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_ap_idle : STD_LOGIC;
     signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_ap_ready : STD_LOGIC;
     signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_ap_ce : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_0_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_0_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_1_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_2_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_3_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_4_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_5_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_6_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_7_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_8_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_9_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_10_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_11_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_12_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_13_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_14_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_15_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_16_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_16_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_17_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_17_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_18_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_18_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_19_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_19_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_20_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_20_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_21_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_21_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_22_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_22_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_23_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_23_ce0 : STD_LOGIC;
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_24_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_24_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_0_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_0_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_1_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_1_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_2_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_2_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_3_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_3_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_4_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_4_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_5_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_6_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_7_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_8_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_9_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_9_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_10_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_10_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_11_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_11_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_12_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_12_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_13_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_13_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_14_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_14_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_15_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_15_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_16_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_16_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_17_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_17_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_18_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_18_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_19_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_19_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_20_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_20_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_21_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_21_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_22_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_22_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_23_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_23_ce0 : STD_LOGIC;
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_24_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_24_ce0 : STD_LOGIC;
     signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_ap_return_0 : STD_LOGIC_VECTOR (14 downto 0);
     signal grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_ap_return_1 : STD_LOGIC_VECTOR (30 downto 0);
     signal ap_block_state1_pp0_stage0_iter0_ignore_call102 : BOOLEAN;
@@ -1770,54 +1770,54 @@ attribute shreg_extract : string;
         p_read29 : IN STD_LOGIC_VECTOR (4 downto 0);
         p_read30 : IN STD_LOGIC_VECTOR (4 downto 0);
         p_read31 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_0_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_0_ce0 : OUT STD_LOGIC;
-        color_weight_table_0_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_1_ce0 : OUT STD_LOGIC;
-        color_weight_table_1_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_2_ce0 : OUT STD_LOGIC;
-        color_weight_table_2_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_3_ce0 : OUT STD_LOGIC;
-        color_weight_table_3_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_4_ce0 : OUT STD_LOGIC;
-        color_weight_table_4_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_5_ce0 : OUT STD_LOGIC;
-        color_weight_table_5_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_6_ce0 : OUT STD_LOGIC;
-        color_weight_table_6_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_7_ce0 : OUT STD_LOGIC;
-        color_weight_table_7_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_8_ce0 : OUT STD_LOGIC;
-        color_weight_table_8_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_9_ce0 : OUT STD_LOGIC;
-        color_weight_table_9_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_10_ce0 : OUT STD_LOGIC;
-        color_weight_table_10_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_11_ce0 : OUT STD_LOGIC;
-        color_weight_table_11_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_12_ce0 : OUT STD_LOGIC;
-        color_weight_table_12_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_13_ce0 : OUT STD_LOGIC;
-        color_weight_table_13_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_14_ce0 : OUT STD_LOGIC;
-        color_weight_table_14_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_15_ce0 : OUT STD_LOGIC;
-        color_weight_table_15_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_0_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_0_ce0 : OUT STD_LOGIC;
+        range_weight_table_0_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_1_ce0 : OUT STD_LOGIC;
+        range_weight_table_1_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_2_ce0 : OUT STD_LOGIC;
+        range_weight_table_2_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_3_ce0 : OUT STD_LOGIC;
+        range_weight_table_3_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_4_ce0 : OUT STD_LOGIC;
+        range_weight_table_4_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_5_ce0 : OUT STD_LOGIC;
+        range_weight_table_5_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_6_ce0 : OUT STD_LOGIC;
+        range_weight_table_6_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_7_ce0 : OUT STD_LOGIC;
+        range_weight_table_7_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_8_ce0 : OUT STD_LOGIC;
+        range_weight_table_8_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_9_ce0 : OUT STD_LOGIC;
+        range_weight_table_9_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_10_ce0 : OUT STD_LOGIC;
+        range_weight_table_10_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_11_ce0 : OUT STD_LOGIC;
+        range_weight_table_11_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_12_ce0 : OUT STD_LOGIC;
+        range_weight_table_12_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_13_ce0 : OUT STD_LOGIC;
+        range_weight_table_13_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_14_ce0 : OUT STD_LOGIC;
+        range_weight_table_14_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_15_ce0 : OUT STD_LOGIC;
+        range_weight_table_15_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
         ap_return_0 : OUT STD_LOGIC_VECTOR (13 downto 0);
         ap_return_1 : OUT STD_LOGIC_VECTOR (29 downto 0) );
     end component;
@@ -1883,81 +1883,81 @@ attribute shreg_extract : string;
         p_read47 : IN STD_LOGIC_VECTOR (4 downto 0);
         p_read48 : IN STD_LOGIC_VECTOR (4 downto 0);
         p_read49 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_0_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_0_ce0 : OUT STD_LOGIC;
-        color_weight_table_0_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_1_ce0 : OUT STD_LOGIC;
-        color_weight_table_1_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_2_ce0 : OUT STD_LOGIC;
-        color_weight_table_2_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_3_ce0 : OUT STD_LOGIC;
-        color_weight_table_3_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_4_ce0 : OUT STD_LOGIC;
-        color_weight_table_4_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_5_ce0 : OUT STD_LOGIC;
-        color_weight_table_5_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_6_ce0 : OUT STD_LOGIC;
-        color_weight_table_6_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_7_ce0 : OUT STD_LOGIC;
-        color_weight_table_7_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_8_ce0 : OUT STD_LOGIC;
-        color_weight_table_8_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_9_ce0 : OUT STD_LOGIC;
-        color_weight_table_9_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_10_ce0 : OUT STD_LOGIC;
-        color_weight_table_10_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_11_ce0 : OUT STD_LOGIC;
-        color_weight_table_11_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_12_ce0 : OUT STD_LOGIC;
-        color_weight_table_12_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_13_ce0 : OUT STD_LOGIC;
-        color_weight_table_13_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_14_ce0 : OUT STD_LOGIC;
-        color_weight_table_14_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_15_ce0 : OUT STD_LOGIC;
-        color_weight_table_15_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_16_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_16_ce0 : OUT STD_LOGIC;
-        color_weight_table_16_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_17_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_17_ce0 : OUT STD_LOGIC;
-        color_weight_table_17_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_18_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_18_ce0 : OUT STD_LOGIC;
-        color_weight_table_18_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_19_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_19_ce0 : OUT STD_LOGIC;
-        color_weight_table_19_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_20_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_20_ce0 : OUT STD_LOGIC;
-        color_weight_table_20_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_21_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_21_ce0 : OUT STD_LOGIC;
-        color_weight_table_21_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_22_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_22_ce0 : OUT STD_LOGIC;
-        color_weight_table_22_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_23_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_23_ce0 : OUT STD_LOGIC;
-        color_weight_table_23_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
-        color_weight_table_24_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
-        color_weight_table_24_ce0 : OUT STD_LOGIC;
-        color_weight_table_24_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_0_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_0_ce0 : OUT STD_LOGIC;
+        range_weight_table_0_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_1_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_1_ce0 : OUT STD_LOGIC;
+        range_weight_table_1_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_2_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_2_ce0 : OUT STD_LOGIC;
+        range_weight_table_2_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_3_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_3_ce0 : OUT STD_LOGIC;
+        range_weight_table_3_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_4_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_4_ce0 : OUT STD_LOGIC;
+        range_weight_table_4_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_5_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_5_ce0 : OUT STD_LOGIC;
+        range_weight_table_5_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_6_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_6_ce0 : OUT STD_LOGIC;
+        range_weight_table_6_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_7_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_7_ce0 : OUT STD_LOGIC;
+        range_weight_table_7_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_8_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_8_ce0 : OUT STD_LOGIC;
+        range_weight_table_8_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_9_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_9_ce0 : OUT STD_LOGIC;
+        range_weight_table_9_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_10_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_10_ce0 : OUT STD_LOGIC;
+        range_weight_table_10_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_11_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_11_ce0 : OUT STD_LOGIC;
+        range_weight_table_11_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_12_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_12_ce0 : OUT STD_LOGIC;
+        range_weight_table_12_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_13_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_13_ce0 : OUT STD_LOGIC;
+        range_weight_table_13_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_14_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_14_ce0 : OUT STD_LOGIC;
+        range_weight_table_14_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_15_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_15_ce0 : OUT STD_LOGIC;
+        range_weight_table_15_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_16_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_16_ce0 : OUT STD_LOGIC;
+        range_weight_table_16_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_17_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_17_ce0 : OUT STD_LOGIC;
+        range_weight_table_17_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_18_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_18_ce0 : OUT STD_LOGIC;
+        range_weight_table_18_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_19_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_19_ce0 : OUT STD_LOGIC;
+        range_weight_table_19_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_20_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_20_ce0 : OUT STD_LOGIC;
+        range_weight_table_20_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_21_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_21_ce0 : OUT STD_LOGIC;
+        range_weight_table_21_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_22_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_22_ce0 : OUT STD_LOGIC;
+        range_weight_table_22_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_23_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_23_ce0 : OUT STD_LOGIC;
+        range_weight_table_23_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
+        range_weight_table_24_address0 : OUT STD_LOGIC_VECTOR (7 downto 0);
+        range_weight_table_24_ce0 : OUT STD_LOGIC;
+        range_weight_table_24_q0 : IN STD_LOGIC_VECTOR (4 downto 0);
         ap_return_0 : OUT STD_LOGIC_VECTOR (14 downto 0);
         ap_return_1 : OUT STD_LOGIC_VECTOR (30 downto 0) );
     end component;
@@ -2117,54 +2117,54 @@ begin
         p_read29 => p_0_0_0471160_reload,
         p_read30 => p_0_0_0471157_reload,
         p_read31 => p_0_0_0471166_reload,
-        color_weight_table_0_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_0_address0,
-        color_weight_table_0_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_0_ce0,
-        color_weight_table_0_q0 => p_color_weight_table_2_V_q0,
-        color_weight_table_1_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_1_address0,
-        color_weight_table_1_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_1_ce0,
-        color_weight_table_1_q0 => p_color_weight_table_2_V_1_q0,
-        color_weight_table_2_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_2_address0,
-        color_weight_table_2_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_2_ce0,
-        color_weight_table_2_q0 => p_color_weight_table_2_V_2_q0,
-        color_weight_table_3_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_3_address0,
-        color_weight_table_3_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_3_ce0,
-        color_weight_table_3_q0 => p_color_weight_table_2_V_3_q0,
-        color_weight_table_4_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_4_address0,
-        color_weight_table_4_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_4_ce0,
-        color_weight_table_4_q0 => p_color_weight_table_2_V_4_q0,
-        color_weight_table_5_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_5_address0,
-        color_weight_table_5_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_5_ce0,
-        color_weight_table_5_q0 => p_color_weight_table_2_V_5_q0,
-        color_weight_table_6_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_6_address0,
-        color_weight_table_6_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_6_ce0,
-        color_weight_table_6_q0 => p_color_weight_table_2_V_6_q0,
-        color_weight_table_7_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_7_address0,
-        color_weight_table_7_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_7_ce0,
-        color_weight_table_7_q0 => p_color_weight_table_2_V_7_q0,
-        color_weight_table_8_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_8_address0,
-        color_weight_table_8_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_8_ce0,
-        color_weight_table_8_q0 => p_color_weight_table_2_V_8_q0,
-        color_weight_table_9_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_9_address0,
-        color_weight_table_9_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_9_ce0,
-        color_weight_table_9_q0 => p_color_weight_table_2_V_9_q0,
-        color_weight_table_10_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_10_address0,
-        color_weight_table_10_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_10_ce0,
-        color_weight_table_10_q0 => p_color_weight_table_2_V_10_q0,
-        color_weight_table_11_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_11_address0,
-        color_weight_table_11_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_11_ce0,
-        color_weight_table_11_q0 => p_color_weight_table_2_V_11_q0,
-        color_weight_table_12_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_12_address0,
-        color_weight_table_12_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_12_ce0,
-        color_weight_table_12_q0 => p_color_weight_table_2_V_12_q0,
-        color_weight_table_13_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_13_address0,
-        color_weight_table_13_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_13_ce0,
-        color_weight_table_13_q0 => p_color_weight_table_2_V_13_q0,
-        color_weight_table_14_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_14_address0,
-        color_weight_table_14_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_14_ce0,
-        color_weight_table_14_q0 => p_color_weight_table_2_V_14_q0,
-        color_weight_table_15_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_15_address0,
-        color_weight_table_15_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_15_ce0,
-        color_weight_table_15_q0 => p_color_weight_table_2_V_15_q0,
+        range_weight_table_0_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_0_address0,
+        range_weight_table_0_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_0_ce0,
+        range_weight_table_0_q0 => p_range_weight_table_2_V_q0,
+        range_weight_table_1_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_1_address0,
+        range_weight_table_1_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_1_ce0,
+        range_weight_table_1_q0 => p_range_weight_table_2_V_1_q0,
+        range_weight_table_2_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_2_address0,
+        range_weight_table_2_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_2_ce0,
+        range_weight_table_2_q0 => p_range_weight_table_2_V_2_q0,
+        range_weight_table_3_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_3_address0,
+        range_weight_table_3_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_3_ce0,
+        range_weight_table_3_q0 => p_range_weight_table_2_V_3_q0,
+        range_weight_table_4_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_4_address0,
+        range_weight_table_4_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_4_ce0,
+        range_weight_table_4_q0 => p_range_weight_table_2_V_4_q0,
+        range_weight_table_5_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_5_address0,
+        range_weight_table_5_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_5_ce0,
+        range_weight_table_5_q0 => p_range_weight_table_2_V_5_q0,
+        range_weight_table_6_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_6_address0,
+        range_weight_table_6_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_6_ce0,
+        range_weight_table_6_q0 => p_range_weight_table_2_V_6_q0,
+        range_weight_table_7_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_7_address0,
+        range_weight_table_7_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_7_ce0,
+        range_weight_table_7_q0 => p_range_weight_table_2_V_7_q0,
+        range_weight_table_8_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_8_address0,
+        range_weight_table_8_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_8_ce0,
+        range_weight_table_8_q0 => p_range_weight_table_2_V_8_q0,
+        range_weight_table_9_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_9_address0,
+        range_weight_table_9_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_9_ce0,
+        range_weight_table_9_q0 => p_range_weight_table_2_V_9_q0,
+        range_weight_table_10_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_10_address0,
+        range_weight_table_10_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_10_ce0,
+        range_weight_table_10_q0 => p_range_weight_table_2_V_10_q0,
+        range_weight_table_11_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_11_address0,
+        range_weight_table_11_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_11_ce0,
+        range_weight_table_11_q0 => p_range_weight_table_2_V_11_q0,
+        range_weight_table_12_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_12_address0,
+        range_weight_table_12_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_12_ce0,
+        range_weight_table_12_q0 => p_range_weight_table_2_V_12_q0,
+        range_weight_table_13_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_13_address0,
+        range_weight_table_13_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_13_ce0,
+        range_weight_table_13_q0 => p_range_weight_table_2_V_13_q0,
+        range_weight_table_14_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_14_address0,
+        range_weight_table_14_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_14_ce0,
+        range_weight_table_14_q0 => p_range_weight_table_2_V_14_q0,
+        range_weight_table_15_address0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_15_address0,
+        range_weight_table_15_ce0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_15_ce0,
+        range_weight_table_15_q0 => p_range_weight_table_2_V_15_q0,
         ap_return_0 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_ap_return_0,
         ap_return_1 => grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_ap_return_1);
 
@@ -2228,81 +2228,81 @@ begin
         p_read47 => p_0_0_0472264_reload,
         p_read48 => p_0_0_0472261_reload,
         p_read49 => p_0_0_0472273_reload,
-        color_weight_table_0_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_0_address0,
-        color_weight_table_0_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_0_ce0,
-        color_weight_table_0_q0 => p_color_weight_table_1_V_q0,
-        color_weight_table_1_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_1_address0,
-        color_weight_table_1_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_1_ce0,
-        color_weight_table_1_q0 => p_color_weight_table_1_V_1_q0,
-        color_weight_table_2_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_2_address0,
-        color_weight_table_2_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_2_ce0,
-        color_weight_table_2_q0 => p_color_weight_table_1_V_2_q0,
-        color_weight_table_3_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_3_address0,
-        color_weight_table_3_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_3_ce0,
-        color_weight_table_3_q0 => p_color_weight_table_1_V_3_q0,
-        color_weight_table_4_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_4_address0,
-        color_weight_table_4_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_4_ce0,
-        color_weight_table_4_q0 => p_color_weight_table_1_V_4_q0,
-        color_weight_table_5_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_5_address0,
-        color_weight_table_5_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_5_ce0,
-        color_weight_table_5_q0 => p_color_weight_table_1_V_5_q0,
-        color_weight_table_6_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_6_address0,
-        color_weight_table_6_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_6_ce0,
-        color_weight_table_6_q0 => p_color_weight_table_1_V_6_q0,
-        color_weight_table_7_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_7_address0,
-        color_weight_table_7_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_7_ce0,
-        color_weight_table_7_q0 => p_color_weight_table_1_V_7_q0,
-        color_weight_table_8_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_8_address0,
-        color_weight_table_8_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_8_ce0,
-        color_weight_table_8_q0 => p_color_weight_table_1_V_8_q0,
-        color_weight_table_9_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_9_address0,
-        color_weight_table_9_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_9_ce0,
-        color_weight_table_9_q0 => p_color_weight_table_1_V_9_q0,
-        color_weight_table_10_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_10_address0,
-        color_weight_table_10_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_10_ce0,
-        color_weight_table_10_q0 => p_color_weight_table_1_V_10_q0,
-        color_weight_table_11_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_11_address0,
-        color_weight_table_11_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_11_ce0,
-        color_weight_table_11_q0 => p_color_weight_table_1_V_11_q0,
-        color_weight_table_12_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_12_address0,
-        color_weight_table_12_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_12_ce0,
-        color_weight_table_12_q0 => p_color_weight_table_1_V_12_q0,
-        color_weight_table_13_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_13_address0,
-        color_weight_table_13_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_13_ce0,
-        color_weight_table_13_q0 => p_color_weight_table_1_V_13_q0,
-        color_weight_table_14_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_14_address0,
-        color_weight_table_14_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_14_ce0,
-        color_weight_table_14_q0 => p_color_weight_table_1_V_14_q0,
-        color_weight_table_15_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_15_address0,
-        color_weight_table_15_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_15_ce0,
-        color_weight_table_15_q0 => p_color_weight_table_1_V_15_q0,
-        color_weight_table_16_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_16_address0,
-        color_weight_table_16_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_16_ce0,
-        color_weight_table_16_q0 => p_color_weight_table_1_V_16_q0,
-        color_weight_table_17_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_17_address0,
-        color_weight_table_17_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_17_ce0,
-        color_weight_table_17_q0 => p_color_weight_table_1_V_17_q0,
-        color_weight_table_18_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_18_address0,
-        color_weight_table_18_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_18_ce0,
-        color_weight_table_18_q0 => p_color_weight_table_1_V_18_q0,
-        color_weight_table_19_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_19_address0,
-        color_weight_table_19_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_19_ce0,
-        color_weight_table_19_q0 => p_color_weight_table_1_V_19_q0,
-        color_weight_table_20_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_20_address0,
-        color_weight_table_20_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_20_ce0,
-        color_weight_table_20_q0 => p_color_weight_table_1_V_20_q0,
-        color_weight_table_21_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_21_address0,
-        color_weight_table_21_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_21_ce0,
-        color_weight_table_21_q0 => p_color_weight_table_1_V_21_q0,
-        color_weight_table_22_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_22_address0,
-        color_weight_table_22_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_22_ce0,
-        color_weight_table_22_q0 => p_color_weight_table_1_V_22_q0,
-        color_weight_table_23_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_23_address0,
-        color_weight_table_23_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_23_ce0,
-        color_weight_table_23_q0 => p_color_weight_table_1_V_23_q0,
-        color_weight_table_24_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_24_address0,
-        color_weight_table_24_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_24_ce0,
-        color_weight_table_24_q0 => p_color_weight_table_1_V_24_q0,
+        range_weight_table_0_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_0_address0,
+        range_weight_table_0_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_0_ce0,
+        range_weight_table_0_q0 => p_range_weight_table_1_V_q0,
+        range_weight_table_1_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_1_address0,
+        range_weight_table_1_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_1_ce0,
+        range_weight_table_1_q0 => p_range_weight_table_1_V_1_q0,
+        range_weight_table_2_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_2_address0,
+        range_weight_table_2_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_2_ce0,
+        range_weight_table_2_q0 => p_range_weight_table_1_V_2_q0,
+        range_weight_table_3_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_3_address0,
+        range_weight_table_3_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_3_ce0,
+        range_weight_table_3_q0 => p_range_weight_table_1_V_3_q0,
+        range_weight_table_4_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_4_address0,
+        range_weight_table_4_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_4_ce0,
+        range_weight_table_4_q0 => p_range_weight_table_1_V_4_q0,
+        range_weight_table_5_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_5_address0,
+        range_weight_table_5_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_5_ce0,
+        range_weight_table_5_q0 => p_range_weight_table_1_V_5_q0,
+        range_weight_table_6_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_6_address0,
+        range_weight_table_6_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_6_ce0,
+        range_weight_table_6_q0 => p_range_weight_table_1_V_6_q0,
+        range_weight_table_7_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_7_address0,
+        range_weight_table_7_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_7_ce0,
+        range_weight_table_7_q0 => p_range_weight_table_1_V_7_q0,
+        range_weight_table_8_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_8_address0,
+        range_weight_table_8_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_8_ce0,
+        range_weight_table_8_q0 => p_range_weight_table_1_V_8_q0,
+        range_weight_table_9_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_9_address0,
+        range_weight_table_9_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_9_ce0,
+        range_weight_table_9_q0 => p_range_weight_table_1_V_9_q0,
+        range_weight_table_10_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_10_address0,
+        range_weight_table_10_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_10_ce0,
+        range_weight_table_10_q0 => p_range_weight_table_1_V_10_q0,
+        range_weight_table_11_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_11_address0,
+        range_weight_table_11_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_11_ce0,
+        range_weight_table_11_q0 => p_range_weight_table_1_V_11_q0,
+        range_weight_table_12_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_12_address0,
+        range_weight_table_12_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_12_ce0,
+        range_weight_table_12_q0 => p_range_weight_table_1_V_12_q0,
+        range_weight_table_13_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_13_address0,
+        range_weight_table_13_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_13_ce0,
+        range_weight_table_13_q0 => p_range_weight_table_1_V_13_q0,
+        range_weight_table_14_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_14_address0,
+        range_weight_table_14_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_14_ce0,
+        range_weight_table_14_q0 => p_range_weight_table_1_V_14_q0,
+        range_weight_table_15_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_15_address0,
+        range_weight_table_15_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_15_ce0,
+        range_weight_table_15_q0 => p_range_weight_table_1_V_15_q0,
+        range_weight_table_16_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_16_address0,
+        range_weight_table_16_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_16_ce0,
+        range_weight_table_16_q0 => p_range_weight_table_1_V_16_q0,
+        range_weight_table_17_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_17_address0,
+        range_weight_table_17_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_17_ce0,
+        range_weight_table_17_q0 => p_range_weight_table_1_V_17_q0,
+        range_weight_table_18_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_18_address0,
+        range_weight_table_18_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_18_ce0,
+        range_weight_table_18_q0 => p_range_weight_table_1_V_18_q0,
+        range_weight_table_19_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_19_address0,
+        range_weight_table_19_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_19_ce0,
+        range_weight_table_19_q0 => p_range_weight_table_1_V_19_q0,
+        range_weight_table_20_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_20_address0,
+        range_weight_table_20_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_20_ce0,
+        range_weight_table_20_q0 => p_range_weight_table_1_V_20_q0,
+        range_weight_table_21_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_21_address0,
+        range_weight_table_21_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_21_ce0,
+        range_weight_table_21_q0 => p_range_weight_table_1_V_21_q0,
+        range_weight_table_22_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_22_address0,
+        range_weight_table_22_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_22_ce0,
+        range_weight_table_22_q0 => p_range_weight_table_1_V_22_q0,
+        range_weight_table_23_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_23_address0,
+        range_weight_table_23_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_23_ce0,
+        range_weight_table_23_q0 => p_range_weight_table_1_V_23_q0,
+        range_weight_table_24_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_24_address0,
+        range_weight_table_24_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_24_ce0,
+        range_weight_table_24_q0 => p_range_weight_table_1_V_24_q0,
         ap_return_0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_ap_return_0,
         ap_return_1 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_ap_return_1);
 
@@ -2366,81 +2366,81 @@ begin
         p_read47 => p_0_0_0472264_reload,
         p_read48 => p_0_0_0472261_reload,
         p_read49 => p_0_0_0472273_reload,
-        color_weight_table_0_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_0_address0,
-        color_weight_table_0_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_0_ce0,
-        color_weight_table_0_q0 => p_color_weight_table_1_V_25_q0,
-        color_weight_table_1_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_1_address0,
-        color_weight_table_1_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_1_ce0,
-        color_weight_table_1_q0 => p_color_weight_table_1_V_26_q0,
-        color_weight_table_2_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_2_address0,
-        color_weight_table_2_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_2_ce0,
-        color_weight_table_2_q0 => p_color_weight_table_1_V_27_q0,
-        color_weight_table_3_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_3_address0,
-        color_weight_table_3_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_3_ce0,
-        color_weight_table_3_q0 => p_color_weight_table_1_V_28_q0,
-        color_weight_table_4_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_4_address0,
-        color_weight_table_4_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_4_ce0,
-        color_weight_table_4_q0 => p_color_weight_table_1_V_29_q0,
-        color_weight_table_5_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_5_address0,
-        color_weight_table_5_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_5_ce0,
-        color_weight_table_5_q0 => p_color_weight_table_1_V_30_q0,
-        color_weight_table_6_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_6_address0,
-        color_weight_table_6_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_6_ce0,
-        color_weight_table_6_q0 => p_color_weight_table_1_V_31_q0,
-        color_weight_table_7_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_7_address0,
-        color_weight_table_7_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_7_ce0,
-        color_weight_table_7_q0 => p_color_weight_table_1_V_32_q0,
-        color_weight_table_8_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_8_address0,
-        color_weight_table_8_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_8_ce0,
-        color_weight_table_8_q0 => p_color_weight_table_1_V_33_q0,
-        color_weight_table_9_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_9_address0,
-        color_weight_table_9_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_9_ce0,
-        color_weight_table_9_q0 => p_color_weight_table_1_V_34_q0,
-        color_weight_table_10_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_10_address0,
-        color_weight_table_10_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_10_ce0,
-        color_weight_table_10_q0 => p_color_weight_table_1_V_35_q0,
-        color_weight_table_11_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_11_address0,
-        color_weight_table_11_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_11_ce0,
-        color_weight_table_11_q0 => p_color_weight_table_1_V_36_q0,
-        color_weight_table_12_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_12_address0,
-        color_weight_table_12_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_12_ce0,
-        color_weight_table_12_q0 => p_color_weight_table_1_V_37_q0,
-        color_weight_table_13_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_13_address0,
-        color_weight_table_13_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_13_ce0,
-        color_weight_table_13_q0 => p_color_weight_table_1_V_38_q0,
-        color_weight_table_14_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_14_address0,
-        color_weight_table_14_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_14_ce0,
-        color_weight_table_14_q0 => p_color_weight_table_1_V_39_q0,
-        color_weight_table_15_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_15_address0,
-        color_weight_table_15_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_15_ce0,
-        color_weight_table_15_q0 => p_color_weight_table_1_V_40_q0,
-        color_weight_table_16_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_16_address0,
-        color_weight_table_16_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_16_ce0,
-        color_weight_table_16_q0 => p_color_weight_table_1_V_41_q0,
-        color_weight_table_17_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_17_address0,
-        color_weight_table_17_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_17_ce0,
-        color_weight_table_17_q0 => p_color_weight_table_1_V_42_q0,
-        color_weight_table_18_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_18_address0,
-        color_weight_table_18_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_18_ce0,
-        color_weight_table_18_q0 => p_color_weight_table_1_V_43_q0,
-        color_weight_table_19_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_19_address0,
-        color_weight_table_19_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_19_ce0,
-        color_weight_table_19_q0 => p_color_weight_table_1_V_44_q0,
-        color_weight_table_20_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_20_address0,
-        color_weight_table_20_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_20_ce0,
-        color_weight_table_20_q0 => p_color_weight_table_1_V_45_q0,
-        color_weight_table_21_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_21_address0,
-        color_weight_table_21_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_21_ce0,
-        color_weight_table_21_q0 => p_color_weight_table_1_V_46_q0,
-        color_weight_table_22_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_22_address0,
-        color_weight_table_22_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_22_ce0,
-        color_weight_table_22_q0 => p_color_weight_table_1_V_47_q0,
-        color_weight_table_23_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_23_address0,
-        color_weight_table_23_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_23_ce0,
-        color_weight_table_23_q0 => p_color_weight_table_1_V_48_q0,
-        color_weight_table_24_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_24_address0,
-        color_weight_table_24_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_24_ce0,
-        color_weight_table_24_q0 => p_color_weight_table_1_V_49_q0,
+        range_weight_table_0_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_0_address0,
+        range_weight_table_0_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_0_ce0,
+        range_weight_table_0_q0 => p_range_weight_table_1_V_25_q0,
+        range_weight_table_1_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_1_address0,
+        range_weight_table_1_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_1_ce0,
+        range_weight_table_1_q0 => p_range_weight_table_1_V_26_q0,
+        range_weight_table_2_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_2_address0,
+        range_weight_table_2_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_2_ce0,
+        range_weight_table_2_q0 => p_range_weight_table_1_V_27_q0,
+        range_weight_table_3_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_3_address0,
+        range_weight_table_3_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_3_ce0,
+        range_weight_table_3_q0 => p_range_weight_table_1_V_28_q0,
+        range_weight_table_4_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_4_address0,
+        range_weight_table_4_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_4_ce0,
+        range_weight_table_4_q0 => p_range_weight_table_1_V_29_q0,
+        range_weight_table_5_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_5_address0,
+        range_weight_table_5_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_5_ce0,
+        range_weight_table_5_q0 => p_range_weight_table_1_V_30_q0,
+        range_weight_table_6_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_6_address0,
+        range_weight_table_6_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_6_ce0,
+        range_weight_table_6_q0 => p_range_weight_table_1_V_31_q0,
+        range_weight_table_7_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_7_address0,
+        range_weight_table_7_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_7_ce0,
+        range_weight_table_7_q0 => p_range_weight_table_1_V_32_q0,
+        range_weight_table_8_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_8_address0,
+        range_weight_table_8_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_8_ce0,
+        range_weight_table_8_q0 => p_range_weight_table_1_V_33_q0,
+        range_weight_table_9_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_9_address0,
+        range_weight_table_9_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_9_ce0,
+        range_weight_table_9_q0 => p_range_weight_table_1_V_34_q0,
+        range_weight_table_10_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_10_address0,
+        range_weight_table_10_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_10_ce0,
+        range_weight_table_10_q0 => p_range_weight_table_1_V_35_q0,
+        range_weight_table_11_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_11_address0,
+        range_weight_table_11_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_11_ce0,
+        range_weight_table_11_q0 => p_range_weight_table_1_V_36_q0,
+        range_weight_table_12_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_12_address0,
+        range_weight_table_12_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_12_ce0,
+        range_weight_table_12_q0 => p_range_weight_table_1_V_37_q0,
+        range_weight_table_13_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_13_address0,
+        range_weight_table_13_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_13_ce0,
+        range_weight_table_13_q0 => p_range_weight_table_1_V_38_q0,
+        range_weight_table_14_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_14_address0,
+        range_weight_table_14_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_14_ce0,
+        range_weight_table_14_q0 => p_range_weight_table_1_V_39_q0,
+        range_weight_table_15_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_15_address0,
+        range_weight_table_15_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_15_ce0,
+        range_weight_table_15_q0 => p_range_weight_table_1_V_40_q0,
+        range_weight_table_16_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_16_address0,
+        range_weight_table_16_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_16_ce0,
+        range_weight_table_16_q0 => p_range_weight_table_1_V_41_q0,
+        range_weight_table_17_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_17_address0,
+        range_weight_table_17_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_17_ce0,
+        range_weight_table_17_q0 => p_range_weight_table_1_V_42_q0,
+        range_weight_table_18_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_18_address0,
+        range_weight_table_18_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_18_ce0,
+        range_weight_table_18_q0 => p_range_weight_table_1_V_43_q0,
+        range_weight_table_19_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_19_address0,
+        range_weight_table_19_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_19_ce0,
+        range_weight_table_19_q0 => p_range_weight_table_1_V_44_q0,
+        range_weight_table_20_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_20_address0,
+        range_weight_table_20_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_20_ce0,
+        range_weight_table_20_q0 => p_range_weight_table_1_V_45_q0,
+        range_weight_table_21_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_21_address0,
+        range_weight_table_21_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_21_ce0,
+        range_weight_table_21_q0 => p_range_weight_table_1_V_46_q0,
+        range_weight_table_22_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_22_address0,
+        range_weight_table_22_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_22_ce0,
+        range_weight_table_22_q0 => p_range_weight_table_1_V_47_q0,
+        range_weight_table_23_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_23_address0,
+        range_weight_table_23_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_23_ce0,
+        range_weight_table_23_q0 => p_range_weight_table_1_V_48_q0,
+        range_weight_table_24_address0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_24_address0,
+        range_weight_table_24_ce0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_24_ce0,
+        range_weight_table_24_q0 => p_range_weight_table_1_V_49_q0,
         ap_return_0 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_ap_return_0,
         ap_return_1 => grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_ap_return_1);
 
@@ -5949,138 +5949,138 @@ begin
     lshr_ln994_fu_4115_p2 <= std_logic_vector(shift_right(unsigned(ret_V_347_reg_5567_pp0_iter11_reg),to_integer(unsigned('0' & zext_ln994_1_fu_4111_p1(16-1 downto 0)))));
     or_ln77_1_fu_3861_p2 <= (p_Result_16_reg_5607 or and_ln77_8_fu_3847_p2);
     or_ln77_fu_3768_p2 <= (p_Result_s_reg_5584 or and_ln77_fu_3754_p2);
-    p_color_weight_table_1_V_10_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_10_address0;
-    p_color_weight_table_1_V_10_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_10_ce0;
-    p_color_weight_table_1_V_11_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_11_address0;
-    p_color_weight_table_1_V_11_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_11_ce0;
-    p_color_weight_table_1_V_12_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_12_address0;
-    p_color_weight_table_1_V_12_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_12_ce0;
-    p_color_weight_table_1_V_13_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_13_address0;
-    p_color_weight_table_1_V_13_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_13_ce0;
-    p_color_weight_table_1_V_14_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_14_address0;
-    p_color_weight_table_1_V_14_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_14_ce0;
-    p_color_weight_table_1_V_15_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_15_address0;
-    p_color_weight_table_1_V_15_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_15_ce0;
-    p_color_weight_table_1_V_16_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_16_address0;
-    p_color_weight_table_1_V_16_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_16_ce0;
-    p_color_weight_table_1_V_17_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_17_address0;
-    p_color_weight_table_1_V_17_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_17_ce0;
-    p_color_weight_table_1_V_18_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_18_address0;
-    p_color_weight_table_1_V_18_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_18_ce0;
-    p_color_weight_table_1_V_19_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_19_address0;
-    p_color_weight_table_1_V_19_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_19_ce0;
-    p_color_weight_table_1_V_1_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_1_address0;
-    p_color_weight_table_1_V_1_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_1_ce0;
-    p_color_weight_table_1_V_20_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_20_address0;
-    p_color_weight_table_1_V_20_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_20_ce0;
-    p_color_weight_table_1_V_21_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_21_address0;
-    p_color_weight_table_1_V_21_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_21_ce0;
-    p_color_weight_table_1_V_22_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_22_address0;
-    p_color_weight_table_1_V_22_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_22_ce0;
-    p_color_weight_table_1_V_23_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_23_address0;
-    p_color_weight_table_1_V_23_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_23_ce0;
-    p_color_weight_table_1_V_24_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_24_address0;
-    p_color_weight_table_1_V_24_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_24_ce0;
-    p_color_weight_table_1_V_25_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_0_address0;
-    p_color_weight_table_1_V_25_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_0_ce0;
-    p_color_weight_table_1_V_26_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_1_address0;
-    p_color_weight_table_1_V_26_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_1_ce0;
-    p_color_weight_table_1_V_27_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_2_address0;
-    p_color_weight_table_1_V_27_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_2_ce0;
-    p_color_weight_table_1_V_28_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_3_address0;
-    p_color_weight_table_1_V_28_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_3_ce0;
-    p_color_weight_table_1_V_29_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_4_address0;
-    p_color_weight_table_1_V_29_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_4_ce0;
-    p_color_weight_table_1_V_2_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_2_address0;
-    p_color_weight_table_1_V_2_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_2_ce0;
-    p_color_weight_table_1_V_30_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_5_address0;
-    p_color_weight_table_1_V_30_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_5_ce0;
-    p_color_weight_table_1_V_31_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_6_address0;
-    p_color_weight_table_1_V_31_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_6_ce0;
-    p_color_weight_table_1_V_32_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_7_address0;
-    p_color_weight_table_1_V_32_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_7_ce0;
-    p_color_weight_table_1_V_33_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_8_address0;
-    p_color_weight_table_1_V_33_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_8_ce0;
-    p_color_weight_table_1_V_34_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_9_address0;
-    p_color_weight_table_1_V_34_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_9_ce0;
-    p_color_weight_table_1_V_35_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_10_address0;
-    p_color_weight_table_1_V_35_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_10_ce0;
-    p_color_weight_table_1_V_36_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_11_address0;
-    p_color_weight_table_1_V_36_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_11_ce0;
-    p_color_weight_table_1_V_37_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_12_address0;
-    p_color_weight_table_1_V_37_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_12_ce0;
-    p_color_weight_table_1_V_38_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_13_address0;
-    p_color_weight_table_1_V_38_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_13_ce0;
-    p_color_weight_table_1_V_39_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_14_address0;
-    p_color_weight_table_1_V_39_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_14_ce0;
-    p_color_weight_table_1_V_3_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_3_address0;
-    p_color_weight_table_1_V_3_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_3_ce0;
-    p_color_weight_table_1_V_40_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_15_address0;
-    p_color_weight_table_1_V_40_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_15_ce0;
-    p_color_weight_table_1_V_41_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_16_address0;
-    p_color_weight_table_1_V_41_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_16_ce0;
-    p_color_weight_table_1_V_42_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_17_address0;
-    p_color_weight_table_1_V_42_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_17_ce0;
-    p_color_weight_table_1_V_43_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_18_address0;
-    p_color_weight_table_1_V_43_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_18_ce0;
-    p_color_weight_table_1_V_44_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_19_address0;
-    p_color_weight_table_1_V_44_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_19_ce0;
-    p_color_weight_table_1_V_45_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_20_address0;
-    p_color_weight_table_1_V_45_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_20_ce0;
-    p_color_weight_table_1_V_46_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_21_address0;
-    p_color_weight_table_1_V_46_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_21_ce0;
-    p_color_weight_table_1_V_47_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_22_address0;
-    p_color_weight_table_1_V_47_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_22_ce0;
-    p_color_weight_table_1_V_48_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_23_address0;
-    p_color_weight_table_1_V_48_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_23_ce0;
-    p_color_weight_table_1_V_49_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_24_address0;
-    p_color_weight_table_1_V_49_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_color_weight_table_24_ce0;
-    p_color_weight_table_1_V_4_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_4_address0;
-    p_color_weight_table_1_V_4_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_4_ce0;
-    p_color_weight_table_1_V_5_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_5_address0;
-    p_color_weight_table_1_V_5_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_5_ce0;
-    p_color_weight_table_1_V_6_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_6_address0;
-    p_color_weight_table_1_V_6_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_6_ce0;
-    p_color_weight_table_1_V_7_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_7_address0;
-    p_color_weight_table_1_V_7_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_7_ce0;
-    p_color_weight_table_1_V_8_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_8_address0;
-    p_color_weight_table_1_V_8_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_8_ce0;
-    p_color_weight_table_1_V_9_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_9_address0;
-    p_color_weight_table_1_V_9_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_9_ce0;
-    p_color_weight_table_1_V_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_0_address0;
-    p_color_weight_table_1_V_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_color_weight_table_0_ce0;
-    p_color_weight_table_2_V_10_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_10_address0;
-    p_color_weight_table_2_V_10_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_10_ce0;
-    p_color_weight_table_2_V_11_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_11_address0;
-    p_color_weight_table_2_V_11_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_11_ce0;
-    p_color_weight_table_2_V_12_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_12_address0;
-    p_color_weight_table_2_V_12_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_12_ce0;
-    p_color_weight_table_2_V_13_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_13_address0;
-    p_color_weight_table_2_V_13_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_13_ce0;
-    p_color_weight_table_2_V_14_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_14_address0;
-    p_color_weight_table_2_V_14_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_14_ce0;
-    p_color_weight_table_2_V_15_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_15_address0;
-    p_color_weight_table_2_V_15_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_15_ce0;
-    p_color_weight_table_2_V_1_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_1_address0;
-    p_color_weight_table_2_V_1_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_1_ce0;
-    p_color_weight_table_2_V_2_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_2_address0;
-    p_color_weight_table_2_V_2_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_2_ce0;
-    p_color_weight_table_2_V_3_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_3_address0;
-    p_color_weight_table_2_V_3_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_3_ce0;
-    p_color_weight_table_2_V_4_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_4_address0;
-    p_color_weight_table_2_V_4_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_4_ce0;
-    p_color_weight_table_2_V_5_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_5_address0;
-    p_color_weight_table_2_V_5_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_5_ce0;
-    p_color_weight_table_2_V_6_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_6_address0;
-    p_color_weight_table_2_V_6_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_6_ce0;
-    p_color_weight_table_2_V_7_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_7_address0;
-    p_color_weight_table_2_V_7_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_7_ce0;
-    p_color_weight_table_2_V_8_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_8_address0;
-    p_color_weight_table_2_V_8_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_8_ce0;
-    p_color_weight_table_2_V_9_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_9_address0;
-    p_color_weight_table_2_V_9_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_9_ce0;
-    p_color_weight_table_2_V_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_0_address0;
-    p_color_weight_table_2_V_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_color_weight_table_0_ce0;
+    p_range_weight_table_1_V_10_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_10_address0;
+    p_range_weight_table_1_V_10_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_10_ce0;
+    p_range_weight_table_1_V_11_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_11_address0;
+    p_range_weight_table_1_V_11_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_11_ce0;
+    p_range_weight_table_1_V_12_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_12_address0;
+    p_range_weight_table_1_V_12_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_12_ce0;
+    p_range_weight_table_1_V_13_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_13_address0;
+    p_range_weight_table_1_V_13_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_13_ce0;
+    p_range_weight_table_1_V_14_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_14_address0;
+    p_range_weight_table_1_V_14_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_14_ce0;
+    p_range_weight_table_1_V_15_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_15_address0;
+    p_range_weight_table_1_V_15_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_15_ce0;
+    p_range_weight_table_1_V_16_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_16_address0;
+    p_range_weight_table_1_V_16_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_16_ce0;
+    p_range_weight_table_1_V_17_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_17_address0;
+    p_range_weight_table_1_V_17_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_17_ce0;
+    p_range_weight_table_1_V_18_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_18_address0;
+    p_range_weight_table_1_V_18_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_18_ce0;
+    p_range_weight_table_1_V_19_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_19_address0;
+    p_range_weight_table_1_V_19_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_19_ce0;
+    p_range_weight_table_1_V_1_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_1_address0;
+    p_range_weight_table_1_V_1_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_1_ce0;
+    p_range_weight_table_1_V_20_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_20_address0;
+    p_range_weight_table_1_V_20_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_20_ce0;
+    p_range_weight_table_1_V_21_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_21_address0;
+    p_range_weight_table_1_V_21_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_21_ce0;
+    p_range_weight_table_1_V_22_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_22_address0;
+    p_range_weight_table_1_V_22_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_22_ce0;
+    p_range_weight_table_1_V_23_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_23_address0;
+    p_range_weight_table_1_V_23_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_23_ce0;
+    p_range_weight_table_1_V_24_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_24_address0;
+    p_range_weight_table_1_V_24_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_24_ce0;
+    p_range_weight_table_1_V_25_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_0_address0;
+    p_range_weight_table_1_V_25_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_0_ce0;
+    p_range_weight_table_1_V_26_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_1_address0;
+    p_range_weight_table_1_V_26_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_1_ce0;
+    p_range_weight_table_1_V_27_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_2_address0;
+    p_range_weight_table_1_V_27_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_2_ce0;
+    p_range_weight_table_1_V_28_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_3_address0;
+    p_range_weight_table_1_V_28_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_3_ce0;
+    p_range_weight_table_1_V_29_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_4_address0;
+    p_range_weight_table_1_V_29_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_4_ce0;
+    p_range_weight_table_1_V_2_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_2_address0;
+    p_range_weight_table_1_V_2_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_2_ce0;
+    p_range_weight_table_1_V_30_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_5_address0;
+    p_range_weight_table_1_V_30_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_5_ce0;
+    p_range_weight_table_1_V_31_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_6_address0;
+    p_range_weight_table_1_V_31_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_6_ce0;
+    p_range_weight_table_1_V_32_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_7_address0;
+    p_range_weight_table_1_V_32_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_7_ce0;
+    p_range_weight_table_1_V_33_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_8_address0;
+    p_range_weight_table_1_V_33_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_8_ce0;
+    p_range_weight_table_1_V_34_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_9_address0;
+    p_range_weight_table_1_V_34_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_9_ce0;
+    p_range_weight_table_1_V_35_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_10_address0;
+    p_range_weight_table_1_V_35_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_10_ce0;
+    p_range_weight_table_1_V_36_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_11_address0;
+    p_range_weight_table_1_V_36_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_11_ce0;
+    p_range_weight_table_1_V_37_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_12_address0;
+    p_range_weight_table_1_V_37_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_12_ce0;
+    p_range_weight_table_1_V_38_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_13_address0;
+    p_range_weight_table_1_V_38_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_13_ce0;
+    p_range_weight_table_1_V_39_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_14_address0;
+    p_range_weight_table_1_V_39_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_14_ce0;
+    p_range_weight_table_1_V_3_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_3_address0;
+    p_range_weight_table_1_V_3_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_3_ce0;
+    p_range_weight_table_1_V_40_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_15_address0;
+    p_range_weight_table_1_V_40_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_15_ce0;
+    p_range_weight_table_1_V_41_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_16_address0;
+    p_range_weight_table_1_V_41_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_16_ce0;
+    p_range_weight_table_1_V_42_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_17_address0;
+    p_range_weight_table_1_V_42_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_17_ce0;
+    p_range_weight_table_1_V_43_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_18_address0;
+    p_range_weight_table_1_V_43_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_18_ce0;
+    p_range_weight_table_1_V_44_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_19_address0;
+    p_range_weight_table_1_V_44_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_19_ce0;
+    p_range_weight_table_1_V_45_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_20_address0;
+    p_range_weight_table_1_V_45_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_20_ce0;
+    p_range_weight_table_1_V_46_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_21_address0;
+    p_range_weight_table_1_V_46_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_21_ce0;
+    p_range_weight_table_1_V_47_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_22_address0;
+    p_range_weight_table_1_V_47_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_22_ce0;
+    p_range_weight_table_1_V_48_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_23_address0;
+    p_range_weight_table_1_V_48_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_23_ce0;
+    p_range_weight_table_1_V_49_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_24_address0;
+    p_range_weight_table_1_V_49_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_2014_range_weight_table_24_ce0;
+    p_range_weight_table_1_V_4_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_4_address0;
+    p_range_weight_table_1_V_4_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_4_ce0;
+    p_range_weight_table_1_V_5_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_5_address0;
+    p_range_weight_table_1_V_5_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_5_ce0;
+    p_range_weight_table_1_V_6_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_6_address0;
+    p_range_weight_table_1_V_6_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_6_ce0;
+    p_range_weight_table_1_V_7_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_7_address0;
+    p_range_weight_table_1_V_7_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_7_ce0;
+    p_range_weight_table_1_V_8_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_8_address0;
+    p_range_weight_table_1_V_8_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_8_ce0;
+    p_range_weight_table_1_V_9_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_9_address0;
+    p_range_weight_table_1_V_9_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_9_ce0;
+    p_range_weight_table_1_V_address0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_0_address0;
+    p_range_weight_table_1_V_ce0 <= grp_p_bnr_bilateral_sum_5x5_16_5_s_fu_1909_range_weight_table_0_ce0;
+    p_range_weight_table_2_V_10_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_10_address0;
+    p_range_weight_table_2_V_10_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_10_ce0;
+    p_range_weight_table_2_V_11_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_11_address0;
+    p_range_weight_table_2_V_11_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_11_ce0;
+    p_range_weight_table_2_V_12_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_12_address0;
+    p_range_weight_table_2_V_12_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_12_ce0;
+    p_range_weight_table_2_V_13_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_13_address0;
+    p_range_weight_table_2_V_13_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_13_ce0;
+    p_range_weight_table_2_V_14_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_14_address0;
+    p_range_weight_table_2_V_14_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_14_ce0;
+    p_range_weight_table_2_V_15_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_15_address0;
+    p_range_weight_table_2_V_15_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_15_ce0;
+    p_range_weight_table_2_V_1_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_1_address0;
+    p_range_weight_table_2_V_1_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_1_ce0;
+    p_range_weight_table_2_V_2_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_2_address0;
+    p_range_weight_table_2_V_2_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_2_ce0;
+    p_range_weight_table_2_V_3_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_3_address0;
+    p_range_weight_table_2_V_3_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_3_ce0;
+    p_range_weight_table_2_V_4_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_4_address0;
+    p_range_weight_table_2_V_4_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_4_ce0;
+    p_range_weight_table_2_V_5_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_5_address0;
+    p_range_weight_table_2_V_5_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_5_ce0;
+    p_range_weight_table_2_V_6_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_6_address0;
+    p_range_weight_table_2_V_6_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_6_ce0;
+    p_range_weight_table_2_V_7_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_7_address0;
+    p_range_weight_table_2_V_7_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_7_ce0;
+    p_range_weight_table_2_V_8_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_8_address0;
+    p_range_weight_table_2_V_8_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_8_ce0;
+    p_range_weight_table_2_V_9_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_9_address0;
+    p_range_weight_table_2_V_9_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_9_ce0;
+    p_range_weight_table_2_V_address0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_0_address0;
+    p_range_weight_table_2_V_ce0 <= grp_p_bnr_bilateral_sum_4x4_16_5_s_fu_1840_range_weight_table_0_ce0;
     pix_1_t_V_42_fu_3029_p3 <= 
         trunc_ln674_fu_2693_p1 when (icmp_ln1073_reg_5099(0) = '1') else 
         ap_const_lv16_0;
