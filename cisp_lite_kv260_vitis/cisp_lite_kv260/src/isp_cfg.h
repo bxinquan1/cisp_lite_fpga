@@ -17,8 +17,8 @@
 #define TOP_ISP_EN_BIT_DRC                   11
 #define TOP_ISP_EN_BIT_GAMMA                 12
 #define TOP_ISP_EN_BIT_CSC                   13
-#define TOP_ISP_EN_BIT_YUVNR                 14
-#define TOP_ISP_EN_BIT_TDN                   15
+#define TOP_ISP_EN_BIT_TDN                   14
+#define TOP_ISP_EN_BIT_YUVNR                 15
 #define TOP_ISP_EN_BIT_EE                    16
 #define TOP_ISP_EN_BIT_STAT_AE               17
 #define TOP_ISP_EN_BIT_STAT_AWB              18
@@ -61,7 +61,7 @@
 #define TOP_CFG_STAT_AF_THRESHOLD            192
 #define TOP_CFG_WB_GAIN                      196
 #define TOP_CFG_CCM_MATRIX                   204
-#define TOP_CFG_CCM_OFFSET                   224
+#define TOP_CFG_TDN_CTRL                     224 /* [0] sad3, [3:1] sad_shift, [4] chroma; 228..231 reserved */
 #define TOP_CFG_YNR_SPATIAL_WEIGHT_KERNEL    232
 #define TOP_CFG_YNR_CNR_LEVEL                284
 #define TOP_CFG_EE_STRENGTH                  288
@@ -79,8 +79,7 @@
 #define TOP_CFG_VIP1_OSD_COLOR_BG            352
 #define TOP_CFG_VIP1_OSD_BLEND               356
 #define TOP_CFG_VIP1_YUV444TO422_MODE        360
-#define TOP_CFG_TDN_CTRL                     364 /* [0] sad3, [3:1] sad_shift, [4] chroma */
-#define TOP_ISP_CFG_BYTES                    368
+#define TOP_ISP_CFG_BYTES                    364
 #define TOP_ISP_CFG_SIZE                     ((TOP_ISP_CFG_BYTES + 3) / 4)
 
 #define TOP_STAT_AE_OUT_CNT                  0
