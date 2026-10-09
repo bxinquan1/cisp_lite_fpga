@@ -14,11 +14,11 @@ module cisp_lite_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_yuv_merge_out_i27_dout,
-        strm_yuv_merge_out_i27_num_data_valid,
-        strm_yuv_merge_out_i27_fifo_cap,
-        strm_yuv_merge_out_i27_empty_n,
-        strm_yuv_merge_out_i27_read,
+        strm_csc_out_copy_i19_dout,
+        strm_csc_out_copy_i19_num_data_valid,
+        strm_csc_out_copy_i19_fifo_cap,
+        strm_csc_out_copy_i19_empty_n,
+        strm_csc_out_copy_i19_read,
         tdn_ref_in45_dout,
         tdn_ref_in45_num_data_valid,
         tdn_ref_in45_fifo_cap,
@@ -51,11 +51,11 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [47:0] strm_yuv_merge_out_i27_dout;
-input  [1:0] strm_yuv_merge_out_i27_num_data_valid;
-input  [1:0] strm_yuv_merge_out_i27_fifo_cap;
-input   strm_yuv_merge_out_i27_empty_n;
-output   strm_yuv_merge_out_i27_read;
+input  [47:0] strm_csc_out_copy_i19_dout;
+input  [1:0] strm_csc_out_copy_i19_num_data_valid;
+input  [1:0] strm_csc_out_copy_i19_fifo_cap;
+input   strm_csc_out_copy_i19_empty_n;
+output   strm_csc_out_copy_i19_read;
 input  [47:0] tdn_ref_in45_dout;
 input  [1:0] tdn_ref_in45_num_data_valid;
 input  [1:0] tdn_ref_in45_fifo_cap;
@@ -80,7 +80,7 @@ output   linebuffer_c_V_we0;
 output  [47:0] linebuffer_c_V_d0;
 
 reg ap_idle;
-reg strm_yuv_merge_out_i27_read;
+reg strm_csc_out_copy_i19_read;
 reg tdn_ref_in45_read;
 reg linebuffer_r_V_1_ce0;
 reg linebuffer_r_V_1_we0;
@@ -103,7 +103,7 @@ wire   [0:0] icmp_ln94_fu_146_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-reg    strm_yuv_merge_out_i27_blk_n;
+reg    strm_csc_out_copy_i19_blk_n;
 wire    ap_block_pp0_stage0;
 reg    tdn_ref_in45_blk_n;
 wire   [63:0] zext_ln94_fu_158_p1;
@@ -305,17 +305,17 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_yuv_merge_out_i27_blk_n = strm_yuv_merge_out_i27_empty_n;
+        strm_csc_out_copy_i19_blk_n = strm_csc_out_copy_i19_empty_n;
     end else begin
-        strm_yuv_merge_out_i27_blk_n = 1'b1;
+        strm_csc_out_copy_i19_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_yuv_merge_out_i27_read = 1'b1;
+        strm_csc_out_copy_i19_read = 1'b1;
     end else begin
-        strm_yuv_merge_out_i27_read = 1'b0;
+        strm_csc_out_copy_i19_read = 1'b0;
     end
 end
 
@@ -353,17 +353,17 @@ assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((tdn_ref_in45_empty_n == 1'b0) | (strm_yuv_merge_out_i27_empty_n == 1'b0)));
+    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((tdn_ref_in45_empty_n == 1'b0) | (strm_csc_out_copy_i19_empty_n == 1'b0)));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((tdn_ref_in45_empty_n == 1'b0) | (strm_yuv_merge_out_i27_empty_n == 1'b0)));
+    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((tdn_ref_in45_empty_n == 1'b0) | (strm_csc_out_copy_i19_empty_n == 1'b0)));
 end
 
 assign ap_block_state1_pp0_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1 = ((tdn_ref_in45_empty_n == 1'b0) | (strm_yuv_merge_out_i27_empty_n == 1'b0));
+    ap_block_state2_pp0_stage0_iter1 = ((tdn_ref_in45_empty_n == 1'b0) | (strm_csc_out_copy_i19_empty_n == 1'b0));
 end
 
 assign ap_enable_pp0 = (ap_idle_pp0 ^ 1'b1);
@@ -376,7 +376,7 @@ assign icmp_ln94_fu_146_p2 = ((ap_sig_allocacmp_j_45 == col_loop_cnt) ? 1'b1 : 1
 
 assign linebuffer_c_V_1_address0 = zext_ln94_reg_179;
 
-assign linebuffer_c_V_1_d0 = strm_yuv_merge_out_i27_dout;
+assign linebuffer_c_V_1_d0 = strm_csc_out_copy_i19_dout;
 
 assign linebuffer_c_V_address0 = zext_ln94_fu_158_p1;
 

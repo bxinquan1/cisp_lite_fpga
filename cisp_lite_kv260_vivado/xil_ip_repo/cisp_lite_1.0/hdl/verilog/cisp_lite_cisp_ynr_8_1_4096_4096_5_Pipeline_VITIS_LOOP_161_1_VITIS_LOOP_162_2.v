@@ -520,7 +520,7 @@ cisp_lite_mux_4964_5_1_1 #(
     .din48_WIDTH( 5 ),
     .din49_WIDTH( 64 ),
     .dout_WIDTH( 5 ))
-mux_4964_5_1_1_U2270(
+mux_4964_5_1_1_U2352(
     .din0(spatial_weight_kernel_0_load),
     .din1(spatial_weight_kernel_1_load),
     .din2(spatial_weight_kernel_2_load),

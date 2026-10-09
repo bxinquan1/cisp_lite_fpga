@@ -14,11 +14,11 @@ module cisp_lite_cisp_ynr_8_1_4096_4096_5_Pipeline_kern_fill_right_half_last_row
         ap_done,
         ap_idle,
         ap_ready,
-        strm_csc_out_y_copy_i20_dout,
-        strm_csc_out_y_copy_i20_num_data_valid,
-        strm_csc_out_y_copy_i20_fifo_cap,
-        strm_csc_out_y_copy_i20_empty_n,
-        strm_csc_out_y_copy_i20_read,
+        strm_tdn_y_i23_dout,
+        strm_tdn_y_i23_num_data_valid,
+        strm_tdn_y_i23_fifo_cap,
+        strm_tdn_y_i23_empty_n,
+        strm_tdn_y_i23_read,
         kernwindow_V_55_0,
         kernwindow_V_54_0,
         kernwindow_V_53_0,
@@ -67,11 +67,11 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [15:0] strm_csc_out_y_copy_i20_dout;
-input  [1:0] strm_csc_out_y_copy_i20_num_data_valid;
-input  [1:0] strm_csc_out_y_copy_i20_fifo_cap;
-input   strm_csc_out_y_copy_i20_empty_n;
-output   strm_csc_out_y_copy_i20_read;
+input  [15:0] strm_tdn_y_i23_dout;
+input  [1:0] strm_tdn_y_i23_num_data_valid;
+input  [1:0] strm_tdn_y_i23_fifo_cap;
+input   strm_tdn_y_i23_empty_n;
+output   strm_tdn_y_i23_read;
 input  [7:0] kernwindow_V_55_0;
 input  [7:0] kernwindow_V_54_0;
 input  [7:0] kernwindow_V_53_0;
@@ -112,7 +112,7 @@ output  [7:0] kernwindow_V_52_1_out;
 output   kernwindow_V_52_1_out_ap_vld;
 
 reg ap_idle;
-reg strm_csc_out_y_copy_i20_read;
+reg strm_tdn_y_i23_read;
 reg linebuffer_V_ce0;
 reg linebuffer_V_we0;
 reg linebuffer_V_3_ce0;
@@ -144,7 +144,7 @@ wire   [0:0] icmp_ln244_fu_314_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-reg    strm_csc_out_y_copy_i20_blk_n;
+reg    strm_tdn_y_i23_blk_n;
 wire    ap_block_pp0_stage0;
 wire   [0:0] cmp_i_i128_read_read_fu_120_p2;
 reg    ap_block_pp0_stage0_11001;
@@ -334,7 +334,7 @@ end
 
 always @ (*) begin
     if (((cmp_i_i128 == 1'd1) & (icmp_ln244_reg_490 == 1'd0))) begin
-        ap_phi_mux_p_Val2_s_phi_fu_272_p4 = strm_csc_out_y_copy_i20_dout;
+        ap_phi_mux_p_Val2_s_phi_fu_272_p4 = strm_tdn_y_i23_dout;
     end else begin
         ap_phi_mux_p_Val2_s_phi_fu_272_p4 = ap_phi_reg_pp0_iter1_p_Val2_s_reg_268;
     end
@@ -486,17 +486,17 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_predicate_op40_read_state2 == 1'b1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_csc_out_y_copy_i20_blk_n = strm_csc_out_y_copy_i20_empty_n;
+        strm_tdn_y_i23_blk_n = strm_tdn_y_i23_empty_n;
     end else begin
-        strm_csc_out_y_copy_i20_blk_n = 1'b1;
+        strm_tdn_y_i23_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_predicate_op40_read_state2 == 1'b1) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_csc_out_y_copy_i20_read = 1'b1;
+        strm_tdn_y_i23_read = 1'b1;
     end else begin
-        strm_csc_out_y_copy_i20_read = 1'b0;
+        strm_tdn_y_i23_read = 1'b0;
     end
 end
 
@@ -518,21 +518,21 @@ assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_01001 = ((ap_predicate_op40_read_state2 == 1'b1) & (strm_csc_out_y_copy_i20_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_block_pp0_stage0_01001 = ((ap_predicate_op40_read_state2 == 1'b1) & (strm_tdn_y_i23_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((ap_predicate_op40_read_state2 == 1'b1) & (strm_csc_out_y_copy_i20_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_block_pp0_stage0_11001 = ((ap_predicate_op40_read_state2 == 1'b1) & (strm_tdn_y_i23_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((ap_predicate_op40_read_state2 == 1'b1) & (strm_csc_out_y_copy_i20_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
+    ap_block_pp0_stage0_subdone = ((ap_predicate_op40_read_state2 == 1'b1) & (strm_tdn_y_i23_empty_n == 1'b0) & (ap_enable_reg_pp0_iter1 == 1'b1));
 end
 
 assign ap_block_state1_pp0_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1 = ((ap_predicate_op40_read_state2 == 1'b1) & (strm_csc_out_y_copy_i20_empty_n == 1'b0));
+    ap_block_state2_pp0_stage0_iter1 = ((ap_predicate_op40_read_state2 == 1'b1) & (strm_tdn_y_i23_empty_n == 1'b0));
 end
 
 always @ (*) begin

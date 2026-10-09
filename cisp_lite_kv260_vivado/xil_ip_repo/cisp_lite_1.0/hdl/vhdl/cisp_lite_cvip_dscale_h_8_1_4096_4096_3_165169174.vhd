@@ -361,7 +361,7 @@ begin
         hold_n_out => grp_cvip_dscale_h_8_1_4096_4096_3_165169174_Pipeline_cols_loop_fu_169_hold_n_out,
         hold_n_out_ap_vld => grp_cvip_dscale_h_8_1_4096_4096_3_165169174_Pipeline_cols_loop_fu_169_hold_n_out_ap_vld);
 
-    udiv_30ns_14ns_30_34_seq_1_U3679 : component cisp_lite_udiv_30ns_14ns_30_34_seq_1
+    udiv_30ns_14ns_30_34_seq_1_U3660 : component cisp_lite_udiv_30ns_14ns_30_34_seq_1
     generic map (
         ID => 1,
         NUM_STAGE => 34,

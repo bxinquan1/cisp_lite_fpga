@@ -14,11 +14,11 @@ module cisp_lite_cisp_stat_af_8_1_4096_4096_40_s (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_stat_af_in_i21_dout,
-        strm_stat_af_in_i21_num_data_valid,
-        strm_stat_af_in_i21_fifo_cap,
-        strm_stat_af_in_i21_empty_n,
-        strm_stat_af_in_i21_read,
+        strm_csc_out_y_copy_i20_dout,
+        strm_csc_out_y_copy_i20_num_data_valid,
+        strm_csc_out_y_copy_i20_fifo_cap,
+        strm_csc_out_y_copy_i20_empty_n,
+        strm_csc_out_y_copy_i20_read,
         cols,
         rows,
         rect_0,
@@ -42,11 +42,11 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [15:0] strm_stat_af_in_i21_dout;
-input  [1:0] strm_stat_af_in_i21_num_data_valid;
-input  [1:0] strm_stat_af_in_i21_fifo_cap;
-input   strm_stat_af_in_i21_empty_n;
-output   strm_stat_af_in_i21_read;
+input  [15:0] strm_csc_out_y_copy_i20_dout;
+input  [1:0] strm_csc_out_y_copy_i20_num_data_valid;
+input  [1:0] strm_csc_out_y_copy_i20_fifo_cap;
+input   strm_csc_out_y_copy_i20_empty_n;
+output   strm_csc_out_y_copy_i20_read;
 input  [13:0] cols;
 input  [13:0] rows;
 input  [13:0] rect_0;
@@ -62,7 +62,7 @@ output  [39:0] ap_return_3;
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg strm_stat_af_in_i21_read;
+reg strm_csc_out_y_copy_i20_read;
 
 (* fsm_encoding = "none" *) reg   [2:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
@@ -78,7 +78,7 @@ wire    grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_ap_start;
 wire    grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_ap_done;
 wire    grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_ap_idle;
 wire    grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_ap_ready;
-wire    grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_strm_stat_af_in_i21_read;
+wire    grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_strm_csc_out_y_copy_i20_read;
 wire   [13:0] grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_lshr_ln64_cast;
 wire   [10:0] grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_linebuffer_V_address0;
 wire    grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_linebuffer_V_ce0;
@@ -155,11 +155,11 @@ cisp_lite_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop grp_cisp_stat_af_8_1_
     .ap_done(grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_ap_done),
     .ap_idle(grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_ap_idle),
     .ap_ready(grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_ap_ready),
-    .strm_stat_af_in_i21_dout(strm_stat_af_in_i21_dout),
-    .strm_stat_af_in_i21_num_data_valid(2'd0),
-    .strm_stat_af_in_i21_fifo_cap(2'd0),
-    .strm_stat_af_in_i21_empty_n(strm_stat_af_in_i21_empty_n),
-    .strm_stat_af_in_i21_read(grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_strm_stat_af_in_i21_read),
+    .strm_csc_out_y_copy_i20_dout(strm_csc_out_y_copy_i20_dout),
+    .strm_csc_out_y_copy_i20_num_data_valid(2'd0),
+    .strm_csc_out_y_copy_i20_fifo_cap(2'd0),
+    .strm_csc_out_y_copy_i20_empty_n(strm_csc_out_y_copy_i20_empty_n),
+    .strm_csc_out_y_copy_i20_read(grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_strm_csc_out_y_copy_i20_read),
     .lshr_ln64_cast(grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_lshr_ln64_cast),
     .linebuffer_V_address0(grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_linebuffer_V_address0),
     .linebuffer_V_ce0(grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_linebuffer_V_ce0),
@@ -340,9 +340,9 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        strm_stat_af_in_i21_read = grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_strm_stat_af_in_i21_read;
+        strm_csc_out_y_copy_i20_read = grp_cisp_stat_af_8_1_4096_4096_40_Pipeline_cols_loop_fu_162_strm_csc_out_y_copy_i20_read;
     end else begin
-        strm_stat_af_in_i21_read = 1'b0;
+        strm_csc_out_y_copy_i20_read = 1'b0;
     end
 end
 

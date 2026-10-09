@@ -14,21 +14,21 @@ module cisp_lite_cisp_tdn_8_1_4096_4096_s (
         ap_done,
         ap_idle,
         ap_ready,
-        strm_yuv_merge_out_i27_dout,
-        strm_yuv_merge_out_i27_num_data_valid,
-        strm_yuv_merge_out_i27_fifo_cap,
-        strm_yuv_merge_out_i27_empty_n,
-        strm_yuv_merge_out_i27_read,
+        strm_csc_out_copy_i19_dout,
+        strm_csc_out_copy_i19_num_data_valid,
+        strm_csc_out_copy_i19_fifo_cap,
+        strm_csc_out_copy_i19_empty_n,
+        strm_csc_out_copy_i19_read,
         tdn_ref_in45_dout,
         tdn_ref_in45_num_data_valid,
         tdn_ref_in45_fifo_cap,
         tdn_ref_in45_empty_n,
         tdn_ref_in45_read,
-        strm_tdn_out_i28_din,
-        strm_tdn_out_i28_num_data_valid,
-        strm_tdn_out_i28_fifo_cap,
-        strm_tdn_out_i28_full_n,
-        strm_tdn_out_i28_write,
+        strm_tdn_out_i21_din,
+        strm_tdn_out_i21_num_data_valid,
+        strm_tdn_out_i21_fifo_cap,
+        strm_tdn_out_i21_full_n,
+        strm_tdn_out_i21_write,
         cols,
         rows,
         tdn_alpha_lut_address0,
@@ -56,21 +56,21 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [47:0] strm_yuv_merge_out_i27_dout;
-input  [1:0] strm_yuv_merge_out_i27_num_data_valid;
-input  [1:0] strm_yuv_merge_out_i27_fifo_cap;
-input   strm_yuv_merge_out_i27_empty_n;
-output   strm_yuv_merge_out_i27_read;
+input  [47:0] strm_csc_out_copy_i19_dout;
+input  [1:0] strm_csc_out_copy_i19_num_data_valid;
+input  [1:0] strm_csc_out_copy_i19_fifo_cap;
+input   strm_csc_out_copy_i19_empty_n;
+output   strm_csc_out_copy_i19_read;
 input  [47:0] tdn_ref_in45_dout;
 input  [1:0] tdn_ref_in45_num_data_valid;
 input  [1:0] tdn_ref_in45_fifo_cap;
 input   tdn_ref_in45_empty_n;
 output   tdn_ref_in45_read;
-output  [47:0] strm_tdn_out_i28_din;
-input  [1:0] strm_tdn_out_i28_num_data_valid;
-input  [1:0] strm_tdn_out_i28_fifo_cap;
-input   strm_tdn_out_i28_full_n;
-output   strm_tdn_out_i28_write;
+output  [47:0] strm_tdn_out_i21_din;
+input  [1:0] strm_tdn_out_i21_num_data_valid;
+input  [1:0] strm_tdn_out_i21_fifo_cap;
+input   strm_tdn_out_i21_full_n;
+output   strm_tdn_out_i21_write;
 input  [13:0] cols;
 input  [13:0] rows;
 output  [7:0] tdn_alpha_lut_address0;
@@ -83,13 +83,13 @@ input  [0:0] chroma;
 reg ap_done;
 reg ap_idle;
 reg ap_ready;
-reg strm_yuv_merge_out_i27_read;
+reg strm_csc_out_copy_i19_read;
 reg tdn_ref_in45_read;
-reg strm_tdn_out_i28_write;
+reg strm_tdn_out_i21_write;
 
 (* fsm_encoding = "none" *) reg   [9:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
-reg    strm_yuv_merge_out_i27_blk_n;
+reg    strm_csc_out_copy_i19_blk_n;
 wire    ap_CS_fsm_state8;
 wire   [0:0] icmp_ln1073_fu_387_p2;
 reg   [0:0] exitcond2_reg_716;
@@ -182,7 +182,7 @@ wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_ap
 wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_ap_done;
 wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_ap_idle;
 wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_ap_ready;
-wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_strm_yuv_merge_out_i27_read;
+wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_strm_csc_out_copy_i19_read;
 wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_tdn_ref_in45_read;
 wire   [13:0] grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_col_loop_cnt;
 wire   [10:0] grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_linebuffer_r_V_1_address0;
@@ -205,10 +205,10 @@ wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_ap_start;
 wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_ap_done;
 wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_ap_idle;
 wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_ap_ready;
-wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_yuv_merge_out_i27_read;
+wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_csc_out_copy_i19_read;
 wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_tdn_ref_in45_read;
-wire   [47:0] grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_tdn_out_i28_din;
-wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_tdn_out_i28_write;
+wire   [47:0] grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_tdn_out_i21_din;
+wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_tdn_out_i21_write;
 wire   [13:0] grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_col_loop_cnt;
 wire   [7:0] grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_p_alpha_lut_V_address0;
 wire    grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_p_alpha_lut_V_ce0;
@@ -412,11 +412,11 @@ cisp_lite_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop grp_cisp_td
     .ap_done(grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_ap_done),
     .ap_idle(grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_ap_idle),
     .ap_ready(grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_ap_ready),
-    .strm_yuv_merge_out_i27_dout(strm_yuv_merge_out_i27_dout),
-    .strm_yuv_merge_out_i27_num_data_valid(2'd0),
-    .strm_yuv_merge_out_i27_fifo_cap(2'd0),
-    .strm_yuv_merge_out_i27_empty_n(strm_yuv_merge_out_i27_empty_n),
-    .strm_yuv_merge_out_i27_read(grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_strm_yuv_merge_out_i27_read),
+    .strm_csc_out_copy_i19_dout(strm_csc_out_copy_i19_dout),
+    .strm_csc_out_copy_i19_num_data_valid(2'd0),
+    .strm_csc_out_copy_i19_fifo_cap(2'd0),
+    .strm_csc_out_copy_i19_empty_n(strm_csc_out_copy_i19_empty_n),
+    .strm_csc_out_copy_i19_read(grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_strm_csc_out_copy_i19_read),
     .tdn_ref_in45_dout(tdn_ref_in45_dout),
     .tdn_ref_in45_num_data_valid(2'd0),
     .tdn_ref_in45_fifo_cap(2'd0),
@@ -448,21 +448,21 @@ cisp_lite_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop grp_cisp_tdn_8_1_4096_4096_P
     .ap_done(grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_ap_done),
     .ap_idle(grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_ap_idle),
     .ap_ready(grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_ap_ready),
-    .strm_yuv_merge_out_i27_dout(strm_yuv_merge_out_i27_dout),
-    .strm_yuv_merge_out_i27_num_data_valid(2'd0),
-    .strm_yuv_merge_out_i27_fifo_cap(2'd0),
-    .strm_yuv_merge_out_i27_empty_n(strm_yuv_merge_out_i27_empty_n),
-    .strm_yuv_merge_out_i27_read(grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_yuv_merge_out_i27_read),
+    .strm_csc_out_copy_i19_dout(strm_csc_out_copy_i19_dout),
+    .strm_csc_out_copy_i19_num_data_valid(2'd0),
+    .strm_csc_out_copy_i19_fifo_cap(2'd0),
+    .strm_csc_out_copy_i19_empty_n(strm_csc_out_copy_i19_empty_n),
+    .strm_csc_out_copy_i19_read(grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_csc_out_copy_i19_read),
     .tdn_ref_in45_dout(tdn_ref_in45_dout),
     .tdn_ref_in45_num_data_valid(2'd0),
     .tdn_ref_in45_fifo_cap(2'd0),
     .tdn_ref_in45_empty_n(tdn_ref_in45_empty_n),
     .tdn_ref_in45_read(grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_tdn_ref_in45_read),
-    .strm_tdn_out_i28_din(grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_tdn_out_i28_din),
-    .strm_tdn_out_i28_num_data_valid(2'd0),
-    .strm_tdn_out_i28_fifo_cap(2'd0),
-    .strm_tdn_out_i28_full_n(strm_tdn_out_i28_full_n),
-    .strm_tdn_out_i28_write(grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_tdn_out_i28_write),
+    .strm_tdn_out_i21_din(grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_tdn_out_i21_din),
+    .strm_tdn_out_i21_num_data_valid(2'd0),
+    .strm_tdn_out_i21_fifo_cap(2'd0),
+    .strm_tdn_out_i21_full_n(strm_tdn_out_i21_full_n),
+    .strm_tdn_out_i21_write(grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_tdn_out_i21_write),
     .tmp_23(tmp_23_cast_reg_801),
     .tmp_22(tmp_22_cast_reg_796),
     .tmp_21(trunc_ln674_29_reg_791),
@@ -526,7 +526,7 @@ cisp_lite_mux_232_48_1_1 #(
     .din1_WIDTH( 48 ),
     .din2_WIDTH( 32 ),
     .dout_WIDTH( 48 ))
-mux_232_48_1_1_U3410(
+mux_232_48_1_1_U2300(
     .din0(in_word_c_0395_fu_132),
     .din1(in_word_c_0397_fu_136),
     .din2(row_i0_reg_254),
@@ -540,7 +540,7 @@ cisp_lite_mux_232_48_1_1 #(
     .din1_WIDTH( 48 ),
     .din2_WIDTH( 32 ),
     .dout_WIDTH( 48 ))
-mux_232_48_1_1_U3411(
+mux_232_48_1_1_U2301(
     .din0(in_word_r_0399_fu_140),
     .din1(in_word_r_0401_fu_144),
     .din2(row_i0_reg_254),
@@ -554,7 +554,7 @@ cisp_lite_mux_232_48_1_1 #(
     .din1_WIDTH( 48 ),
     .din2_WIDTH( 32 ),
     .dout_WIDTH( 48 ))
-mux_232_48_1_1_U3412(
+mux_232_48_1_1_U2302(
     .din0(in_word_c_0395_fu_132),
     .din1(in_word_c_0397_fu_136),
     .din2(empty_331_reg_242),
@@ -568,7 +568,7 @@ cisp_lite_mux_232_48_1_1 #(
     .din1_WIDTH( 48 ),
     .din2_WIDTH( 32 ),
     .dout_WIDTH( 48 ))
-mux_232_48_1_1_U3413(
+mux_232_48_1_1_U2303(
     .din0(in_word_r_0399_fu_140),
     .din1(in_word_r_0401_fu_144),
     .din2(empty_331_reg_242),
@@ -658,7 +658,7 @@ always @ (posedge ap_clk) begin
         if ((cmp_i_i810_fu_527_p2 == 1'd0)) begin
             in_word_c_V_reg_279 <= 48'd0;
         end else if ((cmp_i_i810_fu_527_p2 == 1'd1)) begin
-            in_word_c_V_reg_279 <= strm_yuv_merge_out_i27_dout;
+            in_word_c_V_reg_279 <= strm_csc_out_copy_i19_dout;
         end
     end
 end
@@ -769,7 +769,7 @@ assign ap_ST_fsm_state6_blk = 1'b0;
 assign ap_ST_fsm_state7_blk = 1'b0;
 
 always @ (*) begin
-    if ((((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0)))) begin
+    if ((((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0)))) begin
         ap_ST_fsm_state8_blk = 1'b1;
     end else begin
         ap_ST_fsm_state8_blk = 1'b0;
@@ -779,7 +779,7 @@ end
 assign ap_ST_fsm_state9_blk = 1'b0;
 
 always @ (*) begin
-    if (((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8) & ((exitcond2_reg_716 == 1'd1) | (icmp_ln1073_fu_387_p2 == 1'd1))) | ((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b0)))) begin
+    if (((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8) & ((exitcond2_reg_716 == 1'd1) | (icmp_ln1073_fu_387_p2 == 1'd1))) | ((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b0)))) begin
         ap_done = 1'b1;
     end else begin
         ap_done = 1'b0;
@@ -795,7 +795,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8) & ((exitcond2_reg_716 == 1'd1) | (icmp_ln1073_fu_387_p2 == 1'd1)))) begin
+    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8) & ((exitcond2_reg_716 == 1'd1) | (icmp_ln1073_fu_387_p2 == 1'd1)))) begin
         ap_ready = 1'b1;
     end else begin
         ap_ready = 1'b0;
@@ -817,7 +817,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state5) | (~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8)))) begin
+    if (((1'b1 == ap_CS_fsm_state5) | (~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8)))) begin
         linebuffer_c_V_1_ce0 = 1'b1;
     end else if ((1'b1 == ap_CS_fsm_state10)) begin
         linebuffer_c_V_1_ce0 = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_linebuffer_c_V_1_ce0;
@@ -849,7 +849,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd1) & (icmp_ln1073_fu_387_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state8))) begin
+    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd1) & (icmp_ln1073_fu_387_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state8))) begin
         linebuffer_c_V_1_we0 = 1'b1;
     end else if ((1'b1 == ap_CS_fsm_state10)) begin
         linebuffer_c_V_1_we0 = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_linebuffer_c_V_1_we0;
@@ -875,7 +875,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state5) | (~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8)))) begin
+    if (((1'b1 == ap_CS_fsm_state5) | (~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8)))) begin
         linebuffer_c_V_ce0 = 1'b1;
     end else if ((1'b1 == ap_CS_fsm_state10)) begin
         linebuffer_c_V_ce0 = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_linebuffer_c_V_ce0;
@@ -907,7 +907,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd1) & (icmp_ln1073_fu_387_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state8))) begin
+    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd1) & (icmp_ln1073_fu_387_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state8))) begin
         linebuffer_c_V_we0 = 1'b1;
     end else if ((1'b1 == ap_CS_fsm_state10)) begin
         linebuffer_c_V_we0 = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_linebuffer_c_V_we0;
@@ -933,7 +933,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state5) | (~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8)))) begin
+    if (((1'b1 == ap_CS_fsm_state5) | (~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8)))) begin
         linebuffer_r_V_1_ce0 = 1'b1;
     end else if ((1'b1 == ap_CS_fsm_state10)) begin
         linebuffer_r_V_1_ce0 = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_linebuffer_r_V_1_ce0;
@@ -965,7 +965,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd1) & (icmp_ln1073_fu_387_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state8))) begin
+    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd1) & (icmp_ln1073_fu_387_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state8))) begin
         linebuffer_r_V_1_we0 = 1'b1;
     end else if ((1'b1 == ap_CS_fsm_state10)) begin
         linebuffer_r_V_1_we0 = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_linebuffer_r_V_1_we0;
@@ -991,7 +991,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state5) | (~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8)))) begin
+    if (((1'b1 == ap_CS_fsm_state5) | (~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8)))) begin
         linebuffer_r_V_ce0 = 1'b1;
     end else if ((1'b1 == ap_CS_fsm_state10)) begin
         linebuffer_r_V_ce0 = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_linebuffer_r_V_ce0;
@@ -1023,7 +1023,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd1) & (icmp_ln1073_fu_387_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state8))) begin
+    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd1) & (icmp_ln1073_fu_387_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state8))) begin
         linebuffer_r_V_we0 = 1'b1;
     end else if ((1'b1 == ap_CS_fsm_state10)) begin
         linebuffer_r_V_we0 = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_linebuffer_r_V_we0;
@@ -1091,30 +1091,30 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state10)) begin
-        strm_tdn_out_i28_write = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_tdn_out_i28_write;
-    end else begin
-        strm_tdn_out_i28_write = 1'b0;
-    end
-end
-
-always @ (*) begin
     if (((cmp_i_i810_fu_527_p2 == 1'd1) & (exitcond2_reg_716 == 1'd0) & (icmp_ln1073_fu_387_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state8))) begin
-        strm_yuv_merge_out_i27_blk_n = strm_yuv_merge_out_i27_empty_n;
+        strm_csc_out_copy_i19_blk_n = strm_csc_out_copy_i19_empty_n;
     end else begin
-        strm_yuv_merge_out_i27_blk_n = 1'b1;
+        strm_csc_out_copy_i19_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
-    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (ap_predicate_op99_read_state8 == 1'b1) & (1'b1 == ap_CS_fsm_state8))) begin
-        strm_yuv_merge_out_i27_read = 1'b1;
+    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (ap_predicate_op99_read_state8 == 1'b1) & (1'b1 == ap_CS_fsm_state8))) begin
+        strm_csc_out_copy_i19_read = 1'b1;
     end else if ((1'b1 == ap_CS_fsm_state10)) begin
-        strm_yuv_merge_out_i27_read = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_yuv_merge_out_i27_read;
+        strm_csc_out_copy_i19_read = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_csc_out_copy_i19_read;
     end else if ((1'b1 == ap_CS_fsm_state4)) begin
-        strm_yuv_merge_out_i27_read = grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_strm_yuv_merge_out_i27_read;
+        strm_csc_out_copy_i19_read = grp_cisp_tdn_8_1_4096_4096_Pipeline_linebuffer_init_inner_loop_fu_300_strm_csc_out_copy_i19_read;
     end else begin
-        strm_yuv_merge_out_i27_read = 1'b0;
+        strm_csc_out_copy_i19_read = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state10)) begin
+        strm_tdn_out_i21_write = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_tdn_out_i21_write;
+    end else begin
+        strm_tdn_out_i21_write = 1'b0;
     end
 end
 
@@ -1127,7 +1127,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (ap_predicate_op100_read_state8 == 1'b1) & (1'b1 == ap_CS_fsm_state8))) begin
+    if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (ap_predicate_op100_read_state8 == 1'b1) & (1'b1 == ap_CS_fsm_state8))) begin
         tdn_ref_in45_read = 1'b1;
     end else if ((1'b1 == ap_CS_fsm_state10)) begin
         tdn_ref_in45_read = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_tdn_ref_in45_read;
@@ -1178,9 +1178,9 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state8;
         end
         ap_ST_fsm_state8 : begin
-            if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8) & ((exitcond2_reg_716 == 1'd1) | (icmp_ln1073_fu_387_p2 == 1'd1)))) begin
+            if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (1'b1 == ap_CS_fsm_state8) & ((exitcond2_reg_716 == 1'd1) | (icmp_ln1073_fu_387_p2 == 1'd1)))) begin
                 ap_NS_fsm = ap_ST_fsm_state1;
-            end else if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd0) & (icmp_ln1073_fu_387_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state8))) begin
+            end else if ((~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd0) & (icmp_ln1073_fu_387_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state8))) begin
                 ap_NS_fsm = ap_ST_fsm_state9;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state8;
@@ -1223,15 +1223,15 @@ assign ap_CS_fsm_state8 = ap_CS_fsm[32'd7];
 assign ap_CS_fsm_state9 = ap_CS_fsm[32'd8];
 
 always @ (*) begin
-    ap_block_state8 = (((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0)));
+    ap_block_state8 = (((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0)));
 end
 
 always @ (*) begin
-    ap_condition_403 = (~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd0) & (icmp_ln1073_fu_387_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state8));
+    ap_condition_403 = (~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd0) & (icmp_ln1073_fu_387_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state8));
 end
 
 always @ (*) begin
-    ap_condition_587 = (~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_yuv_merge_out_i27_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd0) & (1'b1 == ap_CS_fsm_state8));
+    ap_condition_587 = (~(((tdn_ref_in45_empty_n == 1'b0) & (ap_predicate_op100_read_state8 == 1'b1)) | ((ap_predicate_op99_read_state8 == 1'b1) & (strm_csc_out_copy_i19_empty_n == 1'b0))) & (exitcond2_reg_716 == 1'd0) & (1'b1 == ap_CS_fsm_state8));
 end
 
 always @ (*) begin
@@ -1278,7 +1278,7 @@ assign select_ln150_3_fu_564_p3 = ((trunc_ln150_fu_535_p1[0:0] == 1'b1) ? in_wor
 
 assign select_ln150_fu_540_p3 = ((trunc_ln150_fu_535_p1[0:0] == 1'b1) ? in_word_r_V_reg_268 : in_word_r_0401_fu_144);
 
-assign strm_tdn_out_i28_din = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_tdn_out_i28_din;
+assign strm_tdn_out_i21_din = grp_cisp_tdn_8_1_4096_4096_Pipeline_cols_loop_fu_313_strm_tdn_out_i21_din;
 
 assign tdn_alpha_lut_address0 = grp_cisp_tdn_8_1_4096_4096_Pipeline_alpha_lut_init_loop_fu_290_tdn_alpha_lut_address0;
 

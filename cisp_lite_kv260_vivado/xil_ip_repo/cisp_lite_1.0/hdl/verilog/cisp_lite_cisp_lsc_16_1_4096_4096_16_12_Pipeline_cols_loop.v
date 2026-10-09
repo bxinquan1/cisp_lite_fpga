@@ -588,7 +588,7 @@ wire   [5:0] add_ln135_fu_1148_p2;
 wire   [31:0] q21_j_fu_1169_p2;
 wire   [27:0] tmp_90_fu_1174_p4;
 wire   [0:0] icmp_ln126_1_fu_1184_p2;
-wire   [5:0] add_ln126_7_fu_1190_p2;
+wire   [5:0] add_ln126_6_fu_1190_p2;
 wire   [5:0] add_ln134_1_fu_1202_p2;
 wire   [5:0] q22_j_6_fu_1195_p3;
 wire   [5:0] add_ln135_1_fu_1222_p2;
@@ -2255,7 +2255,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln126_7_fu_1190_p2 = (trunc_ln126_1_reg_2151 + 6'd1);
+assign add_ln126_6_fu_1190_p2 = (trunc_ln126_1_reg_2151 + 6'd1);
 
 assign add_ln126_fu_1116_p2 = (trunc_ln126_reg_2124 + 6'd1);
 
@@ -2623,7 +2623,7 @@ assign q21_j_4_fu_987_p2 = (tmp_g_index_j_6_fu_975_p3 + 32'd1);
 
 assign q21_j_fu_1169_p2 = (tmp_g_index_j_7_reg_2146 + 32'd1);
 
-assign q22_j_6_fu_1195_p3 = ((icmp_ln126_1_fu_1184_p2[0:0] == 1'b1) ? add_ln126_7_fu_1190_p2 : trunc_ln126_1_reg_2151);
+assign q22_j_6_fu_1195_p3 = ((icmp_ln126_1_fu_1184_p2[0:0] == 1'b1) ? add_ln126_6_fu_1190_p2 : trunc_ln126_1_reg_2151);
 
 assign q22_j_fu_1121_p3 = ((icmp_ln126_fu_1111_p2[0:0] == 1'b1) ? add_ln126_fu_1116_p2 : trunc_ln126_reg_2124);
 

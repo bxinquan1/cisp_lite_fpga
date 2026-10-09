@@ -102,9 +102,9 @@ attribute shreg_extract : string;
     signal add_ln256_fu_602_p2 : STD_LOGIC_VECTOR (2 downto 0);
     signal ap_loop_init : STD_LOGIC;
     signal ap_sig_allocacmp_j_42_load : STD_LOGIC_VECTOR (2 downto 0);
-    signal i_42_fu_114 : STD_LOGIC_VECTOR (2 downto 0);
+    signal i_41_fu_114 : STD_LOGIC_VECTOR (2 downto 0);
     signal select_ln255_4_fu_450_p3 : STD_LOGIC_VECTOR (2 downto 0);
-    signal ap_sig_allocacmp_i_42_load : STD_LOGIC_VECTOR (2 downto 0);
+    signal ap_sig_allocacmp_i_41_load : STD_LOGIC_VECTOR (2 downto 0);
     signal indvar_flatten6_fu_118 : STD_LOGIC_VECTOR (4 downto 0);
     signal add_ln255_1_fu_418_p2 : STD_LOGIC_VECTOR (4 downto 0);
     signal ap_sig_allocacmp_indvar_flatten6_load : STD_LOGIC_VECTOR (4 downto 0);
@@ -293,14 +293,14 @@ begin
     end process;
 
 
-    i_42_fu_114_assign_proc : process (ap_clk)
+    i_41_fu_114_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
             if (((ap_start_int = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then
                 if ((icmp_ln255_fu_412_p2 = ap_const_lv1_0)) then 
-                    i_42_fu_114 <= select_ln255_4_fu_450_p3;
+                    i_41_fu_114 <= select_ln255_4_fu_450_p3;
                 elsif ((ap_loop_init = ap_const_logic_1)) then 
-                    i_42_fu_114 <= ap_const_lv3_0;
+                    i_41_fu_114 <= ap_const_lv3_0;
                 end if;
             end if; 
         end if;
@@ -470,7 +470,7 @@ begin
         end case;
     end process;
     add_ln255_1_fu_418_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_indvar_flatten6_load) + unsigned(ap_const_lv5_1));
-    add_ln255_fu_430_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_i_42_load) + unsigned(ap_const_lv3_1));
+    add_ln255_fu_430_p2 <= std_logic_vector(unsigned(ap_sig_allocacmp_i_41_load) + unsigned(ap_const_lv3_1));
     add_ln256_fu_602_p2 <= std_logic_vector(unsigned(select_ln255_fu_442_p3) + unsigned(ap_const_lv3_1));
     ap_CS_fsm_state1 <= ap_CS_fsm(0);
 
@@ -531,12 +531,12 @@ begin
     end process;
 
 
-    ap_sig_allocacmp_i_42_load_assign_proc : process(ap_CS_fsm_state1, ap_loop_init, i_42_fu_114)
+    ap_sig_allocacmp_i_41_load_assign_proc : process(ap_CS_fsm_state1, ap_loop_init, i_41_fu_114)
     begin
         if (((ap_loop_init = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
-            ap_sig_allocacmp_i_42_load <= ap_const_lv3_0;
+            ap_sig_allocacmp_i_41_load <= ap_const_lv3_0;
         else 
-            ap_sig_allocacmp_i_42_load <= i_42_fu_114;
+            ap_sig_allocacmp_i_41_load <= i_41_fu_114;
         end if; 
     end process;
 
@@ -742,7 +742,7 @@ begin
     p_mid2_fu_462_p3 <= (trunc_ln255_fu_458_p1 & ap_const_lv2_0);
     select_ln255_4_fu_450_p3 <= 
         add_ln255_fu_430_p2 when (icmp_ln256_fu_436_p2(0) = '1') else 
-        ap_sig_allocacmp_i_42_load;
+        ap_sig_allocacmp_i_41_load;
     select_ln255_fu_442_p3 <= 
         ap_const_lv3_0 when (icmp_ln256_fu_436_p2(0) = '1') else 
         ap_sig_allocacmp_j_42_load;

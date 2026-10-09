@@ -66,15 +66,15 @@ wire    grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_r
 wire    grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_ccm_out_i15_read;
 wire   [47:0] grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_ltm_out_i16_din;
 wire    grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_ltm_out_i16_write;
-wire   [13:0] grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln277_cast;
+wire   [13:0] grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln310_cast;
 reg    grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_start_reg;
 wire    ap_CS_fsm_state2;
 wire   [0:0] icmp_ln1073_fu_105_p2;
 wire    ap_CS_fsm_state3;
 reg   [13:0] i_07_fu_52;
 wire   [13:0] i_26_fu_110_p2;
-wire   [14:0] zext_ln277_fu_77_p1;
-wire   [14:0] add_ln277_fu_81_p2;
+wire   [14:0] zext_ln310_fu_77_p1;
+wire   [14:0] add_ln310_fu_81_p2;
 reg   [2:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
 wire    ap_ST_fsm_state2_blk;
@@ -104,7 +104,7 @@ cisp_lite_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop grp_top_strm
     .strm_ltm_out_i16_fifo_cap(2'd0),
     .strm_ltm_out_i16_full_n(strm_ltm_out_i16_full_n),
     .strm_ltm_out_i16_write(grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_ltm_out_i16_write),
-    .lshr_ln277_cast(grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln277_cast)
+    .lshr_ln310_cast(grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln310_cast)
 );
 
 always @ (posedge ap_clk) begin
@@ -222,7 +222,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln277_fu_81_p2 = (zext_ln277_fu_77_p1 + 15'd1);
+assign add_ln310_fu_81_p2 = (zext_ln310_fu_77_p1 + 15'd1);
 
 assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
 
@@ -232,7 +232,7 @@ assign ap_CS_fsm_state3 = ap_CS_fsm[32'd2];
 
 assign grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_start = grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_start_reg;
 
-assign grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln277_cast = {{add_ln277_fu_81_p2[14:1]}};
+assign grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln310_cast = {{add_ln310_fu_81_p2[14:1]}};
 
 assign i_26_fu_110_p2 = (i_07_fu_52 + 14'd1);
 
@@ -240,6 +240,6 @@ assign icmp_ln1073_fu_105_p2 = ((i_07_fu_52 == height) ? 1'b1 : 1'b0);
 
 assign strm_ltm_out_i16_din = grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_ltm_out_i16_din;
 
-assign zext_ln277_fu_77_p1 = width;
+assign zext_ln310_fu_77_p1 = width;
 
 endmodule //cisp_lite_top_strm_chn_bits_cut_16_8_1_4096_4096_s

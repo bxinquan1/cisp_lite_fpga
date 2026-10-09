@@ -63,7 +63,7 @@ attribute shreg_extract : string;
     signal grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_ccm_out_i15_read : STD_LOGIC;
     signal grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_ltm_out_i16_din : STD_LOGIC_VECTOR (47 downto 0);
     signal grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_ltm_out_i16_write : STD_LOGIC;
-    signal grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln277_cast : STD_LOGIC_VECTOR (13 downto 0);
+    signal grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln310_cast : STD_LOGIC_VECTOR (13 downto 0);
     signal grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
@@ -72,8 +72,8 @@ attribute shreg_extract : string;
     attribute fsm_encoding of ap_CS_fsm_state3 : signal is "none";
     signal i_07_fu_52 : STD_LOGIC_VECTOR (13 downto 0);
     signal i_26_fu_110_p2 : STD_LOGIC_VECTOR (13 downto 0);
-    signal zext_ln277_fu_77_p1 : STD_LOGIC_VECTOR (14 downto 0);
-    signal add_ln277_fu_81_p2 : STD_LOGIC_VECTOR (14 downto 0);
+    signal zext_ln310_fu_77_p1 : STD_LOGIC_VECTOR (14 downto 0);
+    signal add_ln310_fu_81_p2 : STD_LOGIC_VECTOR (14 downto 0);
     signal ap_NS_fsm : STD_LOGIC_VECTOR (2 downto 0);
     signal ap_ST_fsm_state1_blk : STD_LOGIC;
     signal ap_ST_fsm_state2_blk : STD_LOGIC;
@@ -98,7 +98,7 @@ attribute shreg_extract : string;
         strm_ltm_out_i16_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_ltm_out_i16_full_n : IN STD_LOGIC;
         strm_ltm_out_i16_write : OUT STD_LOGIC;
-        lshr_ln277_cast : IN STD_LOGIC_VECTOR (13 downto 0) );
+        lshr_ln310_cast : IN STD_LOGIC_VECTOR (13 downto 0) );
     end component;
 
 
@@ -122,7 +122,7 @@ begin
         strm_ltm_out_i16_fifo_cap => ap_const_lv2_0,
         strm_ltm_out_i16_full_n => strm_ltm_out_i16_full_n,
         strm_ltm_out_i16_write => grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_strm_ltm_out_i16_write,
-        lshr_ln277_cast => grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln277_cast);
+        lshr_ln310_cast => grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln310_cast);
 
 
 
@@ -192,7 +192,7 @@ begin
                 ap_NS_fsm <= "XXX";
         end case;
     end process;
-    add_ln277_fu_81_p2 <= std_logic_vector(unsigned(zext_ln277_fu_77_p1) + unsigned(ap_const_lv15_1));
+    add_ln310_fu_81_p2 <= std_logic_vector(unsigned(zext_ln310_fu_77_p1) + unsigned(ap_const_lv15_1));
     ap_CS_fsm_state1 <= ap_CS_fsm(0);
     ap_CS_fsm_state2 <= ap_CS_fsm(1);
     ap_CS_fsm_state3 <= ap_CS_fsm(2);
@@ -248,7 +248,7 @@ begin
     end process;
 
     grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_start <= grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_ap_start_reg;
-    grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln277_cast <= add_ln277_fu_81_p2(14 downto 1);
+    grp_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop_fu_68_lshr_ln310_cast <= add_ln310_fu_81_p2(14 downto 1);
     i_26_fu_110_p2 <= std_logic_vector(unsigned(i_07_fu_52) + unsigned(ap_const_lv14_1));
     icmp_ln1073_fu_105_p2 <= "1" when (i_07_fu_52 = height) else "0";
 
@@ -272,5 +272,5 @@ begin
         end if; 
     end process;
 
-    zext_ln277_fu_77_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(width),15));
+    zext_ln310_fu_77_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(width),15));
 end behav;

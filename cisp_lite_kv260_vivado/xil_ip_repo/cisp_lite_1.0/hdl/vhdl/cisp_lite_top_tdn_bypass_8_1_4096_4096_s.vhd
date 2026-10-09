@@ -17,21 +17,21 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    strm_yuv_merge_out_i27_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-    strm_yuv_merge_out_i27_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_yuv_merge_out_i27_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_yuv_merge_out_i27_empty_n : IN STD_LOGIC;
-    strm_yuv_merge_out_i27_read : OUT STD_LOGIC;
+    strm_csc_out_copy_i19_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+    strm_csc_out_copy_i19_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_csc_out_copy_i19_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_csc_out_copy_i19_empty_n : IN STD_LOGIC;
+    strm_csc_out_copy_i19_read : OUT STD_LOGIC;
     tdn_ref_in45_dout : IN STD_LOGIC_VECTOR (47 downto 0);
     tdn_ref_in45_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
     tdn_ref_in45_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
     tdn_ref_in45_empty_n : IN STD_LOGIC;
     tdn_ref_in45_read : OUT STD_LOGIC;
-    strm_tdn_out_i28_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-    strm_tdn_out_i28_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_tdn_out_i28_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_tdn_out_i28_full_n : IN STD_LOGIC;
-    strm_tdn_out_i28_write : OUT STD_LOGIC;
+    strm_tdn_out_i21_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+    strm_tdn_out_i21_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_tdn_out_i21_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_tdn_out_i21_full_n : IN STD_LOGIC;
+    strm_tdn_out_i21_write : OUT STD_LOGIC;
     width : IN STD_LOGIC_VECTOR (13 downto 0);
     height : IN STD_LOGIC_VECTOR (13 downto 0) );
 end;
@@ -65,10 +65,10 @@ attribute shreg_extract : string;
     signal grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_done : STD_LOGIC;
     signal grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_idle : STD_LOGIC;
     signal grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_ready : STD_LOGIC;
-    signal grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_yuv_merge_out_i27_read : STD_LOGIC;
+    signal grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_copy_i19_read : STD_LOGIC;
     signal grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_tdn_ref_in45_read : STD_LOGIC;
-    signal grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i28_din : STD_LOGIC_VECTOR (47 downto 0);
-    signal grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i28_write : STD_LOGIC;
+    signal grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i21_din : STD_LOGIC_VECTOR (47 downto 0);
+    signal grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i21_write : STD_LOGIC;
     signal grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_lshr_ln23_cast : STD_LOGIC_VECTOR (13 downto 0);
     signal grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state2 : STD_LOGIC;
@@ -94,21 +94,21 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_yuv_merge_out_i27_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-        strm_yuv_merge_out_i27_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_yuv_merge_out_i27_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_yuv_merge_out_i27_empty_n : IN STD_LOGIC;
-        strm_yuv_merge_out_i27_read : OUT STD_LOGIC;
+        strm_csc_out_copy_i19_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+        strm_csc_out_copy_i19_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_copy_i19_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_csc_out_copy_i19_empty_n : IN STD_LOGIC;
+        strm_csc_out_copy_i19_read : OUT STD_LOGIC;
         tdn_ref_in45_dout : IN STD_LOGIC_VECTOR (47 downto 0);
         tdn_ref_in45_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         tdn_ref_in45_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
         tdn_ref_in45_empty_n : IN STD_LOGIC;
         tdn_ref_in45_read : OUT STD_LOGIC;
-        strm_tdn_out_i28_din : OUT STD_LOGIC_VECTOR (47 downto 0);
-        strm_tdn_out_i28_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_tdn_out_i28_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_tdn_out_i28_full_n : IN STD_LOGIC;
-        strm_tdn_out_i28_write : OUT STD_LOGIC;
+        strm_tdn_out_i21_din : OUT STD_LOGIC_VECTOR (47 downto 0);
+        strm_tdn_out_i21_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_tdn_out_i21_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_tdn_out_i21_full_n : IN STD_LOGIC;
+        strm_tdn_out_i21_write : OUT STD_LOGIC;
         lshr_ln23_cast : IN STD_LOGIC_VECTOR (13 downto 0) );
     end component;
 
@@ -123,21 +123,21 @@ begin
         ap_done => grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_done,
         ap_idle => grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_idle,
         ap_ready => grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_ap_ready,
-        strm_yuv_merge_out_i27_dout => strm_yuv_merge_out_i27_dout,
-        strm_yuv_merge_out_i27_num_data_valid => ap_const_lv2_0,
-        strm_yuv_merge_out_i27_fifo_cap => ap_const_lv2_0,
-        strm_yuv_merge_out_i27_empty_n => strm_yuv_merge_out_i27_empty_n,
-        strm_yuv_merge_out_i27_read => grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_yuv_merge_out_i27_read,
+        strm_csc_out_copy_i19_dout => strm_csc_out_copy_i19_dout,
+        strm_csc_out_copy_i19_num_data_valid => ap_const_lv2_0,
+        strm_csc_out_copy_i19_fifo_cap => ap_const_lv2_0,
+        strm_csc_out_copy_i19_empty_n => strm_csc_out_copy_i19_empty_n,
+        strm_csc_out_copy_i19_read => grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_copy_i19_read,
         tdn_ref_in45_dout => tdn_ref_in45_dout,
         tdn_ref_in45_num_data_valid => ap_const_lv2_0,
         tdn_ref_in45_fifo_cap => ap_const_lv2_0,
         tdn_ref_in45_empty_n => tdn_ref_in45_empty_n,
         tdn_ref_in45_read => grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_tdn_ref_in45_read,
-        strm_tdn_out_i28_din => grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i28_din,
-        strm_tdn_out_i28_num_data_valid => ap_const_lv2_0,
-        strm_tdn_out_i28_fifo_cap => ap_const_lv2_0,
-        strm_tdn_out_i28_full_n => strm_tdn_out_i28_full_n,
-        strm_tdn_out_i28_write => grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i28_write,
+        strm_tdn_out_i21_din => grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i21_din,
+        strm_tdn_out_i21_num_data_valid => ap_const_lv2_0,
+        strm_tdn_out_i21_fifo_cap => ap_const_lv2_0,
+        strm_tdn_out_i21_full_n => strm_tdn_out_i21_full_n,
+        strm_tdn_out_i21_write => grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i21_write,
         lshr_ln23_cast => grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_lshr_ln23_cast);
 
 
@@ -267,24 +267,24 @@ begin
     grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_lshr_ln23_cast <= add_ln23_fu_85_p2(14 downto 1);
     i_2_fu_114_p2 <= std_logic_vector(unsigned(i_fu_54) + unsigned(ap_const_lv14_1));
     icmp_ln1073_fu_109_p2 <= "1" when (i_fu_54 = height) else "0";
-    strm_tdn_out_i28_din <= grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i28_din;
 
-    strm_tdn_out_i28_write_assign_proc : process(grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i28_write, ap_CS_fsm_state3)
+    strm_csc_out_copy_i19_read_assign_proc : process(grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_copy_i19_read, ap_CS_fsm_state3)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_tdn_out_i28_write <= grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i28_write;
+            strm_csc_out_copy_i19_read <= grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_csc_out_copy_i19_read;
         else 
-            strm_tdn_out_i28_write <= ap_const_logic_0;
+            strm_csc_out_copy_i19_read <= ap_const_logic_0;
         end if; 
     end process;
 
+    strm_tdn_out_i21_din <= grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i21_din;
 
-    strm_yuv_merge_out_i27_read_assign_proc : process(grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_yuv_merge_out_i27_read, ap_CS_fsm_state3)
+    strm_tdn_out_i21_write_assign_proc : process(grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i21_write, ap_CS_fsm_state3)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_yuv_merge_out_i27_read <= grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_yuv_merge_out_i27_read;
+            strm_tdn_out_i21_write <= grp_top_tdn_bypass_8_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i21_write;
         else 
-            strm_yuv_merge_out_i27_read <= ap_const_logic_0;
+            strm_tdn_out_i21_write <= ap_const_logic_0;
         end if; 
     end process;
 

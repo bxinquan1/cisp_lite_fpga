@@ -7,7 +7,7 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="cisp_lite_cisp_lite,hls_ip_2022_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xck26-sfvc784-2LV-c,HLS_INPUT_CLOCK=5.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=3.650000,HLS_SYN_LAT=-1,HLS_SYN_TPT=none,HLS_SYN_MEM=153,HLS_SYN_DSP=0,HLS_SYN_FF=73413,HLS_SYN_LUT=142680,HLS_VERSION=2022_1}" *)
+(* CORE_GENERATION_INFO="cisp_lite_cisp_lite,hls_ip_2022_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xck26-sfvc784-2LV-c,HLS_INPUT_CLOCK=5.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=3.650000,HLS_SYN_LAT=-1,HLS_SYN_TPT=none,HLS_SYN_MEM=153,HLS_SYN_DSP=0,HLS_SYN_FF=73230,HLS_SYN_LUT=142289,HLS_VERSION=2022_1}" *)
 
 module cisp_lite (
         ap_clk,
@@ -86,136 +86,134 @@ module cisp_lite (
         interrupt
 );
 
-parameter    ap_ST_fsm_state1 = 130'd1;
-parameter    ap_ST_fsm_state2 = 130'd2;
-parameter    ap_ST_fsm_state3 = 130'd4;
-parameter    ap_ST_fsm_state4 = 130'd8;
-parameter    ap_ST_fsm_state5 = 130'd16;
-parameter    ap_ST_fsm_state6 = 130'd32;
-parameter    ap_ST_fsm_state7 = 130'd64;
-parameter    ap_ST_fsm_state8 = 130'd128;
-parameter    ap_ST_fsm_state9 = 130'd256;
-parameter    ap_ST_fsm_state10 = 130'd512;
-parameter    ap_ST_fsm_state11 = 130'd1024;
-parameter    ap_ST_fsm_state12 = 130'd2048;
-parameter    ap_ST_fsm_state13 = 130'd4096;
-parameter    ap_ST_fsm_state14 = 130'd8192;
-parameter    ap_ST_fsm_state15 = 130'd16384;
-parameter    ap_ST_fsm_state16 = 130'd32768;
-parameter    ap_ST_fsm_state17 = 130'd65536;
-parameter    ap_ST_fsm_state18 = 130'd131072;
-parameter    ap_ST_fsm_state19 = 130'd262144;
-parameter    ap_ST_fsm_state20 = 130'd524288;
-parameter    ap_ST_fsm_state21 = 130'd1048576;
-parameter    ap_ST_fsm_state22 = 130'd2097152;
-parameter    ap_ST_fsm_state23 = 130'd4194304;
-parameter    ap_ST_fsm_state24 = 130'd8388608;
-parameter    ap_ST_fsm_state25 = 130'd16777216;
-parameter    ap_ST_fsm_state26 = 130'd33554432;
-parameter    ap_ST_fsm_state27 = 130'd67108864;
-parameter    ap_ST_fsm_state28 = 130'd134217728;
-parameter    ap_ST_fsm_state29 = 130'd268435456;
-parameter    ap_ST_fsm_state30 = 130'd536870912;
-parameter    ap_ST_fsm_state31 = 130'd1073741824;
-parameter    ap_ST_fsm_state32 = 130'd2147483648;
-parameter    ap_ST_fsm_state33 = 130'd4294967296;
-parameter    ap_ST_fsm_state34 = 130'd8589934592;
-parameter    ap_ST_fsm_state35 = 130'd17179869184;
-parameter    ap_ST_fsm_state36 = 130'd34359738368;
-parameter    ap_ST_fsm_state37 = 130'd68719476736;
-parameter    ap_ST_fsm_state38 = 130'd137438953472;
-parameter    ap_ST_fsm_state39 = 130'd274877906944;
-parameter    ap_ST_fsm_state40 = 130'd549755813888;
-parameter    ap_ST_fsm_state41 = 130'd1099511627776;
-parameter    ap_ST_fsm_state42 = 130'd2199023255552;
-parameter    ap_ST_fsm_state43 = 130'd4398046511104;
-parameter    ap_ST_fsm_state44 = 130'd8796093022208;
-parameter    ap_ST_fsm_state45 = 130'd17592186044416;
-parameter    ap_ST_fsm_state46 = 130'd35184372088832;
-parameter    ap_ST_fsm_state47 = 130'd70368744177664;
-parameter    ap_ST_fsm_state48 = 130'd140737488355328;
-parameter    ap_ST_fsm_state49 = 130'd281474976710656;
-parameter    ap_ST_fsm_state50 = 130'd562949953421312;
-parameter    ap_ST_fsm_state51 = 130'd1125899906842624;
-parameter    ap_ST_fsm_state52 = 130'd2251799813685248;
-parameter    ap_ST_fsm_state53 = 130'd4503599627370496;
-parameter    ap_ST_fsm_state54 = 130'd9007199254740992;
-parameter    ap_ST_fsm_state55 = 130'd18014398509481984;
-parameter    ap_ST_fsm_state56 = 130'd36028797018963968;
-parameter    ap_ST_fsm_state57 = 130'd72057594037927936;
-parameter    ap_ST_fsm_state58 = 130'd144115188075855872;
-parameter    ap_ST_fsm_state59 = 130'd288230376151711744;
-parameter    ap_ST_fsm_state60 = 130'd576460752303423488;
-parameter    ap_ST_fsm_state61 = 130'd1152921504606846976;
-parameter    ap_ST_fsm_state62 = 130'd2305843009213693952;
-parameter    ap_ST_fsm_state63 = 130'd4611686018427387904;
-parameter    ap_ST_fsm_state64 = 130'd9223372036854775808;
-parameter    ap_ST_fsm_state65 = 130'd18446744073709551616;
-parameter    ap_ST_fsm_state66 = 130'd36893488147419103232;
-parameter    ap_ST_fsm_state67 = 130'd73786976294838206464;
-parameter    ap_ST_fsm_state68 = 130'd147573952589676412928;
-parameter    ap_ST_fsm_state69 = 130'd295147905179352825856;
-parameter    ap_ST_fsm_state70 = 130'd590295810358705651712;
-parameter    ap_ST_fsm_state71 = 130'd1180591620717411303424;
-parameter    ap_ST_fsm_state72 = 130'd2361183241434822606848;
-parameter    ap_ST_fsm_state73 = 130'd4722366482869645213696;
-parameter    ap_ST_fsm_state74 = 130'd9444732965739290427392;
-parameter    ap_ST_fsm_state75 = 130'd18889465931478580854784;
-parameter    ap_ST_fsm_state76 = 130'd37778931862957161709568;
-parameter    ap_ST_fsm_state77 = 130'd75557863725914323419136;
-parameter    ap_ST_fsm_state78 = 130'd151115727451828646838272;
-parameter    ap_ST_fsm_state79 = 130'd302231454903657293676544;
-parameter    ap_ST_fsm_state80 = 130'd604462909807314587353088;
-parameter    ap_ST_fsm_state81 = 130'd1208925819614629174706176;
-parameter    ap_ST_fsm_state82 = 130'd2417851639229258349412352;
-parameter    ap_ST_fsm_state83 = 130'd4835703278458516698824704;
-parameter    ap_ST_fsm_state84 = 130'd9671406556917033397649408;
-parameter    ap_ST_fsm_state85 = 130'd19342813113834066795298816;
-parameter    ap_ST_fsm_state86 = 130'd38685626227668133590597632;
-parameter    ap_ST_fsm_state87 = 130'd77371252455336267181195264;
-parameter    ap_ST_fsm_state88 = 130'd154742504910672534362390528;
-parameter    ap_ST_fsm_state89 = 130'd309485009821345068724781056;
-parameter    ap_ST_fsm_state90 = 130'd618970019642690137449562112;
-parameter    ap_ST_fsm_state91 = 130'd1237940039285380274899124224;
-parameter    ap_ST_fsm_state92 = 130'd2475880078570760549798248448;
-parameter    ap_ST_fsm_state93 = 130'd4951760157141521099596496896;
-parameter    ap_ST_fsm_state94 = 130'd9903520314283042199192993792;
-parameter    ap_ST_fsm_state95 = 130'd19807040628566084398385987584;
-parameter    ap_ST_fsm_state96 = 130'd39614081257132168796771975168;
-parameter    ap_ST_fsm_state97 = 130'd79228162514264337593543950336;
-parameter    ap_ST_fsm_state98 = 130'd158456325028528675187087900672;
-parameter    ap_ST_fsm_state99 = 130'd316912650057057350374175801344;
-parameter    ap_ST_fsm_state100 = 130'd633825300114114700748351602688;
-parameter    ap_ST_fsm_state101 = 130'd1267650600228229401496703205376;
-parameter    ap_ST_fsm_state102 = 130'd2535301200456458802993406410752;
-parameter    ap_ST_fsm_state103 = 130'd5070602400912917605986812821504;
-parameter    ap_ST_fsm_state104 = 130'd10141204801825835211973625643008;
-parameter    ap_ST_fsm_state105 = 130'd20282409603651670423947251286016;
-parameter    ap_ST_fsm_state106 = 130'd40564819207303340847894502572032;
-parameter    ap_ST_fsm_state107 = 130'd81129638414606681695789005144064;
-parameter    ap_ST_fsm_state108 = 130'd162259276829213363391578010288128;
-parameter    ap_ST_fsm_state109 = 130'd324518553658426726783156020576256;
-parameter    ap_ST_fsm_state110 = 130'd649037107316853453566312041152512;
-parameter    ap_ST_fsm_state111 = 130'd1298074214633706907132624082305024;
-parameter    ap_ST_fsm_state112 = 130'd2596148429267413814265248164610048;
-parameter    ap_ST_fsm_state113 = 130'd5192296858534827628530496329220096;
-parameter    ap_ST_fsm_state114 = 130'd10384593717069655257060992658440192;
-parameter    ap_ST_fsm_state115 = 130'd20769187434139310514121985316880384;
-parameter    ap_ST_fsm_state116 = 130'd41538374868278621028243970633760768;
-parameter    ap_ST_fsm_state117 = 130'd83076749736557242056487941267521536;
-parameter    ap_ST_fsm_state118 = 130'd166153499473114484112975882535043072;
-parameter    ap_ST_fsm_state119 = 130'd332306998946228968225951765070086144;
-parameter    ap_ST_fsm_state120 = 130'd664613997892457936451903530140172288;
-parameter    ap_ST_fsm_state121 = 130'd1329227995784915872903807060280344576;
-parameter    ap_ST_fsm_state122 = 130'd2658455991569831745807614120560689152;
-parameter    ap_ST_fsm_state123 = 130'd5316911983139663491615228241121378304;
-parameter    ap_ST_fsm_state124 = 130'd10633823966279326983230456482242756608;
-parameter    ap_ST_fsm_state125 = 130'd21267647932558653966460912964485513216;
-parameter    ap_ST_fsm_state126 = 130'd42535295865117307932921825928971026432;
-parameter    ap_ST_fsm_state127 = 130'd85070591730234615865843651857942052864;
-parameter    ap_ST_fsm_state128 = 130'd170141183460469231731687303715884105728;
-parameter    ap_ST_fsm_state129 = 130'd340282366920938463463374607431768211456;
-parameter    ap_ST_fsm_state130 = 130'd680564733841876926926749214863536422912;
+parameter    ap_ST_fsm_state1 = 128'd1;
+parameter    ap_ST_fsm_state2 = 128'd2;
+parameter    ap_ST_fsm_state3 = 128'd4;
+parameter    ap_ST_fsm_state4 = 128'd8;
+parameter    ap_ST_fsm_state5 = 128'd16;
+parameter    ap_ST_fsm_state6 = 128'd32;
+parameter    ap_ST_fsm_state7 = 128'd64;
+parameter    ap_ST_fsm_state8 = 128'd128;
+parameter    ap_ST_fsm_state9 = 128'd256;
+parameter    ap_ST_fsm_state10 = 128'd512;
+parameter    ap_ST_fsm_state11 = 128'd1024;
+parameter    ap_ST_fsm_state12 = 128'd2048;
+parameter    ap_ST_fsm_state13 = 128'd4096;
+parameter    ap_ST_fsm_state14 = 128'd8192;
+parameter    ap_ST_fsm_state15 = 128'd16384;
+parameter    ap_ST_fsm_state16 = 128'd32768;
+parameter    ap_ST_fsm_state17 = 128'd65536;
+parameter    ap_ST_fsm_state18 = 128'd131072;
+parameter    ap_ST_fsm_state19 = 128'd262144;
+parameter    ap_ST_fsm_state20 = 128'd524288;
+parameter    ap_ST_fsm_state21 = 128'd1048576;
+parameter    ap_ST_fsm_state22 = 128'd2097152;
+parameter    ap_ST_fsm_state23 = 128'd4194304;
+parameter    ap_ST_fsm_state24 = 128'd8388608;
+parameter    ap_ST_fsm_state25 = 128'd16777216;
+parameter    ap_ST_fsm_state26 = 128'd33554432;
+parameter    ap_ST_fsm_state27 = 128'd67108864;
+parameter    ap_ST_fsm_state28 = 128'd134217728;
+parameter    ap_ST_fsm_state29 = 128'd268435456;
+parameter    ap_ST_fsm_state30 = 128'd536870912;
+parameter    ap_ST_fsm_state31 = 128'd1073741824;
+parameter    ap_ST_fsm_state32 = 128'd2147483648;
+parameter    ap_ST_fsm_state33 = 128'd4294967296;
+parameter    ap_ST_fsm_state34 = 128'd8589934592;
+parameter    ap_ST_fsm_state35 = 128'd17179869184;
+parameter    ap_ST_fsm_state36 = 128'd34359738368;
+parameter    ap_ST_fsm_state37 = 128'd68719476736;
+parameter    ap_ST_fsm_state38 = 128'd137438953472;
+parameter    ap_ST_fsm_state39 = 128'd274877906944;
+parameter    ap_ST_fsm_state40 = 128'd549755813888;
+parameter    ap_ST_fsm_state41 = 128'd1099511627776;
+parameter    ap_ST_fsm_state42 = 128'd2199023255552;
+parameter    ap_ST_fsm_state43 = 128'd4398046511104;
+parameter    ap_ST_fsm_state44 = 128'd8796093022208;
+parameter    ap_ST_fsm_state45 = 128'd17592186044416;
+parameter    ap_ST_fsm_state46 = 128'd35184372088832;
+parameter    ap_ST_fsm_state47 = 128'd70368744177664;
+parameter    ap_ST_fsm_state48 = 128'd140737488355328;
+parameter    ap_ST_fsm_state49 = 128'd281474976710656;
+parameter    ap_ST_fsm_state50 = 128'd562949953421312;
+parameter    ap_ST_fsm_state51 = 128'd1125899906842624;
+parameter    ap_ST_fsm_state52 = 128'd2251799813685248;
+parameter    ap_ST_fsm_state53 = 128'd4503599627370496;
+parameter    ap_ST_fsm_state54 = 128'd9007199254740992;
+parameter    ap_ST_fsm_state55 = 128'd18014398509481984;
+parameter    ap_ST_fsm_state56 = 128'd36028797018963968;
+parameter    ap_ST_fsm_state57 = 128'd72057594037927936;
+parameter    ap_ST_fsm_state58 = 128'd144115188075855872;
+parameter    ap_ST_fsm_state59 = 128'd288230376151711744;
+parameter    ap_ST_fsm_state60 = 128'd576460752303423488;
+parameter    ap_ST_fsm_state61 = 128'd1152921504606846976;
+parameter    ap_ST_fsm_state62 = 128'd2305843009213693952;
+parameter    ap_ST_fsm_state63 = 128'd4611686018427387904;
+parameter    ap_ST_fsm_state64 = 128'd9223372036854775808;
+parameter    ap_ST_fsm_state65 = 128'd18446744073709551616;
+parameter    ap_ST_fsm_state66 = 128'd36893488147419103232;
+parameter    ap_ST_fsm_state67 = 128'd73786976294838206464;
+parameter    ap_ST_fsm_state68 = 128'd147573952589676412928;
+parameter    ap_ST_fsm_state69 = 128'd295147905179352825856;
+parameter    ap_ST_fsm_state70 = 128'd590295810358705651712;
+parameter    ap_ST_fsm_state71 = 128'd1180591620717411303424;
+parameter    ap_ST_fsm_state72 = 128'd2361183241434822606848;
+parameter    ap_ST_fsm_state73 = 128'd4722366482869645213696;
+parameter    ap_ST_fsm_state74 = 128'd9444732965739290427392;
+parameter    ap_ST_fsm_state75 = 128'd18889465931478580854784;
+parameter    ap_ST_fsm_state76 = 128'd37778931862957161709568;
+parameter    ap_ST_fsm_state77 = 128'd75557863725914323419136;
+parameter    ap_ST_fsm_state78 = 128'd151115727451828646838272;
+parameter    ap_ST_fsm_state79 = 128'd302231454903657293676544;
+parameter    ap_ST_fsm_state80 = 128'd604462909807314587353088;
+parameter    ap_ST_fsm_state81 = 128'd1208925819614629174706176;
+parameter    ap_ST_fsm_state82 = 128'd2417851639229258349412352;
+parameter    ap_ST_fsm_state83 = 128'd4835703278458516698824704;
+parameter    ap_ST_fsm_state84 = 128'd9671406556917033397649408;
+parameter    ap_ST_fsm_state85 = 128'd19342813113834066795298816;
+parameter    ap_ST_fsm_state86 = 128'd38685626227668133590597632;
+parameter    ap_ST_fsm_state87 = 128'd77371252455336267181195264;
+parameter    ap_ST_fsm_state88 = 128'd154742504910672534362390528;
+parameter    ap_ST_fsm_state89 = 128'd309485009821345068724781056;
+parameter    ap_ST_fsm_state90 = 128'd618970019642690137449562112;
+parameter    ap_ST_fsm_state91 = 128'd1237940039285380274899124224;
+parameter    ap_ST_fsm_state92 = 128'd2475880078570760549798248448;
+parameter    ap_ST_fsm_state93 = 128'd4951760157141521099596496896;
+parameter    ap_ST_fsm_state94 = 128'd9903520314283042199192993792;
+parameter    ap_ST_fsm_state95 = 128'd19807040628566084398385987584;
+parameter    ap_ST_fsm_state96 = 128'd39614081257132168796771975168;
+parameter    ap_ST_fsm_state97 = 128'd79228162514264337593543950336;
+parameter    ap_ST_fsm_state98 = 128'd158456325028528675187087900672;
+parameter    ap_ST_fsm_state99 = 128'd316912650057057350374175801344;
+parameter    ap_ST_fsm_state100 = 128'd633825300114114700748351602688;
+parameter    ap_ST_fsm_state101 = 128'd1267650600228229401496703205376;
+parameter    ap_ST_fsm_state102 = 128'd2535301200456458802993406410752;
+parameter    ap_ST_fsm_state103 = 128'd5070602400912917605986812821504;
+parameter    ap_ST_fsm_state104 = 128'd10141204801825835211973625643008;
+parameter    ap_ST_fsm_state105 = 128'd20282409603651670423947251286016;
+parameter    ap_ST_fsm_state106 = 128'd40564819207303340847894502572032;
+parameter    ap_ST_fsm_state107 = 128'd81129638414606681695789005144064;
+parameter    ap_ST_fsm_state108 = 128'd162259276829213363391578010288128;
+parameter    ap_ST_fsm_state109 = 128'd324518553658426726783156020576256;
+parameter    ap_ST_fsm_state110 = 128'd649037107316853453566312041152512;
+parameter    ap_ST_fsm_state111 = 128'd1298074214633706907132624082305024;
+parameter    ap_ST_fsm_state112 = 128'd2596148429267413814265248164610048;
+parameter    ap_ST_fsm_state113 = 128'd5192296858534827628530496329220096;
+parameter    ap_ST_fsm_state114 = 128'd10384593717069655257060992658440192;
+parameter    ap_ST_fsm_state115 = 128'd20769187434139310514121985316880384;
+parameter    ap_ST_fsm_state116 = 128'd41538374868278621028243970633760768;
+parameter    ap_ST_fsm_state117 = 128'd83076749736557242056487941267521536;
+parameter    ap_ST_fsm_state118 = 128'd166153499473114484112975882535043072;
+parameter    ap_ST_fsm_state119 = 128'd332306998946228968225951765070086144;
+parameter    ap_ST_fsm_state120 = 128'd664613997892457936451903530140172288;
+parameter    ap_ST_fsm_state121 = 128'd1329227995784915872903807060280344576;
+parameter    ap_ST_fsm_state122 = 128'd2658455991569831745807614120560689152;
+parameter    ap_ST_fsm_state123 = 128'd5316911983139663491615228241121378304;
+parameter    ap_ST_fsm_state124 = 128'd10633823966279326983230456482242756608;
+parameter    ap_ST_fsm_state125 = 128'd21267647932558653966460912964485513216;
+parameter    ap_ST_fsm_state126 = 128'd42535295865117307932921825928971026432;
+parameter    ap_ST_fsm_state127 = 128'd85070591730234615865843651857942052864;
+parameter    ap_ST_fsm_state128 = 128'd170141183460469231731687303715884105728;
 parameter    C_S_AXI_CTRL_DATA_WIDTH = 32;
 parameter    C_S_AXI_CTRL_ADDR_WIDTH = 15;
 parameter    C_S_AXI_DATA_WIDTH = 32;
@@ -302,7 +300,7 @@ output   interrupt;
 wire    ap_start;
 reg    ap_done;
 reg    ap_idle;
-(* fsm_encoding = "none" *) reg   [129:0] ap_CS_fsm;
+(* fsm_encoding = "none" *) reg   [127:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
 reg    ap_ready;
 reg   [6:0] isp_cfg_address0;
@@ -312,8 +310,8 @@ wire   [4:0] bnr_range_weight_table_q0;
 wire   [11:0] lsc_grid_gain_table_q0;
 wire   [7:0] drc_lut_table_q0;
 wire   [7:0] gamma_lut_table_q0;
-wire   [4:0] ynr_range_weight_table_q0;
 wire   [7:0] tdn_alpha_lut_q0;
+wire   [4:0] ynr_range_weight_table_q0;
 reg   [5:0] stat_out_address0;
 reg    stat_out_ce0;
 reg    stat_out_we0;
@@ -371,460 +369,456 @@ wire    ap_CS_fsm_state49;
 wire    ap_CS_fsm_state50;
 wire    ap_CS_fsm_state51;
 wire    ap_CS_fsm_state52;
+wire   [13:0] crop_rect_V_6_fu_3654_p1;
+reg   [13:0] crop_rect_V_6_reg_5608;
 wire    ap_CS_fsm_state53;
+wire   [13:0] grp_fu_2684_p4;
+reg   [13:0] crop_rect_V_7_reg_5618;
 wire    ap_CS_fsm_state54;
-wire   [13:0] crop_rect_V_6_fu_3714_p1;
-reg   [13:0] crop_rect_V_6_reg_5696;
 wire    ap_CS_fsm_state55;
-wire   [13:0] grp_fu_2721_p4;
-reg   [13:0] crop_rect_V_7_reg_5706;
 wire    ap_CS_fsm_state56;
+wire   [13:0] crop_rect_1_V_6_fu_3710_p1;
+reg   [13:0] crop_rect_1_V_6_reg_5638;
 wire    ap_CS_fsm_state57;
+reg   [13:0] crop_rect_1_V_7_reg_5648;
 wire    ap_CS_fsm_state58;
-wire   [13:0] crop_rect_1_V_6_fu_3770_p1;
-reg   [13:0] crop_rect_1_V_6_reg_5726;
+wire   [19:0] empty_fu_3738_p1;
+reg   [19:0] empty_reg_5658;
 wire    ap_CS_fsm_state59;
-reg   [13:0] crop_rect_1_V_7_reg_5736;
 wire    ap_CS_fsm_state60;
-wire   [19:0] empty_fu_3798_p1;
-reg   [19:0] empty_reg_5746;
+wire   [13:0] trunc_ln404_fu_3742_p1;
+reg   [13:0] trunc_ln404_reg_5673;
+reg   [13:0] agg_tmp1_reg_5680;
+wire   [1:0] bayer_V_fu_3746_p1;
+reg   [1:0] bayer_V_reg_5687;
 wire    ap_CS_fsm_state61;
+wire   [11:0] dpc_threshold_V_fu_3750_p1;
+reg   [11:0] dpc_threshold_V_reg_5697;
 wire    ap_CS_fsm_state62;
-wire   [13:0] trunc_ln404_fu_3802_p1;
-reg   [13:0] trunc_ln404_reg_5761;
-reg   [13:0] agg_tmp1_reg_5768;
-wire   [1:0] bayer_V_fu_3806_p1;
-reg   [1:0] bayer_V_reg_5775;
+wire   [11:0] dpc_s_threshold_V_fu_3754_p1;
+reg   [11:0] dpc_s_threshold_V_reg_5707;
 wire    ap_CS_fsm_state63;
-wire   [11:0] dpc_threshold_V_fu_3810_p1;
-reg   [11:0] dpc_threshold_V_reg_5785;
+wire   [11:0] dgain_gain_V_fu_3758_p1;
+reg   [11:0] dgain_gain_V_reg_5717;
 wire    ap_CS_fsm_state64;
-wire   [11:0] dpc_s_threshold_V_fu_3814_p1;
-reg   [11:0] dpc_s_threshold_V_reg_5795;
+wire   [13:0] lsc_grid_width_V_fu_3762_p1;
+reg   [13:0] lsc_grid_width_V_reg_5727;
 wire    ap_CS_fsm_state65;
-wire   [11:0] dgain_gain_V_fu_3818_p1;
-reg   [11:0] dgain_gain_V_reg_5805;
+wire   [13:0] lsc_grid_height_V_fu_3766_p1;
+reg   [13:0] lsc_grid_height_V_reg_5737;
 wire    ap_CS_fsm_state66;
-wire   [13:0] lsc_grid_width_V_fu_3822_p1;
-reg   [13:0] lsc_grid_width_V_reg_5815;
+wire   [15:0] lsc_grid_width_mul_V_fu_3770_p1;
+reg   [15:0] lsc_grid_width_mul_V_reg_5747;
 wire    ap_CS_fsm_state67;
-wire   [13:0] lsc_grid_height_V_fu_3826_p1;
-reg   [13:0] lsc_grid_height_V_reg_5825;
+wire   [3:0] lsc_grid_width_rshift_V_fu_3774_p1;
+reg   [3:0] lsc_grid_width_rshift_V_reg_5757;
 wire    ap_CS_fsm_state68;
-wire   [15:0] lsc_grid_width_mul_V_fu_3830_p1;
-reg   [15:0] lsc_grid_width_mul_V_reg_5835;
+wire   [15:0] lsc_grid_height_mul_V_fu_3778_p1;
+reg   [15:0] lsc_grid_height_mul_V_reg_5767;
 wire    ap_CS_fsm_state69;
-wire   [3:0] lsc_grid_width_rshift_V_fu_3834_p1;
-reg   [3:0] lsc_grid_width_rshift_V_reg_5845;
+wire   [3:0] lsc_grid_height_rshift_V_fu_3782_p1;
+reg   [3:0] lsc_grid_height_rshift_V_reg_5777;
 wire    ap_CS_fsm_state70;
-wire   [15:0] lsc_grid_height_mul_V_fu_3838_p1;
-reg   [15:0] lsc_grid_height_mul_V_reg_5855;
+wire   [7:0] stat_af_threshold_V_fu_3786_p1;
+reg   [7:0] stat_af_threshold_V_reg_5787;
 wire    ap_CS_fsm_state71;
-wire   [3:0] lsc_grid_height_rshift_V_fu_3842_p1;
-reg   [3:0] lsc_grid_height_rshift_V_reg_5865;
+wire   [3:0] ynr_cnr_level_V_fu_3790_p1;
+reg   [3:0] ynr_cnr_level_V_reg_5797;
 wire    ap_CS_fsm_state72;
-wire   [7:0] stat_af_threshold_V_fu_3846_p1;
-reg   [7:0] stat_af_threshold_V_reg_5875;
+wire   [7:0] ee_strength_V_fu_3794_p1;
+reg   [7:0] ee_strength_V_reg_5807;
 wire    ap_CS_fsm_state73;
-wire   [3:0] ynr_cnr_level_V_fu_3850_p1;
-reg   [3:0] ynr_cnr_level_V_reg_5885;
+wire   [0:0] tdn_sad3_V_fu_3798_p1;
+reg   [0:0] tdn_sad3_V_reg_5817;
 wire    ap_CS_fsm_state74;
-wire   [7:0] ee_strength_V_fu_3854_p1;
-reg   [7:0] ee_strength_V_reg_5895;
+reg   [2:0] tdn_sad_shift_V_reg_5822;
+reg   [0:0] tdn_chroma_V_reg_5827;
+wire   [15:0] hdr_ratio_V_fu_3820_p1;
+reg   [15:0] hdr_ratio_V_reg_5837;
 wire    ap_CS_fsm_state75;
-wire   [0:0] tdn_sad3_V_fu_3858_p1;
-reg   [0:0] tdn_sad3_V_reg_5905;
+wire   [11:0] hdr_th_lo_V_fu_3824_p1;
+reg   [11:0] hdr_th_lo_V_reg_5847;
 wire    ap_CS_fsm_state76;
-reg   [2:0] tdn_sad_shift_V_reg_5910;
-reg   [0:0] tdn_chroma_V_reg_5915;
-wire   [15:0] hdr_ratio_V_fu_3880_p1;
-reg   [15:0] hdr_ratio_V_reg_5925;
+reg   [11:0] hdr_th_hi_V_reg_5852;
+wire   [11:0] hdr_sat_th_V_fu_3828_p1;
+reg   [11:0] hdr_sat_th_V_reg_5862;
 wire    ap_CS_fsm_state77;
-wire   [11:0] hdr_th_lo_V_fu_3884_p1;
-reg   [11:0] hdr_th_lo_V_reg_5935;
+reg   [11:0] hdr_noise_th_V_reg_5867;
+wire   [15:0] hdr_motion_th_V_fu_3832_p1;
+reg   [15:0] hdr_motion_th_V_reg_5877;
 wire    ap_CS_fsm_state78;
-reg   [11:0] hdr_th_hi_V_reg_5940;
-wire   [11:0] hdr_sat_th_V_fu_3888_p1;
-reg   [11:0] hdr_sat_th_V_reg_5950;
+wire   [4:0] empty_339_fu_3836_p1;
+reg   [4:0] empty_339_reg_5887;
 wire    ap_CS_fsm_state79;
-reg   [11:0] hdr_noise_th_V_reg_5955;
-wire   [15:0] hdr_motion_th_V_fu_3892_p1;
-reg   [15:0] hdr_motion_th_V_reg_5965;
+reg   [0:0] dscale_en_reg_5897;
+wire   [13:0] select_ln853_fu_3840_p3;
+reg   [13:0] select_ln853_reg_5903;
+wire   [13:0] select_ln853_1_fu_3846_p3;
+reg   [13:0] select_ln853_1_reg_5909;
 wire    ap_CS_fsm_state80;
-wire   [4:0] empty_339_fu_3896_p1;
-reg   [4:0] empty_339_reg_5975;
+wire   [13:0] dscale_width_fu_3856_p3;
+reg   [13:0] dscale_width_reg_5920;
+wire   [13:0] dscale_height_fu_3862_p3;
+reg   [13:0] dscale_height_reg_5925;
+wire   [23:0] osd_color_fg_V_fu_3868_p1;
+reg   [23:0] osd_color_fg_V_reg_5930;
 wire    ap_CS_fsm_state81;
-reg   [0:0] dscale_en_reg_5985;
-wire   [13:0] select_ln861_fu_3900_p3;
-reg   [13:0] select_ln861_reg_5991;
-wire   [13:0] select_ln861_1_fu_3906_p3;
-reg   [13:0] select_ln861_1_reg_5997;
+wire   [23:0] osd_color_bg_V_fu_3872_p1;
+reg   [23:0] osd_color_bg_V_reg_5940;
 wire    ap_CS_fsm_state82;
-wire   [13:0] dscale_width_fu_3916_p3;
-reg   [13:0] dscale_width_reg_6008;
-wire   [13:0] dscale_height_fu_3922_p3;
-reg   [13:0] dscale_height_reg_6013;
-wire   [23:0] osd_color_fg_V_fu_3928_p1;
-reg   [23:0] osd_color_fg_V_reg_6018;
+wire   [7:0] osd_blend_V_fu_3876_p1;
+reg   [7:0] osd_blend_V_reg_5950;
 wire    ap_CS_fsm_state83;
-wire   [23:0] osd_color_bg_V_fu_3932_p1;
-reg   [23:0] osd_color_bg_V_reg_6028;
+wire   [1:0] yuv444to422_mode_V_fu_3880_p1;
+reg   [1:0] yuv444to422_mode_V_reg_5960;
 wire    ap_CS_fsm_state84;
-wire   [7:0] osd_blend_V_fu_3936_p1;
-reg   [7:0] osd_blend_V_reg_6038;
+wire   [4:0] empty_340_fu_3884_p1;
+reg   [4:0] empty_340_reg_5970;
 wire    ap_CS_fsm_state85;
-wire   [1:0] yuv444to422_mode_V_fu_3940_p1;
-reg   [1:0] yuv444to422_mode_V_reg_6048;
+reg   [0:0] dscale_en_1_reg_5980;
+wire   [13:0] select_ln855_fu_3888_p3;
+reg   [13:0] select_ln855_reg_5986;
+wire   [13:0] select_ln855_1_fu_3894_p3;
+reg   [13:0] select_ln855_1_reg_5992;
 wire    ap_CS_fsm_state86;
-wire   [4:0] empty_340_fu_3944_p1;
-reg   [4:0] empty_340_reg_6058;
+wire   [13:0] dscale_width_1_fu_3904_p3;
+reg   [13:0] dscale_width_1_reg_6003;
+wire   [13:0] dscale_height_1_fu_3910_p3;
+reg   [13:0] dscale_height_1_reg_6008;
+wire   [23:0] osd_color_fg_1_V_fu_3916_p1;
+reg   [23:0] osd_color_fg_1_V_reg_6013;
 wire    ap_CS_fsm_state87;
-reg   [0:0] dscale_en_1_reg_6068;
-wire   [13:0] select_ln863_fu_3948_p3;
-reg   [13:0] select_ln863_reg_6074;
-wire   [13:0] select_ln863_1_fu_3954_p3;
-reg   [13:0] select_ln863_1_reg_6080;
+wire   [23:0] osd_color_bg_1_V_fu_3920_p1;
+reg   [23:0] osd_color_bg_1_V_reg_6023;
 wire    ap_CS_fsm_state88;
-wire   [13:0] dscale_width_1_fu_3964_p3;
-reg   [13:0] dscale_width_1_reg_6091;
-wire   [13:0] dscale_height_1_fu_3970_p3;
-reg   [13:0] dscale_height_1_reg_6096;
-wire   [23:0] osd_color_fg_1_V_fu_3976_p1;
-reg   [23:0] osd_color_fg_1_V_reg_6101;
+wire   [7:0] osd_blend_1_V_fu_3924_p1;
+reg   [7:0] osd_blend_1_V_reg_6033;
 wire    ap_CS_fsm_state89;
-wire   [23:0] osd_color_bg_1_V_fu_3980_p1;
-reg   [23:0] osd_color_bg_1_V_reg_6111;
+wire   [1:0] yuv444to422_mode_1_V_fu_3928_p1;
+reg   [1:0] yuv444to422_mode_1_V_reg_6043;
 wire    ap_CS_fsm_state90;
-wire   [7:0] osd_blend_1_V_fu_3984_p1;
-reg   [7:0] osd_blend_1_V_reg_6121;
-wire    ap_CS_fsm_state91;
-wire   [1:0] yuv444to422_mode_1_V_fu_3988_p1;
-reg   [1:0] yuv444to422_mode_1_V_reg_6131;
-wire    ap_CS_fsm_state92;
-reg   [3:0] val_V_1_reg_6136;
-wire    ap_CS_fsm_state95;
-reg   [3:0] val_V_3_reg_6141;
-wire    ap_CS_fsm_state97;
-reg   [3:0] val_V_5_reg_6146;
-wire    ap_CS_fsm_state99;
-reg   [3:0] val_V_7_reg_6151;
-wire    ap_CS_fsm_state101;
-reg   [3:0] val_V_9_reg_6156;
-wire    ap_CS_fsm_state103;
-reg   [3:0] val_V_11_reg_6161;
-wire    ap_CS_fsm_state105;
-reg   [3:0] val_V_13_reg_6166;
-wire    ap_CS_fsm_state107;
-reg   [3:0] val_V_15_reg_6171;
-wire    ap_CS_fsm_state109;
-reg   [7:0] val_V_17_reg_6176;
-wire    ap_CS_fsm_state111;
-reg   [7:0] val_V_19_reg_6181;
-wire    ap_CS_fsm_state113;
-reg   [7:0] val_V_21_reg_6186;
-wire    ap_CS_fsm_state115;
-reg   [7:0] val_V_23_reg_6191;
-wire    ap_CS_fsm_state117;
-reg   [7:0] val_V_25_reg_6196;
-wire    ap_CS_fsm_state119;
-reg   [7:0] val_V_27_reg_6201;
-wire    ap_CS_fsm_state121;
-reg   [7:0] val_V_29_reg_6206;
-wire    ap_CS_fsm_state123;
-reg   [7:0] val_V_31_reg_6211;
-wire    ap_CS_fsm_state125;
-reg   [7:0] val_V_33_reg_6216;
-wire    ap_CS_fsm_state127;
-reg   [7:0] val_V_35_reg_6221;
-wire    ap_CS_fsm_state129;
-wire   [47:0] grp_top_pipeline_fu_2315_m_axis_video_TDATA;
-wire   [5:0] grp_top_pipeline_fu_2315_m_axis_video_TKEEP;
-wire   [5:0] grp_top_pipeline_fu_2315_m_axis_video_TSTRB;
-wire   [0:0] grp_top_pipeline_fu_2315_m_axis_video_TUSER;
-wire   [0:0] grp_top_pipeline_fu_2315_m_axis_video_TLAST;
-wire   [0:0] grp_top_pipeline_fu_2315_m_axis_video_TID;
-wire   [0:0] grp_top_pipeline_fu_2315_m_axis_video_TDEST;
-wire   [47:0] grp_top_pipeline_fu_2315_m_axis_video_1_TDATA;
-wire   [5:0] grp_top_pipeline_fu_2315_m_axis_video_1_TKEEP;
-wire   [5:0] grp_top_pipeline_fu_2315_m_axis_video_1_TSTRB;
-wire   [0:0] grp_top_pipeline_fu_2315_m_axis_video_1_TUSER;
-wire   [0:0] grp_top_pipeline_fu_2315_m_axis_video_1_TLAST;
-wire   [0:0] grp_top_pipeline_fu_2315_m_axis_video_1_TID;
-wire   [0:0] grp_top_pipeline_fu_2315_m_axis_video_1_TDEST;
-wire   [7:0] grp_top_pipeline_fu_2315_bnr_range_weight_table_address0;
-wire    grp_top_pipeline_fu_2315_bnr_range_weight_table_ce0;
-wire   [4:0] grp_top_pipeline_fu_2315_bnr_range_weight_table_d0;
-wire    grp_top_pipeline_fu_2315_bnr_range_weight_table_we0;
-wire   [9:0] grp_top_pipeline_fu_2315_lsc_grid_gain_table_address0;
-wire    grp_top_pipeline_fu_2315_lsc_grid_gain_table_ce0;
-wire   [11:0] grp_top_pipeline_fu_2315_lsc_grid_gain_table_d0;
-wire    grp_top_pipeline_fu_2315_lsc_grid_gain_table_we0;
-wire   [35:0] grp_top_pipeline_fu_2315_stat_ae_out_cnt_0_out;
-wire   [35:0] grp_top_pipeline_fu_2315_stat_ae_out_cnt_1_out;
-wire   [35:0] grp_top_pipeline_fu_2315_stat_ae_out_cnt_2_out;
-wire   [35:0] grp_top_pipeline_fu_2315_stat_ae_out_cnt_3_out;
-wire   [35:0] grp_top_pipeline_fu_2315_stat_ae_out_sum_0_out;
-wire   [35:0] grp_top_pipeline_fu_2315_stat_ae_out_sum_1_out;
-wire   [35:0] grp_top_pipeline_fu_2315_stat_ae_out_sum_2_out;
-wire   [35:0] grp_top_pipeline_fu_2315_stat_ae_out_sum_3_out;
-wire   [9:0] grp_top_pipeline_fu_2315_stat_ae_out_hist_address0;
-wire    grp_top_pipeline_fu_2315_stat_ae_out_hist_ce0;
-wire   [35:0] grp_top_pipeline_fu_2315_stat_ae_out_hist_d0;
-wire    grp_top_pipeline_fu_2315_stat_ae_out_hist_we0;
-wire   [39:0] grp_top_pipeline_fu_2315_stat_awb_out_cnt_0_out;
-wire   [39:0] grp_top_pipeline_fu_2315_stat_awb_out_cnt_1_out;
-wire   [39:0] grp_top_pipeline_fu_2315_stat_awb_out_cnt_2_out;
-wire   [39:0] grp_top_pipeline_fu_2315_stat_awb_out_sum_0_out;
-wire   [39:0] grp_top_pipeline_fu_2315_stat_awb_out_sum_1_out;
-wire   [39:0] grp_top_pipeline_fu_2315_stat_awb_out_sum_2_out;
-wire   [7:0] grp_top_pipeline_fu_2315_drc_lut_table_address0;
-wire    grp_top_pipeline_fu_2315_drc_lut_table_ce0;
-wire   [7:0] grp_top_pipeline_fu_2315_drc_lut_table_d0;
-wire    grp_top_pipeline_fu_2315_drc_lut_table_we0;
-wire   [9:0] grp_top_pipeline_fu_2315_gamma_lut_table_address0;
-wire    grp_top_pipeline_fu_2315_gamma_lut_table_ce0;
-wire   [7:0] grp_top_pipeline_fu_2315_gamma_lut_table_d0;
-wire    grp_top_pipeline_fu_2315_gamma_lut_table_we0;
-wire   [39:0] grp_top_pipeline_fu_2315_stat_af_out_fv_0;
-wire   [39:0] grp_top_pipeline_fu_2315_stat_af_out_fv_1;
-wire   [39:0] grp_top_pipeline_fu_2315_stat_af_out_cnt_0;
-wire   [39:0] grp_top_pipeline_fu_2315_stat_af_out_cnt_1;
-wire   [7:0] grp_top_pipeline_fu_2315_ynr_range_weight_table_address0;
-wire    grp_top_pipeline_fu_2315_ynr_range_weight_table_ce0;
-wire   [4:0] grp_top_pipeline_fu_2315_ynr_range_weight_table_d0;
-wire    grp_top_pipeline_fu_2315_ynr_range_weight_table_we0;
-wire   [7:0] grp_top_pipeline_fu_2315_tdn_alpha_lut_address0;
-wire    grp_top_pipeline_fu_2315_tdn_alpha_lut_ce0;
-wire   [7:0] grp_top_pipeline_fu_2315_tdn_alpha_lut_d0;
-wire    grp_top_pipeline_fu_2315_tdn_alpha_lut_we0;
-wire   [47:0] grp_top_pipeline_fu_2315_m_axis_tdn_ref_TDATA;
-wire   [5:0] grp_top_pipeline_fu_2315_m_axis_tdn_ref_TKEEP;
-wire   [5:0] grp_top_pipeline_fu_2315_m_axis_tdn_ref_TSTRB;
-wire   [0:0] grp_top_pipeline_fu_2315_m_axis_tdn_ref_TUSER;
-wire   [0:0] grp_top_pipeline_fu_2315_m_axis_tdn_ref_TLAST;
-wire   [0:0] grp_top_pipeline_fu_2315_m_axis_tdn_ref_TID;
-wire   [0:0] grp_top_pipeline_fu_2315_m_axis_tdn_ref_TDEST;
-wire   [10:0] grp_top_pipeline_fu_2315_osd_ram_address0;
-wire    grp_top_pipeline_fu_2315_osd_ram_ce0;
-wire   [7:0] grp_top_pipeline_fu_2315_osd_ram_d0;
-wire    grp_top_pipeline_fu_2315_osd_ram_we0;
-wire   [10:0] grp_top_pipeline_fu_2315_osd_ram_1_address0;
-wire    grp_top_pipeline_fu_2315_osd_ram_1_ce0;
-wire   [7:0] grp_top_pipeline_fu_2315_osd_ram_1_d0;
-wire    grp_top_pipeline_fu_2315_osd_ram_1_we0;
-wire    grp_top_pipeline_fu_2315_s_axis_video_TREADY;
-wire    grp_top_pipeline_fu_2315_ap_start;
-wire    grp_top_pipeline_fu_2315_s_axis_video_s_TREADY;
-wire    grp_top_pipeline_fu_2315_s_axis_tdn_ref_TREADY;
-wire    grp_top_pipeline_fu_2315_stat_ae_out_cnt_0_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_ae_out_cnt_1_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_ae_out_cnt_2_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_ae_out_cnt_3_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_ae_out_sum_0_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_ae_out_sum_1_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_ae_out_sum_2_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_ae_out_sum_3_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_ap_done;
-wire    grp_top_pipeline_fu_2315_stat_awb_out_cnt_0_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_awb_out_cnt_1_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_awb_out_cnt_2_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_awb_out_sum_0_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_awb_out_sum_1_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_awb_out_sum_2_out_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_af_out_fv_0_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_af_out_fv_1_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_af_out_cnt_0_ap_vld;
-wire    grp_top_pipeline_fu_2315_stat_af_out_cnt_1_ap_vld;
-wire    grp_top_pipeline_fu_2315_m_axis_video_TVALID;
-wire    grp_top_pipeline_fu_2315_m_axis_video_TREADY;
-wire    grp_top_pipeline_fu_2315_m_axis_video_1_TVALID;
-wire    grp_top_pipeline_fu_2315_m_axis_video_1_TREADY;
-wire    grp_top_pipeline_fu_2315_m_axis_tdn_ref_TVALID;
-wire    grp_top_pipeline_fu_2315_m_axis_tdn_ref_TREADY;
-wire    grp_top_pipeline_fu_2315_ap_ready;
-wire    grp_top_pipeline_fu_2315_ap_idle;
-reg    grp_top_pipeline_fu_2315_ap_continue;
-reg    grp_top_pipeline_fu_2315_ap_start_reg;
+reg   [3:0] val_V_1_reg_6048;
 wire    ap_CS_fsm_state93;
+reg   [3:0] val_V_3_reg_6053;
+wire    ap_CS_fsm_state95;
+reg   [3:0] val_V_5_reg_6058;
+wire    ap_CS_fsm_state97;
+reg   [3:0] val_V_7_reg_6063;
+wire    ap_CS_fsm_state99;
+reg   [3:0] val_V_9_reg_6068;
+wire    ap_CS_fsm_state101;
+reg   [3:0] val_V_11_reg_6073;
+wire    ap_CS_fsm_state103;
+reg   [3:0] val_V_13_reg_6078;
+wire    ap_CS_fsm_state105;
+reg   [3:0] val_V_15_reg_6083;
+wire    ap_CS_fsm_state107;
+reg   [7:0] val_V_17_reg_6088;
+wire    ap_CS_fsm_state109;
+reg   [7:0] val_V_19_reg_6093;
+wire    ap_CS_fsm_state111;
+reg   [7:0] val_V_21_reg_6098;
+wire    ap_CS_fsm_state113;
+reg   [7:0] val_V_23_reg_6103;
+wire    ap_CS_fsm_state115;
+reg   [7:0] val_V_25_reg_6108;
+wire    ap_CS_fsm_state117;
+reg   [7:0] val_V_27_reg_6113;
+wire    ap_CS_fsm_state119;
+reg   [7:0] val_V_29_reg_6118;
+wire    ap_CS_fsm_state121;
+reg   [7:0] val_V_31_reg_6123;
+wire    ap_CS_fsm_state123;
+reg   [7:0] val_V_33_reg_6128;
+wire    ap_CS_fsm_state125;
+reg   [7:0] val_V_35_reg_6133;
+wire    ap_CS_fsm_state127;
+wire   [47:0] grp_top_pipeline_fu_2281_m_axis_video_TDATA;
+wire   [5:0] grp_top_pipeline_fu_2281_m_axis_video_TKEEP;
+wire   [5:0] grp_top_pipeline_fu_2281_m_axis_video_TSTRB;
+wire   [0:0] grp_top_pipeline_fu_2281_m_axis_video_TUSER;
+wire   [0:0] grp_top_pipeline_fu_2281_m_axis_video_TLAST;
+wire   [0:0] grp_top_pipeline_fu_2281_m_axis_video_TID;
+wire   [0:0] grp_top_pipeline_fu_2281_m_axis_video_TDEST;
+wire   [47:0] grp_top_pipeline_fu_2281_m_axis_video_1_TDATA;
+wire   [5:0] grp_top_pipeline_fu_2281_m_axis_video_1_TKEEP;
+wire   [5:0] grp_top_pipeline_fu_2281_m_axis_video_1_TSTRB;
+wire   [0:0] grp_top_pipeline_fu_2281_m_axis_video_1_TUSER;
+wire   [0:0] grp_top_pipeline_fu_2281_m_axis_video_1_TLAST;
+wire   [0:0] grp_top_pipeline_fu_2281_m_axis_video_1_TID;
+wire   [0:0] grp_top_pipeline_fu_2281_m_axis_video_1_TDEST;
+wire   [7:0] grp_top_pipeline_fu_2281_bnr_range_weight_table_address0;
+wire    grp_top_pipeline_fu_2281_bnr_range_weight_table_ce0;
+wire   [4:0] grp_top_pipeline_fu_2281_bnr_range_weight_table_d0;
+wire    grp_top_pipeline_fu_2281_bnr_range_weight_table_we0;
+wire   [9:0] grp_top_pipeline_fu_2281_lsc_grid_gain_table_address0;
+wire    grp_top_pipeline_fu_2281_lsc_grid_gain_table_ce0;
+wire   [11:0] grp_top_pipeline_fu_2281_lsc_grid_gain_table_d0;
+wire    grp_top_pipeline_fu_2281_lsc_grid_gain_table_we0;
+wire   [35:0] grp_top_pipeline_fu_2281_stat_ae_out_cnt_0_out;
+wire   [35:0] grp_top_pipeline_fu_2281_stat_ae_out_cnt_1_out;
+wire   [35:0] grp_top_pipeline_fu_2281_stat_ae_out_cnt_2_out;
+wire   [35:0] grp_top_pipeline_fu_2281_stat_ae_out_cnt_3_out;
+wire   [35:0] grp_top_pipeline_fu_2281_stat_ae_out_sum_0_out;
+wire   [35:0] grp_top_pipeline_fu_2281_stat_ae_out_sum_1_out;
+wire   [35:0] grp_top_pipeline_fu_2281_stat_ae_out_sum_2_out;
+wire   [35:0] grp_top_pipeline_fu_2281_stat_ae_out_sum_3_out;
+wire   [9:0] grp_top_pipeline_fu_2281_stat_ae_out_hist_address0;
+wire    grp_top_pipeline_fu_2281_stat_ae_out_hist_ce0;
+wire   [35:0] grp_top_pipeline_fu_2281_stat_ae_out_hist_d0;
+wire    grp_top_pipeline_fu_2281_stat_ae_out_hist_we0;
+wire   [39:0] grp_top_pipeline_fu_2281_stat_awb_out_cnt_0_out;
+wire   [39:0] grp_top_pipeline_fu_2281_stat_awb_out_cnt_1_out;
+wire   [39:0] grp_top_pipeline_fu_2281_stat_awb_out_cnt_2_out;
+wire   [39:0] grp_top_pipeline_fu_2281_stat_awb_out_sum_0_out;
+wire   [39:0] grp_top_pipeline_fu_2281_stat_awb_out_sum_1_out;
+wire   [39:0] grp_top_pipeline_fu_2281_stat_awb_out_sum_2_out;
+wire   [7:0] grp_top_pipeline_fu_2281_drc_lut_table_address0;
+wire    grp_top_pipeline_fu_2281_drc_lut_table_ce0;
+wire   [7:0] grp_top_pipeline_fu_2281_drc_lut_table_d0;
+wire    grp_top_pipeline_fu_2281_drc_lut_table_we0;
+wire   [9:0] grp_top_pipeline_fu_2281_gamma_lut_table_address0;
+wire    grp_top_pipeline_fu_2281_gamma_lut_table_ce0;
+wire   [7:0] grp_top_pipeline_fu_2281_gamma_lut_table_d0;
+wire    grp_top_pipeline_fu_2281_gamma_lut_table_we0;
+wire   [39:0] grp_top_pipeline_fu_2281_stat_af_out_fv_0;
+wire   [39:0] grp_top_pipeline_fu_2281_stat_af_out_fv_1;
+wire   [39:0] grp_top_pipeline_fu_2281_stat_af_out_cnt_0;
+wire   [39:0] grp_top_pipeline_fu_2281_stat_af_out_cnt_1;
+wire   [7:0] grp_top_pipeline_fu_2281_tdn_alpha_lut_address0;
+wire    grp_top_pipeline_fu_2281_tdn_alpha_lut_ce0;
+wire   [7:0] grp_top_pipeline_fu_2281_tdn_alpha_lut_d0;
+wire    grp_top_pipeline_fu_2281_tdn_alpha_lut_we0;
+wire   [47:0] grp_top_pipeline_fu_2281_m_axis_tdn_ref_TDATA;
+wire   [5:0] grp_top_pipeline_fu_2281_m_axis_tdn_ref_TKEEP;
+wire   [5:0] grp_top_pipeline_fu_2281_m_axis_tdn_ref_TSTRB;
+wire   [0:0] grp_top_pipeline_fu_2281_m_axis_tdn_ref_TUSER;
+wire   [0:0] grp_top_pipeline_fu_2281_m_axis_tdn_ref_TLAST;
+wire   [0:0] grp_top_pipeline_fu_2281_m_axis_tdn_ref_TID;
+wire   [0:0] grp_top_pipeline_fu_2281_m_axis_tdn_ref_TDEST;
+wire   [7:0] grp_top_pipeline_fu_2281_ynr_range_weight_table_address0;
+wire    grp_top_pipeline_fu_2281_ynr_range_weight_table_ce0;
+wire   [4:0] grp_top_pipeline_fu_2281_ynr_range_weight_table_d0;
+wire    grp_top_pipeline_fu_2281_ynr_range_weight_table_we0;
+wire   [10:0] grp_top_pipeline_fu_2281_osd_ram_address0;
+wire    grp_top_pipeline_fu_2281_osd_ram_ce0;
+wire   [7:0] grp_top_pipeline_fu_2281_osd_ram_d0;
+wire    grp_top_pipeline_fu_2281_osd_ram_we0;
+wire   [10:0] grp_top_pipeline_fu_2281_osd_ram_1_address0;
+wire    grp_top_pipeline_fu_2281_osd_ram_1_ce0;
+wire   [7:0] grp_top_pipeline_fu_2281_osd_ram_1_d0;
+wire    grp_top_pipeline_fu_2281_osd_ram_1_we0;
+wire    grp_top_pipeline_fu_2281_s_axis_video_TREADY;
+wire    grp_top_pipeline_fu_2281_ap_start;
+wire    grp_top_pipeline_fu_2281_s_axis_video_s_TREADY;
+wire    grp_top_pipeline_fu_2281_s_axis_tdn_ref_TREADY;
+wire    grp_top_pipeline_fu_2281_stat_ae_out_cnt_0_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_ae_out_cnt_1_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_ae_out_cnt_2_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_ae_out_cnt_3_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_ae_out_sum_0_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_ae_out_sum_1_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_ae_out_sum_2_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_ae_out_sum_3_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_ap_done;
+wire    grp_top_pipeline_fu_2281_stat_awb_out_cnt_0_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_awb_out_cnt_1_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_awb_out_cnt_2_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_awb_out_sum_0_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_awb_out_sum_1_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_awb_out_sum_2_out_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_af_out_fv_0_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_af_out_fv_1_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_af_out_cnt_0_ap_vld;
+wire    grp_top_pipeline_fu_2281_stat_af_out_cnt_1_ap_vld;
+wire    grp_top_pipeline_fu_2281_m_axis_video_TVALID;
+wire    grp_top_pipeline_fu_2281_m_axis_video_TREADY;
+wire    grp_top_pipeline_fu_2281_m_axis_video_1_TVALID;
+wire    grp_top_pipeline_fu_2281_m_axis_video_1_TREADY;
+wire    grp_top_pipeline_fu_2281_m_axis_tdn_ref_TVALID;
+wire    grp_top_pipeline_fu_2281_m_axis_tdn_ref_TREADY;
+wire    grp_top_pipeline_fu_2281_ap_ready;
+wire    grp_top_pipeline_fu_2281_ap_idle;
+reg    grp_top_pipeline_fu_2281_ap_continue;
+reg    grp_top_pipeline_fu_2281_ap_start_reg;
+wire    ap_CS_fsm_state91;
+wire    ap_CS_fsm_state92;
+wire    ap_sync_grp_top_pipeline_fu_2281_ap_ready;
+wire    ap_sync_grp_top_pipeline_fu_2281_ap_done;
+reg    ap_block_state92_on_subcall_done;
+reg    ap_sync_reg_grp_top_pipeline_fu_2281_ap_ready;
+reg    ap_sync_reg_grp_top_pipeline_fu_2281_ap_done;
+reg   [11:0] blc_black_val_V_fu_522;
+reg   [11:0] blc_black_val_V_1_fu_526;
+reg   [11:0] blc_black_val_V_2_fu_530;
+reg   [11:0] blc_black_val_V_3_fu_534;
+reg   [11:0] blc_mul_coeff_V_fu_538;
+reg   [11:0] blc_mul_coeff_V_1_fu_542;
+reg   [11:0] blc_mul_coeff_V_2_fu_546;
+reg   [11:0] blc_mul_coeff_V_3_fu_550;
+reg   [11:0] blc_s_black_val_V_fu_554;
+reg   [11:0] blc_s_black_val_V_1_fu_558;
+reg   [11:0] blc_s_black_val_V_2_fu_562;
+reg   [11:0] blc_s_black_val_V_3_fu_566;
+reg   [11:0] blc_s_mul_coeff_V_fu_570;
+reg   [11:0] blc_s_mul_coeff_V_1_fu_574;
+reg   [11:0] blc_s_mul_coeff_V_2_fu_578;
+reg   [11:0] blc_s_mul_coeff_V_3_fu_582;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_fu_586;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_1_fu_590;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_2_fu_594;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_3_fu_598;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_4_fu_602;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_5_fu_606;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_6_fu_610;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_7_fu_614;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_8_fu_618;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_9_fu_622;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_10_fu_626;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_11_fu_630;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_12_fu_634;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_13_fu_638;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_14_fu_642;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_15_fu_646;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_16_fu_650;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_17_fu_654;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_18_fu_658;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_19_fu_662;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_20_fu_666;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_21_fu_670;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_22_fu_674;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_23_fu_678;
+reg   [4:0] bnr_spatial_weight_kernel_1_V_24_fu_682;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_fu_686;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_1_fu_690;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_2_fu_694;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_3_fu_698;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_4_fu_702;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_5_fu_706;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_6_fu_710;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_7_fu_714;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_8_fu_718;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_9_fu_722;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_10_fu_726;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_11_fu_730;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_12_fu_734;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_13_fu_738;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_14_fu_742;
+reg   [4:0] bnr_spatial_weight_kernel_2_V_15_fu_746;
+reg   [13:0] stat_ae_rect_V_fu_750;
+reg   [13:0] stat_ae_rect_V_1_fu_754;
+reg   [13:0] stat_ae_rect_V_2_fu_758;
+reg   [13:0] stat_ae_rect_V_3_fu_762;
+reg   [35:0] stat_ae_out_cnt_V_copyout_fu_518;
+reg   [35:0] stat_ae_out_cnt_V_1_copyout_fu_514;
+reg   [35:0] stat_ae_out_cnt_V_2_copyout_fu_510;
+reg   [35:0] stat_ae_out_cnt_V_3_copyout_fu_506;
+reg   [35:0] stat_ae_out_sum_V_copyout_fu_502;
+reg   [35:0] stat_ae_out_sum_V_1_copyout_fu_498;
+reg   [35:0] stat_ae_out_sum_V_2_copyout_fu_494;
+reg   [35:0] stat_ae_out_sum_V_3_copyout_fu_490;
+reg   [13:0] stat_awb_rect_V_fu_766;
+reg   [13:0] stat_awb_rect_V_1_fu_770;
+reg   [13:0] stat_awb_rect_V_2_fu_774;
+reg   [13:0] stat_awb_rect_V_3_fu_778;
+reg   [15:0] stat_awb_min_val_V_fu_798;
+reg   [15:0] stat_awb_min_val_V_1_fu_802;
+reg   [15:0] stat_awb_min_val_V_2_fu_806;
+reg   [15:0] stat_awb_max_val_V_fu_810;
+reg   [15:0] stat_awb_max_val_V_1_fu_814;
+reg   [15:0] stat_awb_max_val_V_2_fu_818;
+reg   [39:0] stat_awb_out_cnt_V_copyout_fu_486;
+reg   [39:0] stat_awb_out_cnt_V_1_copyout_fu_482;
+reg   [39:0] stat_awb_out_cnt_V_2_copyout_fu_478;
+reg   [39:0] stat_awb_out_sum_V_copyout_fu_474;
+reg   [39:0] stat_awb_out_sum_V_1_copyout_fu_470;
+reg   [39:0] stat_awb_out_sum_V_2_copyout_fu_466;
+reg   [11:0] wb_gain_V_fu_822;
+reg   [11:0] wb_gain_V_1_fu_826;
+reg   [11:0] wb_gain_V_2_fu_830;
+reg   [11:0] ccm_matrix_V_fu_834;
+reg   [11:0] ccm_matrix_V_1_fu_838;
+reg   [11:0] ccm_matrix_V_2_fu_842;
+reg   [11:0] ccm_matrix_V_3_fu_846;
+reg   [11:0] ccm_matrix_V_4_fu_850;
+reg   [11:0] ccm_matrix_V_5_fu_854;
+reg   [11:0] ccm_matrix_V_6_fu_858;
+reg   [11:0] ccm_matrix_V_7_fu_862;
+reg   [11:0] ccm_matrix_V_8_fu_866;
+reg   [13:0] stat_af_rect_V_fu_782;
+reg   [13:0] stat_af_rect_V_1_fu_786;
+reg   [13:0] stat_af_rect_V_2_fu_790;
+reg   [13:0] stat_af_rect_V_3_fu_794;
+reg   [39:0] stat_af_out_fv_V_fu_1066;
+reg   [39:0] stat_af_out_fv_V_1_fu_1070;
+reg   [39:0] stat_af_out_cnt_V_fu_1074;
+reg   [39:0] stat_af_out_cnt_V_1_fu_1078;
+reg   [4:0] ynr_spatial_weight_kernel_V_fu_870;
+reg   [4:0] ynr_spatial_weight_kernel_V_1_fu_874;
+reg   [4:0] ynr_spatial_weight_kernel_V_2_fu_878;
+reg   [4:0] ynr_spatial_weight_kernel_V_3_fu_882;
+reg   [4:0] ynr_spatial_weight_kernel_V_4_fu_886;
+reg   [4:0] ynr_spatial_weight_kernel_V_5_fu_890;
+reg   [4:0] ynr_spatial_weight_kernel_V_6_fu_894;
+reg   [4:0] ynr_spatial_weight_kernel_V_7_fu_898;
+reg   [4:0] ynr_spatial_weight_kernel_V_8_fu_902;
+reg   [4:0] ynr_spatial_weight_kernel_V_9_fu_906;
+reg   [4:0] ynr_spatial_weight_kernel_V_10_fu_910;
+reg   [4:0] ynr_spatial_weight_kernel_V_11_fu_914;
+reg   [4:0] ynr_spatial_weight_kernel_V_12_fu_918;
+reg   [4:0] ynr_spatial_weight_kernel_V_13_fu_922;
+reg   [4:0] ynr_spatial_weight_kernel_V_14_fu_926;
+reg   [4:0] ynr_spatial_weight_kernel_V_15_fu_930;
+reg   [4:0] ynr_spatial_weight_kernel_V_16_fu_934;
+reg   [4:0] ynr_spatial_weight_kernel_V_17_fu_938;
+reg   [4:0] ynr_spatial_weight_kernel_V_18_fu_942;
+reg   [4:0] ynr_spatial_weight_kernel_V_19_fu_946;
+reg   [4:0] ynr_spatial_weight_kernel_V_20_fu_950;
+reg   [4:0] ynr_spatial_weight_kernel_V_21_fu_954;
+reg   [4:0] ynr_spatial_weight_kernel_V_22_fu_958;
+reg   [4:0] ynr_spatial_weight_kernel_V_23_fu_962;
+reg   [4:0] ynr_spatial_weight_kernel_V_24_fu_966;
+reg   [4:0] ynr_spatial_weight_kernel_V_25_fu_970;
+reg   [4:0] ynr_spatial_weight_kernel_V_26_fu_974;
+reg   [4:0] ynr_spatial_weight_kernel_V_27_fu_978;
+reg   [4:0] ynr_spatial_weight_kernel_V_28_fu_982;
+reg   [4:0] ynr_spatial_weight_kernel_V_29_fu_986;
+reg   [4:0] ynr_spatial_weight_kernel_V_30_fu_990;
+reg   [4:0] ynr_spatial_weight_kernel_V_31_fu_994;
+reg   [4:0] ynr_spatial_weight_kernel_V_32_fu_998;
+reg   [4:0] ynr_spatial_weight_kernel_V_33_fu_1002;
+reg   [4:0] ynr_spatial_weight_kernel_V_34_fu_1006;
+reg   [4:0] ynr_spatial_weight_kernel_V_35_fu_1010;
+reg   [4:0] ynr_spatial_weight_kernel_V_36_fu_1014;
+reg   [4:0] ynr_spatial_weight_kernel_V_37_fu_1018;
+reg   [4:0] ynr_spatial_weight_kernel_V_38_fu_1022;
+reg   [4:0] ynr_spatial_weight_kernel_V_39_fu_1026;
+reg   [4:0] ynr_spatial_weight_kernel_V_40_fu_1030;
+reg   [4:0] ynr_spatial_weight_kernel_V_41_fu_1034;
+reg   [4:0] ynr_spatial_weight_kernel_V_42_fu_1038;
+reg   [4:0] ynr_spatial_weight_kernel_V_43_fu_1042;
+reg   [4:0] ynr_spatial_weight_kernel_V_44_fu_1046;
+reg   [4:0] ynr_spatial_weight_kernel_V_45_fu_1050;
+reg   [4:0] ynr_spatial_weight_kernel_V_46_fu_1054;
+reg   [4:0] ynr_spatial_weight_kernel_V_47_fu_1058;
+reg   [4:0] ynr_spatial_weight_kernel_V_48_fu_1062;
+reg   [13:0] crop_rect_V_fu_1082;
+reg   [13:0] crop_rect_V_1_fu_1086;
+reg   [13:0] crop_rect_V_2_fu_1090;
+reg   [13:0] crop_rect_V_3_fu_1094;
+reg   [13:0] osd_rect_V_fu_1098;
+reg   [13:0] osd_rect_V_1_fu_1102;
+reg   [13:0] osd_rect_V_2_fu_1106;
+reg   [13:0] osd_rect_V_3_fu_1110;
+reg   [13:0] crop_rect_1_V_fu_1114;
+reg   [13:0] crop_rect_1_V_1_fu_1118;
+reg   [13:0] crop_rect_1_V_2_fu_1122;
+reg   [13:0] crop_rect_1_V_3_fu_1126;
+reg   [13:0] osd_rect_1_V_fu_1130;
+reg   [13:0] osd_rect_1_V_1_fu_1134;
+reg   [13:0] osd_rect_1_V_2_fu_1138;
+reg   [13:0] osd_rect_1_V_3_fu_1142;
 wire    ap_CS_fsm_state94;
-wire    ap_sync_grp_top_pipeline_fu_2315_ap_ready;
-wire    ap_sync_grp_top_pipeline_fu_2315_ap_done;
-reg    ap_block_state94_on_subcall_done;
-reg    ap_sync_reg_grp_top_pipeline_fu_2315_ap_ready;
-reg    ap_sync_reg_grp_top_pipeline_fu_2315_ap_done;
-reg   [11:0] blc_black_val_V_fu_526;
-reg   [11:0] blc_black_val_V_1_fu_530;
-reg   [11:0] blc_black_val_V_2_fu_534;
-reg   [11:0] blc_black_val_V_3_fu_538;
-reg   [11:0] blc_mul_coeff_V_fu_542;
-reg   [11:0] blc_mul_coeff_V_1_fu_546;
-reg   [11:0] blc_mul_coeff_V_2_fu_550;
-reg   [11:0] blc_mul_coeff_V_3_fu_554;
-reg   [11:0] blc_s_black_val_V_fu_558;
-reg   [11:0] blc_s_black_val_V_1_fu_562;
-reg   [11:0] blc_s_black_val_V_2_fu_566;
-reg   [11:0] blc_s_black_val_V_3_fu_570;
-reg   [11:0] blc_s_mul_coeff_V_fu_574;
-reg   [11:0] blc_s_mul_coeff_V_1_fu_578;
-reg   [11:0] blc_s_mul_coeff_V_2_fu_582;
-reg   [11:0] blc_s_mul_coeff_V_3_fu_586;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_fu_590;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_1_fu_594;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_2_fu_598;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_3_fu_602;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_4_fu_606;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_5_fu_610;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_6_fu_614;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_7_fu_618;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_8_fu_622;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_9_fu_626;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_10_fu_630;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_11_fu_634;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_12_fu_638;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_13_fu_642;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_14_fu_646;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_15_fu_650;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_16_fu_654;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_17_fu_658;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_18_fu_662;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_19_fu_666;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_20_fu_670;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_21_fu_674;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_22_fu_678;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_23_fu_682;
-reg   [4:0] bnr_spatial_weight_kernel_1_V_24_fu_686;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_fu_690;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_1_fu_694;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_2_fu_698;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_3_fu_702;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_4_fu_706;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_5_fu_710;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_6_fu_714;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_7_fu_718;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_8_fu_722;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_9_fu_726;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_10_fu_730;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_11_fu_734;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_12_fu_738;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_13_fu_742;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_14_fu_746;
-reg   [4:0] bnr_spatial_weight_kernel_2_V_15_fu_750;
-reg   [13:0] stat_ae_rect_V_fu_754;
-reg   [13:0] stat_ae_rect_V_1_fu_758;
-reg   [13:0] stat_ae_rect_V_2_fu_762;
-reg   [13:0] stat_ae_rect_V_3_fu_766;
-reg   [35:0] stat_ae_out_cnt_V_copyout_fu_522;
-reg   [35:0] stat_ae_out_cnt_V_1_copyout_fu_518;
-reg   [35:0] stat_ae_out_cnt_V_2_copyout_fu_514;
-reg   [35:0] stat_ae_out_cnt_V_3_copyout_fu_510;
-reg   [35:0] stat_ae_out_sum_V_copyout_fu_506;
-reg   [35:0] stat_ae_out_sum_V_1_copyout_fu_502;
-reg   [35:0] stat_ae_out_sum_V_2_copyout_fu_498;
-reg   [35:0] stat_ae_out_sum_V_3_copyout_fu_494;
-reg   [13:0] stat_awb_rect_V_fu_770;
-reg   [13:0] stat_awb_rect_V_1_fu_774;
-reg   [13:0] stat_awb_rect_V_2_fu_778;
-reg   [13:0] stat_awb_rect_V_3_fu_782;
-reg   [15:0] stat_awb_min_val_V_fu_802;
-reg   [15:0] stat_awb_min_val_V_1_fu_806;
-reg   [15:0] stat_awb_min_val_V_2_fu_810;
-reg   [15:0] stat_awb_max_val_V_fu_814;
-reg   [15:0] stat_awb_max_val_V_1_fu_818;
-reg   [15:0] stat_awb_max_val_V_2_fu_822;
-reg   [39:0] stat_awb_out_cnt_V_copyout_fu_490;
-reg   [39:0] stat_awb_out_cnt_V_1_copyout_fu_486;
-reg   [39:0] stat_awb_out_cnt_V_2_copyout_fu_482;
-reg   [39:0] stat_awb_out_sum_V_copyout_fu_478;
-reg   [39:0] stat_awb_out_sum_V_1_copyout_fu_474;
-reg   [39:0] stat_awb_out_sum_V_2_copyout_fu_470;
-reg   [11:0] wb_gain_V_fu_826;
-reg   [11:0] wb_gain_V_1_fu_830;
-reg   [11:0] wb_gain_V_2_fu_834;
-reg   [11:0] ccm_matrix_V_fu_838;
-reg   [11:0] ccm_matrix_V_1_fu_842;
-reg   [11:0] ccm_matrix_V_2_fu_846;
-reg   [11:0] ccm_matrix_V_3_fu_850;
-reg   [11:0] ccm_matrix_V_4_fu_854;
-reg   [11:0] ccm_matrix_V_5_fu_858;
-reg   [11:0] ccm_matrix_V_6_fu_862;
-reg   [11:0] ccm_matrix_V_7_fu_866;
-reg   [11:0] ccm_matrix_V_8_fu_870;
-reg   [15:0] ccm_offset_V_fu_874;
-reg   [15:0] ccm_offset_V_1_fu_878;
-reg   [15:0] ccm_offset_V_2_fu_882;
-reg   [13:0] stat_af_rect_V_fu_786;
-reg   [13:0] stat_af_rect_V_1_fu_790;
-reg   [13:0] stat_af_rect_V_2_fu_794;
-reg   [13:0] stat_af_rect_V_3_fu_798;
-reg   [39:0] stat_af_out_fv_V_fu_1082;
-reg   [39:0] stat_af_out_fv_V_1_fu_1086;
-reg   [39:0] stat_af_out_cnt_V_fu_1090;
-reg   [39:0] stat_af_out_cnt_V_1_fu_1094;
-reg   [4:0] ynr_spatial_weight_kernel_V_fu_886;
-reg   [4:0] ynr_spatial_weight_kernel_V_1_fu_890;
-reg   [4:0] ynr_spatial_weight_kernel_V_2_fu_894;
-reg   [4:0] ynr_spatial_weight_kernel_V_3_fu_898;
-reg   [4:0] ynr_spatial_weight_kernel_V_4_fu_902;
-reg   [4:0] ynr_spatial_weight_kernel_V_5_fu_906;
-reg   [4:0] ynr_spatial_weight_kernel_V_6_fu_910;
-reg   [4:0] ynr_spatial_weight_kernel_V_7_fu_914;
-reg   [4:0] ynr_spatial_weight_kernel_V_8_fu_918;
-reg   [4:0] ynr_spatial_weight_kernel_V_9_fu_922;
-reg   [4:0] ynr_spatial_weight_kernel_V_10_fu_926;
-reg   [4:0] ynr_spatial_weight_kernel_V_11_fu_930;
-reg   [4:0] ynr_spatial_weight_kernel_V_12_fu_934;
-reg   [4:0] ynr_spatial_weight_kernel_V_13_fu_938;
-reg   [4:0] ynr_spatial_weight_kernel_V_14_fu_942;
-reg   [4:0] ynr_spatial_weight_kernel_V_15_fu_946;
-reg   [4:0] ynr_spatial_weight_kernel_V_16_fu_950;
-reg   [4:0] ynr_spatial_weight_kernel_V_17_fu_954;
-reg   [4:0] ynr_spatial_weight_kernel_V_18_fu_958;
-reg   [4:0] ynr_spatial_weight_kernel_V_19_fu_962;
-reg   [4:0] ynr_spatial_weight_kernel_V_20_fu_966;
-reg   [4:0] ynr_spatial_weight_kernel_V_21_fu_970;
-reg   [4:0] ynr_spatial_weight_kernel_V_22_fu_974;
-reg   [4:0] ynr_spatial_weight_kernel_V_23_fu_978;
-reg   [4:0] ynr_spatial_weight_kernel_V_24_fu_982;
-reg   [4:0] ynr_spatial_weight_kernel_V_25_fu_986;
-reg   [4:0] ynr_spatial_weight_kernel_V_26_fu_990;
-reg   [4:0] ynr_spatial_weight_kernel_V_27_fu_994;
-reg   [4:0] ynr_spatial_weight_kernel_V_28_fu_998;
-reg   [4:0] ynr_spatial_weight_kernel_V_29_fu_1002;
-reg   [4:0] ynr_spatial_weight_kernel_V_30_fu_1006;
-reg   [4:0] ynr_spatial_weight_kernel_V_31_fu_1010;
-reg   [4:0] ynr_spatial_weight_kernel_V_32_fu_1014;
-reg   [4:0] ynr_spatial_weight_kernel_V_33_fu_1018;
-reg   [4:0] ynr_spatial_weight_kernel_V_34_fu_1022;
-reg   [4:0] ynr_spatial_weight_kernel_V_35_fu_1026;
-reg   [4:0] ynr_spatial_weight_kernel_V_36_fu_1030;
-reg   [4:0] ynr_spatial_weight_kernel_V_37_fu_1034;
-reg   [4:0] ynr_spatial_weight_kernel_V_38_fu_1038;
-reg   [4:0] ynr_spatial_weight_kernel_V_39_fu_1042;
-reg   [4:0] ynr_spatial_weight_kernel_V_40_fu_1046;
-reg   [4:0] ynr_spatial_weight_kernel_V_41_fu_1050;
-reg   [4:0] ynr_spatial_weight_kernel_V_42_fu_1054;
-reg   [4:0] ynr_spatial_weight_kernel_V_43_fu_1058;
-reg   [4:0] ynr_spatial_weight_kernel_V_44_fu_1062;
-reg   [4:0] ynr_spatial_weight_kernel_V_45_fu_1066;
-reg   [4:0] ynr_spatial_weight_kernel_V_46_fu_1070;
-reg   [4:0] ynr_spatial_weight_kernel_V_47_fu_1074;
-reg   [4:0] ynr_spatial_weight_kernel_V_48_fu_1078;
-reg   [13:0] crop_rect_V_fu_1098;
-reg   [13:0] crop_rect_V_1_fu_1102;
-reg   [13:0] crop_rect_V_2_fu_1106;
-reg   [13:0] crop_rect_V_3_fu_1110;
-reg   [13:0] osd_rect_V_fu_1114;
-reg   [13:0] osd_rect_V_1_fu_1118;
-reg   [13:0] osd_rect_V_2_fu_1122;
-reg   [13:0] osd_rect_V_3_fu_1126;
-reg   [13:0] crop_rect_1_V_fu_1130;
-reg   [13:0] crop_rect_1_V_1_fu_1134;
-reg   [13:0] crop_rect_1_V_2_fu_1138;
-reg   [13:0] crop_rect_1_V_3_fu_1142;
-reg   [13:0] osd_rect_1_V_fu_1146;
-reg   [13:0] osd_rect_1_V_1_fu_1150;
-reg   [13:0] osd_rect_1_V_2_fu_1154;
-reg   [13:0] osd_rect_1_V_3_fu_1158;
 wire    ap_CS_fsm_state96;
 wire    ap_CS_fsm_state98;
 wire    ap_CS_fsm_state100;
@@ -842,108 +836,105 @@ wire    ap_CS_fsm_state122;
 wire    ap_CS_fsm_state124;
 wire    ap_CS_fsm_state126;
 wire    ap_CS_fsm_state128;
-wire    ap_CS_fsm_state130;
-wire   [11:0] blc_black_val_V_4_fu_2787_p1;
-wire   [11:0] blc_black_val_V_6_fu_2885_p1;
-wire   [11:0] blc_mul_coeff_V_4_fu_2801_p1;
-wire   [11:0] blc_mul_coeff_V_6_fu_2899_p1;
-wire   [11:0] blc_s_black_val_V_4_fu_2815_p1;
-wire   [11:0] blc_s_black_val_V_6_fu_2913_p1;
-wire   [11:0] blc_s_mul_coeff_V_4_fu_2829_p1;
-wire   [11:0] blc_s_mul_coeff_V_6_fu_2927_p1;
-wire   [4:0] bnr_spatial_weight_kernel_1_V_25_fu_3048_p1;
-wire   [4:0] bnr_spatial_weight_kernel_1_V_29_fu_3072_p1;
-wire   [4:0] bnr_spatial_weight_kernel_1_V_33_fu_3096_p1;
-wire   [4:0] bnr_spatial_weight_kernel_1_V_37_fu_3120_p1;
-wire   [4:0] bnr_spatial_weight_kernel_1_V_41_fu_3144_p1;
-wire   [4:0] bnr_spatial_weight_kernel_1_V_45_fu_3168_p1;
-wire   [4:0] bnr_spatial_weight_kernel_1_V_49_fu_3192_p1;
-wire   [4:0] bnr_spatial_weight_kernel_2_V_16_fu_3201_p1;
-wire   [4:0] bnr_spatial_weight_kernel_2_V_20_fu_3225_p1;
-wire   [4:0] bnr_spatial_weight_kernel_2_V_24_fu_3249_p1;
-wire   [4:0] bnr_spatial_weight_kernel_2_V_28_fu_3273_p1;
-wire   [13:0] stat_ae_rect_V_4_fu_2843_p1;
-wire   [13:0] stat_ae_rect_V_6_fu_2941_p1;
-wire   [13:0] stat_awb_rect_V_4_fu_2857_p1;
-wire   [13:0] stat_awb_rect_V_6_fu_2955_p1;
-wire   [13:0] stat_af_rect_V_4_fu_2871_p1;
-wire   [13:0] stat_af_rect_V_6_fu_2969_p1;
-wire   [15:0] stat_awb_min_val_V_3_fu_3297_p1;
-wire   [15:0] stat_awb_min_val_V_5_fu_3353_p1;
-wire   [15:0] stat_awb_max_val_V_3_fu_3311_p1;
-wire   [15:0] stat_awb_max_val_V_5_fu_3362_p1;
-wire   [11:0] wb_gain_V_3_fu_3325_p1;
-wire   [11:0] wb_gain_V_5_fu_3371_p1;
-wire   [11:0] ccm_matrix_V_9_fu_2983_p1;
-wire   [11:0] ccm_matrix_V_11_fu_2997_p1;
-wire   [11:0] ccm_matrix_V_13_fu_3011_p1;
-wire   [11:0] ccm_matrix_V_15_fu_3025_p1;
-wire   [11:0] ccm_matrix_V_17_fu_3039_p1;
-wire   [15:0] ccm_offset_V_3_fu_3339_p1;
-wire   [15:0] ccm_offset_V_5_fu_3380_p1;
-wire   [4:0] ynr_spatial_weight_kernel_V_49_fu_3389_p1;
-wire   [4:0] ynr_spatial_weight_kernel_V_53_fu_3413_p1;
-wire   [4:0] ynr_spatial_weight_kernel_V_57_fu_3437_p1;
-wire   [4:0] ynr_spatial_weight_kernel_V_61_fu_3461_p1;
-wire   [4:0] ynr_spatial_weight_kernel_V_65_fu_3485_p1;
-wire   [4:0] ynr_spatial_weight_kernel_V_69_fu_3509_p1;
-wire   [4:0] ynr_spatial_weight_kernel_V_73_fu_3533_p1;
-wire   [4:0] ynr_spatial_weight_kernel_V_77_fu_3557_p1;
-wire   [4:0] ynr_spatial_weight_kernel_V_81_fu_3581_p1;
-wire   [4:0] ynr_spatial_weight_kernel_V_85_fu_3605_p1;
-wire   [4:0] ynr_spatial_weight_kernel_V_89_fu_3629_p1;
-wire   [4:0] ynr_spatial_weight_kernel_V_93_fu_3653_p1;
-wire   [4:0] ynr_spatial_weight_kernel_V_97_fu_3677_p1;
-wire   [13:0] crop_rect_V_4_fu_3686_p1;
-wire   [13:0] osd_rect_V_4_fu_3700_p1;
-wire   [13:0] osd_rect_V_6_fu_3728_p1;
-wire   [13:0] crop_rect_1_V_4_fu_3742_p1;
-wire   [13:0] osd_rect_1_V_4_fu_3756_p1;
-wire   [13:0] osd_rect_1_V_6_fu_3784_p1;
-wire   [31:0] val_V_fu_3995_p1;
-wire   [31:0] zext_ln404_fu_4010_p1;
-wire   [31:0] val_V_2_fu_4017_p1;
-wire   [31:0] zext_ln404_1_fu_4032_p1;
-wire   [31:0] val_V_4_fu_4039_p1;
-wire   [31:0] zext_ln404_2_fu_4054_p1;
-wire   [31:0] val_V_6_fu_4061_p1;
-wire   [31:0] zext_ln404_3_fu_4076_p1;
-wire   [31:0] val_V_8_fu_4083_p1;
-wire   [31:0] zext_ln404_4_fu_4098_p1;
-wire   [31:0] val_V_10_fu_4105_p1;
-wire   [31:0] zext_ln404_5_fu_4120_p1;
-wire   [31:0] val_V_12_fu_4127_p1;
-wire   [31:0] zext_ln404_6_fu_4142_p1;
-wire   [31:0] val_V_14_fu_4149_p1;
-wire   [31:0] zext_ln404_7_fu_4164_p1;
-wire   [31:0] val_V_16_fu_4171_p1;
-wire   [31:0] zext_ln404_8_fu_4186_p1;
-wire   [31:0] val_V_18_fu_4193_p1;
-wire   [31:0] zext_ln404_9_fu_4208_p1;
-wire   [31:0] val_V_20_fu_4215_p1;
-wire   [31:0] zext_ln404_10_fu_4230_p1;
-wire   [31:0] val_V_22_fu_4237_p1;
-wire   [31:0] zext_ln404_11_fu_4252_p1;
-wire   [31:0] val_V_24_fu_4259_p1;
-wire   [31:0] zext_ln404_12_fu_4274_p1;
-wire   [31:0] val_V_26_fu_4281_p1;
-wire   [31:0] zext_ln404_13_fu_4296_p1;
-wire   [31:0] val_V_28_fu_4303_p1;
-wire   [31:0] zext_ln404_14_fu_4318_p1;
-wire   [31:0] val_V_30_fu_4325_p1;
-wire   [31:0] zext_ln404_15_fu_4340_p1;
-wire   [31:0] val_V_32_fu_4347_p1;
-wire   [31:0] zext_ln404_16_fu_4362_p1;
-wire   [31:0] val_V_34_fu_4369_p1;
+wire   [11:0] blc_black_val_V_4_fu_2750_p1;
+wire   [11:0] blc_black_val_V_6_fu_2848_p1;
+wire   [11:0] blc_mul_coeff_V_4_fu_2764_p1;
+wire   [11:0] blc_mul_coeff_V_6_fu_2862_p1;
+wire   [11:0] blc_s_black_val_V_4_fu_2778_p1;
+wire   [11:0] blc_s_black_val_V_6_fu_2876_p1;
+wire   [11:0] blc_s_mul_coeff_V_4_fu_2792_p1;
+wire   [11:0] blc_s_mul_coeff_V_6_fu_2890_p1;
+wire   [4:0] bnr_spatial_weight_kernel_1_V_25_fu_3011_p1;
+wire   [4:0] bnr_spatial_weight_kernel_1_V_29_fu_3035_p1;
+wire   [4:0] bnr_spatial_weight_kernel_1_V_33_fu_3059_p1;
+wire   [4:0] bnr_spatial_weight_kernel_1_V_37_fu_3083_p1;
+wire   [4:0] bnr_spatial_weight_kernel_1_V_41_fu_3107_p1;
+wire   [4:0] bnr_spatial_weight_kernel_1_V_45_fu_3131_p1;
+wire   [4:0] bnr_spatial_weight_kernel_1_V_49_fu_3155_p1;
+wire   [4:0] bnr_spatial_weight_kernel_2_V_16_fu_3164_p1;
+wire   [4:0] bnr_spatial_weight_kernel_2_V_20_fu_3188_p1;
+wire   [4:0] bnr_spatial_weight_kernel_2_V_24_fu_3212_p1;
+wire   [4:0] bnr_spatial_weight_kernel_2_V_28_fu_3236_p1;
+wire   [13:0] stat_ae_rect_V_4_fu_2806_p1;
+wire   [13:0] stat_ae_rect_V_6_fu_2904_p1;
+wire   [13:0] stat_awb_rect_V_4_fu_2820_p1;
+wire   [13:0] stat_awb_rect_V_6_fu_2918_p1;
+wire   [13:0] stat_af_rect_V_4_fu_2834_p1;
+wire   [13:0] stat_af_rect_V_6_fu_2932_p1;
+wire   [15:0] stat_awb_min_val_V_3_fu_3260_p1;
+wire   [15:0] stat_awb_min_val_V_5_fu_3302_p1;
+wire   [15:0] stat_awb_max_val_V_3_fu_3274_p1;
+wire   [15:0] stat_awb_max_val_V_5_fu_3311_p1;
+wire   [11:0] wb_gain_V_3_fu_3288_p1;
+wire   [11:0] wb_gain_V_5_fu_3320_p1;
+wire   [11:0] ccm_matrix_V_9_fu_2946_p1;
+wire   [11:0] ccm_matrix_V_11_fu_2960_p1;
+wire   [11:0] ccm_matrix_V_13_fu_2974_p1;
+wire   [11:0] ccm_matrix_V_15_fu_2988_p1;
+wire   [11:0] ccm_matrix_V_17_fu_3002_p1;
+wire   [4:0] ynr_spatial_weight_kernel_V_49_fu_3329_p1;
+wire   [4:0] ynr_spatial_weight_kernel_V_53_fu_3353_p1;
+wire   [4:0] ynr_spatial_weight_kernel_V_57_fu_3377_p1;
+wire   [4:0] ynr_spatial_weight_kernel_V_61_fu_3401_p1;
+wire   [4:0] ynr_spatial_weight_kernel_V_65_fu_3425_p1;
+wire   [4:0] ynr_spatial_weight_kernel_V_69_fu_3449_p1;
+wire   [4:0] ynr_spatial_weight_kernel_V_73_fu_3473_p1;
+wire   [4:0] ynr_spatial_weight_kernel_V_77_fu_3497_p1;
+wire   [4:0] ynr_spatial_weight_kernel_V_81_fu_3521_p1;
+wire   [4:0] ynr_spatial_weight_kernel_V_85_fu_3545_p1;
+wire   [4:0] ynr_spatial_weight_kernel_V_89_fu_3569_p1;
+wire   [4:0] ynr_spatial_weight_kernel_V_93_fu_3593_p1;
+wire   [4:0] ynr_spatial_weight_kernel_V_97_fu_3617_p1;
+wire   [13:0] crop_rect_V_4_fu_3626_p1;
+wire   [13:0] osd_rect_V_4_fu_3640_p1;
+wire   [13:0] osd_rect_V_6_fu_3668_p1;
+wire   [13:0] crop_rect_1_V_4_fu_3682_p1;
+wire   [13:0] osd_rect_1_V_4_fu_3696_p1;
+wire   [13:0] osd_rect_1_V_6_fu_3724_p1;
+wire   [31:0] val_V_fu_3935_p1;
+wire   [31:0] zext_ln404_fu_3950_p1;
+wire   [31:0] val_V_2_fu_3957_p1;
+wire   [31:0] zext_ln404_1_fu_3972_p1;
+wire   [31:0] val_V_4_fu_3979_p1;
+wire   [31:0] zext_ln404_2_fu_3994_p1;
+wire   [31:0] val_V_6_fu_4001_p1;
+wire   [31:0] zext_ln404_3_fu_4016_p1;
+wire   [31:0] val_V_8_fu_4023_p1;
+wire   [31:0] zext_ln404_4_fu_4038_p1;
+wire   [31:0] val_V_10_fu_4045_p1;
+wire   [31:0] zext_ln404_5_fu_4060_p1;
+wire   [31:0] val_V_12_fu_4067_p1;
+wire   [31:0] zext_ln404_6_fu_4082_p1;
+wire   [31:0] val_V_14_fu_4089_p1;
+wire   [31:0] zext_ln404_7_fu_4104_p1;
+wire   [31:0] val_V_16_fu_4111_p1;
+wire   [31:0] zext_ln404_8_fu_4126_p1;
+wire   [31:0] val_V_18_fu_4133_p1;
+wire   [31:0] zext_ln404_9_fu_4148_p1;
+wire   [31:0] val_V_20_fu_4155_p1;
+wire   [31:0] zext_ln404_10_fu_4170_p1;
+wire   [31:0] val_V_22_fu_4177_p1;
+wire   [31:0] zext_ln404_11_fu_4192_p1;
+wire   [31:0] val_V_24_fu_4199_p1;
+wire   [31:0] zext_ln404_12_fu_4214_p1;
+wire   [31:0] val_V_26_fu_4221_p1;
+wire   [31:0] zext_ln404_13_fu_4236_p1;
+wire   [31:0] val_V_28_fu_4243_p1;
+wire   [31:0] zext_ln404_14_fu_4258_p1;
+wire   [31:0] val_V_30_fu_4265_p1;
+wire   [31:0] zext_ln404_15_fu_4280_p1;
+wire   [31:0] val_V_32_fu_4287_p1;
+wire   [31:0] zext_ln404_16_fu_4302_p1;
+wire   [31:0] val_V_34_fu_4309_p1;
 wire    regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk;
 wire    regslice_both_m_axis_video_V_data_V_U_apdone_blk;
 wire    regslice_both_m_axis_video_1_V_data_V_U_apdone_blk;
-reg    ap_block_state130;
-wire   [31:0] zext_ln404_17_fu_4384_p1;
-wire   [0:0] grp_fu_2771_p3;
-wire   [13:0] dscale_width_cfg_V_fu_3912_p1;
-wire   [13:0] dscale_width_cfg_1_V_fu_3960_p1;
-reg   [129:0] ap_NS_fsm;
+reg    ap_block_state128;
+wire   [31:0] zext_ln404_17_fu_4324_p1;
+wire   [0:0] grp_fu_2734_p3;
+wire   [13:0] dscale_width_cfg_V_fu_3852_p1;
+wire   [13:0] dscale_width_cfg_1_V_fu_3900_p1;
+reg   [127:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
 wire    ap_ST_fsm_state2_blk;
 wire    ap_ST_fsm_state3_blk;
@@ -1035,9 +1026,9 @@ wire    ap_ST_fsm_state88_blk;
 wire    ap_ST_fsm_state89_blk;
 wire    ap_ST_fsm_state90_blk;
 wire    ap_ST_fsm_state91_blk;
-wire    ap_ST_fsm_state92_blk;
+reg    ap_ST_fsm_state92_blk;
 wire    ap_ST_fsm_state93_blk;
-reg    ap_ST_fsm_state94_blk;
+wire    ap_ST_fsm_state94_blk;
 wire    ap_ST_fsm_state95_blk;
 wire    ap_ST_fsm_state96_blk;
 wire    ap_ST_fsm_state97_blk;
@@ -1071,9 +1062,7 @@ wire    ap_ST_fsm_state124_blk;
 wire    ap_ST_fsm_state125_blk;
 wire    ap_ST_fsm_state126_blk;
 wire    ap_ST_fsm_state127_blk;
-wire    ap_ST_fsm_state128_blk;
-wire    ap_ST_fsm_state129_blk;
-reg    ap_ST_fsm_state130_blk;
+reg    ap_ST_fsm_state128_blk;
 wire    regslice_both_s_axis_video_V_data_V_U_apdone_blk;
 wire   [71:0] s_axis_video_TDATA_int_regslice;
 wire    s_axis_video_TVALID_int_regslice;
@@ -1228,13 +1217,13 @@ wire    ap_ce_reg;
 
 // power-on initialization
 initial begin
-#0 ap_CS_fsm = 130'd1;
-#0 grp_top_pipeline_fu_2315_ap_start_reg = 1'b0;
-#0 ap_sync_reg_grp_top_pipeline_fu_2315_ap_ready = 1'b0;
-#0 ap_sync_reg_grp_top_pipeline_fu_2315_ap_done = 1'b0;
+#0 ap_CS_fsm = 128'd1;
+#0 grp_top_pipeline_fu_2281_ap_start_reg = 1'b0;
+#0 ap_sync_reg_grp_top_pipeline_fu_2281_ap_ready = 1'b0;
+#0 ap_sync_reg_grp_top_pipeline_fu_2281_ap_done = 1'b0;
 end
 
-cisp_lite_top_pipeline grp_top_pipeline_fu_2315(
+cisp_lite_top_pipeline grp_top_pipeline_fu_2281(
     .s_axis_video_TDATA(s_axis_video_TDATA_int_regslice),
     .s_axis_video_TKEEP(s_axis_video_TKEEP_int_regslice),
     .s_axis_video_TSTRB(s_axis_video_TSTRB_int_regslice),
@@ -1249,237 +1238,178 @@ cisp_lite_top_pipeline grp_top_pipeline_fu_2315(
     .s_axis_video_s_TLAST(s_axis_video_s_TLAST_int_regslice),
     .s_axis_video_s_TID(s_axis_video_s_TID_int_regslice),
     .s_axis_video_s_TDEST(s_axis_video_s_TDEST_int_regslice),
-    .m_axis_video_TDATA(grp_top_pipeline_fu_2315_m_axis_video_TDATA),
-    .m_axis_video_TKEEP(grp_top_pipeline_fu_2315_m_axis_video_TKEEP),
-    .m_axis_video_TSTRB(grp_top_pipeline_fu_2315_m_axis_video_TSTRB),
-    .m_axis_video_TUSER(grp_top_pipeline_fu_2315_m_axis_video_TUSER),
-    .m_axis_video_TLAST(grp_top_pipeline_fu_2315_m_axis_video_TLAST),
-    .m_axis_video_TID(grp_top_pipeline_fu_2315_m_axis_video_TID),
-    .m_axis_video_TDEST(grp_top_pipeline_fu_2315_m_axis_video_TDEST),
-    .m_axis_video_1_TDATA(grp_top_pipeline_fu_2315_m_axis_video_1_TDATA),
-    .m_axis_video_1_TKEEP(grp_top_pipeline_fu_2315_m_axis_video_1_TKEEP),
-    .m_axis_video_1_TSTRB(grp_top_pipeline_fu_2315_m_axis_video_1_TSTRB),
-    .m_axis_video_1_TUSER(grp_top_pipeline_fu_2315_m_axis_video_1_TUSER),
-    .m_axis_video_1_TLAST(grp_top_pipeline_fu_2315_m_axis_video_1_TLAST),
-    .m_axis_video_1_TID(grp_top_pipeline_fu_2315_m_axis_video_1_TID),
-    .m_axis_video_1_TDEST(grp_top_pipeline_fu_2315_m_axis_video_1_TDEST),
-    .bayer(bayer_V_reg_5775),
-    .width(trunc_ln404_reg_5761),
-    .height(agg_tmp1_reg_5768),
-    .enable(empty_reg_5746),
-    .dpc_threshold(dpc_threshold_V_reg_5785),
-    .dpc_s_threshold(dpc_s_threshold_V_reg_5795),
-    .blc_black_val_0(blc_black_val_V_fu_526),
-    .blc_black_val_1(blc_black_val_V_1_fu_530),
-    .blc_black_val_2(blc_black_val_V_2_fu_534),
-    .blc_black_val_3(blc_black_val_V_3_fu_538),
-    .blc_mul_coeff_0(blc_mul_coeff_V_fu_542),
-    .blc_mul_coeff_1(blc_mul_coeff_V_1_fu_546),
-    .blc_mul_coeff_2(blc_mul_coeff_V_2_fu_550),
-    .blc_mul_coeff_3(blc_mul_coeff_V_3_fu_554),
-    .blc_s_black_val_0(blc_s_black_val_V_fu_558),
-    .blc_s_black_val_1(blc_s_black_val_V_1_fu_562),
-    .blc_s_black_val_2(blc_s_black_val_V_2_fu_566),
-    .blc_s_black_val_3(blc_s_black_val_V_3_fu_570),
-    .blc_s_mul_coeff_0(blc_s_mul_coeff_V_fu_574),
-    .blc_s_mul_coeff_1(blc_s_mul_coeff_V_1_fu_578),
-    .blc_s_mul_coeff_2(blc_s_mul_coeff_V_2_fu_582),
-    .blc_s_mul_coeff_3(blc_s_mul_coeff_V_3_fu_586),
-    .hdr_ratio(hdr_ratio_V_reg_5925),
-    .hdr_th_lo(hdr_th_lo_V_reg_5935),
-    .hdr_th_hi(hdr_th_hi_V_reg_5940),
-    .hdr_sat_th(hdr_sat_th_V_reg_5950),
-    .hdr_noise_th(hdr_noise_th_V_reg_5955),
-    .hdr_motion_th(hdr_motion_th_V_reg_5965),
-    .bnr_spatial_weight_kernel_1_0(bnr_spatial_weight_kernel_1_V_fu_590),
-    .bnr_spatial_weight_kernel_1_1(bnr_spatial_weight_kernel_1_V_1_fu_594),
-    .bnr_spatial_weight_kernel_1_2(bnr_spatial_weight_kernel_1_V_2_fu_598),
-    .bnr_spatial_weight_kernel_1_3(bnr_spatial_weight_kernel_1_V_3_fu_602),
-    .bnr_spatial_weight_kernel_1_4(bnr_spatial_weight_kernel_1_V_4_fu_606),
-    .bnr_spatial_weight_kernel_1_5(bnr_spatial_weight_kernel_1_V_5_fu_610),
-    .bnr_spatial_weight_kernel_1_6(bnr_spatial_weight_kernel_1_V_6_fu_614),
-    .bnr_spatial_weight_kernel_1_7(bnr_spatial_weight_kernel_1_V_7_fu_618),
-    .bnr_spatial_weight_kernel_1_8(bnr_spatial_weight_kernel_1_V_8_fu_622),
-    .bnr_spatial_weight_kernel_1_9(bnr_spatial_weight_kernel_1_V_9_fu_626),
-    .bnr_spatial_weight_kernel_1_10(bnr_spatial_weight_kernel_1_V_10_fu_630),
-    .bnr_spatial_weight_kernel_1_11(bnr_spatial_weight_kernel_1_V_11_fu_634),
-    .bnr_spatial_weight_kernel_1_12(bnr_spatial_weight_kernel_1_V_12_fu_638),
-    .bnr_spatial_weight_kernel_1_13(bnr_spatial_weight_kernel_1_V_13_fu_642),
-    .bnr_spatial_weight_kernel_1_14(bnr_spatial_weight_kernel_1_V_14_fu_646),
-    .bnr_spatial_weight_kernel_1_15(bnr_spatial_weight_kernel_1_V_15_fu_650),
-    .bnr_spatial_weight_kernel_1_16(bnr_spatial_weight_kernel_1_V_16_fu_654),
-    .bnr_spatial_weight_kernel_1_17(bnr_spatial_weight_kernel_1_V_17_fu_658),
-    .bnr_spatial_weight_kernel_1_18(bnr_spatial_weight_kernel_1_V_18_fu_662),
-    .bnr_spatial_weight_kernel_1_19(bnr_spatial_weight_kernel_1_V_19_fu_666),
-    .bnr_spatial_weight_kernel_1_20(bnr_spatial_weight_kernel_1_V_20_fu_670),
-    .bnr_spatial_weight_kernel_1_21(bnr_spatial_weight_kernel_1_V_21_fu_674),
-    .bnr_spatial_weight_kernel_1_22(bnr_spatial_weight_kernel_1_V_22_fu_678),
-    .bnr_spatial_weight_kernel_1_23(bnr_spatial_weight_kernel_1_V_23_fu_682),
-    .bnr_spatial_weight_kernel_1_24(bnr_spatial_weight_kernel_1_V_24_fu_686),
-    .bnr_spatial_weight_kernel_2_0(bnr_spatial_weight_kernel_2_V_fu_690),
-    .bnr_spatial_weight_kernel_2_1(bnr_spatial_weight_kernel_2_V_1_fu_694),
-    .bnr_spatial_weight_kernel_2_2(bnr_spatial_weight_kernel_2_V_2_fu_698),
-    .bnr_spatial_weight_kernel_2_3(bnr_spatial_weight_kernel_2_V_3_fu_702),
-    .bnr_spatial_weight_kernel_2_4(bnr_spatial_weight_kernel_2_V_4_fu_706),
-    .bnr_spatial_weight_kernel_2_5(bnr_spatial_weight_kernel_2_V_5_fu_710),
-    .bnr_spatial_weight_kernel_2_6(bnr_spatial_weight_kernel_2_V_6_fu_714),
-    .bnr_spatial_weight_kernel_2_7(bnr_spatial_weight_kernel_2_V_7_fu_718),
-    .bnr_spatial_weight_kernel_2_8(bnr_spatial_weight_kernel_2_V_8_fu_722),
-    .bnr_spatial_weight_kernel_2_9(bnr_spatial_weight_kernel_2_V_9_fu_726),
-    .bnr_spatial_weight_kernel_2_10(bnr_spatial_weight_kernel_2_V_10_fu_730),
-    .bnr_spatial_weight_kernel_2_11(bnr_spatial_weight_kernel_2_V_11_fu_734),
-    .bnr_spatial_weight_kernel_2_12(bnr_spatial_weight_kernel_2_V_12_fu_738),
-    .bnr_spatial_weight_kernel_2_13(bnr_spatial_weight_kernel_2_V_13_fu_742),
-    .bnr_spatial_weight_kernel_2_14(bnr_spatial_weight_kernel_2_V_14_fu_746),
-    .bnr_spatial_weight_kernel_2_15(bnr_spatial_weight_kernel_2_V_15_fu_750),
-    .bnr_range_weight_table_address0(grp_top_pipeline_fu_2315_bnr_range_weight_table_address0),
-    .bnr_range_weight_table_ce0(grp_top_pipeline_fu_2315_bnr_range_weight_table_ce0),
-    .bnr_range_weight_table_d0(grp_top_pipeline_fu_2315_bnr_range_weight_table_d0),
+    .m_axis_video_TDATA(grp_top_pipeline_fu_2281_m_axis_video_TDATA),
+    .m_axis_video_TKEEP(grp_top_pipeline_fu_2281_m_axis_video_TKEEP),
+    .m_axis_video_TSTRB(grp_top_pipeline_fu_2281_m_axis_video_TSTRB),
+    .m_axis_video_TUSER(grp_top_pipeline_fu_2281_m_axis_video_TUSER),
+    .m_axis_video_TLAST(grp_top_pipeline_fu_2281_m_axis_video_TLAST),
+    .m_axis_video_TID(grp_top_pipeline_fu_2281_m_axis_video_TID),
+    .m_axis_video_TDEST(grp_top_pipeline_fu_2281_m_axis_video_TDEST),
+    .m_axis_video_1_TDATA(grp_top_pipeline_fu_2281_m_axis_video_1_TDATA),
+    .m_axis_video_1_TKEEP(grp_top_pipeline_fu_2281_m_axis_video_1_TKEEP),
+    .m_axis_video_1_TSTRB(grp_top_pipeline_fu_2281_m_axis_video_1_TSTRB),
+    .m_axis_video_1_TUSER(grp_top_pipeline_fu_2281_m_axis_video_1_TUSER),
+    .m_axis_video_1_TLAST(grp_top_pipeline_fu_2281_m_axis_video_1_TLAST),
+    .m_axis_video_1_TID(grp_top_pipeline_fu_2281_m_axis_video_1_TID),
+    .m_axis_video_1_TDEST(grp_top_pipeline_fu_2281_m_axis_video_1_TDEST),
+    .bayer(bayer_V_reg_5687),
+    .width(trunc_ln404_reg_5673),
+    .height(agg_tmp1_reg_5680),
+    .enable(empty_reg_5658),
+    .dpc_threshold(dpc_threshold_V_reg_5697),
+    .dpc_s_threshold(dpc_s_threshold_V_reg_5707),
+    .blc_black_val_0(blc_black_val_V_fu_522),
+    .blc_black_val_1(blc_black_val_V_1_fu_526),
+    .blc_black_val_2(blc_black_val_V_2_fu_530),
+    .blc_black_val_3(blc_black_val_V_3_fu_534),
+    .blc_mul_coeff_0(blc_mul_coeff_V_fu_538),
+    .blc_mul_coeff_1(blc_mul_coeff_V_1_fu_542),
+    .blc_mul_coeff_2(blc_mul_coeff_V_2_fu_546),
+    .blc_mul_coeff_3(blc_mul_coeff_V_3_fu_550),
+    .blc_s_black_val_0(blc_s_black_val_V_fu_554),
+    .blc_s_black_val_1(blc_s_black_val_V_1_fu_558),
+    .blc_s_black_val_2(blc_s_black_val_V_2_fu_562),
+    .blc_s_black_val_3(blc_s_black_val_V_3_fu_566),
+    .blc_s_mul_coeff_0(blc_s_mul_coeff_V_fu_570),
+    .blc_s_mul_coeff_1(blc_s_mul_coeff_V_1_fu_574),
+    .blc_s_mul_coeff_2(blc_s_mul_coeff_V_2_fu_578),
+    .blc_s_mul_coeff_3(blc_s_mul_coeff_V_3_fu_582),
+    .hdr_ratio(hdr_ratio_V_reg_5837),
+    .hdr_th_lo(hdr_th_lo_V_reg_5847),
+    .hdr_th_hi(hdr_th_hi_V_reg_5852),
+    .hdr_sat_th(hdr_sat_th_V_reg_5862),
+    .hdr_noise_th(hdr_noise_th_V_reg_5867),
+    .hdr_motion_th(hdr_motion_th_V_reg_5877),
+    .bnr_spatial_weight_kernel_1_0(bnr_spatial_weight_kernel_1_V_fu_586),
+    .bnr_spatial_weight_kernel_1_1(bnr_spatial_weight_kernel_1_V_1_fu_590),
+    .bnr_spatial_weight_kernel_1_2(bnr_spatial_weight_kernel_1_V_2_fu_594),
+    .bnr_spatial_weight_kernel_1_3(bnr_spatial_weight_kernel_1_V_3_fu_598),
+    .bnr_spatial_weight_kernel_1_4(bnr_spatial_weight_kernel_1_V_4_fu_602),
+    .bnr_spatial_weight_kernel_1_5(bnr_spatial_weight_kernel_1_V_5_fu_606),
+    .bnr_spatial_weight_kernel_1_6(bnr_spatial_weight_kernel_1_V_6_fu_610),
+    .bnr_spatial_weight_kernel_1_7(bnr_spatial_weight_kernel_1_V_7_fu_614),
+    .bnr_spatial_weight_kernel_1_8(bnr_spatial_weight_kernel_1_V_8_fu_618),
+    .bnr_spatial_weight_kernel_1_9(bnr_spatial_weight_kernel_1_V_9_fu_622),
+    .bnr_spatial_weight_kernel_1_10(bnr_spatial_weight_kernel_1_V_10_fu_626),
+    .bnr_spatial_weight_kernel_1_11(bnr_spatial_weight_kernel_1_V_11_fu_630),
+    .bnr_spatial_weight_kernel_1_12(bnr_spatial_weight_kernel_1_V_12_fu_634),
+    .bnr_spatial_weight_kernel_1_13(bnr_spatial_weight_kernel_1_V_13_fu_638),
+    .bnr_spatial_weight_kernel_1_14(bnr_spatial_weight_kernel_1_V_14_fu_642),
+    .bnr_spatial_weight_kernel_1_15(bnr_spatial_weight_kernel_1_V_15_fu_646),
+    .bnr_spatial_weight_kernel_1_16(bnr_spatial_weight_kernel_1_V_16_fu_650),
+    .bnr_spatial_weight_kernel_1_17(bnr_spatial_weight_kernel_1_V_17_fu_654),
+    .bnr_spatial_weight_kernel_1_18(bnr_spatial_weight_kernel_1_V_18_fu_658),
+    .bnr_spatial_weight_kernel_1_19(bnr_spatial_weight_kernel_1_V_19_fu_662),
+    .bnr_spatial_weight_kernel_1_20(bnr_spatial_weight_kernel_1_V_20_fu_666),
+    .bnr_spatial_weight_kernel_1_21(bnr_spatial_weight_kernel_1_V_21_fu_670),
+    .bnr_spatial_weight_kernel_1_22(bnr_spatial_weight_kernel_1_V_22_fu_674),
+    .bnr_spatial_weight_kernel_1_23(bnr_spatial_weight_kernel_1_V_23_fu_678),
+    .bnr_spatial_weight_kernel_1_24(bnr_spatial_weight_kernel_1_V_24_fu_682),
+    .bnr_spatial_weight_kernel_2_0(bnr_spatial_weight_kernel_2_V_fu_686),
+    .bnr_spatial_weight_kernel_2_1(bnr_spatial_weight_kernel_2_V_1_fu_690),
+    .bnr_spatial_weight_kernel_2_2(bnr_spatial_weight_kernel_2_V_2_fu_694),
+    .bnr_spatial_weight_kernel_2_3(bnr_spatial_weight_kernel_2_V_3_fu_698),
+    .bnr_spatial_weight_kernel_2_4(bnr_spatial_weight_kernel_2_V_4_fu_702),
+    .bnr_spatial_weight_kernel_2_5(bnr_spatial_weight_kernel_2_V_5_fu_706),
+    .bnr_spatial_weight_kernel_2_6(bnr_spatial_weight_kernel_2_V_6_fu_710),
+    .bnr_spatial_weight_kernel_2_7(bnr_spatial_weight_kernel_2_V_7_fu_714),
+    .bnr_spatial_weight_kernel_2_8(bnr_spatial_weight_kernel_2_V_8_fu_718),
+    .bnr_spatial_weight_kernel_2_9(bnr_spatial_weight_kernel_2_V_9_fu_722),
+    .bnr_spatial_weight_kernel_2_10(bnr_spatial_weight_kernel_2_V_10_fu_726),
+    .bnr_spatial_weight_kernel_2_11(bnr_spatial_weight_kernel_2_V_11_fu_730),
+    .bnr_spatial_weight_kernel_2_12(bnr_spatial_weight_kernel_2_V_12_fu_734),
+    .bnr_spatial_weight_kernel_2_13(bnr_spatial_weight_kernel_2_V_13_fu_738),
+    .bnr_spatial_weight_kernel_2_14(bnr_spatial_weight_kernel_2_V_14_fu_742),
+    .bnr_spatial_weight_kernel_2_15(bnr_spatial_weight_kernel_2_V_15_fu_746),
+    .bnr_range_weight_table_address0(grp_top_pipeline_fu_2281_bnr_range_weight_table_address0),
+    .bnr_range_weight_table_ce0(grp_top_pipeline_fu_2281_bnr_range_weight_table_ce0),
+    .bnr_range_weight_table_d0(grp_top_pipeline_fu_2281_bnr_range_weight_table_d0),
     .bnr_range_weight_table_q0(bnr_range_weight_table_q0),
-    .bnr_range_weight_table_we0(grp_top_pipeline_fu_2315_bnr_range_weight_table_we0),
-    .dgain_gain(dgain_gain_V_reg_5805),
-    .lsc_grid_width(lsc_grid_width_V_reg_5815),
-    .lsc_grid_height(lsc_grid_height_V_reg_5825),
-    .lsc_grid_width_mul(lsc_grid_width_mul_V_reg_5835),
-    .lsc_grid_width_rshift(lsc_grid_width_rshift_V_reg_5845),
-    .lsc_grid_height_mul(lsc_grid_height_mul_V_reg_5855),
-    .lsc_grid_height_rshift(lsc_grid_height_rshift_V_reg_5865),
-    .lsc_grid_gain_table_address0(grp_top_pipeline_fu_2315_lsc_grid_gain_table_address0),
-    .lsc_grid_gain_table_ce0(grp_top_pipeline_fu_2315_lsc_grid_gain_table_ce0),
-    .lsc_grid_gain_table_d0(grp_top_pipeline_fu_2315_lsc_grid_gain_table_d0),
+    .bnr_range_weight_table_we0(grp_top_pipeline_fu_2281_bnr_range_weight_table_we0),
+    .dgain_gain(dgain_gain_V_reg_5717),
+    .lsc_grid_width(lsc_grid_width_V_reg_5727),
+    .lsc_grid_height(lsc_grid_height_V_reg_5737),
+    .lsc_grid_width_mul(lsc_grid_width_mul_V_reg_5747),
+    .lsc_grid_width_rshift(lsc_grid_width_rshift_V_reg_5757),
+    .lsc_grid_height_mul(lsc_grid_height_mul_V_reg_5767),
+    .lsc_grid_height_rshift(lsc_grid_height_rshift_V_reg_5777),
+    .lsc_grid_gain_table_address0(grp_top_pipeline_fu_2281_lsc_grid_gain_table_address0),
+    .lsc_grid_gain_table_ce0(grp_top_pipeline_fu_2281_lsc_grid_gain_table_ce0),
+    .lsc_grid_gain_table_d0(grp_top_pipeline_fu_2281_lsc_grid_gain_table_d0),
     .lsc_grid_gain_table_q0(lsc_grid_gain_table_q0),
-    .lsc_grid_gain_table_we0(grp_top_pipeline_fu_2315_lsc_grid_gain_table_we0),
-    .stat_ae_rect_0(stat_ae_rect_V_fu_754),
-    .stat_ae_rect_1(stat_ae_rect_V_1_fu_758),
-    .stat_ae_rect_2(stat_ae_rect_V_2_fu_762),
-    .stat_ae_rect_3(stat_ae_rect_V_3_fu_766),
-    .stat_ae_out_cnt_0_out(grp_top_pipeline_fu_2315_stat_ae_out_cnt_0_out),
-    .stat_ae_out_cnt_1_out(grp_top_pipeline_fu_2315_stat_ae_out_cnt_1_out),
-    .stat_ae_out_cnt_2_out(grp_top_pipeline_fu_2315_stat_ae_out_cnt_2_out),
-    .stat_ae_out_cnt_3_out(grp_top_pipeline_fu_2315_stat_ae_out_cnt_3_out),
-    .stat_ae_out_sum_0_out(grp_top_pipeline_fu_2315_stat_ae_out_sum_0_out),
-    .stat_ae_out_sum_1_out(grp_top_pipeline_fu_2315_stat_ae_out_sum_1_out),
-    .stat_ae_out_sum_2_out(grp_top_pipeline_fu_2315_stat_ae_out_sum_2_out),
-    .stat_ae_out_sum_3_out(grp_top_pipeline_fu_2315_stat_ae_out_sum_3_out),
-    .stat_ae_out_hist_address0(grp_top_pipeline_fu_2315_stat_ae_out_hist_address0),
-    .stat_ae_out_hist_ce0(grp_top_pipeline_fu_2315_stat_ae_out_hist_ce0),
-    .stat_ae_out_hist_d0(grp_top_pipeline_fu_2315_stat_ae_out_hist_d0),
+    .lsc_grid_gain_table_we0(grp_top_pipeline_fu_2281_lsc_grid_gain_table_we0),
+    .stat_ae_rect_0(stat_ae_rect_V_fu_750),
+    .stat_ae_rect_1(stat_ae_rect_V_1_fu_754),
+    .stat_ae_rect_2(stat_ae_rect_V_2_fu_758),
+    .stat_ae_rect_3(stat_ae_rect_V_3_fu_762),
+    .stat_ae_out_cnt_0_out(grp_top_pipeline_fu_2281_stat_ae_out_cnt_0_out),
+    .stat_ae_out_cnt_1_out(grp_top_pipeline_fu_2281_stat_ae_out_cnt_1_out),
+    .stat_ae_out_cnt_2_out(grp_top_pipeline_fu_2281_stat_ae_out_cnt_2_out),
+    .stat_ae_out_cnt_3_out(grp_top_pipeline_fu_2281_stat_ae_out_cnt_3_out),
+    .stat_ae_out_sum_0_out(grp_top_pipeline_fu_2281_stat_ae_out_sum_0_out),
+    .stat_ae_out_sum_1_out(grp_top_pipeline_fu_2281_stat_ae_out_sum_1_out),
+    .stat_ae_out_sum_2_out(grp_top_pipeline_fu_2281_stat_ae_out_sum_2_out),
+    .stat_ae_out_sum_3_out(grp_top_pipeline_fu_2281_stat_ae_out_sum_3_out),
+    .stat_ae_out_hist_address0(grp_top_pipeline_fu_2281_stat_ae_out_hist_address0),
+    .stat_ae_out_hist_ce0(grp_top_pipeline_fu_2281_stat_ae_out_hist_ce0),
+    .stat_ae_out_hist_d0(grp_top_pipeline_fu_2281_stat_ae_out_hist_d0),
     .stat_ae_out_hist_q0(36'd0),
-    .stat_ae_out_hist_we0(grp_top_pipeline_fu_2315_stat_ae_out_hist_we0),
-    .stat_awb_rect_0(stat_awb_rect_V_fu_770),
-    .stat_awb_rect_1(stat_awb_rect_V_1_fu_774),
-    .stat_awb_rect_2(stat_awb_rect_V_2_fu_778),
-    .stat_awb_rect_3(stat_awb_rect_V_3_fu_782),
-    .stat_awb_min_val_0(stat_awb_min_val_V_fu_802),
-    .stat_awb_min_val_1(stat_awb_min_val_V_1_fu_806),
-    .stat_awb_min_val_2(stat_awb_min_val_V_2_fu_810),
-    .stat_awb_max_val_0(stat_awb_max_val_V_fu_814),
-    .stat_awb_max_val_1(stat_awb_max_val_V_1_fu_818),
-    .stat_awb_max_val_2(stat_awb_max_val_V_2_fu_822),
-    .stat_awb_out_cnt_0_out(grp_top_pipeline_fu_2315_stat_awb_out_cnt_0_out),
-    .stat_awb_out_cnt_1_out(grp_top_pipeline_fu_2315_stat_awb_out_cnt_1_out),
-    .stat_awb_out_cnt_2_out(grp_top_pipeline_fu_2315_stat_awb_out_cnt_2_out),
-    .stat_awb_out_sum_0_out(grp_top_pipeline_fu_2315_stat_awb_out_sum_0_out),
-    .stat_awb_out_sum_1_out(grp_top_pipeline_fu_2315_stat_awb_out_sum_1_out),
-    .stat_awb_out_sum_2_out(grp_top_pipeline_fu_2315_stat_awb_out_sum_2_out),
-    .wb_gain_0(wb_gain_V_fu_826),
-    .wb_gain_1(wb_gain_V_1_fu_830),
-    .wb_gain_2(wb_gain_V_2_fu_834),
-    .ccm_matrix_0(ccm_matrix_V_fu_838),
-    .ccm_matrix_1(ccm_matrix_V_1_fu_842),
-    .ccm_matrix_2(ccm_matrix_V_2_fu_846),
-    .ccm_matrix_3(ccm_matrix_V_3_fu_850),
-    .ccm_matrix_4(ccm_matrix_V_4_fu_854),
-    .ccm_matrix_5(ccm_matrix_V_5_fu_858),
-    .ccm_matrix_6(ccm_matrix_V_6_fu_862),
-    .ccm_matrix_7(ccm_matrix_V_7_fu_866),
-    .ccm_matrix_8(ccm_matrix_V_8_fu_870),
-    .ccm_offset_0(ccm_offset_V_fu_874),
-    .ccm_offset_1(ccm_offset_V_1_fu_878),
-    .ccm_offset_2(ccm_offset_V_2_fu_882),
-    .drc_lut_table_address0(grp_top_pipeline_fu_2315_drc_lut_table_address0),
-    .drc_lut_table_ce0(grp_top_pipeline_fu_2315_drc_lut_table_ce0),
-    .drc_lut_table_d0(grp_top_pipeline_fu_2315_drc_lut_table_d0),
+    .stat_ae_out_hist_we0(grp_top_pipeline_fu_2281_stat_ae_out_hist_we0),
+    .stat_awb_rect_0(stat_awb_rect_V_fu_766),
+    .stat_awb_rect_1(stat_awb_rect_V_1_fu_770),
+    .stat_awb_rect_2(stat_awb_rect_V_2_fu_774),
+    .stat_awb_rect_3(stat_awb_rect_V_3_fu_778),
+    .stat_awb_min_val_0(stat_awb_min_val_V_fu_798),
+    .stat_awb_min_val_1(stat_awb_min_val_V_1_fu_802),
+    .stat_awb_min_val_2(stat_awb_min_val_V_2_fu_806),
+    .stat_awb_max_val_0(stat_awb_max_val_V_fu_810),
+    .stat_awb_max_val_1(stat_awb_max_val_V_1_fu_814),
+    .stat_awb_max_val_2(stat_awb_max_val_V_2_fu_818),
+    .stat_awb_out_cnt_0_out(grp_top_pipeline_fu_2281_stat_awb_out_cnt_0_out),
+    .stat_awb_out_cnt_1_out(grp_top_pipeline_fu_2281_stat_awb_out_cnt_1_out),
+    .stat_awb_out_cnt_2_out(grp_top_pipeline_fu_2281_stat_awb_out_cnt_2_out),
+    .stat_awb_out_sum_0_out(grp_top_pipeline_fu_2281_stat_awb_out_sum_0_out),
+    .stat_awb_out_sum_1_out(grp_top_pipeline_fu_2281_stat_awb_out_sum_1_out),
+    .stat_awb_out_sum_2_out(grp_top_pipeline_fu_2281_stat_awb_out_sum_2_out),
+    .wb_gain_0(wb_gain_V_fu_822),
+    .wb_gain_1(wb_gain_V_1_fu_826),
+    .wb_gain_2(wb_gain_V_2_fu_830),
+    .ccm_matrix_0(ccm_matrix_V_fu_834),
+    .ccm_matrix_1(ccm_matrix_V_1_fu_838),
+    .ccm_matrix_2(ccm_matrix_V_2_fu_842),
+    .ccm_matrix_3(ccm_matrix_V_3_fu_846),
+    .ccm_matrix_4(ccm_matrix_V_4_fu_850),
+    .ccm_matrix_5(ccm_matrix_V_5_fu_854),
+    .ccm_matrix_6(ccm_matrix_V_6_fu_858),
+    .ccm_matrix_7(ccm_matrix_V_7_fu_862),
+    .ccm_matrix_8(ccm_matrix_V_8_fu_866),
+    .drc_lut_table_address0(grp_top_pipeline_fu_2281_drc_lut_table_address0),
+    .drc_lut_table_ce0(grp_top_pipeline_fu_2281_drc_lut_table_ce0),
+    .drc_lut_table_d0(grp_top_pipeline_fu_2281_drc_lut_table_d0),
     .drc_lut_table_q0(drc_lut_table_q0),
-    .drc_lut_table_we0(grp_top_pipeline_fu_2315_drc_lut_table_we0),
-    .gamma_lut_table_address0(grp_top_pipeline_fu_2315_gamma_lut_table_address0),
-    .gamma_lut_table_ce0(grp_top_pipeline_fu_2315_gamma_lut_table_ce0),
-    .gamma_lut_table_d0(grp_top_pipeline_fu_2315_gamma_lut_table_d0),
+    .drc_lut_table_we0(grp_top_pipeline_fu_2281_drc_lut_table_we0),
+    .gamma_lut_table_address0(grp_top_pipeline_fu_2281_gamma_lut_table_address0),
+    .gamma_lut_table_ce0(grp_top_pipeline_fu_2281_gamma_lut_table_ce0),
+    .gamma_lut_table_d0(grp_top_pipeline_fu_2281_gamma_lut_table_d0),
     .gamma_lut_table_q0(gamma_lut_table_q0),
-    .gamma_lut_table_we0(grp_top_pipeline_fu_2315_gamma_lut_table_we0),
-    .stat_af_rect_0(stat_af_rect_V_fu_786),
-    .stat_af_rect_1(stat_af_rect_V_1_fu_790),
-    .stat_af_rect_2(stat_af_rect_V_2_fu_794),
-    .stat_af_rect_3(stat_af_rect_V_3_fu_798),
-    .stat_af_threshold(stat_af_threshold_V_reg_5875),
-    .stat_af_out_fv_0(grp_top_pipeline_fu_2315_stat_af_out_fv_0),
-    .stat_af_out_fv_1(grp_top_pipeline_fu_2315_stat_af_out_fv_1),
-    .stat_af_out_cnt_0(grp_top_pipeline_fu_2315_stat_af_out_cnt_0),
-    .stat_af_out_cnt_1(grp_top_pipeline_fu_2315_stat_af_out_cnt_1),
-    .ynr_spatial_weight_kernel_0(ynr_spatial_weight_kernel_V_fu_886),
-    .ynr_spatial_weight_kernel_1(ynr_spatial_weight_kernel_V_1_fu_890),
-    .ynr_spatial_weight_kernel_2(ynr_spatial_weight_kernel_V_2_fu_894),
-    .ynr_spatial_weight_kernel_3(ynr_spatial_weight_kernel_V_3_fu_898),
-    .ynr_spatial_weight_kernel_4(ynr_spatial_weight_kernel_V_4_fu_902),
-    .ynr_spatial_weight_kernel_5(ynr_spatial_weight_kernel_V_5_fu_906),
-    .ynr_spatial_weight_kernel_6(ynr_spatial_weight_kernel_V_6_fu_910),
-    .ynr_spatial_weight_kernel_7(ynr_spatial_weight_kernel_V_7_fu_914),
-    .ynr_spatial_weight_kernel_8(ynr_spatial_weight_kernel_V_8_fu_918),
-    .ynr_spatial_weight_kernel_9(ynr_spatial_weight_kernel_V_9_fu_922),
-    .ynr_spatial_weight_kernel_10(ynr_spatial_weight_kernel_V_10_fu_926),
-    .ynr_spatial_weight_kernel_11(ynr_spatial_weight_kernel_V_11_fu_930),
-    .ynr_spatial_weight_kernel_12(ynr_spatial_weight_kernel_V_12_fu_934),
-    .ynr_spatial_weight_kernel_13(ynr_spatial_weight_kernel_V_13_fu_938),
-    .ynr_spatial_weight_kernel_14(ynr_spatial_weight_kernel_V_14_fu_942),
-    .ynr_spatial_weight_kernel_15(ynr_spatial_weight_kernel_V_15_fu_946),
-    .ynr_spatial_weight_kernel_16(ynr_spatial_weight_kernel_V_16_fu_950),
-    .ynr_spatial_weight_kernel_17(ynr_spatial_weight_kernel_V_17_fu_954),
-    .ynr_spatial_weight_kernel_18(ynr_spatial_weight_kernel_V_18_fu_958),
-    .ynr_spatial_weight_kernel_19(ynr_spatial_weight_kernel_V_19_fu_962),
-    .ynr_spatial_weight_kernel_20(ynr_spatial_weight_kernel_V_20_fu_966),
-    .ynr_spatial_weight_kernel_21(ynr_spatial_weight_kernel_V_21_fu_970),
-    .ynr_spatial_weight_kernel_22(ynr_spatial_weight_kernel_V_22_fu_974),
-    .ynr_spatial_weight_kernel_23(ynr_spatial_weight_kernel_V_23_fu_978),
-    .ynr_spatial_weight_kernel_24(ynr_spatial_weight_kernel_V_24_fu_982),
-    .ynr_spatial_weight_kernel_25(ynr_spatial_weight_kernel_V_25_fu_986),
-    .ynr_spatial_weight_kernel_26(ynr_spatial_weight_kernel_V_26_fu_990),
-    .ynr_spatial_weight_kernel_27(ynr_spatial_weight_kernel_V_27_fu_994),
-    .ynr_spatial_weight_kernel_28(ynr_spatial_weight_kernel_V_28_fu_998),
-    .ynr_spatial_weight_kernel_29(ynr_spatial_weight_kernel_V_29_fu_1002),
-    .ynr_spatial_weight_kernel_30(ynr_spatial_weight_kernel_V_30_fu_1006),
-    .ynr_spatial_weight_kernel_31(ynr_spatial_weight_kernel_V_31_fu_1010),
-    .ynr_spatial_weight_kernel_32(ynr_spatial_weight_kernel_V_32_fu_1014),
-    .ynr_spatial_weight_kernel_33(ynr_spatial_weight_kernel_V_33_fu_1018),
-    .ynr_spatial_weight_kernel_34(ynr_spatial_weight_kernel_V_34_fu_1022),
-    .ynr_spatial_weight_kernel_35(ynr_spatial_weight_kernel_V_35_fu_1026),
-    .ynr_spatial_weight_kernel_36(ynr_spatial_weight_kernel_V_36_fu_1030),
-    .ynr_spatial_weight_kernel_37(ynr_spatial_weight_kernel_V_37_fu_1034),
-    .ynr_spatial_weight_kernel_38(ynr_spatial_weight_kernel_V_38_fu_1038),
-    .ynr_spatial_weight_kernel_39(ynr_spatial_weight_kernel_V_39_fu_1042),
-    .ynr_spatial_weight_kernel_40(ynr_spatial_weight_kernel_V_40_fu_1046),
-    .ynr_spatial_weight_kernel_41(ynr_spatial_weight_kernel_V_41_fu_1050),
-    .ynr_spatial_weight_kernel_42(ynr_spatial_weight_kernel_V_42_fu_1054),
-    .ynr_spatial_weight_kernel_43(ynr_spatial_weight_kernel_V_43_fu_1058),
-    .ynr_spatial_weight_kernel_44(ynr_spatial_weight_kernel_V_44_fu_1062),
-    .ynr_spatial_weight_kernel_45(ynr_spatial_weight_kernel_V_45_fu_1066),
-    .ynr_spatial_weight_kernel_46(ynr_spatial_weight_kernel_V_46_fu_1070),
-    .ynr_spatial_weight_kernel_47(ynr_spatial_weight_kernel_V_47_fu_1074),
-    .ynr_spatial_weight_kernel_48(ynr_spatial_weight_kernel_V_48_fu_1078),
-    .ynr_range_weight_table_address0(grp_top_pipeline_fu_2315_ynr_range_weight_table_address0),
-    .ynr_range_weight_table_ce0(grp_top_pipeline_fu_2315_ynr_range_weight_table_ce0),
-    .ynr_range_weight_table_d0(grp_top_pipeline_fu_2315_ynr_range_weight_table_d0),
-    .ynr_range_weight_table_q0(ynr_range_weight_table_q0),
-    .ynr_range_weight_table_we0(grp_top_pipeline_fu_2315_ynr_range_weight_table_we0),
-    .ynr_cnr_level(ynr_cnr_level_V_reg_5885),
-    .ee_strength(ee_strength_V_reg_5895),
-    .tdn_alpha_lut_address0(grp_top_pipeline_fu_2315_tdn_alpha_lut_address0),
-    .tdn_alpha_lut_ce0(grp_top_pipeline_fu_2315_tdn_alpha_lut_ce0),
-    .tdn_alpha_lut_d0(grp_top_pipeline_fu_2315_tdn_alpha_lut_d0),
+    .gamma_lut_table_we0(grp_top_pipeline_fu_2281_gamma_lut_table_we0),
+    .stat_af_rect_0(stat_af_rect_V_fu_782),
+    .stat_af_rect_1(stat_af_rect_V_1_fu_786),
+    .stat_af_rect_2(stat_af_rect_V_2_fu_790),
+    .stat_af_rect_3(stat_af_rect_V_3_fu_794),
+    .stat_af_threshold(stat_af_threshold_V_reg_5787),
+    .stat_af_out_fv_0(grp_top_pipeline_fu_2281_stat_af_out_fv_0),
+    .stat_af_out_fv_1(grp_top_pipeline_fu_2281_stat_af_out_fv_1),
+    .stat_af_out_cnt_0(grp_top_pipeline_fu_2281_stat_af_out_cnt_0),
+    .stat_af_out_cnt_1(grp_top_pipeline_fu_2281_stat_af_out_cnt_1),
+    .tdn_alpha_lut_address0(grp_top_pipeline_fu_2281_tdn_alpha_lut_address0),
+    .tdn_alpha_lut_ce0(grp_top_pipeline_fu_2281_tdn_alpha_lut_ce0),
+    .tdn_alpha_lut_d0(grp_top_pipeline_fu_2281_tdn_alpha_lut_d0),
     .tdn_alpha_lut_q0(tdn_alpha_lut_q0),
-    .tdn_alpha_lut_we0(grp_top_pipeline_fu_2315_tdn_alpha_lut_we0),
-    .tdn_sad3(tdn_sad3_V_reg_5905),
-    .tdn_sad_shift(tdn_sad_shift_V_reg_5910),
-    .tdn_chroma(tdn_chroma_V_reg_5915),
+    .tdn_alpha_lut_we0(grp_top_pipeline_fu_2281_tdn_alpha_lut_we0),
+    .tdn_sad3(tdn_sad3_V_reg_5817),
+    .tdn_sad_shift(tdn_sad_shift_V_reg_5822),
+    .tdn_chroma(tdn_chroma_V_reg_5827),
     .s_axis_tdn_ref_TDATA(s_axis_tdn_ref_TDATA_int_regslice),
     .s_axis_tdn_ref_TKEEP(s_axis_tdn_ref_TKEEP_int_regslice),
     .s_axis_tdn_ref_TSTRB(s_axis_tdn_ref_TSTRB_int_regslice),
@@ -1487,69 +1417,125 @@ cisp_lite_top_pipeline grp_top_pipeline_fu_2315(
     .s_axis_tdn_ref_TLAST(s_axis_tdn_ref_TLAST_int_regslice),
     .s_axis_tdn_ref_TID(s_axis_tdn_ref_TID_int_regslice),
     .s_axis_tdn_ref_TDEST(s_axis_tdn_ref_TDEST_int_regslice),
-    .m_axis_tdn_ref_TDATA(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TDATA),
-    .m_axis_tdn_ref_TKEEP(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TKEEP),
-    .m_axis_tdn_ref_TSTRB(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TSTRB),
-    .m_axis_tdn_ref_TUSER(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TUSER),
-    .m_axis_tdn_ref_TLAST(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TLAST),
-    .m_axis_tdn_ref_TID(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TID),
-    .m_axis_tdn_ref_TDEST(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TDEST),
-    .vip_enable(empty_339_reg_5975),
-    .crop_rect_0(crop_rect_V_fu_1098),
-    .crop_rect_1(crop_rect_V_1_fu_1102),
-    .crop_rect_2(crop_rect_V_2_fu_1106),
-    .crop_rect_3(crop_rect_V_3_fu_1110),
-    .crop_width(select_ln861_reg_5991),
-    .crop_height(select_ln861_1_reg_5997),
-    .dscale_width(dscale_width_reg_6008),
-    .dscale_height(dscale_height_reg_6013),
-    .osd_rect_0(osd_rect_V_fu_1114),
-    .osd_rect_1(osd_rect_V_1_fu_1118),
-    .osd_rect_2(osd_rect_V_2_fu_1122),
-    .osd_rect_3(osd_rect_V_3_fu_1126),
-    .osd_ram_address0(grp_top_pipeline_fu_2315_osd_ram_address0),
-    .osd_ram_ce0(grp_top_pipeline_fu_2315_osd_ram_ce0),
-    .osd_ram_d0(grp_top_pipeline_fu_2315_osd_ram_d0),
+    .m_axis_tdn_ref_TDATA(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TDATA),
+    .m_axis_tdn_ref_TKEEP(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TKEEP),
+    .m_axis_tdn_ref_TSTRB(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TSTRB),
+    .m_axis_tdn_ref_TUSER(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TUSER),
+    .m_axis_tdn_ref_TLAST(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TLAST),
+    .m_axis_tdn_ref_TID(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TID),
+    .m_axis_tdn_ref_TDEST(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TDEST),
+    .ynr_spatial_weight_kernel_0(ynr_spatial_weight_kernel_V_fu_870),
+    .ynr_spatial_weight_kernel_1(ynr_spatial_weight_kernel_V_1_fu_874),
+    .ynr_spatial_weight_kernel_2(ynr_spatial_weight_kernel_V_2_fu_878),
+    .ynr_spatial_weight_kernel_3(ynr_spatial_weight_kernel_V_3_fu_882),
+    .ynr_spatial_weight_kernel_4(ynr_spatial_weight_kernel_V_4_fu_886),
+    .ynr_spatial_weight_kernel_5(ynr_spatial_weight_kernel_V_5_fu_890),
+    .ynr_spatial_weight_kernel_6(ynr_spatial_weight_kernel_V_6_fu_894),
+    .ynr_spatial_weight_kernel_7(ynr_spatial_weight_kernel_V_7_fu_898),
+    .ynr_spatial_weight_kernel_8(ynr_spatial_weight_kernel_V_8_fu_902),
+    .ynr_spatial_weight_kernel_9(ynr_spatial_weight_kernel_V_9_fu_906),
+    .ynr_spatial_weight_kernel_10(ynr_spatial_weight_kernel_V_10_fu_910),
+    .ynr_spatial_weight_kernel_11(ynr_spatial_weight_kernel_V_11_fu_914),
+    .ynr_spatial_weight_kernel_12(ynr_spatial_weight_kernel_V_12_fu_918),
+    .ynr_spatial_weight_kernel_13(ynr_spatial_weight_kernel_V_13_fu_922),
+    .ynr_spatial_weight_kernel_14(ynr_spatial_weight_kernel_V_14_fu_926),
+    .ynr_spatial_weight_kernel_15(ynr_spatial_weight_kernel_V_15_fu_930),
+    .ynr_spatial_weight_kernel_16(ynr_spatial_weight_kernel_V_16_fu_934),
+    .ynr_spatial_weight_kernel_17(ynr_spatial_weight_kernel_V_17_fu_938),
+    .ynr_spatial_weight_kernel_18(ynr_spatial_weight_kernel_V_18_fu_942),
+    .ynr_spatial_weight_kernel_19(ynr_spatial_weight_kernel_V_19_fu_946),
+    .ynr_spatial_weight_kernel_20(ynr_spatial_weight_kernel_V_20_fu_950),
+    .ynr_spatial_weight_kernel_21(ynr_spatial_weight_kernel_V_21_fu_954),
+    .ynr_spatial_weight_kernel_22(ynr_spatial_weight_kernel_V_22_fu_958),
+    .ynr_spatial_weight_kernel_23(ynr_spatial_weight_kernel_V_23_fu_962),
+    .ynr_spatial_weight_kernel_24(ynr_spatial_weight_kernel_V_24_fu_966),
+    .ynr_spatial_weight_kernel_25(ynr_spatial_weight_kernel_V_25_fu_970),
+    .ynr_spatial_weight_kernel_26(ynr_spatial_weight_kernel_V_26_fu_974),
+    .ynr_spatial_weight_kernel_27(ynr_spatial_weight_kernel_V_27_fu_978),
+    .ynr_spatial_weight_kernel_28(ynr_spatial_weight_kernel_V_28_fu_982),
+    .ynr_spatial_weight_kernel_29(ynr_spatial_weight_kernel_V_29_fu_986),
+    .ynr_spatial_weight_kernel_30(ynr_spatial_weight_kernel_V_30_fu_990),
+    .ynr_spatial_weight_kernel_31(ynr_spatial_weight_kernel_V_31_fu_994),
+    .ynr_spatial_weight_kernel_32(ynr_spatial_weight_kernel_V_32_fu_998),
+    .ynr_spatial_weight_kernel_33(ynr_spatial_weight_kernel_V_33_fu_1002),
+    .ynr_spatial_weight_kernel_34(ynr_spatial_weight_kernel_V_34_fu_1006),
+    .ynr_spatial_weight_kernel_35(ynr_spatial_weight_kernel_V_35_fu_1010),
+    .ynr_spatial_weight_kernel_36(ynr_spatial_weight_kernel_V_36_fu_1014),
+    .ynr_spatial_weight_kernel_37(ynr_spatial_weight_kernel_V_37_fu_1018),
+    .ynr_spatial_weight_kernel_38(ynr_spatial_weight_kernel_V_38_fu_1022),
+    .ynr_spatial_weight_kernel_39(ynr_spatial_weight_kernel_V_39_fu_1026),
+    .ynr_spatial_weight_kernel_40(ynr_spatial_weight_kernel_V_40_fu_1030),
+    .ynr_spatial_weight_kernel_41(ynr_spatial_weight_kernel_V_41_fu_1034),
+    .ynr_spatial_weight_kernel_42(ynr_spatial_weight_kernel_V_42_fu_1038),
+    .ynr_spatial_weight_kernel_43(ynr_spatial_weight_kernel_V_43_fu_1042),
+    .ynr_spatial_weight_kernel_44(ynr_spatial_weight_kernel_V_44_fu_1046),
+    .ynr_spatial_weight_kernel_45(ynr_spatial_weight_kernel_V_45_fu_1050),
+    .ynr_spatial_weight_kernel_46(ynr_spatial_weight_kernel_V_46_fu_1054),
+    .ynr_spatial_weight_kernel_47(ynr_spatial_weight_kernel_V_47_fu_1058),
+    .ynr_spatial_weight_kernel_48(ynr_spatial_weight_kernel_V_48_fu_1062),
+    .ynr_range_weight_table_address0(grp_top_pipeline_fu_2281_ynr_range_weight_table_address0),
+    .ynr_range_weight_table_ce0(grp_top_pipeline_fu_2281_ynr_range_weight_table_ce0),
+    .ynr_range_weight_table_d0(grp_top_pipeline_fu_2281_ynr_range_weight_table_d0),
+    .ynr_range_weight_table_q0(ynr_range_weight_table_q0),
+    .ynr_range_weight_table_we0(grp_top_pipeline_fu_2281_ynr_range_weight_table_we0),
+    .ynr_cnr_level(ynr_cnr_level_V_reg_5797),
+    .ee_strength(ee_strength_V_reg_5807),
+    .vip_enable(empty_339_reg_5887),
+    .crop_rect_0(crop_rect_V_fu_1082),
+    .crop_rect_1(crop_rect_V_1_fu_1086),
+    .crop_rect_2(crop_rect_V_2_fu_1090),
+    .crop_rect_3(crop_rect_V_3_fu_1094),
+    .crop_width(select_ln853_reg_5903),
+    .crop_height(select_ln853_1_reg_5909),
+    .dscale_width(dscale_width_reg_5920),
+    .dscale_height(dscale_height_reg_5925),
+    .osd_rect_0(osd_rect_V_fu_1098),
+    .osd_rect_1(osd_rect_V_1_fu_1102),
+    .osd_rect_2(osd_rect_V_2_fu_1106),
+    .osd_rect_3(osd_rect_V_3_fu_1110),
+    .osd_ram_address0(grp_top_pipeline_fu_2281_osd_ram_address0),
+    .osd_ram_ce0(grp_top_pipeline_fu_2281_osd_ram_ce0),
+    .osd_ram_d0(grp_top_pipeline_fu_2281_osd_ram_d0),
     .osd_ram_q0(osd_ram_q0),
-    .osd_ram_we0(grp_top_pipeline_fu_2315_osd_ram_we0),
-    .osd_color_fg(osd_color_fg_V_reg_6018),
-    .osd_color_bg(osd_color_bg_V_reg_6028),
-    .osd_blend(osd_blend_V_reg_6038),
-    .yuv444to422_mode(yuv444to422_mode_V_reg_6048),
-    .vip_enable_1(empty_340_reg_6058),
-    .crop_rect_1_0(crop_rect_1_V_fu_1130),
-    .crop_rect_1_1(crop_rect_1_V_1_fu_1134),
-    .crop_rect_1_2(crop_rect_1_V_2_fu_1138),
-    .crop_rect_1_3(crop_rect_1_V_3_fu_1142),
-    .crop_width_1(select_ln863_reg_6074),
-    .crop_height_1(select_ln863_1_reg_6080),
-    .dscale_width_1(dscale_width_1_reg_6091),
-    .dscale_height_1(dscale_height_1_reg_6096),
-    .osd_rect_1_0(osd_rect_1_V_fu_1146),
-    .osd_rect_1_1(osd_rect_1_V_1_fu_1150),
-    .osd_rect_1_2(osd_rect_1_V_2_fu_1154),
-    .osd_rect_1_3(osd_rect_1_V_3_fu_1158),
-    .osd_ram_1_address0(grp_top_pipeline_fu_2315_osd_ram_1_address0),
-    .osd_ram_1_ce0(grp_top_pipeline_fu_2315_osd_ram_1_ce0),
-    .osd_ram_1_d0(grp_top_pipeline_fu_2315_osd_ram_1_d0),
+    .osd_ram_we0(grp_top_pipeline_fu_2281_osd_ram_we0),
+    .osd_color_fg(osd_color_fg_V_reg_5930),
+    .osd_color_bg(osd_color_bg_V_reg_5940),
+    .osd_blend(osd_blend_V_reg_5950),
+    .yuv444to422_mode(yuv444to422_mode_V_reg_5960),
+    .vip_enable_1(empty_340_reg_5970),
+    .crop_rect_1_0(crop_rect_1_V_fu_1114),
+    .crop_rect_1_1(crop_rect_1_V_1_fu_1118),
+    .crop_rect_1_2(crop_rect_1_V_2_fu_1122),
+    .crop_rect_1_3(crop_rect_1_V_3_fu_1126),
+    .crop_width_1(select_ln855_reg_5986),
+    .crop_height_1(select_ln855_1_reg_5992),
+    .dscale_width_1(dscale_width_1_reg_6003),
+    .dscale_height_1(dscale_height_1_reg_6008),
+    .osd_rect_1_0(osd_rect_1_V_fu_1130),
+    .osd_rect_1_1(osd_rect_1_V_1_fu_1134),
+    .osd_rect_1_2(osd_rect_1_V_2_fu_1138),
+    .osd_rect_1_3(osd_rect_1_V_3_fu_1142),
+    .osd_ram_1_address0(grp_top_pipeline_fu_2281_osd_ram_1_address0),
+    .osd_ram_1_ce0(grp_top_pipeline_fu_2281_osd_ram_1_ce0),
+    .osd_ram_1_d0(grp_top_pipeline_fu_2281_osd_ram_1_d0),
     .osd_ram_1_q0(osd_ram_1_q0),
-    .osd_ram_1_we0(grp_top_pipeline_fu_2315_osd_ram_1_we0),
-    .osd_color_fg_1(osd_color_fg_1_V_reg_6101),
-    .osd_color_bg_1(osd_color_bg_1_V_reg_6111),
-    .osd_blend_1(osd_blend_1_V_reg_6121),
-    .yuv444to422_mode_1(yuv444to422_mode_1_V_reg_6131),
+    .osd_ram_1_we0(grp_top_pipeline_fu_2281_osd_ram_1_we0),
+    .osd_color_fg_1(osd_color_fg_1_V_reg_6013),
+    .osd_color_bg_1(osd_color_bg_1_V_reg_6023),
+    .osd_blend_1(osd_blend_1_V_reg_6033),
+    .yuv444to422_mode_1(yuv444to422_mode_1_V_reg_6043),
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
     .s_axis_video_TVALID(s_axis_video_TVALID_int_regslice),
-    .s_axis_video_TREADY(grp_top_pipeline_fu_2315_s_axis_video_TREADY),
+    .s_axis_video_TREADY(grp_top_pipeline_fu_2281_s_axis_video_TREADY),
     .width_ap_vld(1'b1),
     .height_ap_vld(1'b1),
-    .ap_start(grp_top_pipeline_fu_2315_ap_start),
+    .ap_start(grp_top_pipeline_fu_2281_ap_start),
     .s_axis_video_s_TVALID(s_axis_video_s_TVALID_int_regslice),
-    .s_axis_video_s_TREADY(grp_top_pipeline_fu_2315_s_axis_video_s_TREADY),
+    .s_axis_video_s_TREADY(grp_top_pipeline_fu_2281_s_axis_video_s_TREADY),
     .enable_ap_vld(1'b1),
     .s_axis_tdn_ref_TVALID(s_axis_tdn_ref_TVALID_int_regslice),
-    .s_axis_tdn_ref_TREADY(grp_top_pipeline_fu_2315_s_axis_tdn_ref_TREADY),
+    .s_axis_tdn_ref_TREADY(grp_top_pipeline_fu_2281_s_axis_tdn_ref_TREADY),
     .bayer_ap_vld(1'b1),
     .dpc_threshold_ap_vld(1'b1),
     .dpc_s_threshold_ap_vld(1'b1),
@@ -1573,15 +1559,15 @@ cisp_lite_top_pipeline grp_top_pipeline_fu_2315(
     .stat_ae_rect_1_ap_vld(1'b1),
     .stat_ae_rect_2_ap_vld(1'b1),
     .stat_ae_rect_3_ap_vld(1'b1),
-    .stat_ae_out_cnt_0_out_ap_vld(grp_top_pipeline_fu_2315_stat_ae_out_cnt_0_out_ap_vld),
-    .stat_ae_out_cnt_1_out_ap_vld(grp_top_pipeline_fu_2315_stat_ae_out_cnt_1_out_ap_vld),
-    .stat_ae_out_cnt_2_out_ap_vld(grp_top_pipeline_fu_2315_stat_ae_out_cnt_2_out_ap_vld),
-    .stat_ae_out_cnt_3_out_ap_vld(grp_top_pipeline_fu_2315_stat_ae_out_cnt_3_out_ap_vld),
-    .stat_ae_out_sum_0_out_ap_vld(grp_top_pipeline_fu_2315_stat_ae_out_sum_0_out_ap_vld),
-    .stat_ae_out_sum_1_out_ap_vld(grp_top_pipeline_fu_2315_stat_ae_out_sum_1_out_ap_vld),
-    .stat_ae_out_sum_2_out_ap_vld(grp_top_pipeline_fu_2315_stat_ae_out_sum_2_out_ap_vld),
-    .stat_ae_out_sum_3_out_ap_vld(grp_top_pipeline_fu_2315_stat_ae_out_sum_3_out_ap_vld),
-    .ap_done(grp_top_pipeline_fu_2315_ap_done),
+    .stat_ae_out_cnt_0_out_ap_vld(grp_top_pipeline_fu_2281_stat_ae_out_cnt_0_out_ap_vld),
+    .stat_ae_out_cnt_1_out_ap_vld(grp_top_pipeline_fu_2281_stat_ae_out_cnt_1_out_ap_vld),
+    .stat_ae_out_cnt_2_out_ap_vld(grp_top_pipeline_fu_2281_stat_ae_out_cnt_2_out_ap_vld),
+    .stat_ae_out_cnt_3_out_ap_vld(grp_top_pipeline_fu_2281_stat_ae_out_cnt_3_out_ap_vld),
+    .stat_ae_out_sum_0_out_ap_vld(grp_top_pipeline_fu_2281_stat_ae_out_sum_0_out_ap_vld),
+    .stat_ae_out_sum_1_out_ap_vld(grp_top_pipeline_fu_2281_stat_ae_out_sum_1_out_ap_vld),
+    .stat_ae_out_sum_2_out_ap_vld(grp_top_pipeline_fu_2281_stat_ae_out_sum_2_out_ap_vld),
+    .stat_ae_out_sum_3_out_ap_vld(grp_top_pipeline_fu_2281_stat_ae_out_sum_3_out_ap_vld),
+    .ap_done(grp_top_pipeline_fu_2281_ap_done),
     .hdr_ratio_ap_vld(1'b1),
     .hdr_th_lo_ap_vld(1'b1),
     .hdr_th_hi_ap_vld(1'b1),
@@ -1646,12 +1632,12 @@ cisp_lite_top_pipeline grp_top_pipeline_fu_2315(
     .stat_awb_max_val_0_ap_vld(1'b1),
     .stat_awb_max_val_1_ap_vld(1'b1),
     .stat_awb_max_val_2_ap_vld(1'b1),
-    .stat_awb_out_cnt_0_out_ap_vld(grp_top_pipeline_fu_2315_stat_awb_out_cnt_0_out_ap_vld),
-    .stat_awb_out_cnt_1_out_ap_vld(grp_top_pipeline_fu_2315_stat_awb_out_cnt_1_out_ap_vld),
-    .stat_awb_out_cnt_2_out_ap_vld(grp_top_pipeline_fu_2315_stat_awb_out_cnt_2_out_ap_vld),
-    .stat_awb_out_sum_0_out_ap_vld(grp_top_pipeline_fu_2315_stat_awb_out_sum_0_out_ap_vld),
-    .stat_awb_out_sum_1_out_ap_vld(grp_top_pipeline_fu_2315_stat_awb_out_sum_1_out_ap_vld),
-    .stat_awb_out_sum_2_out_ap_vld(grp_top_pipeline_fu_2315_stat_awb_out_sum_2_out_ap_vld),
+    .stat_awb_out_cnt_0_out_ap_vld(grp_top_pipeline_fu_2281_stat_awb_out_cnt_0_out_ap_vld),
+    .stat_awb_out_cnt_1_out_ap_vld(grp_top_pipeline_fu_2281_stat_awb_out_cnt_1_out_ap_vld),
+    .stat_awb_out_cnt_2_out_ap_vld(grp_top_pipeline_fu_2281_stat_awb_out_cnt_2_out_ap_vld),
+    .stat_awb_out_sum_0_out_ap_vld(grp_top_pipeline_fu_2281_stat_awb_out_sum_0_out_ap_vld),
+    .stat_awb_out_sum_1_out_ap_vld(grp_top_pipeline_fu_2281_stat_awb_out_sum_1_out_ap_vld),
+    .stat_awb_out_sum_2_out_ap_vld(grp_top_pipeline_fu_2281_stat_awb_out_sum_2_out_ap_vld),
     .wb_gain_0_ap_vld(1'b1),
     .wb_gain_1_ap_vld(1'b1),
     .wb_gain_2_ap_vld(1'b1),
@@ -1664,18 +1650,18 @@ cisp_lite_top_pipeline grp_top_pipeline_fu_2315(
     .ccm_matrix_6_ap_vld(1'b1),
     .ccm_matrix_7_ap_vld(1'b1),
     .ccm_matrix_8_ap_vld(1'b1),
-    .ccm_offset_0_ap_vld(1'b1),
-    .ccm_offset_1_ap_vld(1'b1),
-    .ccm_offset_2_ap_vld(1'b1),
     .stat_af_rect_0_ap_vld(1'b1),
     .stat_af_rect_1_ap_vld(1'b1),
     .stat_af_rect_2_ap_vld(1'b1),
     .stat_af_rect_3_ap_vld(1'b1),
     .stat_af_threshold_ap_vld(1'b1),
-    .stat_af_out_fv_0_ap_vld(grp_top_pipeline_fu_2315_stat_af_out_fv_0_ap_vld),
-    .stat_af_out_fv_1_ap_vld(grp_top_pipeline_fu_2315_stat_af_out_fv_1_ap_vld),
-    .stat_af_out_cnt_0_ap_vld(grp_top_pipeline_fu_2315_stat_af_out_cnt_0_ap_vld),
-    .stat_af_out_cnt_1_ap_vld(grp_top_pipeline_fu_2315_stat_af_out_cnt_1_ap_vld),
+    .stat_af_out_fv_0_ap_vld(grp_top_pipeline_fu_2281_stat_af_out_fv_0_ap_vld),
+    .stat_af_out_fv_1_ap_vld(grp_top_pipeline_fu_2281_stat_af_out_fv_1_ap_vld),
+    .stat_af_out_cnt_0_ap_vld(grp_top_pipeline_fu_2281_stat_af_out_cnt_0_ap_vld),
+    .stat_af_out_cnt_1_ap_vld(grp_top_pipeline_fu_2281_stat_af_out_cnt_1_ap_vld),
+    .tdn_sad3_ap_vld(1'b1),
+    .tdn_sad_shift_ap_vld(1'b1),
+    .tdn_chroma_ap_vld(1'b1),
     .ynr_spatial_weight_kernel_0_ap_vld(1'b1),
     .ynr_spatial_weight_kernel_1_ap_vld(1'b1),
     .ynr_spatial_weight_kernel_2_ap_vld(1'b1),
@@ -1726,9 +1712,6 @@ cisp_lite_top_pipeline grp_top_pipeline_fu_2315(
     .ynr_spatial_weight_kernel_47_ap_vld(1'b1),
     .ynr_spatial_weight_kernel_48_ap_vld(1'b1),
     .ynr_cnr_level_ap_vld(1'b1),
-    .tdn_sad3_ap_vld(1'b1),
-    .tdn_sad_shift_ap_vld(1'b1),
-    .tdn_chroma_ap_vld(1'b1),
     .ee_strength_ap_vld(1'b1),
     .vip_enable_ap_vld(1'b1),
     .crop_rect_0_ap_vld(1'b1),
@@ -1764,15 +1747,15 @@ cisp_lite_top_pipeline grp_top_pipeline_fu_2315(
     .osd_color_bg_1_ap_vld(1'b1),
     .osd_blend_1_ap_vld(1'b1),
     .yuv444to422_mode_1_ap_vld(1'b1),
-    .m_axis_video_TVALID(grp_top_pipeline_fu_2315_m_axis_video_TVALID),
-    .m_axis_video_TREADY(grp_top_pipeline_fu_2315_m_axis_video_TREADY),
-    .m_axis_video_1_TVALID(grp_top_pipeline_fu_2315_m_axis_video_1_TVALID),
-    .m_axis_video_1_TREADY(grp_top_pipeline_fu_2315_m_axis_video_1_TREADY),
-    .m_axis_tdn_ref_TVALID(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TVALID),
-    .m_axis_tdn_ref_TREADY(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TREADY),
-    .ap_ready(grp_top_pipeline_fu_2315_ap_ready),
-    .ap_idle(grp_top_pipeline_fu_2315_ap_idle),
-    .ap_continue(grp_top_pipeline_fu_2315_ap_continue)
+    .m_axis_video_TVALID(grp_top_pipeline_fu_2281_m_axis_video_TVALID),
+    .m_axis_video_TREADY(grp_top_pipeline_fu_2281_m_axis_video_TREADY),
+    .m_axis_video_1_TVALID(grp_top_pipeline_fu_2281_m_axis_video_1_TVALID),
+    .m_axis_video_1_TREADY(grp_top_pipeline_fu_2281_m_axis_video_1_TREADY),
+    .m_axis_tdn_ref_TVALID(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TVALID),
+    .m_axis_tdn_ref_TREADY(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TREADY),
+    .ap_ready(grp_top_pipeline_fu_2281_ap_ready),
+    .ap_idle(grp_top_pipeline_fu_2281_ap_idle),
+    .ap_continue(grp_top_pipeline_fu_2281_ap_continue)
 );
 
 cisp_lite_CTRL_s_axi #(
@@ -1799,40 +1782,40 @@ CTRL_s_axi_U(
     .ACLK(ap_clk),
     .ARESET(ap_rst_n_inv),
     .ACLK_EN(1'b1),
-    .bnr_range_weight_table_address0(grp_top_pipeline_fu_2315_bnr_range_weight_table_address0),
-    .bnr_range_weight_table_ce0(grp_top_pipeline_fu_2315_bnr_range_weight_table_ce0),
+    .bnr_range_weight_table_address0(grp_top_pipeline_fu_2281_bnr_range_weight_table_address0),
+    .bnr_range_weight_table_ce0(grp_top_pipeline_fu_2281_bnr_range_weight_table_ce0),
     .bnr_range_weight_table_q0(bnr_range_weight_table_q0),
     .isp_cfg_address0(isp_cfg_address0),
     .isp_cfg_ce0(isp_cfg_ce0),
     .isp_cfg_q0(isp_cfg_q0),
-    .drc_lut_table_address0(grp_top_pipeline_fu_2315_drc_lut_table_address0),
-    .drc_lut_table_ce0(grp_top_pipeline_fu_2315_drc_lut_table_ce0),
+    .drc_lut_table_address0(grp_top_pipeline_fu_2281_drc_lut_table_address0),
+    .drc_lut_table_ce0(grp_top_pipeline_fu_2281_drc_lut_table_ce0),
     .drc_lut_table_q0(drc_lut_table_q0),
-    .ynr_range_weight_table_address0(grp_top_pipeline_fu_2315_ynr_range_weight_table_address0),
-    .ynr_range_weight_table_ce0(grp_top_pipeline_fu_2315_ynr_range_weight_table_ce0),
-    .ynr_range_weight_table_q0(ynr_range_weight_table_q0),
-    .tdn_alpha_lut_address0(grp_top_pipeline_fu_2315_tdn_alpha_lut_address0),
-    .tdn_alpha_lut_ce0(grp_top_pipeline_fu_2315_tdn_alpha_lut_ce0),
+    .tdn_alpha_lut_address0(grp_top_pipeline_fu_2281_tdn_alpha_lut_address0),
+    .tdn_alpha_lut_ce0(grp_top_pipeline_fu_2281_tdn_alpha_lut_ce0),
     .tdn_alpha_lut_q0(tdn_alpha_lut_q0),
+    .ynr_range_weight_table_address0(grp_top_pipeline_fu_2281_ynr_range_weight_table_address0),
+    .ynr_range_weight_table_ce0(grp_top_pipeline_fu_2281_ynr_range_weight_table_ce0),
+    .ynr_range_weight_table_q0(ynr_range_weight_table_q0),
     .stat_out_address0(stat_out_address0),
     .stat_out_ce0(stat_out_ce0),
     .stat_out_we0(stat_out_we0),
     .stat_out_d0(stat_out_d0),
-    .lsc_grid_gain_table_address0(grp_top_pipeline_fu_2315_lsc_grid_gain_table_address0),
-    .lsc_grid_gain_table_ce0(grp_top_pipeline_fu_2315_lsc_grid_gain_table_ce0),
+    .lsc_grid_gain_table_address0(grp_top_pipeline_fu_2281_lsc_grid_gain_table_address0),
+    .lsc_grid_gain_table_ce0(grp_top_pipeline_fu_2281_lsc_grid_gain_table_ce0),
     .lsc_grid_gain_table_q0(lsc_grid_gain_table_q0),
-    .gamma_lut_table_address0(grp_top_pipeline_fu_2315_gamma_lut_table_address0),
-    .gamma_lut_table_ce0(grp_top_pipeline_fu_2315_gamma_lut_table_ce0),
+    .gamma_lut_table_address0(grp_top_pipeline_fu_2281_gamma_lut_table_address0),
+    .gamma_lut_table_ce0(grp_top_pipeline_fu_2281_gamma_lut_table_ce0),
     .gamma_lut_table_q0(gamma_lut_table_q0),
-    .osd_ram_address0(grp_top_pipeline_fu_2315_osd_ram_address0),
-    .osd_ram_ce0(grp_top_pipeline_fu_2315_osd_ram_ce0),
+    .osd_ram_address0(grp_top_pipeline_fu_2281_osd_ram_address0),
+    .osd_ram_ce0(grp_top_pipeline_fu_2281_osd_ram_ce0),
     .osd_ram_q0(osd_ram_q0),
-    .stat_ae_out_hist_address0(grp_top_pipeline_fu_2315_stat_ae_out_hist_address0),
-    .stat_ae_out_hist_ce0(grp_top_pipeline_fu_2315_stat_ae_out_hist_ce0),
-    .stat_ae_out_hist_we0(grp_top_pipeline_fu_2315_stat_ae_out_hist_we0),
-    .stat_ae_out_hist_d0(grp_top_pipeline_fu_2315_stat_ae_out_hist_d0),
-    .osd_ram_1_address0(grp_top_pipeline_fu_2315_osd_ram_1_address0),
-    .osd_ram_1_ce0(grp_top_pipeline_fu_2315_osd_ram_1_ce0),
+    .stat_ae_out_hist_address0(grp_top_pipeline_fu_2281_stat_ae_out_hist_address0),
+    .stat_ae_out_hist_ce0(grp_top_pipeline_fu_2281_stat_ae_out_hist_ce0),
+    .stat_ae_out_hist_we0(grp_top_pipeline_fu_2281_stat_ae_out_hist_we0),
+    .stat_ae_out_hist_d0(grp_top_pipeline_fu_2281_stat_ae_out_hist_d0),
+    .osd_ram_1_address0(grp_top_pipeline_fu_2281_osd_ram_1_address0),
+    .osd_ram_1_ce0(grp_top_pipeline_fu_2281_osd_ram_1_ce0),
     .osd_ram_1_q0(osd_ram_1_q0),
     .ap_start(ap_start),
     .interrupt(interrupt),
@@ -2140,8 +2123,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_tdn_ref_V_data_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TDATA),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TDATA),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TVALID),
     .ack_in(m_axis_tdn_ref_TREADY_int_regslice),
     .data_out(m_axis_tdn_ref_TDATA),
     .vld_out(regslice_both_m_axis_tdn_ref_V_data_V_U_vld_out),
@@ -2154,8 +2137,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_tdn_ref_V_keep_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TKEEP),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TKEEP),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TVALID),
     .ack_in(regslice_both_m_axis_tdn_ref_V_keep_V_U_ack_in_dummy),
     .data_out(m_axis_tdn_ref_TKEEP),
     .vld_out(regslice_both_m_axis_tdn_ref_V_keep_V_U_vld_out),
@@ -2168,8 +2151,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_tdn_ref_V_strb_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TSTRB),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TSTRB),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TVALID),
     .ack_in(regslice_both_m_axis_tdn_ref_V_strb_V_U_ack_in_dummy),
     .data_out(m_axis_tdn_ref_TSTRB),
     .vld_out(regslice_both_m_axis_tdn_ref_V_strb_V_U_vld_out),
@@ -2182,8 +2165,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_tdn_ref_V_user_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TUSER),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TUSER),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TVALID),
     .ack_in(regslice_both_m_axis_tdn_ref_V_user_V_U_ack_in_dummy),
     .data_out(m_axis_tdn_ref_TUSER),
     .vld_out(regslice_both_m_axis_tdn_ref_V_user_V_U_vld_out),
@@ -2196,8 +2179,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_tdn_ref_V_last_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TLAST),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TLAST),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TVALID),
     .ack_in(regslice_both_m_axis_tdn_ref_V_last_V_U_ack_in_dummy),
     .data_out(m_axis_tdn_ref_TLAST),
     .vld_out(regslice_both_m_axis_tdn_ref_V_last_V_U_vld_out),
@@ -2210,8 +2193,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_tdn_ref_V_id_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TID),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TID),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TVALID),
     .ack_in(regslice_both_m_axis_tdn_ref_V_id_V_U_ack_in_dummy),
     .data_out(m_axis_tdn_ref_TID),
     .vld_out(regslice_both_m_axis_tdn_ref_V_id_V_U_vld_out),
@@ -2224,8 +2207,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_tdn_ref_V_dest_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TDEST),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_tdn_ref_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TDEST),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_tdn_ref_TVALID),
     .ack_in(regslice_both_m_axis_tdn_ref_V_dest_V_U_ack_in_dummy),
     .data_out(m_axis_tdn_ref_TDEST),
     .vld_out(regslice_both_m_axis_tdn_ref_V_dest_V_U_vld_out),
@@ -2238,8 +2221,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_V_data_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_TDATA),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_TDATA),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_TVALID),
     .ack_in(m_axis_video_TREADY_int_regslice),
     .data_out(m_axis_video_TDATA),
     .vld_out(regslice_both_m_axis_video_V_data_V_U_vld_out),
@@ -2252,8 +2235,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_V_keep_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_TKEEP),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_TKEEP),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_TVALID),
     .ack_in(regslice_both_m_axis_video_V_keep_V_U_ack_in_dummy),
     .data_out(m_axis_video_TKEEP),
     .vld_out(regslice_both_m_axis_video_V_keep_V_U_vld_out),
@@ -2266,8 +2249,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_V_strb_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_TSTRB),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_TSTRB),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_TVALID),
     .ack_in(regslice_both_m_axis_video_V_strb_V_U_ack_in_dummy),
     .data_out(m_axis_video_TSTRB),
     .vld_out(regslice_both_m_axis_video_V_strb_V_U_vld_out),
@@ -2280,8 +2263,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_V_user_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_TUSER),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_TUSER),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_TVALID),
     .ack_in(regslice_both_m_axis_video_V_user_V_U_ack_in_dummy),
     .data_out(m_axis_video_TUSER),
     .vld_out(regslice_both_m_axis_video_V_user_V_U_vld_out),
@@ -2294,8 +2277,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_V_last_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_TLAST),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_TLAST),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_TVALID),
     .ack_in(regslice_both_m_axis_video_V_last_V_U_ack_in_dummy),
     .data_out(m_axis_video_TLAST),
     .vld_out(regslice_both_m_axis_video_V_last_V_U_vld_out),
@@ -2308,8 +2291,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_V_id_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_TID),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_TID),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_TVALID),
     .ack_in(regslice_both_m_axis_video_V_id_V_U_ack_in_dummy),
     .data_out(m_axis_video_TID),
     .vld_out(regslice_both_m_axis_video_V_id_V_U_vld_out),
@@ -2322,8 +2305,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_V_dest_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_TDEST),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_TDEST),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_TVALID),
     .ack_in(regslice_both_m_axis_video_V_dest_V_U_ack_in_dummy),
     .data_out(m_axis_video_TDEST),
     .vld_out(regslice_both_m_axis_video_V_dest_V_U_vld_out),
@@ -2336,8 +2319,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_1_V_data_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_1_TDATA),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_1_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_1_TDATA),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_1_TVALID),
     .ack_in(m_axis_video_1_TREADY_int_regslice),
     .data_out(m_axis_video_1_TDATA),
     .vld_out(regslice_both_m_axis_video_1_V_data_V_U_vld_out),
@@ -2350,8 +2333,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_1_V_keep_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_1_TKEEP),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_1_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_1_TKEEP),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_1_TVALID),
     .ack_in(regslice_both_m_axis_video_1_V_keep_V_U_ack_in_dummy),
     .data_out(m_axis_video_1_TKEEP),
     .vld_out(regslice_both_m_axis_video_1_V_keep_V_U_vld_out),
@@ -2364,8 +2347,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_1_V_strb_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_1_TSTRB),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_1_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_1_TSTRB),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_1_TVALID),
     .ack_in(regslice_both_m_axis_video_1_V_strb_V_U_ack_in_dummy),
     .data_out(m_axis_video_1_TSTRB),
     .vld_out(regslice_both_m_axis_video_1_V_strb_V_U_vld_out),
@@ -2378,8 +2361,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_1_V_user_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_1_TUSER),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_1_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_1_TUSER),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_1_TVALID),
     .ack_in(regslice_both_m_axis_video_1_V_user_V_U_ack_in_dummy),
     .data_out(m_axis_video_1_TUSER),
     .vld_out(regslice_both_m_axis_video_1_V_user_V_U_vld_out),
@@ -2392,8 +2375,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_1_V_last_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_1_TLAST),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_1_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_1_TLAST),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_1_TVALID),
     .ack_in(regslice_both_m_axis_video_1_V_last_V_U_ack_in_dummy),
     .data_out(m_axis_video_1_TLAST),
     .vld_out(regslice_both_m_axis_video_1_V_last_V_U_vld_out),
@@ -2406,8 +2389,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_1_V_id_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_1_TID),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_1_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_1_TID),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_1_TVALID),
     .ack_in(regslice_both_m_axis_video_1_V_id_V_U_ack_in_dummy),
     .data_out(m_axis_video_1_TID),
     .vld_out(regslice_both_m_axis_video_1_V_id_V_U_vld_out),
@@ -2420,8 +2403,8 @@ cisp_lite_regslice_both #(
 regslice_both_m_axis_video_1_V_dest_V_U(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .data_in(grp_top_pipeline_fu_2315_m_axis_video_1_TDEST),
-    .vld_in(grp_top_pipeline_fu_2315_m_axis_video_1_TVALID),
+    .data_in(grp_top_pipeline_fu_2281_m_axis_video_1_TDEST),
+    .vld_in(grp_top_pipeline_fu_2281_m_axis_video_1_TVALID),
     .ack_in(regslice_both_m_axis_video_1_V_dest_V_U_ack_in_dummy),
     .data_out(m_axis_video_1_TDEST),
     .vld_out(regslice_both_m_axis_video_1_V_dest_V_U_vld_out),
@@ -2439,912 +2422,899 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst_n_inv == 1'b1) begin
-        ap_sync_reg_grp_top_pipeline_fu_2315_ap_done <= 1'b0;
+        ap_sync_reg_grp_top_pipeline_fu_2281_ap_done <= 1'b0;
     end else begin
-        if (((1'b1 == ap_CS_fsm_state94) & (1'b0 == ap_block_state94_on_subcall_done))) begin
-            ap_sync_reg_grp_top_pipeline_fu_2315_ap_done <= 1'b0;
-        end else if ((grp_top_pipeline_fu_2315_ap_done == 1'b1)) begin
-            ap_sync_reg_grp_top_pipeline_fu_2315_ap_done <= 1'b1;
+        if (((1'b1 == ap_CS_fsm_state92) & (1'b0 == ap_block_state92_on_subcall_done))) begin
+            ap_sync_reg_grp_top_pipeline_fu_2281_ap_done <= 1'b0;
+        end else if ((grp_top_pipeline_fu_2281_ap_done == 1'b1)) begin
+            ap_sync_reg_grp_top_pipeline_fu_2281_ap_done <= 1'b1;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst_n_inv == 1'b1) begin
-        ap_sync_reg_grp_top_pipeline_fu_2315_ap_ready <= 1'b0;
+        ap_sync_reg_grp_top_pipeline_fu_2281_ap_ready <= 1'b0;
     end else begin
-        if (((1'b1 == ap_CS_fsm_state94) & (1'b0 == ap_block_state94_on_subcall_done))) begin
-            ap_sync_reg_grp_top_pipeline_fu_2315_ap_ready <= 1'b0;
-        end else if ((grp_top_pipeline_fu_2315_ap_ready == 1'b1)) begin
-            ap_sync_reg_grp_top_pipeline_fu_2315_ap_ready <= 1'b1;
+        if (((1'b1 == ap_CS_fsm_state92) & (1'b0 == ap_block_state92_on_subcall_done))) begin
+            ap_sync_reg_grp_top_pipeline_fu_2281_ap_ready <= 1'b0;
+        end else if ((grp_top_pipeline_fu_2281_ap_ready == 1'b1)) begin
+            ap_sync_reg_grp_top_pipeline_fu_2281_ap_ready <= 1'b1;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst_n_inv == 1'b1) begin
-        grp_top_pipeline_fu_2315_ap_start_reg <= 1'b0;
+        grp_top_pipeline_fu_2281_ap_start_reg <= 1'b0;
     end else begin
-        if (((1'b1 == ap_CS_fsm_state93) | ((1'b1 == ap_CS_fsm_state94) & (ap_sync_grp_top_pipeline_fu_2315_ap_ready == 1'b0)))) begin
-            grp_top_pipeline_fu_2315_ap_start_reg <= 1'b1;
-        end else if ((grp_top_pipeline_fu_2315_ap_ready == 1'b1)) begin
-            grp_top_pipeline_fu_2315_ap_start_reg <= 1'b0;
+        if (((1'b1 == ap_CS_fsm_state91) | ((1'b1 == ap_CS_fsm_state92) & (ap_sync_grp_top_pipeline_fu_2281_ap_ready == 1'b0)))) begin
+            grp_top_pipeline_fu_2281_ap_start_reg <= 1'b1;
+        end else if ((grp_top_pipeline_fu_2281_ap_ready == 1'b1)) begin
+            grp_top_pipeline_fu_2281_ap_start_reg <= 1'b0;
         end
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state62)) begin
-        agg_tmp1_reg_5768 <= {{isp_cfg_q0[29:16]}};
-        trunc_ln404_reg_5761 <= trunc_ln404_fu_3802_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state63)) begin
-        bayer_V_reg_5775 <= bayer_V_fu_3806_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state2)) begin
-        blc_black_val_V_1_fu_530 <= {{isp_cfg_q0[27:16]}};
-        blc_black_val_V_fu_526 <= blc_black_val_V_4_fu_2787_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state9)) begin
-        blc_black_val_V_2_fu_534 <= blc_black_val_V_6_fu_2885_p1;
-        blc_black_val_V_3_fu_538 <= {{isp_cfg_q0[27:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state3)) begin
-        blc_mul_coeff_V_1_fu_546 <= {{isp_cfg_q0[27:16]}};
-        blc_mul_coeff_V_fu_542 <= blc_mul_coeff_V_4_fu_2801_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state10)) begin
-        blc_mul_coeff_V_2_fu_550 <= blc_mul_coeff_V_6_fu_2899_p1;
-        blc_mul_coeff_V_3_fu_554 <= {{isp_cfg_q0[27:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state4)) begin
-        blc_s_black_val_V_1_fu_562 <= {{isp_cfg_q0[27:16]}};
-        blc_s_black_val_V_fu_558 <= blc_s_black_val_V_4_fu_2815_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        blc_s_black_val_V_2_fu_566 <= blc_s_black_val_V_6_fu_2913_p1;
-        blc_s_black_val_V_3_fu_570 <= {{isp_cfg_q0[27:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state5)) begin
-        blc_s_mul_coeff_V_1_fu_578 <= {{isp_cfg_q0[27:16]}};
-        blc_s_mul_coeff_V_fu_574 <= blc_s_mul_coeff_V_4_fu_2829_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state12)) begin
-        blc_s_mul_coeff_V_2_fu_582 <= blc_s_mul_coeff_V_6_fu_2927_p1;
-        blc_s_mul_coeff_V_3_fu_586 <= {{isp_cfg_q0[27:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state23)) begin
-        bnr_spatial_weight_kernel_1_V_10_fu_630 <= {{isp_cfg_q0[20:16]}};
-        bnr_spatial_weight_kernel_1_V_11_fu_634 <= {{isp_cfg_q0[28:24]}};
-        bnr_spatial_weight_kernel_1_V_8_fu_622 <= bnr_spatial_weight_kernel_1_V_33_fu_3096_p1;
-        bnr_spatial_weight_kernel_1_V_9_fu_626 <= {{isp_cfg_q0[12:8]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state24)) begin
-        bnr_spatial_weight_kernel_1_V_12_fu_638 <= bnr_spatial_weight_kernel_1_V_37_fu_3120_p1;
-        bnr_spatial_weight_kernel_1_V_13_fu_642 <= {{isp_cfg_q0[12:8]}};
-        bnr_spatial_weight_kernel_1_V_14_fu_646 <= {{isp_cfg_q0[20:16]}};
-        bnr_spatial_weight_kernel_1_V_15_fu_650 <= {{isp_cfg_q0[28:24]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state25)) begin
-        bnr_spatial_weight_kernel_1_V_16_fu_654 <= bnr_spatial_weight_kernel_1_V_41_fu_3144_p1;
-        bnr_spatial_weight_kernel_1_V_17_fu_658 <= {{isp_cfg_q0[12:8]}};
-        bnr_spatial_weight_kernel_1_V_18_fu_662 <= {{isp_cfg_q0[20:16]}};
-        bnr_spatial_weight_kernel_1_V_19_fu_666 <= {{isp_cfg_q0[28:24]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state21)) begin
-        bnr_spatial_weight_kernel_1_V_1_fu_594 <= {{isp_cfg_q0[12:8]}};
-        bnr_spatial_weight_kernel_1_V_2_fu_598 <= {{isp_cfg_q0[20:16]}};
-        bnr_spatial_weight_kernel_1_V_3_fu_602 <= {{isp_cfg_q0[28:24]}};
-        bnr_spatial_weight_kernel_1_V_fu_590 <= bnr_spatial_weight_kernel_1_V_25_fu_3048_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state26)) begin
-        bnr_spatial_weight_kernel_1_V_20_fu_670 <= bnr_spatial_weight_kernel_1_V_45_fu_3168_p1;
-        bnr_spatial_weight_kernel_1_V_21_fu_674 <= {{isp_cfg_q0[12:8]}};
-        bnr_spatial_weight_kernel_1_V_22_fu_678 <= {{isp_cfg_q0[20:16]}};
-        bnr_spatial_weight_kernel_1_V_23_fu_682 <= {{isp_cfg_q0[28:24]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state27)) begin
-        bnr_spatial_weight_kernel_1_V_24_fu_686 <= bnr_spatial_weight_kernel_1_V_49_fu_3192_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state22)) begin
-        bnr_spatial_weight_kernel_1_V_4_fu_606 <= bnr_spatial_weight_kernel_1_V_29_fu_3072_p1;
-        bnr_spatial_weight_kernel_1_V_5_fu_610 <= {{isp_cfg_q0[12:8]}};
-        bnr_spatial_weight_kernel_1_V_6_fu_614 <= {{isp_cfg_q0[20:16]}};
-        bnr_spatial_weight_kernel_1_V_7_fu_618 <= {{isp_cfg_q0[28:24]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state30)) begin
-        bnr_spatial_weight_kernel_2_V_10_fu_730 <= {{isp_cfg_q0[20:16]}};
-        bnr_spatial_weight_kernel_2_V_11_fu_734 <= {{isp_cfg_q0[28:24]}};
-        bnr_spatial_weight_kernel_2_V_8_fu_722 <= bnr_spatial_weight_kernel_2_V_24_fu_3249_p1;
-        bnr_spatial_weight_kernel_2_V_9_fu_726 <= {{isp_cfg_q0[12:8]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state31)) begin
-        bnr_spatial_weight_kernel_2_V_12_fu_738 <= bnr_spatial_weight_kernel_2_V_28_fu_3273_p1;
-        bnr_spatial_weight_kernel_2_V_13_fu_742 <= {{isp_cfg_q0[12:8]}};
-        bnr_spatial_weight_kernel_2_V_14_fu_746 <= {{isp_cfg_q0[20:16]}};
-        bnr_spatial_weight_kernel_2_V_15_fu_750 <= {{isp_cfg_q0[28:24]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state28)) begin
-        bnr_spatial_weight_kernel_2_V_1_fu_694 <= {{isp_cfg_q0[12:8]}};
-        bnr_spatial_weight_kernel_2_V_2_fu_698 <= {{isp_cfg_q0[20:16]}};
-        bnr_spatial_weight_kernel_2_V_3_fu_702 <= {{isp_cfg_q0[28:24]}};
-        bnr_spatial_weight_kernel_2_V_fu_690 <= bnr_spatial_weight_kernel_2_V_16_fu_3201_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state29)) begin
-        bnr_spatial_weight_kernel_2_V_4_fu_706 <= bnr_spatial_weight_kernel_2_V_20_fu_3225_p1;
-        bnr_spatial_weight_kernel_2_V_5_fu_710 <= {{isp_cfg_q0[12:8]}};
-        bnr_spatial_weight_kernel_2_V_6_fu_714 <= {{isp_cfg_q0[20:16]}};
-        bnr_spatial_weight_kernel_2_V_7_fu_718 <= {{isp_cfg_q0[28:24]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state16)) begin
-        ccm_matrix_V_1_fu_842 <= {{isp_cfg_q0[27:16]}};
-        ccm_matrix_V_fu_838 <= ccm_matrix_V_9_fu_2983_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state17)) begin
-        ccm_matrix_V_2_fu_846 <= ccm_matrix_V_11_fu_2997_p1;
-        ccm_matrix_V_3_fu_850 <= {{isp_cfg_q0[27:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state18)) begin
-        ccm_matrix_V_4_fu_854 <= ccm_matrix_V_13_fu_3011_p1;
-        ccm_matrix_V_5_fu_858 <= {{isp_cfg_q0[27:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state19)) begin
-        ccm_matrix_V_6_fu_862 <= ccm_matrix_V_15_fu_3025_p1;
-        ccm_matrix_V_7_fu_866 <= {{isp_cfg_q0[27:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state20)) begin
-        ccm_matrix_V_8_fu_870 <= ccm_matrix_V_17_fu_3039_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state35)) begin
-        ccm_offset_V_1_fu_878 <= {{isp_cfg_q0[31:16]}};
-        ccm_offset_V_fu_874 <= ccm_offset_V_3_fu_3339_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state39)) begin
-        ccm_offset_V_2_fu_882 <= ccm_offset_V_5_fu_3380_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state57)) begin
-        crop_rect_1_V_1_fu_1134 <= {{isp_cfg_q0[29:16]}};
-        crop_rect_1_V_fu_1130 <= crop_rect_1_V_4_fu_3742_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state59)) begin
-        crop_rect_1_V_2_fu_1138 <= crop_rect_1_V_6_fu_3770_p1;
-        crop_rect_1_V_3_fu_1142 <= {{isp_cfg_q0[29:16]}};
-        crop_rect_1_V_6_reg_5726 <= crop_rect_1_V_6_fu_3770_p1;
-        crop_rect_1_V_7_reg_5736 <= {{isp_cfg_q0[29:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state53)) begin
-        crop_rect_V_1_fu_1102 <= {{isp_cfg_q0[29:16]}};
-        crop_rect_V_fu_1098 <= crop_rect_V_4_fu_3686_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state55)) begin
-        crop_rect_V_2_fu_1106 <= crop_rect_V_6_fu_3714_p1;
-        crop_rect_V_3_fu_1110 <= {{isp_cfg_q0[29:16]}};
-        crop_rect_V_6_reg_5696 <= crop_rect_V_6_fu_3714_p1;
-        crop_rect_V_7_reg_5706 <= {{isp_cfg_q0[29:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state66)) begin
-        dgain_gain_V_reg_5805 <= dgain_gain_V_fu_3818_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state65)) begin
-        dpc_s_threshold_V_reg_5795 <= dpc_s_threshold_V_fu_3814_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state64)) begin
-        dpc_threshold_V_reg_5785 <= dpc_threshold_V_fu_3810_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state87)) begin
-        dscale_en_1_reg_6068 <= isp_cfg_q0[32'd2];
-        empty_340_reg_6058 <= empty_340_fu_3944_p1;
-        select_ln863_1_reg_6080 <= select_ln863_1_fu_3954_p3;
-        select_ln863_reg_6074 <= select_ln863_fu_3948_p3;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state81)) begin
-        dscale_en_reg_5985 <= isp_cfg_q0[32'd2];
-        empty_339_reg_5975 <= empty_339_fu_3896_p1;
-        select_ln861_1_reg_5997 <= select_ln861_1_fu_3906_p3;
-        select_ln861_reg_5991 <= select_ln861_fu_3900_p3;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state88)) begin
-        dscale_height_1_reg_6096 <= dscale_height_1_fu_3970_p3;
-        dscale_width_1_reg_6091 <= dscale_width_1_fu_3964_p3;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state82)) begin
-        dscale_height_reg_6013 <= dscale_height_fu_3922_p3;
-        dscale_width_reg_6008 <= dscale_width_fu_3916_p3;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state75)) begin
-        ee_strength_V_reg_5895 <= ee_strength_V_fu_3854_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state61)) begin
-        empty_reg_5746 <= empty_fu_3798_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state80)) begin
-        hdr_motion_th_V_reg_5965 <= hdr_motion_th_V_fu_3892_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state79)) begin
-        hdr_noise_th_V_reg_5955 <= {{isp_cfg_q0[27:16]}};
-        hdr_sat_th_V_reg_5950 <= hdr_sat_th_V_fu_3888_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state77)) begin
-        hdr_ratio_V_reg_5925 <= hdr_ratio_V_fu_3880_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state78)) begin
-        hdr_th_hi_V_reg_5940 <= {{isp_cfg_q0[27:16]}};
-        hdr_th_lo_V_reg_5935 <= hdr_th_lo_V_fu_3884_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state68)) begin
-        lsc_grid_height_V_reg_5825 <= lsc_grid_height_V_fu_3826_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state71)) begin
-        lsc_grid_height_mul_V_reg_5855 <= lsc_grid_height_mul_V_fu_3838_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state72)) begin
-        lsc_grid_height_rshift_V_reg_5865 <= lsc_grid_height_rshift_V_fu_3842_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state67)) begin
-        lsc_grid_width_V_reg_5815 <= lsc_grid_width_V_fu_3822_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state69)) begin
-        lsc_grid_width_mul_V_reg_5835 <= lsc_grid_width_mul_V_fu_3830_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state70)) begin
-        lsc_grid_width_rshift_V_reg_5845 <= lsc_grid_width_rshift_V_fu_3834_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state91)) begin
-        osd_blend_1_V_reg_6121 <= osd_blend_1_V_fu_3984_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state85)) begin
-        osd_blend_V_reg_6038 <= osd_blend_V_fu_3936_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state90)) begin
-        osd_color_bg_1_V_reg_6111 <= osd_color_bg_1_V_fu_3980_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state84)) begin
-        osd_color_bg_V_reg_6028 <= osd_color_bg_V_fu_3932_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state89)) begin
-        osd_color_fg_1_V_reg_6101 <= osd_color_fg_1_V_fu_3976_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state83)) begin
-        osd_color_fg_V_reg_6018 <= osd_color_fg_V_fu_3928_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state58)) begin
-        osd_rect_1_V_1_fu_1150 <= {{isp_cfg_q0[29:16]}};
-        osd_rect_1_V_fu_1146 <= osd_rect_1_V_4_fu_3756_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state60)) begin
-        osd_rect_1_V_2_fu_1154 <= osd_rect_1_V_6_fu_3784_p1;
-        osd_rect_1_V_3_fu_1158 <= {{isp_cfg_q0[29:16]}};
+        agg_tmp1_reg_5680 <= {{isp_cfg_q0[29:16]}};
+        trunc_ln404_reg_5673 <= trunc_ln404_fu_3742_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state54)) begin
-        osd_rect_V_1_fu_1118 <= {{isp_cfg_q0[29:16]}};
-        osd_rect_V_fu_1114 <= osd_rect_V_4_fu_3700_p1;
+    if ((1'b1 == ap_CS_fsm_state61)) begin
+        bayer_V_reg_5687 <= bayer_V_fu_3746_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state56)) begin
-        osd_rect_V_2_fu_1122 <= osd_rect_V_6_fu_3728_p1;
-        osd_rect_V_3_fu_1126 <= {{isp_cfg_q0[29:16]}};
+    if ((1'b1 == ap_CS_fsm_state2)) begin
+        blc_black_val_V_1_fu_526 <= {{isp_cfg_q0[27:16]}};
+        blc_black_val_V_fu_522 <= blc_black_val_V_4_fu_2750_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_ae_out_cnt_1_out_ap_vld == 1'b1))) begin
-        stat_ae_out_cnt_V_1_copyout_fu_518 <= grp_top_pipeline_fu_2315_stat_ae_out_cnt_1_out;
+    if ((1'b1 == ap_CS_fsm_state9)) begin
+        blc_black_val_V_2_fu_530 <= blc_black_val_V_6_fu_2848_p1;
+        blc_black_val_V_3_fu_534 <= {{isp_cfg_q0[27:16]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_ae_out_cnt_2_out_ap_vld == 1'b1))) begin
-        stat_ae_out_cnt_V_2_copyout_fu_514 <= grp_top_pipeline_fu_2315_stat_ae_out_cnt_2_out;
+    if ((1'b1 == ap_CS_fsm_state3)) begin
+        blc_mul_coeff_V_1_fu_542 <= {{isp_cfg_q0[27:16]}};
+        blc_mul_coeff_V_fu_538 <= blc_mul_coeff_V_4_fu_2764_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_ae_out_cnt_3_out_ap_vld == 1'b1))) begin
-        stat_ae_out_cnt_V_3_copyout_fu_510 <= grp_top_pipeline_fu_2315_stat_ae_out_cnt_3_out;
+    if ((1'b1 == ap_CS_fsm_state10)) begin
+        blc_mul_coeff_V_2_fu_546 <= blc_mul_coeff_V_6_fu_2862_p1;
+        blc_mul_coeff_V_3_fu_550 <= {{isp_cfg_q0[27:16]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_ae_out_cnt_0_out_ap_vld == 1'b1))) begin
-        stat_ae_out_cnt_V_copyout_fu_522 <= grp_top_pipeline_fu_2315_stat_ae_out_cnt_0_out;
+    if ((1'b1 == ap_CS_fsm_state4)) begin
+        blc_s_black_val_V_1_fu_558 <= {{isp_cfg_q0[27:16]}};
+        blc_s_black_val_V_fu_554 <= blc_s_black_val_V_4_fu_2778_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_ae_out_sum_1_out_ap_vld == 1'b1))) begin
-        stat_ae_out_sum_V_1_copyout_fu_502 <= grp_top_pipeline_fu_2315_stat_ae_out_sum_1_out;
+    if ((1'b1 == ap_CS_fsm_state11)) begin
+        blc_s_black_val_V_2_fu_562 <= blc_s_black_val_V_6_fu_2876_p1;
+        blc_s_black_val_V_3_fu_566 <= {{isp_cfg_q0[27:16]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_ae_out_sum_2_out_ap_vld == 1'b1))) begin
-        stat_ae_out_sum_V_2_copyout_fu_498 <= grp_top_pipeline_fu_2315_stat_ae_out_sum_2_out;
+    if ((1'b1 == ap_CS_fsm_state5)) begin
+        blc_s_mul_coeff_V_1_fu_574 <= {{isp_cfg_q0[27:16]}};
+        blc_s_mul_coeff_V_fu_570 <= blc_s_mul_coeff_V_4_fu_2792_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_ae_out_sum_3_out_ap_vld == 1'b1))) begin
-        stat_ae_out_sum_V_3_copyout_fu_494 <= grp_top_pipeline_fu_2315_stat_ae_out_sum_3_out;
+    if ((1'b1 == ap_CS_fsm_state12)) begin
+        blc_s_mul_coeff_V_2_fu_578 <= blc_s_mul_coeff_V_6_fu_2890_p1;
+        blc_s_mul_coeff_V_3_fu_582 <= {{isp_cfg_q0[27:16]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_ae_out_sum_0_out_ap_vld == 1'b1))) begin
-        stat_ae_out_sum_V_copyout_fu_506 <= grp_top_pipeline_fu_2315_stat_ae_out_sum_0_out;
+    if ((1'b1 == ap_CS_fsm_state23)) begin
+        bnr_spatial_weight_kernel_1_V_10_fu_626 <= {{isp_cfg_q0[20:16]}};
+        bnr_spatial_weight_kernel_1_V_11_fu_630 <= {{isp_cfg_q0[28:24]}};
+        bnr_spatial_weight_kernel_1_V_8_fu_618 <= bnr_spatial_weight_kernel_1_V_33_fu_3059_p1;
+        bnr_spatial_weight_kernel_1_V_9_fu_622 <= {{isp_cfg_q0[12:8]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state6)) begin
-        stat_ae_rect_V_1_fu_758 <= {{isp_cfg_q0[29:16]}};
-        stat_ae_rect_V_fu_754 <= stat_ae_rect_V_4_fu_2843_p1;
+    if ((1'b1 == ap_CS_fsm_state24)) begin
+        bnr_spatial_weight_kernel_1_V_12_fu_634 <= bnr_spatial_weight_kernel_1_V_37_fu_3083_p1;
+        bnr_spatial_weight_kernel_1_V_13_fu_638 <= {{isp_cfg_q0[12:8]}};
+        bnr_spatial_weight_kernel_1_V_14_fu_642 <= {{isp_cfg_q0[20:16]}};
+        bnr_spatial_weight_kernel_1_V_15_fu_646 <= {{isp_cfg_q0[28:24]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        stat_ae_rect_V_2_fu_762 <= stat_ae_rect_V_6_fu_2941_p1;
-        stat_ae_rect_V_3_fu_766 <= {{isp_cfg_q0[29:16]}};
+    if ((1'b1 == ap_CS_fsm_state25)) begin
+        bnr_spatial_weight_kernel_1_V_16_fu_650 <= bnr_spatial_weight_kernel_1_V_41_fu_3107_p1;
+        bnr_spatial_weight_kernel_1_V_17_fu_654 <= {{isp_cfg_q0[12:8]}};
+        bnr_spatial_weight_kernel_1_V_18_fu_658 <= {{isp_cfg_q0[20:16]}};
+        bnr_spatial_weight_kernel_1_V_19_fu_662 <= {{isp_cfg_q0[28:24]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_af_out_cnt_1_ap_vld == 1'b1))) begin
-        stat_af_out_cnt_V_1_fu_1094 <= grp_top_pipeline_fu_2315_stat_af_out_cnt_1;
+    if ((1'b1 == ap_CS_fsm_state21)) begin
+        bnr_spatial_weight_kernel_1_V_1_fu_590 <= {{isp_cfg_q0[12:8]}};
+        bnr_spatial_weight_kernel_1_V_2_fu_594 <= {{isp_cfg_q0[20:16]}};
+        bnr_spatial_weight_kernel_1_V_3_fu_598 <= {{isp_cfg_q0[28:24]}};
+        bnr_spatial_weight_kernel_1_V_fu_586 <= bnr_spatial_weight_kernel_1_V_25_fu_3011_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_af_out_cnt_0_ap_vld == 1'b1))) begin
-        stat_af_out_cnt_V_fu_1090 <= grp_top_pipeline_fu_2315_stat_af_out_cnt_0;
+    if ((1'b1 == ap_CS_fsm_state26)) begin
+        bnr_spatial_weight_kernel_1_V_20_fu_666 <= bnr_spatial_weight_kernel_1_V_45_fu_3131_p1;
+        bnr_spatial_weight_kernel_1_V_21_fu_670 <= {{isp_cfg_q0[12:8]}};
+        bnr_spatial_weight_kernel_1_V_22_fu_674 <= {{isp_cfg_q0[20:16]}};
+        bnr_spatial_weight_kernel_1_V_23_fu_678 <= {{isp_cfg_q0[28:24]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_af_out_fv_1_ap_vld == 1'b1))) begin
-        stat_af_out_fv_V_1_fu_1086 <= grp_top_pipeline_fu_2315_stat_af_out_fv_1;
+    if ((1'b1 == ap_CS_fsm_state27)) begin
+        bnr_spatial_weight_kernel_1_V_24_fu_682 <= bnr_spatial_weight_kernel_1_V_49_fu_3155_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_af_out_fv_0_ap_vld == 1'b1))) begin
-        stat_af_out_fv_V_fu_1082 <= grp_top_pipeline_fu_2315_stat_af_out_fv_0;
+    if ((1'b1 == ap_CS_fsm_state22)) begin
+        bnr_spatial_weight_kernel_1_V_4_fu_602 <= bnr_spatial_weight_kernel_1_V_29_fu_3035_p1;
+        bnr_spatial_weight_kernel_1_V_5_fu_606 <= {{isp_cfg_q0[12:8]}};
+        bnr_spatial_weight_kernel_1_V_6_fu_610 <= {{isp_cfg_q0[20:16]}};
+        bnr_spatial_weight_kernel_1_V_7_fu_614 <= {{isp_cfg_q0[28:24]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state8)) begin
-        stat_af_rect_V_1_fu_790 <= {{isp_cfg_q0[29:16]}};
-        stat_af_rect_V_fu_786 <= stat_af_rect_V_4_fu_2871_p1;
+    if ((1'b1 == ap_CS_fsm_state30)) begin
+        bnr_spatial_weight_kernel_2_V_10_fu_726 <= {{isp_cfg_q0[20:16]}};
+        bnr_spatial_weight_kernel_2_V_11_fu_730 <= {{isp_cfg_q0[28:24]}};
+        bnr_spatial_weight_kernel_2_V_8_fu_718 <= bnr_spatial_weight_kernel_2_V_24_fu_3212_p1;
+        bnr_spatial_weight_kernel_2_V_9_fu_722 <= {{isp_cfg_q0[12:8]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state15)) begin
-        stat_af_rect_V_2_fu_794 <= stat_af_rect_V_6_fu_2969_p1;
-        stat_af_rect_V_3_fu_798 <= {{isp_cfg_q0[29:16]}};
+    if ((1'b1 == ap_CS_fsm_state31)) begin
+        bnr_spatial_weight_kernel_2_V_12_fu_734 <= bnr_spatial_weight_kernel_2_V_28_fu_3236_p1;
+        bnr_spatial_weight_kernel_2_V_13_fu_738 <= {{isp_cfg_q0[12:8]}};
+        bnr_spatial_weight_kernel_2_V_14_fu_742 <= {{isp_cfg_q0[20:16]}};
+        bnr_spatial_weight_kernel_2_V_15_fu_746 <= {{isp_cfg_q0[28:24]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state73)) begin
-        stat_af_threshold_V_reg_5875 <= stat_af_threshold_V_fu_3846_p1;
+    if ((1'b1 == ap_CS_fsm_state28)) begin
+        bnr_spatial_weight_kernel_2_V_1_fu_690 <= {{isp_cfg_q0[12:8]}};
+        bnr_spatial_weight_kernel_2_V_2_fu_694 <= {{isp_cfg_q0[20:16]}};
+        bnr_spatial_weight_kernel_2_V_3_fu_698 <= {{isp_cfg_q0[28:24]}};
+        bnr_spatial_weight_kernel_2_V_fu_686 <= bnr_spatial_weight_kernel_2_V_16_fu_3164_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state33)) begin
-        stat_awb_max_val_V_1_fu_818 <= {{isp_cfg_q0[31:16]}};
-        stat_awb_max_val_V_fu_814 <= stat_awb_max_val_V_3_fu_3311_p1;
+    if ((1'b1 == ap_CS_fsm_state29)) begin
+        bnr_spatial_weight_kernel_2_V_4_fu_702 <= bnr_spatial_weight_kernel_2_V_20_fu_3188_p1;
+        bnr_spatial_weight_kernel_2_V_5_fu_706 <= {{isp_cfg_q0[12:8]}};
+        bnr_spatial_weight_kernel_2_V_6_fu_710 <= {{isp_cfg_q0[20:16]}};
+        bnr_spatial_weight_kernel_2_V_7_fu_714 <= {{isp_cfg_q0[28:24]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state37)) begin
-        stat_awb_max_val_V_2_fu_822 <= stat_awb_max_val_V_5_fu_3362_p1;
+    if ((1'b1 == ap_CS_fsm_state16)) begin
+        ccm_matrix_V_1_fu_838 <= {{isp_cfg_q0[27:16]}};
+        ccm_matrix_V_fu_834 <= ccm_matrix_V_9_fu_2946_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state32)) begin
-        stat_awb_min_val_V_1_fu_806 <= {{isp_cfg_q0[31:16]}};
-        stat_awb_min_val_V_fu_802 <= stat_awb_min_val_V_3_fu_3297_p1;
+    if ((1'b1 == ap_CS_fsm_state17)) begin
+        ccm_matrix_V_2_fu_842 <= ccm_matrix_V_11_fu_2960_p1;
+        ccm_matrix_V_3_fu_846 <= {{isp_cfg_q0[27:16]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state36)) begin
-        stat_awb_min_val_V_2_fu_810 <= stat_awb_min_val_V_5_fu_3353_p1;
+    if ((1'b1 == ap_CS_fsm_state18)) begin
+        ccm_matrix_V_4_fu_850 <= ccm_matrix_V_13_fu_2974_p1;
+        ccm_matrix_V_5_fu_854 <= {{isp_cfg_q0[27:16]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_awb_out_cnt_1_out_ap_vld == 1'b1))) begin
-        stat_awb_out_cnt_V_1_copyout_fu_486 <= grp_top_pipeline_fu_2315_stat_awb_out_cnt_1_out;
+    if ((1'b1 == ap_CS_fsm_state19)) begin
+        ccm_matrix_V_6_fu_858 <= ccm_matrix_V_15_fu_2988_p1;
+        ccm_matrix_V_7_fu_862 <= {{isp_cfg_q0[27:16]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_awb_out_cnt_2_out_ap_vld == 1'b1))) begin
-        stat_awb_out_cnt_V_2_copyout_fu_482 <= grp_top_pipeline_fu_2315_stat_awb_out_cnt_2_out;
+    if ((1'b1 == ap_CS_fsm_state20)) begin
+        ccm_matrix_V_8_fu_866 <= ccm_matrix_V_17_fu_3002_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_awb_out_cnt_0_out_ap_vld == 1'b1))) begin
-        stat_awb_out_cnt_V_copyout_fu_490 <= grp_top_pipeline_fu_2315_stat_awb_out_cnt_0_out;
+    if ((1'b1 == ap_CS_fsm_state55)) begin
+        crop_rect_1_V_1_fu_1118 <= {{isp_cfg_q0[29:16]}};
+        crop_rect_1_V_fu_1114 <= crop_rect_1_V_4_fu_3682_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_awb_out_sum_1_out_ap_vld == 1'b1))) begin
-        stat_awb_out_sum_V_1_copyout_fu_474 <= grp_top_pipeline_fu_2315_stat_awb_out_sum_1_out;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_awb_out_sum_2_out_ap_vld == 1'b1))) begin
-        stat_awb_out_sum_V_2_copyout_fu_470 <= grp_top_pipeline_fu_2315_stat_awb_out_sum_2_out;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (grp_top_pipeline_fu_2315_stat_awb_out_sum_0_out_ap_vld == 1'b1))) begin
-        stat_awb_out_sum_V_copyout_fu_478 <= grp_top_pipeline_fu_2315_stat_awb_out_sum_0_out;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state7)) begin
-        stat_awb_rect_V_1_fu_774 <= {{isp_cfg_q0[29:16]}};
-        stat_awb_rect_V_fu_770 <= stat_awb_rect_V_4_fu_2857_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state14)) begin
-        stat_awb_rect_V_2_fu_778 <= stat_awb_rect_V_6_fu_2955_p1;
-        stat_awb_rect_V_3_fu_782 <= {{isp_cfg_q0[29:16]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state76)) begin
-        tdn_chroma_V_reg_5915 <= isp_cfg_q0[32'd4];
-        tdn_sad3_V_reg_5905 <= tdn_sad3_V_fu_3858_p1;
-        tdn_sad_shift_V_reg_5910 <= {{isp_cfg_q0[3:1]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state105)) begin
-        val_V_11_reg_6161 <= {{stat_ae_out_sum_V_2_copyout_fu_498[35:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state107)) begin
-        val_V_13_reg_6166 <= {{stat_ae_out_cnt_V_3_copyout_fu_510[35:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state109)) begin
-        val_V_15_reg_6171 <= {{stat_ae_out_sum_V_3_copyout_fu_494[35:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state111)) begin
-        val_V_17_reg_6176 <= {{stat_awb_out_cnt_V_copyout_fu_490[39:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state113)) begin
-        val_V_19_reg_6181 <= {{stat_awb_out_sum_V_copyout_fu_478[39:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state95)) begin
-        val_V_1_reg_6136 <= {{stat_ae_out_cnt_V_copyout_fu_522[35:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state115)) begin
-        val_V_21_reg_6186 <= {{stat_awb_out_cnt_V_1_copyout_fu_486[39:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state117)) begin
-        val_V_23_reg_6191 <= {{stat_awb_out_sum_V_1_copyout_fu_474[39:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state119)) begin
-        val_V_25_reg_6196 <= {{stat_awb_out_cnt_V_2_copyout_fu_482[39:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state121)) begin
-        val_V_27_reg_6201 <= {{stat_awb_out_sum_V_2_copyout_fu_470[39:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state123)) begin
-        val_V_29_reg_6206 <= {{stat_af_out_fv_V_fu_1082[39:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state125)) begin
-        val_V_31_reg_6211 <= {{stat_af_out_cnt_V_fu_1090[39:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state127)) begin
-        val_V_33_reg_6216 <= {{stat_af_out_fv_V_1_fu_1086[39:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state129)) begin
-        val_V_35_reg_6221 <= {{stat_af_out_cnt_V_1_fu_1094[39:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state97)) begin
-        val_V_3_reg_6141 <= {{stat_ae_out_sum_V_copyout_fu_506[35:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state99)) begin
-        val_V_5_reg_6146 <= {{stat_ae_out_cnt_V_1_copyout_fu_518[35:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state101)) begin
-        val_V_7_reg_6151 <= {{stat_ae_out_sum_V_1_copyout_fu_502[35:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state103)) begin
-        val_V_9_reg_6156 <= {{stat_ae_out_cnt_V_2_copyout_fu_514[35:32]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state34)) begin
-        wb_gain_V_1_fu_830 <= {{isp_cfg_q0[27:16]}};
-        wb_gain_V_fu_826 <= wb_gain_V_3_fu_3325_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state38)) begin
-        wb_gain_V_2_fu_834 <= wb_gain_V_5_fu_3371_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state74)) begin
-        ynr_cnr_level_V_reg_5885 <= ynr_cnr_level_V_fu_3850_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state42)) begin
-        ynr_spatial_weight_kernel_V_10_fu_926 <= {{isp_cfg_q0[20:16]}};
-        ynr_spatial_weight_kernel_V_11_fu_930 <= {{isp_cfg_q0[28:24]}};
-        ynr_spatial_weight_kernel_V_8_fu_918 <= ynr_spatial_weight_kernel_V_57_fu_3437_p1;
-        ynr_spatial_weight_kernel_V_9_fu_922 <= {{isp_cfg_q0[12:8]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state43)) begin
-        ynr_spatial_weight_kernel_V_12_fu_934 <= ynr_spatial_weight_kernel_V_61_fu_3461_p1;
-        ynr_spatial_weight_kernel_V_13_fu_938 <= {{isp_cfg_q0[12:8]}};
-        ynr_spatial_weight_kernel_V_14_fu_942 <= {{isp_cfg_q0[20:16]}};
-        ynr_spatial_weight_kernel_V_15_fu_946 <= {{isp_cfg_q0[28:24]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state44)) begin
-        ynr_spatial_weight_kernel_V_16_fu_950 <= ynr_spatial_weight_kernel_V_65_fu_3485_p1;
-        ynr_spatial_weight_kernel_V_17_fu_954 <= {{isp_cfg_q0[12:8]}};
-        ynr_spatial_weight_kernel_V_18_fu_958 <= {{isp_cfg_q0[20:16]}};
-        ynr_spatial_weight_kernel_V_19_fu_962 <= {{isp_cfg_q0[28:24]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state40)) begin
-        ynr_spatial_weight_kernel_V_1_fu_890 <= {{isp_cfg_q0[12:8]}};
-        ynr_spatial_weight_kernel_V_2_fu_894 <= {{isp_cfg_q0[20:16]}};
-        ynr_spatial_weight_kernel_V_3_fu_898 <= {{isp_cfg_q0[28:24]}};
-        ynr_spatial_weight_kernel_V_fu_886 <= ynr_spatial_weight_kernel_V_49_fu_3389_p1;
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state45)) begin
-        ynr_spatial_weight_kernel_V_20_fu_966 <= ynr_spatial_weight_kernel_V_69_fu_3509_p1;
-        ynr_spatial_weight_kernel_V_21_fu_970 <= {{isp_cfg_q0[12:8]}};
-        ynr_spatial_weight_kernel_V_22_fu_974 <= {{isp_cfg_q0[20:16]}};
-        ynr_spatial_weight_kernel_V_23_fu_978 <= {{isp_cfg_q0[28:24]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state46)) begin
-        ynr_spatial_weight_kernel_V_24_fu_982 <= ynr_spatial_weight_kernel_V_73_fu_3533_p1;
-        ynr_spatial_weight_kernel_V_25_fu_986 <= {{isp_cfg_q0[12:8]}};
-        ynr_spatial_weight_kernel_V_26_fu_990 <= {{isp_cfg_q0[20:16]}};
-        ynr_spatial_weight_kernel_V_27_fu_994 <= {{isp_cfg_q0[28:24]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state47)) begin
-        ynr_spatial_weight_kernel_V_28_fu_998 <= ynr_spatial_weight_kernel_V_77_fu_3557_p1;
-        ynr_spatial_weight_kernel_V_29_fu_1002 <= {{isp_cfg_q0[12:8]}};
-        ynr_spatial_weight_kernel_V_30_fu_1006 <= {{isp_cfg_q0[20:16]}};
-        ynr_spatial_weight_kernel_V_31_fu_1010 <= {{isp_cfg_q0[28:24]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state48)) begin
-        ynr_spatial_weight_kernel_V_32_fu_1014 <= ynr_spatial_weight_kernel_V_81_fu_3581_p1;
-        ynr_spatial_weight_kernel_V_33_fu_1018 <= {{isp_cfg_q0[12:8]}};
-        ynr_spatial_weight_kernel_V_34_fu_1022 <= {{isp_cfg_q0[20:16]}};
-        ynr_spatial_weight_kernel_V_35_fu_1026 <= {{isp_cfg_q0[28:24]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state49)) begin
-        ynr_spatial_weight_kernel_V_36_fu_1030 <= ynr_spatial_weight_kernel_V_85_fu_3605_p1;
-        ynr_spatial_weight_kernel_V_37_fu_1034 <= {{isp_cfg_q0[12:8]}};
-        ynr_spatial_weight_kernel_V_38_fu_1038 <= {{isp_cfg_q0[20:16]}};
-        ynr_spatial_weight_kernel_V_39_fu_1042 <= {{isp_cfg_q0[28:24]}};
-    end
-end
-
-always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state50)) begin
-        ynr_spatial_weight_kernel_V_40_fu_1046 <= ynr_spatial_weight_kernel_V_89_fu_3629_p1;
-        ynr_spatial_weight_kernel_V_41_fu_1050 <= {{isp_cfg_q0[12:8]}};
-        ynr_spatial_weight_kernel_V_42_fu_1054 <= {{isp_cfg_q0[20:16]}};
-        ynr_spatial_weight_kernel_V_43_fu_1058 <= {{isp_cfg_q0[28:24]}};
+    if ((1'b1 == ap_CS_fsm_state57)) begin
+        crop_rect_1_V_2_fu_1122 <= crop_rect_1_V_6_fu_3710_p1;
+        crop_rect_1_V_3_fu_1126 <= {{isp_cfg_q0[29:16]}};
+        crop_rect_1_V_6_reg_5638 <= crop_rect_1_V_6_fu_3710_p1;
+        crop_rect_1_V_7_reg_5648 <= {{isp_cfg_q0[29:16]}};
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state51)) begin
-        ynr_spatial_weight_kernel_V_44_fu_1062 <= ynr_spatial_weight_kernel_V_93_fu_3653_p1;
-        ynr_spatial_weight_kernel_V_45_fu_1066 <= {{isp_cfg_q0[12:8]}};
-        ynr_spatial_weight_kernel_V_46_fu_1070 <= {{isp_cfg_q0[20:16]}};
-        ynr_spatial_weight_kernel_V_47_fu_1074 <= {{isp_cfg_q0[28:24]}};
+        crop_rect_V_1_fu_1086 <= {{isp_cfg_q0[29:16]}};
+        crop_rect_V_fu_1082 <= crop_rect_V_4_fu_3626_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state52)) begin
-        ynr_spatial_weight_kernel_V_48_fu_1078 <= ynr_spatial_weight_kernel_V_97_fu_3677_p1;
+    if ((1'b1 == ap_CS_fsm_state53)) begin
+        crop_rect_V_2_fu_1090 <= crop_rect_V_6_fu_3654_p1;
+        crop_rect_V_3_fu_1094 <= {{isp_cfg_q0[29:16]}};
+        crop_rect_V_6_reg_5608 <= crop_rect_V_6_fu_3654_p1;
+        crop_rect_V_7_reg_5618 <= {{isp_cfg_q0[29:16]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state41)) begin
-        ynr_spatial_weight_kernel_V_4_fu_902 <= ynr_spatial_weight_kernel_V_53_fu_3413_p1;
-        ynr_spatial_weight_kernel_V_5_fu_906 <= {{isp_cfg_q0[12:8]}};
-        ynr_spatial_weight_kernel_V_6_fu_910 <= {{isp_cfg_q0[20:16]}};
-        ynr_spatial_weight_kernel_V_7_fu_914 <= {{isp_cfg_q0[28:24]}};
+    if ((1'b1 == ap_CS_fsm_state64)) begin
+        dgain_gain_V_reg_5717 <= dgain_gain_V_fu_3758_p1;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if ((1'b1 == ap_CS_fsm_state92)) begin
-        yuv444to422_mode_1_V_reg_6131 <= yuv444to422_mode_1_V_fu_3988_p1;
+    if ((1'b1 == ap_CS_fsm_state63)) begin
+        dpc_s_threshold_V_reg_5707 <= dpc_s_threshold_V_fu_3754_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state62)) begin
+        dpc_threshold_V_reg_5697 <= dpc_threshold_V_fu_3750_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state85)) begin
+        dscale_en_1_reg_5980 <= isp_cfg_q0[32'd2];
+        empty_340_reg_5970 <= empty_340_fu_3884_p1;
+        select_ln855_1_reg_5992 <= select_ln855_1_fu_3894_p3;
+        select_ln855_reg_5986 <= select_ln855_fu_3888_p3;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state79)) begin
+        dscale_en_reg_5897 <= isp_cfg_q0[32'd2];
+        empty_339_reg_5887 <= empty_339_fu_3836_p1;
+        select_ln853_1_reg_5909 <= select_ln853_1_fu_3846_p3;
+        select_ln853_reg_5903 <= select_ln853_fu_3840_p3;
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state86)) begin
-        yuv444to422_mode_V_reg_6048 <= yuv444to422_mode_V_fu_3940_p1;
+        dscale_height_1_reg_6008 <= dscale_height_1_fu_3910_p3;
+        dscale_width_1_reg_6003 <= dscale_width_1_fu_3904_p3;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state80)) begin
+        dscale_height_reg_5925 <= dscale_height_fu_3862_p3;
+        dscale_width_reg_5920 <= dscale_width_fu_3856_p3;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state73)) begin
+        ee_strength_V_reg_5807 <= ee_strength_V_fu_3794_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state59)) begin
+        empty_reg_5658 <= empty_fu_3738_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state78)) begin
+        hdr_motion_th_V_reg_5877 <= hdr_motion_th_V_fu_3832_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state77)) begin
+        hdr_noise_th_V_reg_5867 <= {{isp_cfg_q0[27:16]}};
+        hdr_sat_th_V_reg_5862 <= hdr_sat_th_V_fu_3828_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state75)) begin
+        hdr_ratio_V_reg_5837 <= hdr_ratio_V_fu_3820_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state76)) begin
+        hdr_th_hi_V_reg_5852 <= {{isp_cfg_q0[27:16]}};
+        hdr_th_lo_V_reg_5847 <= hdr_th_lo_V_fu_3824_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state66)) begin
+        lsc_grid_height_V_reg_5737 <= lsc_grid_height_V_fu_3766_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state69)) begin
+        lsc_grid_height_mul_V_reg_5767 <= lsc_grid_height_mul_V_fu_3778_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state70)) begin
+        lsc_grid_height_rshift_V_reg_5777 <= lsc_grid_height_rshift_V_fu_3782_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state65)) begin
+        lsc_grid_width_V_reg_5727 <= lsc_grid_width_V_fu_3762_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state67)) begin
+        lsc_grid_width_mul_V_reg_5747 <= lsc_grid_width_mul_V_fu_3770_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state68)) begin
+        lsc_grid_width_rshift_V_reg_5757 <= lsc_grid_width_rshift_V_fu_3774_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state89)) begin
+        osd_blend_1_V_reg_6033 <= osd_blend_1_V_fu_3924_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state83)) begin
+        osd_blend_V_reg_5950 <= osd_blend_V_fu_3876_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state88)) begin
+        osd_color_bg_1_V_reg_6023 <= osd_color_bg_1_V_fu_3920_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state82)) begin
+        osd_color_bg_V_reg_5940 <= osd_color_bg_V_fu_3872_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state87)) begin
+        osd_color_fg_1_V_reg_6013 <= osd_color_fg_1_V_fu_3916_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state81)) begin
+        osd_color_fg_V_reg_5930 <= osd_color_fg_V_fu_3868_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state56)) begin
+        osd_rect_1_V_1_fu_1134 <= {{isp_cfg_q0[29:16]}};
+        osd_rect_1_V_fu_1130 <= osd_rect_1_V_4_fu_3696_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state58)) begin
+        osd_rect_1_V_2_fu_1138 <= osd_rect_1_V_6_fu_3724_p1;
+        osd_rect_1_V_3_fu_1142 <= {{isp_cfg_q0[29:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state52)) begin
+        osd_rect_V_1_fu_1102 <= {{isp_cfg_q0[29:16]}};
+        osd_rect_V_fu_1098 <= osd_rect_V_4_fu_3640_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state54)) begin
+        osd_rect_V_2_fu_1106 <= osd_rect_V_6_fu_3668_p1;
+        osd_rect_V_3_fu_1110 <= {{isp_cfg_q0[29:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_ae_out_cnt_1_out_ap_vld == 1'b1))) begin
+        stat_ae_out_cnt_V_1_copyout_fu_514 <= grp_top_pipeline_fu_2281_stat_ae_out_cnt_1_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_ae_out_cnt_2_out_ap_vld == 1'b1))) begin
+        stat_ae_out_cnt_V_2_copyout_fu_510 <= grp_top_pipeline_fu_2281_stat_ae_out_cnt_2_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_ae_out_cnt_3_out_ap_vld == 1'b1))) begin
+        stat_ae_out_cnt_V_3_copyout_fu_506 <= grp_top_pipeline_fu_2281_stat_ae_out_cnt_3_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_ae_out_cnt_0_out_ap_vld == 1'b1))) begin
+        stat_ae_out_cnt_V_copyout_fu_518 <= grp_top_pipeline_fu_2281_stat_ae_out_cnt_0_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_ae_out_sum_1_out_ap_vld == 1'b1))) begin
+        stat_ae_out_sum_V_1_copyout_fu_498 <= grp_top_pipeline_fu_2281_stat_ae_out_sum_1_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_ae_out_sum_2_out_ap_vld == 1'b1))) begin
+        stat_ae_out_sum_V_2_copyout_fu_494 <= grp_top_pipeline_fu_2281_stat_ae_out_sum_2_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_ae_out_sum_3_out_ap_vld == 1'b1))) begin
+        stat_ae_out_sum_V_3_copyout_fu_490 <= grp_top_pipeline_fu_2281_stat_ae_out_sum_3_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_ae_out_sum_0_out_ap_vld == 1'b1))) begin
+        stat_ae_out_sum_V_copyout_fu_502 <= grp_top_pipeline_fu_2281_stat_ae_out_sum_0_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state6)) begin
+        stat_ae_rect_V_1_fu_754 <= {{isp_cfg_q0[29:16]}};
+        stat_ae_rect_V_fu_750 <= stat_ae_rect_V_4_fu_2806_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state13)) begin
+        stat_ae_rect_V_2_fu_758 <= stat_ae_rect_V_6_fu_2904_p1;
+        stat_ae_rect_V_3_fu_762 <= {{isp_cfg_q0[29:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_af_out_cnt_1_ap_vld == 1'b1))) begin
+        stat_af_out_cnt_V_1_fu_1078 <= grp_top_pipeline_fu_2281_stat_af_out_cnt_1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_af_out_cnt_0_ap_vld == 1'b1))) begin
+        stat_af_out_cnt_V_fu_1074 <= grp_top_pipeline_fu_2281_stat_af_out_cnt_0;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_af_out_fv_1_ap_vld == 1'b1))) begin
+        stat_af_out_fv_V_1_fu_1070 <= grp_top_pipeline_fu_2281_stat_af_out_fv_1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_af_out_fv_0_ap_vld == 1'b1))) begin
+        stat_af_out_fv_V_fu_1066 <= grp_top_pipeline_fu_2281_stat_af_out_fv_0;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state8)) begin
+        stat_af_rect_V_1_fu_786 <= {{isp_cfg_q0[29:16]}};
+        stat_af_rect_V_fu_782 <= stat_af_rect_V_4_fu_2834_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state15)) begin
+        stat_af_rect_V_2_fu_790 <= stat_af_rect_V_6_fu_2932_p1;
+        stat_af_rect_V_3_fu_794 <= {{isp_cfg_q0[29:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state71)) begin
+        stat_af_threshold_V_reg_5787 <= stat_af_threshold_V_fu_3786_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state33)) begin
+        stat_awb_max_val_V_1_fu_814 <= {{isp_cfg_q0[31:16]}};
+        stat_awb_max_val_V_fu_810 <= stat_awb_max_val_V_3_fu_3274_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state36)) begin
+        stat_awb_max_val_V_2_fu_818 <= stat_awb_max_val_V_5_fu_3311_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state32)) begin
+        stat_awb_min_val_V_1_fu_802 <= {{isp_cfg_q0[31:16]}};
+        stat_awb_min_val_V_fu_798 <= stat_awb_min_val_V_3_fu_3260_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state35)) begin
+        stat_awb_min_val_V_2_fu_806 <= stat_awb_min_val_V_5_fu_3302_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_awb_out_cnt_1_out_ap_vld == 1'b1))) begin
+        stat_awb_out_cnt_V_1_copyout_fu_482 <= grp_top_pipeline_fu_2281_stat_awb_out_cnt_1_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_awb_out_cnt_2_out_ap_vld == 1'b1))) begin
+        stat_awb_out_cnt_V_2_copyout_fu_478 <= grp_top_pipeline_fu_2281_stat_awb_out_cnt_2_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_awb_out_cnt_0_out_ap_vld == 1'b1))) begin
+        stat_awb_out_cnt_V_copyout_fu_486 <= grp_top_pipeline_fu_2281_stat_awb_out_cnt_0_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_awb_out_sum_1_out_ap_vld == 1'b1))) begin
+        stat_awb_out_sum_V_1_copyout_fu_470 <= grp_top_pipeline_fu_2281_stat_awb_out_sum_1_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_awb_out_sum_2_out_ap_vld == 1'b1))) begin
+        stat_awb_out_sum_V_2_copyout_fu_466 <= grp_top_pipeline_fu_2281_stat_awb_out_sum_2_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((1'b1 == ap_CS_fsm_state92) & (grp_top_pipeline_fu_2281_stat_awb_out_sum_0_out_ap_vld == 1'b1))) begin
+        stat_awb_out_sum_V_copyout_fu_474 <= grp_top_pipeline_fu_2281_stat_awb_out_sum_0_out;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state7)) begin
+        stat_awb_rect_V_1_fu_770 <= {{isp_cfg_q0[29:16]}};
+        stat_awb_rect_V_fu_766 <= stat_awb_rect_V_4_fu_2820_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state14)) begin
+        stat_awb_rect_V_2_fu_774 <= stat_awb_rect_V_6_fu_2918_p1;
+        stat_awb_rect_V_3_fu_778 <= {{isp_cfg_q0[29:16]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state74)) begin
+        tdn_chroma_V_reg_5827 <= isp_cfg_q0[32'd4];
+        tdn_sad3_V_reg_5817 <= tdn_sad3_V_fu_3798_p1;
+        tdn_sad_shift_V_reg_5822 <= {{isp_cfg_q0[3:1]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state103)) begin
+        val_V_11_reg_6073 <= {{stat_ae_out_sum_V_2_copyout_fu_494[35:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state105)) begin
+        val_V_13_reg_6078 <= {{stat_ae_out_cnt_V_3_copyout_fu_506[35:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state107)) begin
+        val_V_15_reg_6083 <= {{stat_ae_out_sum_V_3_copyout_fu_490[35:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state109)) begin
+        val_V_17_reg_6088 <= {{stat_awb_out_cnt_V_copyout_fu_486[39:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state111)) begin
+        val_V_19_reg_6093 <= {{stat_awb_out_sum_V_copyout_fu_474[39:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state93)) begin
+        val_V_1_reg_6048 <= {{stat_ae_out_cnt_V_copyout_fu_518[35:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state113)) begin
+        val_V_21_reg_6098 <= {{stat_awb_out_cnt_V_1_copyout_fu_482[39:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state115)) begin
+        val_V_23_reg_6103 <= {{stat_awb_out_sum_V_1_copyout_fu_470[39:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state117)) begin
+        val_V_25_reg_6108 <= {{stat_awb_out_cnt_V_2_copyout_fu_478[39:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state119)) begin
+        val_V_27_reg_6113 <= {{stat_awb_out_sum_V_2_copyout_fu_466[39:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state121)) begin
+        val_V_29_reg_6118 <= {{stat_af_out_fv_V_fu_1066[39:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state123)) begin
+        val_V_31_reg_6123 <= {{stat_af_out_cnt_V_fu_1074[39:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state125)) begin
+        val_V_33_reg_6128 <= {{stat_af_out_fv_V_1_fu_1070[39:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state127)) begin
+        val_V_35_reg_6133 <= {{stat_af_out_cnt_V_1_fu_1078[39:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state95)) begin
+        val_V_3_reg_6053 <= {{stat_ae_out_sum_V_copyout_fu_502[35:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state97)) begin
+        val_V_5_reg_6058 <= {{stat_ae_out_cnt_V_1_copyout_fu_514[35:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state99)) begin
+        val_V_7_reg_6063 <= {{stat_ae_out_sum_V_1_copyout_fu_498[35:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state101)) begin
+        val_V_9_reg_6068 <= {{stat_ae_out_cnt_V_2_copyout_fu_510[35:32]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state34)) begin
+        wb_gain_V_1_fu_826 <= {{isp_cfg_q0[27:16]}};
+        wb_gain_V_fu_822 <= wb_gain_V_3_fu_3288_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state37)) begin
+        wb_gain_V_2_fu_830 <= wb_gain_V_5_fu_3320_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state72)) begin
+        ynr_cnr_level_V_reg_5797 <= ynr_cnr_level_V_fu_3790_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state40)) begin
+        ynr_spatial_weight_kernel_V_10_fu_910 <= {{isp_cfg_q0[20:16]}};
+        ynr_spatial_weight_kernel_V_11_fu_914 <= {{isp_cfg_q0[28:24]}};
+        ynr_spatial_weight_kernel_V_8_fu_902 <= ynr_spatial_weight_kernel_V_57_fu_3377_p1;
+        ynr_spatial_weight_kernel_V_9_fu_906 <= {{isp_cfg_q0[12:8]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state41)) begin
+        ynr_spatial_weight_kernel_V_12_fu_918 <= ynr_spatial_weight_kernel_V_61_fu_3401_p1;
+        ynr_spatial_weight_kernel_V_13_fu_922 <= {{isp_cfg_q0[12:8]}};
+        ynr_spatial_weight_kernel_V_14_fu_926 <= {{isp_cfg_q0[20:16]}};
+        ynr_spatial_weight_kernel_V_15_fu_930 <= {{isp_cfg_q0[28:24]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state42)) begin
+        ynr_spatial_weight_kernel_V_16_fu_934 <= ynr_spatial_weight_kernel_V_65_fu_3425_p1;
+        ynr_spatial_weight_kernel_V_17_fu_938 <= {{isp_cfg_q0[12:8]}};
+        ynr_spatial_weight_kernel_V_18_fu_942 <= {{isp_cfg_q0[20:16]}};
+        ynr_spatial_weight_kernel_V_19_fu_946 <= {{isp_cfg_q0[28:24]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state38)) begin
+        ynr_spatial_weight_kernel_V_1_fu_874 <= {{isp_cfg_q0[12:8]}};
+        ynr_spatial_weight_kernel_V_2_fu_878 <= {{isp_cfg_q0[20:16]}};
+        ynr_spatial_weight_kernel_V_3_fu_882 <= {{isp_cfg_q0[28:24]}};
+        ynr_spatial_weight_kernel_V_fu_870 <= ynr_spatial_weight_kernel_V_49_fu_3329_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state43)) begin
+        ynr_spatial_weight_kernel_V_20_fu_950 <= ynr_spatial_weight_kernel_V_69_fu_3449_p1;
+        ynr_spatial_weight_kernel_V_21_fu_954 <= {{isp_cfg_q0[12:8]}};
+        ynr_spatial_weight_kernel_V_22_fu_958 <= {{isp_cfg_q0[20:16]}};
+        ynr_spatial_weight_kernel_V_23_fu_962 <= {{isp_cfg_q0[28:24]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state44)) begin
+        ynr_spatial_weight_kernel_V_24_fu_966 <= ynr_spatial_weight_kernel_V_73_fu_3473_p1;
+        ynr_spatial_weight_kernel_V_25_fu_970 <= {{isp_cfg_q0[12:8]}};
+        ynr_spatial_weight_kernel_V_26_fu_974 <= {{isp_cfg_q0[20:16]}};
+        ynr_spatial_weight_kernel_V_27_fu_978 <= {{isp_cfg_q0[28:24]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state45)) begin
+        ynr_spatial_weight_kernel_V_28_fu_982 <= ynr_spatial_weight_kernel_V_77_fu_3497_p1;
+        ynr_spatial_weight_kernel_V_29_fu_986 <= {{isp_cfg_q0[12:8]}};
+        ynr_spatial_weight_kernel_V_30_fu_990 <= {{isp_cfg_q0[20:16]}};
+        ynr_spatial_weight_kernel_V_31_fu_994 <= {{isp_cfg_q0[28:24]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state46)) begin
+        ynr_spatial_weight_kernel_V_32_fu_998 <= ynr_spatial_weight_kernel_V_81_fu_3521_p1;
+        ynr_spatial_weight_kernel_V_33_fu_1002 <= {{isp_cfg_q0[12:8]}};
+        ynr_spatial_weight_kernel_V_34_fu_1006 <= {{isp_cfg_q0[20:16]}};
+        ynr_spatial_weight_kernel_V_35_fu_1010 <= {{isp_cfg_q0[28:24]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state47)) begin
+        ynr_spatial_weight_kernel_V_36_fu_1014 <= ynr_spatial_weight_kernel_V_85_fu_3545_p1;
+        ynr_spatial_weight_kernel_V_37_fu_1018 <= {{isp_cfg_q0[12:8]}};
+        ynr_spatial_weight_kernel_V_38_fu_1022 <= {{isp_cfg_q0[20:16]}};
+        ynr_spatial_weight_kernel_V_39_fu_1026 <= {{isp_cfg_q0[28:24]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state48)) begin
+        ynr_spatial_weight_kernel_V_40_fu_1030 <= ynr_spatial_weight_kernel_V_89_fu_3569_p1;
+        ynr_spatial_weight_kernel_V_41_fu_1034 <= {{isp_cfg_q0[12:8]}};
+        ynr_spatial_weight_kernel_V_42_fu_1038 <= {{isp_cfg_q0[20:16]}};
+        ynr_spatial_weight_kernel_V_43_fu_1042 <= {{isp_cfg_q0[28:24]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state49)) begin
+        ynr_spatial_weight_kernel_V_44_fu_1046 <= ynr_spatial_weight_kernel_V_93_fu_3593_p1;
+        ynr_spatial_weight_kernel_V_45_fu_1050 <= {{isp_cfg_q0[12:8]}};
+        ynr_spatial_weight_kernel_V_46_fu_1054 <= {{isp_cfg_q0[20:16]}};
+        ynr_spatial_weight_kernel_V_47_fu_1058 <= {{isp_cfg_q0[28:24]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state50)) begin
+        ynr_spatial_weight_kernel_V_48_fu_1062 <= ynr_spatial_weight_kernel_V_97_fu_3617_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state39)) begin
+        ynr_spatial_weight_kernel_V_4_fu_886 <= ynr_spatial_weight_kernel_V_53_fu_3353_p1;
+        ynr_spatial_weight_kernel_V_5_fu_890 <= {{isp_cfg_q0[12:8]}};
+        ynr_spatial_weight_kernel_V_6_fu_894 <= {{isp_cfg_q0[20:16]}};
+        ynr_spatial_weight_kernel_V_7_fu_898 <= {{isp_cfg_q0[28:24]}};
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state90)) begin
+        yuv444to422_mode_1_V_reg_6043 <= yuv444to422_mode_1_V_fu_3928_p1;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state84)) begin
+        yuv444to422_mode_V_reg_5960 <= yuv444to422_mode_V_fu_3880_p1;
     end
 end
 
@@ -3408,19 +3378,15 @@ assign ap_ST_fsm_state126_blk = 1'b0;
 
 assign ap_ST_fsm_state127_blk = 1'b0;
 
-assign ap_ST_fsm_state128_blk = 1'b0;
-
-assign ap_ST_fsm_state129_blk = 1'b0;
-
-assign ap_ST_fsm_state12_blk = 1'b0;
-
 always @ (*) begin
     if (((regslice_both_m_axis_video_1_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_video_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk == 1'b1))) begin
-        ap_ST_fsm_state130_blk = 1'b1;
+        ap_ST_fsm_state128_blk = 1'b1;
     end else begin
-        ap_ST_fsm_state130_blk = 1'b0;
+        ap_ST_fsm_state128_blk = 1'b0;
     end
 end
+
+assign ap_ST_fsm_state12_blk = 1'b0;
 
 assign ap_ST_fsm_state13_blk = 1'b0;
 
@@ -3602,17 +3568,17 @@ assign ap_ST_fsm_state90_blk = 1'b0;
 
 assign ap_ST_fsm_state91_blk = 1'b0;
 
-assign ap_ST_fsm_state92_blk = 1'b0;
+always @ (*) begin
+    if ((1'b1 == ap_block_state92_on_subcall_done)) begin
+        ap_ST_fsm_state92_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state92_blk = 1'b0;
+    end
+end
 
 assign ap_ST_fsm_state93_blk = 1'b0;
 
-always @ (*) begin
-    if ((1'b1 == ap_block_state94_on_subcall_done)) begin
-        ap_ST_fsm_state94_blk = 1'b1;
-    end else begin
-        ap_ST_fsm_state94_blk = 1'b0;
-    end
-end
+assign ap_ST_fsm_state94_blk = 1'b0;
 
 assign ap_ST_fsm_state95_blk = 1'b0;
 
@@ -3627,7 +3593,7 @@ assign ap_ST_fsm_state99_blk = 1'b0;
 assign ap_ST_fsm_state9_blk = 1'b0;
 
 always @ (*) begin
-    if ((~((regslice_both_m_axis_video_1_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_video_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk == 1'b1)) & (1'b1 == ap_CS_fsm_state130))) begin
+    if ((~((regslice_both_m_axis_video_1_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_video_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk == 1'b1)) & (1'b1 == ap_CS_fsm_state128))) begin
         ap_done = 1'b1;
     end else begin
         ap_done = 1'b0;
@@ -3643,7 +3609,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((regslice_both_m_axis_video_1_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_video_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk == 1'b1)) & (1'b1 == ap_CS_fsm_state130))) begin
+    if ((~((regslice_both_m_axis_video_1_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_video_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk == 1'b1)) & (1'b1 == ap_CS_fsm_state128))) begin
         ap_ready = 1'b1;
     end else begin
         ap_ready = 1'b0;
@@ -3651,130 +3617,126 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state94) & (1'b0 == ap_block_state94_on_subcall_done))) begin
-        grp_top_pipeline_fu_2315_ap_continue = 1'b1;
+    if (((1'b1 == ap_CS_fsm_state92) & (1'b0 == ap_block_state92_on_subcall_done))) begin
+        grp_top_pipeline_fu_2281_ap_continue = 1'b1;
     end else begin
-        grp_top_pipeline_fu_2315_ap_continue = 1'b0;
+        grp_top_pipeline_fu_2281_ap_continue = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state91)) begin
+    if ((1'b1 == ap_CS_fsm_state89)) begin
         isp_cfg_address0 = 64'd90;
-    end else if ((1'b1 == ap_CS_fsm_state90)) begin
-        isp_cfg_address0 = 64'd89;
-    end else if ((1'b1 == ap_CS_fsm_state89)) begin
-        isp_cfg_address0 = 64'd88;
     end else if ((1'b1 == ap_CS_fsm_state88)) begin
-        isp_cfg_address0 = 64'd87;
+        isp_cfg_address0 = 64'd89;
     end else if ((1'b1 == ap_CS_fsm_state87)) begin
-        isp_cfg_address0 = 64'd84;
+        isp_cfg_address0 = 64'd88;
     end else if ((1'b1 == ap_CS_fsm_state86)) begin
-        isp_cfg_address0 = 64'd4;
+        isp_cfg_address0 = 64'd87;
     end else if ((1'b1 == ap_CS_fsm_state85)) begin
-        isp_cfg_address0 = 64'd81;
+        isp_cfg_address0 = 64'd84;
     end else if ((1'b1 == ap_CS_fsm_state84)) begin
-        isp_cfg_address0 = 64'd80;
+        isp_cfg_address0 = 64'd4;
     end else if ((1'b1 == ap_CS_fsm_state83)) begin
-        isp_cfg_address0 = 64'd79;
+        isp_cfg_address0 = 64'd81;
     end else if ((1'b1 == ap_CS_fsm_state82)) begin
-        isp_cfg_address0 = 64'd78;
+        isp_cfg_address0 = 64'd80;
     end else if ((1'b1 == ap_CS_fsm_state81)) begin
-        isp_cfg_address0 = 64'd75;
+        isp_cfg_address0 = 64'd79;
     end else if ((1'b1 == ap_CS_fsm_state80)) begin
-        isp_cfg_address0 = 64'd3;
+        isp_cfg_address0 = 64'd78;
     end else if ((1'b1 == ap_CS_fsm_state79)) begin
-        isp_cfg_address0 = 64'd18;
+        isp_cfg_address0 = 64'd75;
     end else if ((1'b1 == ap_CS_fsm_state78)) begin
-        isp_cfg_address0 = 64'd17;
+        isp_cfg_address0 = 64'd3;
     end else if ((1'b1 == ap_CS_fsm_state77)) begin
-        isp_cfg_address0 = 64'd16;
+        isp_cfg_address0 = 64'd18;
     end else if ((1'b1 == ap_CS_fsm_state76)) begin
-        isp_cfg_address0 = 64'd15;
+        isp_cfg_address0 = 64'd17;
     end else if ((1'b1 == ap_CS_fsm_state75)) begin
-        isp_cfg_address0 = 64'd91;
+        isp_cfg_address0 = 64'd16;
     end else if ((1'b1 == ap_CS_fsm_state74)) begin
-        isp_cfg_address0 = 64'd72;
+        isp_cfg_address0 = 64'd15;
     end else if ((1'b1 == ap_CS_fsm_state73)) begin
-        isp_cfg_address0 = 64'd71;
-    end else if ((1'b1 == ap_CS_fsm_state72)) begin
-        isp_cfg_address0 = 64'd48;
-    end else if ((1'b1 == ap_CS_fsm_state71)) begin
-        isp_cfg_address0 = 64'd37;
-    end else if ((1'b1 == ap_CS_fsm_state70)) begin
-        isp_cfg_address0 = 64'd36;
-    end else if ((1'b1 == ap_CS_fsm_state69)) begin
-        isp_cfg_address0 = 64'd35;
-    end else if ((1'b1 == ap_CS_fsm_state68)) begin
-        isp_cfg_address0 = 64'd34;
-    end else if ((1'b1 == ap_CS_fsm_state67)) begin
-        isp_cfg_address0 = 64'd33;
-    end else if ((1'b1 == ap_CS_fsm_state66)) begin
-        isp_cfg_address0 = 64'd32;
-    end else if ((1'b1 == ap_CS_fsm_state65)) begin
-        isp_cfg_address0 = 64'd31;
-    end else if ((1'b1 == ap_CS_fsm_state64)) begin
-        isp_cfg_address0 = 64'd6;
-    end else if ((1'b1 == ap_CS_fsm_state63)) begin
-        isp_cfg_address0 = 64'd5;
-    end else if ((1'b1 == ap_CS_fsm_state62)) begin
-        isp_cfg_address0 = 64'd0;
-    end else if ((1'b1 == ap_CS_fsm_state61)) begin
-        isp_cfg_address0 = 64'd1;
-    end else if ((1'b1 == ap_CS_fsm_state60)) begin
-        isp_cfg_address0 = 64'd2;
-    end else if ((1'b1 == ap_CS_fsm_state59)) begin
-        isp_cfg_address0 = 64'd86;
-    end else if ((1'b1 == ap_CS_fsm_state58)) begin
-        isp_cfg_address0 = 64'd83;
-    end else if ((1'b1 == ap_CS_fsm_state57)) begin
-        isp_cfg_address0 = 64'd85;
-    end else if ((1'b1 == ap_CS_fsm_state56)) begin
-        isp_cfg_address0 = 64'd82;
-    end else if ((1'b1 == ap_CS_fsm_state55)) begin
-        isp_cfg_address0 = 64'd77;
-    end else if ((1'b1 == ap_CS_fsm_state54)) begin
-        isp_cfg_address0 = 64'd74;
-    end else if ((1'b1 == ap_CS_fsm_state53)) begin
-        isp_cfg_address0 = 64'd76;
-    end else if ((1'b1 == ap_CS_fsm_state52)) begin
-        isp_cfg_address0 = 64'd73;
-    end else if ((1'b1 == ap_CS_fsm_state51)) begin
-        isp_cfg_address0 = 64'd70;
-    end else if ((1'b1 == ap_CS_fsm_state50)) begin
-        isp_cfg_address0 = 64'd69;
-    end else if ((1'b1 == ap_CS_fsm_state49)) begin
-        isp_cfg_address0 = 64'd68;
-    end else if ((1'b1 == ap_CS_fsm_state48)) begin
-        isp_cfg_address0 = 64'd67;
-    end else if ((1'b1 == ap_CS_fsm_state47)) begin
-        isp_cfg_address0 = 64'd66;
-    end else if ((1'b1 == ap_CS_fsm_state46)) begin
-        isp_cfg_address0 = 64'd65;
-    end else if ((1'b1 == ap_CS_fsm_state45)) begin
-        isp_cfg_address0 = 64'd64;
-    end else if ((1'b1 == ap_CS_fsm_state44)) begin
-        isp_cfg_address0 = 64'd63;
-    end else if ((1'b1 == ap_CS_fsm_state43)) begin
-        isp_cfg_address0 = 64'd62;
-    end else if ((1'b1 == ap_CS_fsm_state42)) begin
-        isp_cfg_address0 = 64'd61;
-    end else if ((1'b1 == ap_CS_fsm_state41)) begin
-        isp_cfg_address0 = 64'd60;
-    end else if ((1'b1 == ap_CS_fsm_state40)) begin
-        isp_cfg_address0 = 64'd59;
-    end else if ((1'b1 == ap_CS_fsm_state39)) begin
-        isp_cfg_address0 = 64'd58;
-    end else if ((1'b1 == ap_CS_fsm_state38)) begin
-        isp_cfg_address0 = 64'd57;
-    end else if ((1'b1 == ap_CS_fsm_state37)) begin
-        isp_cfg_address0 = 64'd50;
-    end else if ((1'b1 == ap_CS_fsm_state36)) begin
-        isp_cfg_address0 = 64'd45;
-    end else if ((1'b1 == ap_CS_fsm_state35)) begin
-        isp_cfg_address0 = 64'd43;
-    end else if ((1'b1 == ap_CS_fsm_state34)) begin
         isp_cfg_address0 = 64'd56;
+    end else if ((1'b1 == ap_CS_fsm_state72)) begin
+        isp_cfg_address0 = 64'd72;
+    end else if ((1'b1 == ap_CS_fsm_state71)) begin
+        isp_cfg_address0 = 64'd71;
+    end else if ((1'b1 == ap_CS_fsm_state70)) begin
+        isp_cfg_address0 = 64'd48;
+    end else if ((1'b1 == ap_CS_fsm_state69)) begin
+        isp_cfg_address0 = 64'd37;
+    end else if ((1'b1 == ap_CS_fsm_state68)) begin
+        isp_cfg_address0 = 64'd36;
+    end else if ((1'b1 == ap_CS_fsm_state67)) begin
+        isp_cfg_address0 = 64'd35;
+    end else if ((1'b1 == ap_CS_fsm_state66)) begin
+        isp_cfg_address0 = 64'd34;
+    end else if ((1'b1 == ap_CS_fsm_state65)) begin
+        isp_cfg_address0 = 64'd33;
+    end else if ((1'b1 == ap_CS_fsm_state64)) begin
+        isp_cfg_address0 = 64'd32;
+    end else if ((1'b1 == ap_CS_fsm_state63)) begin
+        isp_cfg_address0 = 64'd31;
+    end else if ((1'b1 == ap_CS_fsm_state62)) begin
+        isp_cfg_address0 = 64'd6;
+    end else if ((1'b1 == ap_CS_fsm_state61)) begin
+        isp_cfg_address0 = 64'd5;
+    end else if ((1'b1 == ap_CS_fsm_state60)) begin
+        isp_cfg_address0 = 64'd0;
+    end else if ((1'b1 == ap_CS_fsm_state59)) begin
+        isp_cfg_address0 = 64'd1;
+    end else if ((1'b1 == ap_CS_fsm_state58)) begin
+        isp_cfg_address0 = 64'd2;
+    end else if ((1'b1 == ap_CS_fsm_state57)) begin
+        isp_cfg_address0 = 64'd86;
+    end else if ((1'b1 == ap_CS_fsm_state56)) begin
+        isp_cfg_address0 = 64'd83;
+    end else if ((1'b1 == ap_CS_fsm_state55)) begin
+        isp_cfg_address0 = 64'd85;
+    end else if ((1'b1 == ap_CS_fsm_state54)) begin
+        isp_cfg_address0 = 64'd82;
+    end else if ((1'b1 == ap_CS_fsm_state53)) begin
+        isp_cfg_address0 = 64'd77;
+    end else if ((1'b1 == ap_CS_fsm_state52)) begin
+        isp_cfg_address0 = 64'd74;
+    end else if ((1'b1 == ap_CS_fsm_state51)) begin
+        isp_cfg_address0 = 64'd76;
+    end else if ((1'b1 == ap_CS_fsm_state50)) begin
+        isp_cfg_address0 = 64'd73;
+    end else if ((1'b1 == ap_CS_fsm_state49)) begin
+        isp_cfg_address0 = 64'd70;
+    end else if ((1'b1 == ap_CS_fsm_state48)) begin
+        isp_cfg_address0 = 64'd69;
+    end else if ((1'b1 == ap_CS_fsm_state47)) begin
+        isp_cfg_address0 = 64'd68;
+    end else if ((1'b1 == ap_CS_fsm_state46)) begin
+        isp_cfg_address0 = 64'd67;
+    end else if ((1'b1 == ap_CS_fsm_state45)) begin
+        isp_cfg_address0 = 64'd66;
+    end else if ((1'b1 == ap_CS_fsm_state44)) begin
+        isp_cfg_address0 = 64'd65;
+    end else if ((1'b1 == ap_CS_fsm_state43)) begin
+        isp_cfg_address0 = 64'd64;
+    end else if ((1'b1 == ap_CS_fsm_state42)) begin
+        isp_cfg_address0 = 64'd63;
+    end else if ((1'b1 == ap_CS_fsm_state41)) begin
+        isp_cfg_address0 = 64'd62;
+    end else if ((1'b1 == ap_CS_fsm_state40)) begin
+        isp_cfg_address0 = 64'd61;
+    end else if ((1'b1 == ap_CS_fsm_state39)) begin
+        isp_cfg_address0 = 64'd60;
+    end else if ((1'b1 == ap_CS_fsm_state38)) begin
+        isp_cfg_address0 = 64'd59;
+    end else if ((1'b1 == ap_CS_fsm_state37)) begin
+        isp_cfg_address0 = 64'd58;
+    end else if ((1'b1 == ap_CS_fsm_state36)) begin
+        isp_cfg_address0 = 64'd50;
+    end else if ((1'b1 == ap_CS_fsm_state35)) begin
+        isp_cfg_address0 = 64'd45;
+    end else if ((1'b1 == ap_CS_fsm_state34)) begin
+        isp_cfg_address0 = 64'd43;
     end else if ((1'b1 == ap_CS_fsm_state33)) begin
         isp_cfg_address0 = 64'd49;
     end else if ((1'b1 == ap_CS_fsm_state32)) begin
@@ -3847,7 +3809,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state91) | (1'b1 == ap_CS_fsm_state90) | (1'b1 == ap_CS_fsm_state89) | (1'b1 == ap_CS_fsm_state88) | (1'b1 == ap_CS_fsm_state87) | (1'b1 == ap_CS_fsm_state86) | (1'b1 == ap_CS_fsm_state85) | (1'b1 == ap_CS_fsm_state84) | (1'b1 == ap_CS_fsm_state83) | (1'b1 == ap_CS_fsm_state82) | (1'b1 == ap_CS_fsm_state81) | (1'b1 == ap_CS_fsm_state80) | (1'b1 == ap_CS_fsm_state79) | (1'b1 == ap_CS_fsm_state78) | (1'b1 == ap_CS_fsm_state77) | (1'b1 == ap_CS_fsm_state76) | (1'b1 == ap_CS_fsm_state75) | (1'b1 == ap_CS_fsm_state74) | (1'b1 == ap_CS_fsm_state73) | (1'b1 == ap_CS_fsm_state72) | (1'b1 == ap_CS_fsm_state71) | (1'b1 == ap_CS_fsm_state70) | (1'b1 == ap_CS_fsm_state69) | (1'b1 == ap_CS_fsm_state68) | (1'b1 == ap_CS_fsm_state67) | (1'b1 == ap_CS_fsm_state66) | (1'b1 == ap_CS_fsm_state65) | (1'b1 == ap_CS_fsm_state64) | (1'b1 == ap_CS_fsm_state63) | (1'b1 == ap_CS_fsm_state62) | (1'b1 == ap_CS_fsm_state61) | (1'b1 == ap_CS_fsm_state60) | (1'b1 == ap_CS_fsm_state59) | (1'b1 == ap_CS_fsm_state58) | (1'b1 == ap_CS_fsm_state57) | (1'b1 == ap_CS_fsm_state56) | (1'b1 == ap_CS_fsm_state55) | (1'b1 == ap_CS_fsm_state54) | (1'b1 == ap_CS_fsm_state53) | (1'b1 == ap_CS_fsm_state52) | (1'b1 == ap_CS_fsm_state51) | (1'b1 == ap_CS_fsm_state50) | (1'b1 == ap_CS_fsm_state49) | (1'b1 == ap_CS_fsm_state48) | (1'b1 == ap_CS_fsm_state47) | (1'b1 == ap_CS_fsm_state46) | (1'b1 == ap_CS_fsm_state45) | (1'b1 == ap_CS_fsm_state44) | (1'b1 == ap_CS_fsm_state43) | (1'b1 == ap_CS_fsm_state42) | (1'b1 == ap_CS_fsm_state41) | (1'b1 == ap_CS_fsm_state40) | (1'b1 == ap_CS_fsm_state39) | (1'b1 == ap_CS_fsm_state38) | (1'b1 == ap_CS_fsm_state37) | (1'b1 == ap_CS_fsm_state36) | (1'b1 == ap_CS_fsm_state35) | (1'b1 == ap_CS_fsm_state34) | (1'b1 == ap_CS_fsm_state33) | (1'b1 == ap_CS_fsm_state32) | (1'b1 == ap_CS_fsm_state31) | (1'b1 == ap_CS_fsm_state30) | (1'b1 == ap_CS_fsm_state29) | (1'b1 == ap_CS_fsm_state28) | (1'b1 == ap_CS_fsm_state27) | (1'b1 == ap_CS_fsm_state26) | (1'b1 == ap_CS_fsm_state25) | (1'b1 == ap_CS_fsm_state24) | (1'b1 == ap_CS_fsm_state23) | (1'b1 == ap_CS_fsm_state22) | (1'b1 == ap_CS_fsm_state21) | (1'b1 == ap_CS_fsm_state20) | (1'b1 == ap_CS_fsm_state19) | (1'b1 == ap_CS_fsm_state18) | (1'b1 == ap_CS_fsm_state17) | (1'b1 == ap_CS_fsm_state16) | (1'b1 == ap_CS_fsm_state15) | (1'b1 == ap_CS_fsm_state14) | (1'b1 == ap_CS_fsm_state13) | (1'b1 == ap_CS_fsm_state12) | (1'b1 == ap_CS_fsm_state11) | (1'b1 == ap_CS_fsm_state10) | (1'b1 == ap_CS_fsm_state9) | (1'b1 == ap_CS_fsm_state8) | (1'b1 == ap_CS_fsm_state7) | (1'b1 == ap_CS_fsm_state6) | (1'b1 == ap_CS_fsm_state5) | (1'b1 == ap_CS_fsm_state4) | (1'b1 == ap_CS_fsm_state3) | (1'b1 == ap_CS_fsm_state2) | ((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1)))) begin
+    if (((1'b1 == ap_CS_fsm_state89) | (1'b1 == ap_CS_fsm_state88) | (1'b1 == ap_CS_fsm_state87) | (1'b1 == ap_CS_fsm_state86) | (1'b1 == ap_CS_fsm_state85) | (1'b1 == ap_CS_fsm_state84) | (1'b1 == ap_CS_fsm_state83) | (1'b1 == ap_CS_fsm_state82) | (1'b1 == ap_CS_fsm_state81) | (1'b1 == ap_CS_fsm_state80) | (1'b1 == ap_CS_fsm_state79) | (1'b1 == ap_CS_fsm_state78) | (1'b1 == ap_CS_fsm_state77) | (1'b1 == ap_CS_fsm_state76) | (1'b1 == ap_CS_fsm_state75) | (1'b1 == ap_CS_fsm_state74) | (1'b1 == ap_CS_fsm_state73) | (1'b1 == ap_CS_fsm_state72) | (1'b1 == ap_CS_fsm_state71) | (1'b1 == ap_CS_fsm_state70) | (1'b1 == ap_CS_fsm_state69) | (1'b1 == ap_CS_fsm_state68) | (1'b1 == ap_CS_fsm_state67) | (1'b1 == ap_CS_fsm_state66) | (1'b1 == ap_CS_fsm_state65) | (1'b1 == ap_CS_fsm_state64) | (1'b1 == ap_CS_fsm_state63) | (1'b1 == ap_CS_fsm_state62) | (1'b1 == ap_CS_fsm_state61) | (1'b1 == ap_CS_fsm_state60) | (1'b1 == ap_CS_fsm_state59) | (1'b1 == ap_CS_fsm_state58) | (1'b1 == ap_CS_fsm_state57) | (1'b1 == ap_CS_fsm_state56) | (1'b1 == ap_CS_fsm_state55) | (1'b1 == ap_CS_fsm_state54) | (1'b1 == ap_CS_fsm_state53) | (1'b1 == ap_CS_fsm_state52) | (1'b1 == ap_CS_fsm_state51) | (1'b1 == ap_CS_fsm_state50) | (1'b1 == ap_CS_fsm_state49) | (1'b1 == ap_CS_fsm_state48) | (1'b1 == ap_CS_fsm_state47) | (1'b1 == ap_CS_fsm_state46) | (1'b1 == ap_CS_fsm_state45) | (1'b1 == ap_CS_fsm_state44) | (1'b1 == ap_CS_fsm_state43) | (1'b1 == ap_CS_fsm_state42) | (1'b1 == ap_CS_fsm_state41) | (1'b1 == ap_CS_fsm_state40) | (1'b1 == ap_CS_fsm_state39) | (1'b1 == ap_CS_fsm_state38) | (1'b1 == ap_CS_fsm_state37) | (1'b1 == ap_CS_fsm_state36) | (1'b1 == ap_CS_fsm_state35) | (1'b1 == ap_CS_fsm_state34) | (1'b1 == ap_CS_fsm_state33) | (1'b1 == ap_CS_fsm_state32) | (1'b1 == ap_CS_fsm_state31) | (1'b1 == ap_CS_fsm_state30) | (1'b1 == ap_CS_fsm_state29) | (1'b1 == ap_CS_fsm_state28) | (1'b1 == ap_CS_fsm_state27) | (1'b1 == ap_CS_fsm_state26) | (1'b1 == ap_CS_fsm_state25) | (1'b1 == ap_CS_fsm_state24) | (1'b1 == ap_CS_fsm_state23) | (1'b1 == ap_CS_fsm_state22) | (1'b1 == ap_CS_fsm_state21) | (1'b1 == ap_CS_fsm_state20) | (1'b1 == ap_CS_fsm_state19) | (1'b1 == ap_CS_fsm_state18) | (1'b1 == ap_CS_fsm_state17) | (1'b1 == ap_CS_fsm_state16) | (1'b1 == ap_CS_fsm_state15) | (1'b1 == ap_CS_fsm_state14) | (1'b1 == ap_CS_fsm_state13) | (1'b1 == ap_CS_fsm_state12) | (1'b1 == ap_CS_fsm_state11) | (1'b1 == ap_CS_fsm_state10) | (1'b1 == ap_CS_fsm_state9) | (1'b1 == ap_CS_fsm_state8) | (1'b1 == ap_CS_fsm_state7) | (1'b1 == ap_CS_fsm_state6) | (1'b1 == ap_CS_fsm_state5) | (1'b1 == ap_CS_fsm_state4) | (1'b1 == ap_CS_fsm_state3) | (1'b1 == ap_CS_fsm_state2) | ((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1)))) begin
         isp_cfg_ce0 = 1'b1;
     end else begin
         isp_cfg_ce0 = 1'b0;
@@ -3855,101 +3817,101 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state94)) begin
-        s_axis_tdn_ref_TREADY_int_regslice = grp_top_pipeline_fu_2315_s_axis_tdn_ref_TREADY;
+    if ((1'b1 == ap_CS_fsm_state92)) begin
+        s_axis_tdn_ref_TREADY_int_regslice = grp_top_pipeline_fu_2281_s_axis_tdn_ref_TREADY;
     end else begin
         s_axis_tdn_ref_TREADY_int_regslice = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state94)) begin
-        s_axis_video_TREADY_int_regslice = grp_top_pipeline_fu_2315_s_axis_video_TREADY;
+    if ((1'b1 == ap_CS_fsm_state92)) begin
+        s_axis_video_TREADY_int_regslice = grp_top_pipeline_fu_2281_s_axis_video_TREADY;
     end else begin
         s_axis_video_TREADY_int_regslice = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state94)) begin
-        s_axis_video_s_TREADY_int_regslice = grp_top_pipeline_fu_2315_s_axis_video_s_TREADY;
+    if ((1'b1 == ap_CS_fsm_state92)) begin
+        s_axis_video_s_TREADY_int_regslice = grp_top_pipeline_fu_2281_s_axis_video_s_TREADY;
     end else begin
         s_axis_video_s_TREADY_int_regslice = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state130)) begin
+    if ((1'b1 == ap_CS_fsm_state128)) begin
         stat_out_address0 = 64'd35;
-    end else if ((1'b1 == ap_CS_fsm_state129)) begin
-        stat_out_address0 = 64'd34;
-    end else if ((1'b1 == ap_CS_fsm_state128)) begin
-        stat_out_address0 = 64'd31;
     end else if ((1'b1 == ap_CS_fsm_state127)) begin
-        stat_out_address0 = 64'd30;
+        stat_out_address0 = 64'd34;
     end else if ((1'b1 == ap_CS_fsm_state126)) begin
-        stat_out_address0 = 64'd33;
+        stat_out_address0 = 64'd31;
     end else if ((1'b1 == ap_CS_fsm_state125)) begin
-        stat_out_address0 = 64'd32;
+        stat_out_address0 = 64'd30;
     end else if ((1'b1 == ap_CS_fsm_state124)) begin
-        stat_out_address0 = 64'd29;
+        stat_out_address0 = 64'd33;
     end else if ((1'b1 == ap_CS_fsm_state123)) begin
-        stat_out_address0 = 64'd28;
+        stat_out_address0 = 64'd32;
     end else if ((1'b1 == ap_CS_fsm_state122)) begin
-        stat_out_address0 = 64'd27;
+        stat_out_address0 = 64'd29;
     end else if ((1'b1 == ap_CS_fsm_state121)) begin
-        stat_out_address0 = 64'd26;
+        stat_out_address0 = 64'd28;
     end else if ((1'b1 == ap_CS_fsm_state120)) begin
-        stat_out_address0 = 64'd21;
+        stat_out_address0 = 64'd27;
     end else if ((1'b1 == ap_CS_fsm_state119)) begin
-        stat_out_address0 = 64'd20;
+        stat_out_address0 = 64'd26;
     end else if ((1'b1 == ap_CS_fsm_state118)) begin
-        stat_out_address0 = 64'd25;
+        stat_out_address0 = 64'd21;
     end else if ((1'b1 == ap_CS_fsm_state117)) begin
-        stat_out_address0 = 64'd24;
+        stat_out_address0 = 64'd20;
     end else if ((1'b1 == ap_CS_fsm_state116)) begin
-        stat_out_address0 = 64'd19;
+        stat_out_address0 = 64'd25;
     end else if ((1'b1 == ap_CS_fsm_state115)) begin
-        stat_out_address0 = 64'd18;
+        stat_out_address0 = 64'd24;
     end else if ((1'b1 == ap_CS_fsm_state114)) begin
-        stat_out_address0 = 64'd23;
+        stat_out_address0 = 64'd19;
     end else if ((1'b1 == ap_CS_fsm_state113)) begin
-        stat_out_address0 = 64'd22;
+        stat_out_address0 = 64'd18;
     end else if ((1'b1 == ap_CS_fsm_state112)) begin
-        stat_out_address0 = 64'd17;
+        stat_out_address0 = 64'd23;
     end else if ((1'b1 == ap_CS_fsm_state111)) begin
-        stat_out_address0 = 64'd16;
+        stat_out_address0 = 64'd22;
     end else if ((1'b1 == ap_CS_fsm_state110)) begin
-        stat_out_address0 = 64'd15;
+        stat_out_address0 = 64'd17;
     end else if ((1'b1 == ap_CS_fsm_state109)) begin
-        stat_out_address0 = 64'd14;
+        stat_out_address0 = 64'd16;
     end else if ((1'b1 == ap_CS_fsm_state108)) begin
-        stat_out_address0 = 64'd7;
+        stat_out_address0 = 64'd15;
     end else if ((1'b1 == ap_CS_fsm_state107)) begin
-        stat_out_address0 = 64'd6;
+        stat_out_address0 = 64'd14;
     end else if ((1'b1 == ap_CS_fsm_state106)) begin
-        stat_out_address0 = 64'd13;
+        stat_out_address0 = 64'd7;
     end else if ((1'b1 == ap_CS_fsm_state105)) begin
-        stat_out_address0 = 64'd12;
+        stat_out_address0 = 64'd6;
     end else if ((1'b1 == ap_CS_fsm_state104)) begin
-        stat_out_address0 = 64'd5;
+        stat_out_address0 = 64'd13;
     end else if ((1'b1 == ap_CS_fsm_state103)) begin
-        stat_out_address0 = 64'd4;
+        stat_out_address0 = 64'd12;
     end else if ((1'b1 == ap_CS_fsm_state102)) begin
-        stat_out_address0 = 64'd11;
+        stat_out_address0 = 64'd5;
     end else if ((1'b1 == ap_CS_fsm_state101)) begin
-        stat_out_address0 = 64'd10;
+        stat_out_address0 = 64'd4;
     end else if ((1'b1 == ap_CS_fsm_state100)) begin
-        stat_out_address0 = 64'd3;
+        stat_out_address0 = 64'd11;
     end else if ((1'b1 == ap_CS_fsm_state99)) begin
-        stat_out_address0 = 64'd2;
+        stat_out_address0 = 64'd10;
     end else if ((1'b1 == ap_CS_fsm_state98)) begin
-        stat_out_address0 = 64'd9;
+        stat_out_address0 = 64'd3;
     end else if ((1'b1 == ap_CS_fsm_state97)) begin
-        stat_out_address0 = 64'd8;
+        stat_out_address0 = 64'd2;
     end else if ((1'b1 == ap_CS_fsm_state96)) begin
-        stat_out_address0 = 64'd1;
+        stat_out_address0 = 64'd9;
     end else if ((1'b1 == ap_CS_fsm_state95)) begin
+        stat_out_address0 = 64'd8;
+    end else if ((1'b1 == ap_CS_fsm_state94)) begin
+        stat_out_address0 = 64'd1;
+    end else if ((1'b1 == ap_CS_fsm_state93)) begin
         stat_out_address0 = 64'd0;
     end else begin
         stat_out_address0 = 'bx;
@@ -3957,7 +3919,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state95) | (1'b1 == ap_CS_fsm_state128) | (1'b1 == ap_CS_fsm_state126) | (1'b1 == ap_CS_fsm_state124) | (1'b1 == ap_CS_fsm_state122) | (1'b1 == ap_CS_fsm_state120) | (1'b1 == ap_CS_fsm_state118) | (1'b1 == ap_CS_fsm_state116) | (1'b1 == ap_CS_fsm_state114) | (1'b1 == ap_CS_fsm_state112) | (1'b1 == ap_CS_fsm_state110) | (1'b1 == ap_CS_fsm_state108) | (1'b1 == ap_CS_fsm_state106) | (1'b1 == ap_CS_fsm_state104) | (1'b1 == ap_CS_fsm_state102) | (1'b1 == ap_CS_fsm_state100) | (1'b1 == ap_CS_fsm_state98) | (1'b1 == ap_CS_fsm_state96) | (1'b1 == ap_CS_fsm_state129) | (1'b1 == ap_CS_fsm_state127) | (1'b1 == ap_CS_fsm_state125) | (1'b1 == ap_CS_fsm_state123) | (1'b1 == ap_CS_fsm_state121) | (1'b1 == ap_CS_fsm_state119) | (1'b1 == ap_CS_fsm_state117) | (1'b1 == ap_CS_fsm_state115) | (1'b1 == ap_CS_fsm_state113) | (1'b1 == ap_CS_fsm_state111) | (1'b1 == ap_CS_fsm_state109) | (1'b1 == ap_CS_fsm_state107) | (1'b1 == ap_CS_fsm_state105) | (1'b1 == ap_CS_fsm_state103) | (1'b1 == ap_CS_fsm_state101) | (1'b1 == ap_CS_fsm_state99) | (1'b1 == ap_CS_fsm_state97) | (~((regslice_both_m_axis_video_1_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_video_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk == 1'b1)) & (1'b1 == ap_CS_fsm_state130)))) begin
+    if (((1'b1 == ap_CS_fsm_state97) | (1'b1 == ap_CS_fsm_state95) | (1'b1 == ap_CS_fsm_state93) | (1'b1 == ap_CS_fsm_state126) | (1'b1 == ap_CS_fsm_state124) | (1'b1 == ap_CS_fsm_state122) | (1'b1 == ap_CS_fsm_state120) | (1'b1 == ap_CS_fsm_state118) | (1'b1 == ap_CS_fsm_state116) | (1'b1 == ap_CS_fsm_state114) | (1'b1 == ap_CS_fsm_state112) | (1'b1 == ap_CS_fsm_state110) | (1'b1 == ap_CS_fsm_state108) | (1'b1 == ap_CS_fsm_state106) | (1'b1 == ap_CS_fsm_state104) | (1'b1 == ap_CS_fsm_state102) | (1'b1 == ap_CS_fsm_state100) | (1'b1 == ap_CS_fsm_state98) | (1'b1 == ap_CS_fsm_state96) | (1'b1 == ap_CS_fsm_state94) | (1'b1 == ap_CS_fsm_state127) | (1'b1 == ap_CS_fsm_state125) | (1'b1 == ap_CS_fsm_state123) | (1'b1 == ap_CS_fsm_state121) | (1'b1 == ap_CS_fsm_state119) | (1'b1 == ap_CS_fsm_state117) | (1'b1 == ap_CS_fsm_state115) | (1'b1 == ap_CS_fsm_state113) | (1'b1 == ap_CS_fsm_state111) | (1'b1 == ap_CS_fsm_state109) | (1'b1 == ap_CS_fsm_state107) | (1'b1 == ap_CS_fsm_state105) | (1'b1 == ap_CS_fsm_state103) | (1'b1 == ap_CS_fsm_state101) | (1'b1 == ap_CS_fsm_state99) | (~((regslice_both_m_axis_video_1_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_video_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk == 1'b1)) & (1'b1 == ap_CS_fsm_state128)))) begin
         stat_out_ce0 = 1'b1;
     end else begin
         stat_out_ce0 = 1'b0;
@@ -3965,85 +3927,85 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state130)) begin
-        stat_out_d0 = zext_ln404_17_fu_4384_p1;
-    end else if ((1'b1 == ap_CS_fsm_state129)) begin
-        stat_out_d0 = val_V_34_fu_4369_p1;
-    end else if ((1'b1 == ap_CS_fsm_state128)) begin
-        stat_out_d0 = zext_ln404_16_fu_4362_p1;
+    if ((1'b1 == ap_CS_fsm_state128)) begin
+        stat_out_d0 = zext_ln404_17_fu_4324_p1;
     end else if ((1'b1 == ap_CS_fsm_state127)) begin
-        stat_out_d0 = val_V_32_fu_4347_p1;
+        stat_out_d0 = val_V_34_fu_4309_p1;
     end else if ((1'b1 == ap_CS_fsm_state126)) begin
-        stat_out_d0 = zext_ln404_15_fu_4340_p1;
+        stat_out_d0 = zext_ln404_16_fu_4302_p1;
     end else if ((1'b1 == ap_CS_fsm_state125)) begin
-        stat_out_d0 = val_V_30_fu_4325_p1;
+        stat_out_d0 = val_V_32_fu_4287_p1;
     end else if ((1'b1 == ap_CS_fsm_state124)) begin
-        stat_out_d0 = zext_ln404_14_fu_4318_p1;
+        stat_out_d0 = zext_ln404_15_fu_4280_p1;
     end else if ((1'b1 == ap_CS_fsm_state123)) begin
-        stat_out_d0 = val_V_28_fu_4303_p1;
+        stat_out_d0 = val_V_30_fu_4265_p1;
     end else if ((1'b1 == ap_CS_fsm_state122)) begin
-        stat_out_d0 = zext_ln404_13_fu_4296_p1;
+        stat_out_d0 = zext_ln404_14_fu_4258_p1;
     end else if ((1'b1 == ap_CS_fsm_state121)) begin
-        stat_out_d0 = val_V_26_fu_4281_p1;
+        stat_out_d0 = val_V_28_fu_4243_p1;
     end else if ((1'b1 == ap_CS_fsm_state120)) begin
-        stat_out_d0 = zext_ln404_12_fu_4274_p1;
+        stat_out_d0 = zext_ln404_13_fu_4236_p1;
     end else if ((1'b1 == ap_CS_fsm_state119)) begin
-        stat_out_d0 = val_V_24_fu_4259_p1;
+        stat_out_d0 = val_V_26_fu_4221_p1;
     end else if ((1'b1 == ap_CS_fsm_state118)) begin
-        stat_out_d0 = zext_ln404_11_fu_4252_p1;
+        stat_out_d0 = zext_ln404_12_fu_4214_p1;
     end else if ((1'b1 == ap_CS_fsm_state117)) begin
-        stat_out_d0 = val_V_22_fu_4237_p1;
+        stat_out_d0 = val_V_24_fu_4199_p1;
     end else if ((1'b1 == ap_CS_fsm_state116)) begin
-        stat_out_d0 = zext_ln404_10_fu_4230_p1;
+        stat_out_d0 = zext_ln404_11_fu_4192_p1;
     end else if ((1'b1 == ap_CS_fsm_state115)) begin
-        stat_out_d0 = val_V_20_fu_4215_p1;
+        stat_out_d0 = val_V_22_fu_4177_p1;
     end else if ((1'b1 == ap_CS_fsm_state114)) begin
-        stat_out_d0 = zext_ln404_9_fu_4208_p1;
+        stat_out_d0 = zext_ln404_10_fu_4170_p1;
     end else if ((1'b1 == ap_CS_fsm_state113)) begin
-        stat_out_d0 = val_V_18_fu_4193_p1;
+        stat_out_d0 = val_V_20_fu_4155_p1;
     end else if ((1'b1 == ap_CS_fsm_state112)) begin
-        stat_out_d0 = zext_ln404_8_fu_4186_p1;
+        stat_out_d0 = zext_ln404_9_fu_4148_p1;
     end else if ((1'b1 == ap_CS_fsm_state111)) begin
-        stat_out_d0 = val_V_16_fu_4171_p1;
+        stat_out_d0 = val_V_18_fu_4133_p1;
     end else if ((1'b1 == ap_CS_fsm_state110)) begin
-        stat_out_d0 = zext_ln404_7_fu_4164_p1;
+        stat_out_d0 = zext_ln404_8_fu_4126_p1;
     end else if ((1'b1 == ap_CS_fsm_state109)) begin
-        stat_out_d0 = val_V_14_fu_4149_p1;
+        stat_out_d0 = val_V_16_fu_4111_p1;
     end else if ((1'b1 == ap_CS_fsm_state108)) begin
-        stat_out_d0 = zext_ln404_6_fu_4142_p1;
+        stat_out_d0 = zext_ln404_7_fu_4104_p1;
     end else if ((1'b1 == ap_CS_fsm_state107)) begin
-        stat_out_d0 = val_V_12_fu_4127_p1;
+        stat_out_d0 = val_V_14_fu_4089_p1;
     end else if ((1'b1 == ap_CS_fsm_state106)) begin
-        stat_out_d0 = zext_ln404_5_fu_4120_p1;
+        stat_out_d0 = zext_ln404_6_fu_4082_p1;
     end else if ((1'b1 == ap_CS_fsm_state105)) begin
-        stat_out_d0 = val_V_10_fu_4105_p1;
+        stat_out_d0 = val_V_12_fu_4067_p1;
     end else if ((1'b1 == ap_CS_fsm_state104)) begin
-        stat_out_d0 = zext_ln404_4_fu_4098_p1;
+        stat_out_d0 = zext_ln404_5_fu_4060_p1;
     end else if ((1'b1 == ap_CS_fsm_state103)) begin
-        stat_out_d0 = val_V_8_fu_4083_p1;
+        stat_out_d0 = val_V_10_fu_4045_p1;
     end else if ((1'b1 == ap_CS_fsm_state102)) begin
-        stat_out_d0 = zext_ln404_3_fu_4076_p1;
+        stat_out_d0 = zext_ln404_4_fu_4038_p1;
     end else if ((1'b1 == ap_CS_fsm_state101)) begin
-        stat_out_d0 = val_V_6_fu_4061_p1;
+        stat_out_d0 = val_V_8_fu_4023_p1;
     end else if ((1'b1 == ap_CS_fsm_state100)) begin
-        stat_out_d0 = zext_ln404_2_fu_4054_p1;
+        stat_out_d0 = zext_ln404_3_fu_4016_p1;
     end else if ((1'b1 == ap_CS_fsm_state99)) begin
-        stat_out_d0 = val_V_4_fu_4039_p1;
+        stat_out_d0 = val_V_6_fu_4001_p1;
     end else if ((1'b1 == ap_CS_fsm_state98)) begin
-        stat_out_d0 = zext_ln404_1_fu_4032_p1;
+        stat_out_d0 = zext_ln404_2_fu_3994_p1;
     end else if ((1'b1 == ap_CS_fsm_state97)) begin
-        stat_out_d0 = val_V_2_fu_4017_p1;
+        stat_out_d0 = val_V_4_fu_3979_p1;
     end else if ((1'b1 == ap_CS_fsm_state96)) begin
-        stat_out_d0 = zext_ln404_fu_4010_p1;
+        stat_out_d0 = zext_ln404_1_fu_3972_p1;
     end else if ((1'b1 == ap_CS_fsm_state95)) begin
-        stat_out_d0 = val_V_fu_3995_p1;
+        stat_out_d0 = val_V_2_fu_3957_p1;
+    end else if ((1'b1 == ap_CS_fsm_state94)) begin
+        stat_out_d0 = zext_ln404_fu_3950_p1;
+    end else if ((1'b1 == ap_CS_fsm_state93)) begin
+        stat_out_d0 = val_V_fu_3935_p1;
     end else begin
         stat_out_d0 = 'bx;
     end
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state95) | (1'b1 == ap_CS_fsm_state128) | (1'b1 == ap_CS_fsm_state126) | (1'b1 == ap_CS_fsm_state124) | (1'b1 == ap_CS_fsm_state122) | (1'b1 == ap_CS_fsm_state120) | (1'b1 == ap_CS_fsm_state118) | (1'b1 == ap_CS_fsm_state116) | (1'b1 == ap_CS_fsm_state114) | (1'b1 == ap_CS_fsm_state112) | (1'b1 == ap_CS_fsm_state110) | (1'b1 == ap_CS_fsm_state108) | (1'b1 == ap_CS_fsm_state106) | (1'b1 == ap_CS_fsm_state104) | (1'b1 == ap_CS_fsm_state102) | (1'b1 == ap_CS_fsm_state100) | (1'b1 == ap_CS_fsm_state98) | (1'b1 == ap_CS_fsm_state96) | (1'b1 == ap_CS_fsm_state129) | (1'b1 == ap_CS_fsm_state127) | (1'b1 == ap_CS_fsm_state125) | (1'b1 == ap_CS_fsm_state123) | (1'b1 == ap_CS_fsm_state121) | (1'b1 == ap_CS_fsm_state119) | (1'b1 == ap_CS_fsm_state117) | (1'b1 == ap_CS_fsm_state115) | (1'b1 == ap_CS_fsm_state113) | (1'b1 == ap_CS_fsm_state111) | (1'b1 == ap_CS_fsm_state109) | (1'b1 == ap_CS_fsm_state107) | (1'b1 == ap_CS_fsm_state105) | (1'b1 == ap_CS_fsm_state103) | (1'b1 == ap_CS_fsm_state101) | (1'b1 == ap_CS_fsm_state99) | (1'b1 == ap_CS_fsm_state97) | (~((regslice_both_m_axis_video_1_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_video_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk == 1'b1)) & (1'b1 == ap_CS_fsm_state130)))) begin
+    if (((1'b1 == ap_CS_fsm_state97) | (1'b1 == ap_CS_fsm_state95) | (1'b1 == ap_CS_fsm_state93) | (1'b1 == ap_CS_fsm_state126) | (1'b1 == ap_CS_fsm_state124) | (1'b1 == ap_CS_fsm_state122) | (1'b1 == ap_CS_fsm_state120) | (1'b1 == ap_CS_fsm_state118) | (1'b1 == ap_CS_fsm_state116) | (1'b1 == ap_CS_fsm_state114) | (1'b1 == ap_CS_fsm_state112) | (1'b1 == ap_CS_fsm_state110) | (1'b1 == ap_CS_fsm_state108) | (1'b1 == ap_CS_fsm_state106) | (1'b1 == ap_CS_fsm_state104) | (1'b1 == ap_CS_fsm_state102) | (1'b1 == ap_CS_fsm_state100) | (1'b1 == ap_CS_fsm_state98) | (1'b1 == ap_CS_fsm_state96) | (1'b1 == ap_CS_fsm_state94) | (1'b1 == ap_CS_fsm_state127) | (1'b1 == ap_CS_fsm_state125) | (1'b1 == ap_CS_fsm_state123) | (1'b1 == ap_CS_fsm_state121) | (1'b1 == ap_CS_fsm_state119) | (1'b1 == ap_CS_fsm_state117) | (1'b1 == ap_CS_fsm_state115) | (1'b1 == ap_CS_fsm_state113) | (1'b1 == ap_CS_fsm_state111) | (1'b1 == ap_CS_fsm_state109) | (1'b1 == ap_CS_fsm_state107) | (1'b1 == ap_CS_fsm_state105) | (1'b1 == ap_CS_fsm_state103) | (1'b1 == ap_CS_fsm_state101) | (1'b1 == ap_CS_fsm_state99) | (~((regslice_both_m_axis_video_1_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_video_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk == 1'b1)) & (1'b1 == ap_CS_fsm_state128)))) begin
         stat_out_we0 = 1'b1;
     end else begin
         stat_out_we0 = 1'b0;
@@ -4330,17 +4292,17 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state92;
         end
         ap_ST_fsm_state92 : begin
-            ap_NS_fsm = ap_ST_fsm_state93;
+            if (((1'b1 == ap_CS_fsm_state92) & (1'b0 == ap_block_state92_on_subcall_done))) begin
+                ap_NS_fsm = ap_ST_fsm_state93;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state92;
+            end
         end
         ap_ST_fsm_state93 : begin
             ap_NS_fsm = ap_ST_fsm_state94;
         end
         ap_ST_fsm_state94 : begin
-            if (((1'b1 == ap_CS_fsm_state94) & (1'b0 == ap_block_state94_on_subcall_done))) begin
-                ap_NS_fsm = ap_ST_fsm_state95;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state94;
-            end
+            ap_NS_fsm = ap_ST_fsm_state95;
         end
         ap_ST_fsm_state95 : begin
             ap_NS_fsm = ap_ST_fsm_state96;
@@ -4442,16 +4404,10 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state128;
         end
         ap_ST_fsm_state128 : begin
-            ap_NS_fsm = ap_ST_fsm_state129;
-        end
-        ap_ST_fsm_state129 : begin
-            ap_NS_fsm = ap_ST_fsm_state130;
-        end
-        ap_ST_fsm_state130 : begin
-            if ((~((regslice_both_m_axis_video_1_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_video_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk == 1'b1)) & (1'b1 == ap_CS_fsm_state130))) begin
+            if ((~((regslice_both_m_axis_video_1_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_video_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk == 1'b1)) & (1'b1 == ap_CS_fsm_state128))) begin
                 ap_NS_fsm = ap_ST_fsm_state1;
             end else begin
-                ap_NS_fsm = ap_ST_fsm_state130;
+                ap_NS_fsm = ap_ST_fsm_state128;
             end
         end
         default : begin
@@ -4526,11 +4482,7 @@ assign ap_CS_fsm_state127 = ap_CS_fsm[32'd126];
 
 assign ap_CS_fsm_state128 = ap_CS_fsm[32'd127];
 
-assign ap_CS_fsm_state129 = ap_CS_fsm[32'd128];
-
 assign ap_CS_fsm_state13 = ap_CS_fsm[32'd12];
-
-assign ap_CS_fsm_state130 = ap_CS_fsm[32'd129];
 
 assign ap_CS_fsm_state14 = ap_CS_fsm[32'd13];
 
@@ -4721,172 +4673,168 @@ assign ap_CS_fsm_state98 = ap_CS_fsm[32'd97];
 assign ap_CS_fsm_state99 = ap_CS_fsm[32'd98];
 
 always @ (*) begin
-    ap_block_state130 = ((regslice_both_m_axis_video_1_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_video_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk == 1'b1));
+    ap_block_state128 = ((regslice_both_m_axis_video_1_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_video_V_data_V_U_apdone_blk == 1'b1) | (regslice_both_m_axis_tdn_ref_V_data_V_U_apdone_blk == 1'b1));
 end
 
 always @ (*) begin
-    ap_block_state94_on_subcall_done = ((ap_sync_grp_top_pipeline_fu_2315_ap_ready & ap_sync_grp_top_pipeline_fu_2315_ap_done) == 1'b0);
+    ap_block_state92_on_subcall_done = ((ap_sync_grp_top_pipeline_fu_2281_ap_ready & ap_sync_grp_top_pipeline_fu_2281_ap_done) == 1'b0);
 end
 
 always @ (*) begin
     ap_rst_n_inv = ~ap_rst_n;
 end
 
-assign ap_sync_grp_top_pipeline_fu_2315_ap_done = (grp_top_pipeline_fu_2315_ap_done | ap_sync_reg_grp_top_pipeline_fu_2315_ap_done);
+assign ap_sync_grp_top_pipeline_fu_2281_ap_done = (grp_top_pipeline_fu_2281_ap_done | ap_sync_reg_grp_top_pipeline_fu_2281_ap_done);
 
-assign ap_sync_grp_top_pipeline_fu_2315_ap_ready = (grp_top_pipeline_fu_2315_ap_ready | ap_sync_reg_grp_top_pipeline_fu_2315_ap_ready);
+assign ap_sync_grp_top_pipeline_fu_2281_ap_ready = (grp_top_pipeline_fu_2281_ap_ready | ap_sync_reg_grp_top_pipeline_fu_2281_ap_ready);
 
-assign bayer_V_fu_3806_p1 = isp_cfg_q0[1:0];
+assign bayer_V_fu_3746_p1 = isp_cfg_q0[1:0];
 
-assign blc_black_val_V_4_fu_2787_p1 = isp_cfg_q0[11:0];
+assign blc_black_val_V_4_fu_2750_p1 = isp_cfg_q0[11:0];
 
-assign blc_black_val_V_6_fu_2885_p1 = isp_cfg_q0[11:0];
+assign blc_black_val_V_6_fu_2848_p1 = isp_cfg_q0[11:0];
 
-assign blc_mul_coeff_V_4_fu_2801_p1 = isp_cfg_q0[11:0];
+assign blc_mul_coeff_V_4_fu_2764_p1 = isp_cfg_q0[11:0];
 
-assign blc_mul_coeff_V_6_fu_2899_p1 = isp_cfg_q0[11:0];
+assign blc_mul_coeff_V_6_fu_2862_p1 = isp_cfg_q0[11:0];
 
-assign blc_s_black_val_V_4_fu_2815_p1 = isp_cfg_q0[11:0];
+assign blc_s_black_val_V_4_fu_2778_p1 = isp_cfg_q0[11:0];
 
-assign blc_s_black_val_V_6_fu_2913_p1 = isp_cfg_q0[11:0];
+assign blc_s_black_val_V_6_fu_2876_p1 = isp_cfg_q0[11:0];
 
-assign blc_s_mul_coeff_V_4_fu_2829_p1 = isp_cfg_q0[11:0];
+assign blc_s_mul_coeff_V_4_fu_2792_p1 = isp_cfg_q0[11:0];
 
-assign blc_s_mul_coeff_V_6_fu_2927_p1 = isp_cfg_q0[11:0];
+assign blc_s_mul_coeff_V_6_fu_2890_p1 = isp_cfg_q0[11:0];
 
-assign bnr_spatial_weight_kernel_1_V_25_fu_3048_p1 = isp_cfg_q0[4:0];
+assign bnr_spatial_weight_kernel_1_V_25_fu_3011_p1 = isp_cfg_q0[4:0];
 
-assign bnr_spatial_weight_kernel_1_V_29_fu_3072_p1 = isp_cfg_q0[4:0];
+assign bnr_spatial_weight_kernel_1_V_29_fu_3035_p1 = isp_cfg_q0[4:0];
 
-assign bnr_spatial_weight_kernel_1_V_33_fu_3096_p1 = isp_cfg_q0[4:0];
+assign bnr_spatial_weight_kernel_1_V_33_fu_3059_p1 = isp_cfg_q0[4:0];
 
-assign bnr_spatial_weight_kernel_1_V_37_fu_3120_p1 = isp_cfg_q0[4:0];
+assign bnr_spatial_weight_kernel_1_V_37_fu_3083_p1 = isp_cfg_q0[4:0];
 
-assign bnr_spatial_weight_kernel_1_V_41_fu_3144_p1 = isp_cfg_q0[4:0];
+assign bnr_spatial_weight_kernel_1_V_41_fu_3107_p1 = isp_cfg_q0[4:0];
 
-assign bnr_spatial_weight_kernel_1_V_45_fu_3168_p1 = isp_cfg_q0[4:0];
+assign bnr_spatial_weight_kernel_1_V_45_fu_3131_p1 = isp_cfg_q0[4:0];
 
-assign bnr_spatial_weight_kernel_1_V_49_fu_3192_p1 = isp_cfg_q0[4:0];
+assign bnr_spatial_weight_kernel_1_V_49_fu_3155_p1 = isp_cfg_q0[4:0];
 
-assign bnr_spatial_weight_kernel_2_V_16_fu_3201_p1 = isp_cfg_q0[4:0];
+assign bnr_spatial_weight_kernel_2_V_16_fu_3164_p1 = isp_cfg_q0[4:0];
 
-assign bnr_spatial_weight_kernel_2_V_20_fu_3225_p1 = isp_cfg_q0[4:0];
+assign bnr_spatial_weight_kernel_2_V_20_fu_3188_p1 = isp_cfg_q0[4:0];
 
-assign bnr_spatial_weight_kernel_2_V_24_fu_3249_p1 = isp_cfg_q0[4:0];
+assign bnr_spatial_weight_kernel_2_V_24_fu_3212_p1 = isp_cfg_q0[4:0];
 
-assign bnr_spatial_weight_kernel_2_V_28_fu_3273_p1 = isp_cfg_q0[4:0];
+assign bnr_spatial_weight_kernel_2_V_28_fu_3236_p1 = isp_cfg_q0[4:0];
 
-assign ccm_matrix_V_11_fu_2997_p1 = isp_cfg_q0[11:0];
+assign ccm_matrix_V_11_fu_2960_p1 = isp_cfg_q0[11:0];
 
-assign ccm_matrix_V_13_fu_3011_p1 = isp_cfg_q0[11:0];
+assign ccm_matrix_V_13_fu_2974_p1 = isp_cfg_q0[11:0];
 
-assign ccm_matrix_V_15_fu_3025_p1 = isp_cfg_q0[11:0];
+assign ccm_matrix_V_15_fu_2988_p1 = isp_cfg_q0[11:0];
 
-assign ccm_matrix_V_17_fu_3039_p1 = isp_cfg_q0[11:0];
+assign ccm_matrix_V_17_fu_3002_p1 = isp_cfg_q0[11:0];
 
-assign ccm_matrix_V_9_fu_2983_p1 = isp_cfg_q0[11:0];
+assign ccm_matrix_V_9_fu_2946_p1 = isp_cfg_q0[11:0];
 
-assign ccm_offset_V_3_fu_3339_p1 = isp_cfg_q0[15:0];
+assign crop_rect_1_V_4_fu_3682_p1 = isp_cfg_q0[13:0];
 
-assign ccm_offset_V_5_fu_3380_p1 = isp_cfg_q0[15:0];
+assign crop_rect_1_V_6_fu_3710_p1 = isp_cfg_q0[13:0];
 
-assign crop_rect_1_V_4_fu_3742_p1 = isp_cfg_q0[13:0];
+assign crop_rect_V_4_fu_3626_p1 = isp_cfg_q0[13:0];
 
-assign crop_rect_1_V_6_fu_3770_p1 = isp_cfg_q0[13:0];
+assign crop_rect_V_6_fu_3654_p1 = isp_cfg_q0[13:0];
 
-assign crop_rect_V_4_fu_3686_p1 = isp_cfg_q0[13:0];
+assign dgain_gain_V_fu_3758_p1 = isp_cfg_q0[11:0];
 
-assign crop_rect_V_6_fu_3714_p1 = isp_cfg_q0[13:0];
+assign dpc_s_threshold_V_fu_3754_p1 = isp_cfg_q0[11:0];
 
-assign dgain_gain_V_fu_3818_p1 = isp_cfg_q0[11:0];
+assign dpc_threshold_V_fu_3750_p1 = isp_cfg_q0[11:0];
 
-assign dpc_s_threshold_V_fu_3814_p1 = isp_cfg_q0[11:0];
+assign dscale_height_1_fu_3910_p3 = ((dscale_en_1_reg_5980[0:0] == 1'b1) ? grp_fu_2684_p4 : select_ln855_1_reg_5992);
 
-assign dpc_threshold_V_fu_3810_p1 = isp_cfg_q0[11:0];
+assign dscale_height_fu_3862_p3 = ((dscale_en_reg_5897[0:0] == 1'b1) ? grp_fu_2684_p4 : select_ln853_1_reg_5909);
 
-assign dscale_height_1_fu_3970_p3 = ((dscale_en_1_reg_6068[0:0] == 1'b1) ? grp_fu_2721_p4 : select_ln863_1_reg_6080);
+assign dscale_width_1_fu_3904_p3 = ((dscale_en_1_reg_5980[0:0] == 1'b1) ? dscale_width_cfg_1_V_fu_3900_p1 : select_ln855_reg_5986);
 
-assign dscale_height_fu_3922_p3 = ((dscale_en_reg_5985[0:0] == 1'b1) ? grp_fu_2721_p4 : select_ln861_1_reg_5997);
+assign dscale_width_cfg_1_V_fu_3900_p1 = isp_cfg_q0[13:0];
 
-assign dscale_width_1_fu_3964_p3 = ((dscale_en_1_reg_6068[0:0] == 1'b1) ? dscale_width_cfg_1_V_fu_3960_p1 : select_ln863_reg_6074);
+assign dscale_width_cfg_V_fu_3852_p1 = isp_cfg_q0[13:0];
 
-assign dscale_width_cfg_1_V_fu_3960_p1 = isp_cfg_q0[13:0];
+assign dscale_width_fu_3856_p3 = ((dscale_en_reg_5897[0:0] == 1'b1) ? dscale_width_cfg_V_fu_3852_p1 : select_ln853_reg_5903);
 
-assign dscale_width_cfg_V_fu_3912_p1 = isp_cfg_q0[13:0];
+assign ee_strength_V_fu_3794_p1 = isp_cfg_q0[7:0];
 
-assign dscale_width_fu_3916_p3 = ((dscale_en_reg_5985[0:0] == 1'b1) ? dscale_width_cfg_V_fu_3912_p1 : select_ln861_reg_5991);
+assign empty_339_fu_3836_p1 = isp_cfg_q0[4:0];
 
-assign ee_strength_V_fu_3854_p1 = isp_cfg_q0[7:0];
+assign empty_340_fu_3884_p1 = isp_cfg_q0[4:0];
 
-assign empty_339_fu_3896_p1 = isp_cfg_q0[4:0];
+assign empty_fu_3738_p1 = isp_cfg_q0[19:0];
 
-assign empty_340_fu_3944_p1 = isp_cfg_q0[4:0];
+assign grp_fu_2684_p4 = {{isp_cfg_q0[29:16]}};
 
-assign empty_fu_3798_p1 = isp_cfg_q0[19:0];
+assign grp_fu_2734_p3 = isp_cfg_q0[32'd1];
 
-assign grp_fu_2721_p4 = {{isp_cfg_q0[29:16]}};
+assign grp_top_pipeline_fu_2281_ap_start = grp_top_pipeline_fu_2281_ap_start_reg;
 
-assign grp_fu_2771_p3 = isp_cfg_q0[32'd1];
+assign grp_top_pipeline_fu_2281_m_axis_tdn_ref_TREADY = (m_axis_tdn_ref_TREADY_int_regslice & ap_CS_fsm_state92);
 
-assign grp_top_pipeline_fu_2315_ap_start = grp_top_pipeline_fu_2315_ap_start_reg;
+assign grp_top_pipeline_fu_2281_m_axis_video_1_TREADY = (m_axis_video_1_TREADY_int_regslice & ap_CS_fsm_state92);
 
-assign grp_top_pipeline_fu_2315_m_axis_tdn_ref_TREADY = (m_axis_tdn_ref_TREADY_int_regslice & ap_CS_fsm_state94);
+assign grp_top_pipeline_fu_2281_m_axis_video_TREADY = (m_axis_video_TREADY_int_regslice & ap_CS_fsm_state92);
 
-assign grp_top_pipeline_fu_2315_m_axis_video_1_TREADY = (m_axis_video_1_TREADY_int_regslice & ap_CS_fsm_state94);
+assign hdr_motion_th_V_fu_3832_p1 = isp_cfg_q0[15:0];
 
-assign grp_top_pipeline_fu_2315_m_axis_video_TREADY = (m_axis_video_TREADY_int_regslice & ap_CS_fsm_state94);
+assign hdr_ratio_V_fu_3820_p1 = isp_cfg_q0[15:0];
 
-assign hdr_motion_th_V_fu_3892_p1 = isp_cfg_q0[15:0];
+assign hdr_sat_th_V_fu_3828_p1 = isp_cfg_q0[11:0];
 
-assign hdr_ratio_V_fu_3880_p1 = isp_cfg_q0[15:0];
+assign hdr_th_lo_V_fu_3824_p1 = isp_cfg_q0[11:0];
 
-assign hdr_sat_th_V_fu_3888_p1 = isp_cfg_q0[11:0];
+assign lsc_grid_height_V_fu_3766_p1 = isp_cfg_q0[13:0];
 
-assign hdr_th_lo_V_fu_3884_p1 = isp_cfg_q0[11:0];
+assign lsc_grid_height_mul_V_fu_3778_p1 = isp_cfg_q0[15:0];
 
-assign lsc_grid_height_V_fu_3826_p1 = isp_cfg_q0[13:0];
+assign lsc_grid_height_rshift_V_fu_3782_p1 = isp_cfg_q0[3:0];
 
-assign lsc_grid_height_mul_V_fu_3838_p1 = isp_cfg_q0[15:0];
+assign lsc_grid_width_V_fu_3762_p1 = isp_cfg_q0[13:0];
 
-assign lsc_grid_height_rshift_V_fu_3842_p1 = isp_cfg_q0[3:0];
+assign lsc_grid_width_mul_V_fu_3770_p1 = isp_cfg_q0[15:0];
 
-assign lsc_grid_width_V_fu_3822_p1 = isp_cfg_q0[13:0];
-
-assign lsc_grid_width_mul_V_fu_3830_p1 = isp_cfg_q0[15:0];
-
-assign lsc_grid_width_rshift_V_fu_3834_p1 = isp_cfg_q0[3:0];
+assign lsc_grid_width_rshift_V_fu_3774_p1 = isp_cfg_q0[3:0];
 
 assign m_axis_tdn_ref_TVALID = regslice_both_m_axis_tdn_ref_V_data_V_U_vld_out;
 
-assign m_axis_tdn_ref_TVALID_int_regslice = grp_top_pipeline_fu_2315_m_axis_tdn_ref_TVALID;
+assign m_axis_tdn_ref_TVALID_int_regslice = grp_top_pipeline_fu_2281_m_axis_tdn_ref_TVALID;
 
 assign m_axis_video_1_TVALID = regslice_both_m_axis_video_1_V_data_V_U_vld_out;
 
-assign m_axis_video_1_TVALID_int_regslice = grp_top_pipeline_fu_2315_m_axis_video_1_TVALID;
+assign m_axis_video_1_TVALID_int_regslice = grp_top_pipeline_fu_2281_m_axis_video_1_TVALID;
 
 assign m_axis_video_TVALID = regslice_both_m_axis_video_V_data_V_U_vld_out;
 
-assign m_axis_video_TVALID_int_regslice = grp_top_pipeline_fu_2315_m_axis_video_TVALID;
+assign m_axis_video_TVALID_int_regslice = grp_top_pipeline_fu_2281_m_axis_video_TVALID;
 
-assign osd_blend_1_V_fu_3984_p1 = isp_cfg_q0[7:0];
+assign osd_blend_1_V_fu_3924_p1 = isp_cfg_q0[7:0];
 
-assign osd_blend_V_fu_3936_p1 = isp_cfg_q0[7:0];
+assign osd_blend_V_fu_3876_p1 = isp_cfg_q0[7:0];
 
-assign osd_color_bg_1_V_fu_3980_p1 = isp_cfg_q0[23:0];
+assign osd_color_bg_1_V_fu_3920_p1 = isp_cfg_q0[23:0];
 
-assign osd_color_bg_V_fu_3932_p1 = isp_cfg_q0[23:0];
+assign osd_color_bg_V_fu_3872_p1 = isp_cfg_q0[23:0];
 
-assign osd_color_fg_1_V_fu_3976_p1 = isp_cfg_q0[23:0];
+assign osd_color_fg_1_V_fu_3916_p1 = isp_cfg_q0[23:0];
 
-assign osd_color_fg_V_fu_3928_p1 = isp_cfg_q0[23:0];
+assign osd_color_fg_V_fu_3868_p1 = isp_cfg_q0[23:0];
 
-assign osd_rect_1_V_4_fu_3756_p1 = isp_cfg_q0[13:0];
+assign osd_rect_1_V_4_fu_3696_p1 = isp_cfg_q0[13:0];
 
-assign osd_rect_1_V_6_fu_3784_p1 = isp_cfg_q0[13:0];
+assign osd_rect_1_V_6_fu_3724_p1 = isp_cfg_q0[13:0];
 
-assign osd_rect_V_4_fu_3700_p1 = isp_cfg_q0[13:0];
+assign osd_rect_V_4_fu_3640_p1 = isp_cfg_q0[13:0];
 
-assign osd_rect_V_6_fu_3728_p1 = isp_cfg_q0[13:0];
+assign osd_rect_V_6_fu_3668_p1 = isp_cfg_q0[13:0];
 
 assign s_axis_tdn_ref_TREADY = regslice_both_s_axis_tdn_ref_V_data_V_U_ack_in;
 
@@ -4894,147 +4842,147 @@ assign s_axis_video_TREADY = regslice_both_s_axis_video_V_data_V_U_ack_in;
 
 assign s_axis_video_s_TREADY = regslice_both_s_axis_video_s_V_data_V_U_ack_in;
 
-assign select_ln861_1_fu_3906_p3 = ((grp_fu_2771_p3[0:0] == 1'b1) ? crop_rect_V_7_reg_5706 : agg_tmp1_reg_5768);
+assign select_ln853_1_fu_3846_p3 = ((grp_fu_2734_p3[0:0] == 1'b1) ? crop_rect_V_7_reg_5618 : agg_tmp1_reg_5680);
 
-assign select_ln861_fu_3900_p3 = ((grp_fu_2771_p3[0:0] == 1'b1) ? crop_rect_V_6_reg_5696 : trunc_ln404_reg_5761);
+assign select_ln853_fu_3840_p3 = ((grp_fu_2734_p3[0:0] == 1'b1) ? crop_rect_V_6_reg_5608 : trunc_ln404_reg_5673);
 
-assign select_ln863_1_fu_3954_p3 = ((grp_fu_2771_p3[0:0] == 1'b1) ? crop_rect_1_V_7_reg_5736 : agg_tmp1_reg_5768);
+assign select_ln855_1_fu_3894_p3 = ((grp_fu_2734_p3[0:0] == 1'b1) ? crop_rect_1_V_7_reg_5648 : agg_tmp1_reg_5680);
 
-assign select_ln863_fu_3948_p3 = ((grp_fu_2771_p3[0:0] == 1'b1) ? crop_rect_1_V_6_reg_5726 : trunc_ln404_reg_5761);
+assign select_ln855_fu_3888_p3 = ((grp_fu_2734_p3[0:0] == 1'b1) ? crop_rect_1_V_6_reg_5638 : trunc_ln404_reg_5673);
 
-assign stat_ae_rect_V_4_fu_2843_p1 = isp_cfg_q0[13:0];
+assign stat_ae_rect_V_4_fu_2806_p1 = isp_cfg_q0[13:0];
 
-assign stat_ae_rect_V_6_fu_2941_p1 = isp_cfg_q0[13:0];
+assign stat_ae_rect_V_6_fu_2904_p1 = isp_cfg_q0[13:0];
 
-assign stat_af_rect_V_4_fu_2871_p1 = isp_cfg_q0[13:0];
+assign stat_af_rect_V_4_fu_2834_p1 = isp_cfg_q0[13:0];
 
-assign stat_af_rect_V_6_fu_2969_p1 = isp_cfg_q0[13:0];
+assign stat_af_rect_V_6_fu_2932_p1 = isp_cfg_q0[13:0];
 
-assign stat_af_threshold_V_fu_3846_p1 = isp_cfg_q0[7:0];
+assign stat_af_threshold_V_fu_3786_p1 = isp_cfg_q0[7:0];
 
-assign stat_awb_max_val_V_3_fu_3311_p1 = isp_cfg_q0[15:0];
+assign stat_awb_max_val_V_3_fu_3274_p1 = isp_cfg_q0[15:0];
 
-assign stat_awb_max_val_V_5_fu_3362_p1 = isp_cfg_q0[15:0];
+assign stat_awb_max_val_V_5_fu_3311_p1 = isp_cfg_q0[15:0];
 
-assign stat_awb_min_val_V_3_fu_3297_p1 = isp_cfg_q0[15:0];
+assign stat_awb_min_val_V_3_fu_3260_p1 = isp_cfg_q0[15:0];
 
-assign stat_awb_min_val_V_5_fu_3353_p1 = isp_cfg_q0[15:0];
+assign stat_awb_min_val_V_5_fu_3302_p1 = isp_cfg_q0[15:0];
 
-assign stat_awb_rect_V_4_fu_2857_p1 = isp_cfg_q0[13:0];
+assign stat_awb_rect_V_4_fu_2820_p1 = isp_cfg_q0[13:0];
 
-assign stat_awb_rect_V_6_fu_2955_p1 = isp_cfg_q0[13:0];
+assign stat_awb_rect_V_6_fu_2918_p1 = isp_cfg_q0[13:0];
 
-assign tdn_sad3_V_fu_3858_p1 = isp_cfg_q0[0:0];
+assign tdn_sad3_V_fu_3798_p1 = isp_cfg_q0[0:0];
 
-assign trunc_ln404_fu_3802_p1 = isp_cfg_q0[13:0];
+assign trunc_ln404_fu_3742_p1 = isp_cfg_q0[13:0];
 
-assign val_V_10_fu_4105_p1 = stat_ae_out_sum_V_2_copyout_fu_498[31:0];
+assign val_V_10_fu_4045_p1 = stat_ae_out_sum_V_2_copyout_fu_494[31:0];
 
-assign val_V_12_fu_4127_p1 = stat_ae_out_cnt_V_3_copyout_fu_510[31:0];
+assign val_V_12_fu_4067_p1 = stat_ae_out_cnt_V_3_copyout_fu_506[31:0];
 
-assign val_V_14_fu_4149_p1 = stat_ae_out_sum_V_3_copyout_fu_494[31:0];
+assign val_V_14_fu_4089_p1 = stat_ae_out_sum_V_3_copyout_fu_490[31:0];
 
-assign val_V_16_fu_4171_p1 = stat_awb_out_cnt_V_copyout_fu_490[31:0];
+assign val_V_16_fu_4111_p1 = stat_awb_out_cnt_V_copyout_fu_486[31:0];
 
-assign val_V_18_fu_4193_p1 = stat_awb_out_sum_V_copyout_fu_478[31:0];
+assign val_V_18_fu_4133_p1 = stat_awb_out_sum_V_copyout_fu_474[31:0];
 
-assign val_V_20_fu_4215_p1 = stat_awb_out_cnt_V_1_copyout_fu_486[31:0];
+assign val_V_20_fu_4155_p1 = stat_awb_out_cnt_V_1_copyout_fu_482[31:0];
 
-assign val_V_22_fu_4237_p1 = stat_awb_out_sum_V_1_copyout_fu_474[31:0];
+assign val_V_22_fu_4177_p1 = stat_awb_out_sum_V_1_copyout_fu_470[31:0];
 
-assign val_V_24_fu_4259_p1 = stat_awb_out_cnt_V_2_copyout_fu_482[31:0];
+assign val_V_24_fu_4199_p1 = stat_awb_out_cnt_V_2_copyout_fu_478[31:0];
 
-assign val_V_26_fu_4281_p1 = stat_awb_out_sum_V_2_copyout_fu_470[31:0];
+assign val_V_26_fu_4221_p1 = stat_awb_out_sum_V_2_copyout_fu_466[31:0];
 
-assign val_V_28_fu_4303_p1 = stat_af_out_fv_V_fu_1082[31:0];
+assign val_V_28_fu_4243_p1 = stat_af_out_fv_V_fu_1066[31:0];
 
-assign val_V_2_fu_4017_p1 = stat_ae_out_sum_V_copyout_fu_506[31:0];
+assign val_V_2_fu_3957_p1 = stat_ae_out_sum_V_copyout_fu_502[31:0];
 
-assign val_V_30_fu_4325_p1 = stat_af_out_cnt_V_fu_1090[31:0];
+assign val_V_30_fu_4265_p1 = stat_af_out_cnt_V_fu_1074[31:0];
 
-assign val_V_32_fu_4347_p1 = stat_af_out_fv_V_1_fu_1086[31:0];
+assign val_V_32_fu_4287_p1 = stat_af_out_fv_V_1_fu_1070[31:0];
 
-assign val_V_34_fu_4369_p1 = stat_af_out_cnt_V_1_fu_1094[31:0];
+assign val_V_34_fu_4309_p1 = stat_af_out_cnt_V_1_fu_1078[31:0];
 
-assign val_V_4_fu_4039_p1 = stat_ae_out_cnt_V_1_copyout_fu_518[31:0];
+assign val_V_4_fu_3979_p1 = stat_ae_out_cnt_V_1_copyout_fu_514[31:0];
 
-assign val_V_6_fu_4061_p1 = stat_ae_out_sum_V_1_copyout_fu_502[31:0];
+assign val_V_6_fu_4001_p1 = stat_ae_out_sum_V_1_copyout_fu_498[31:0];
 
-assign val_V_8_fu_4083_p1 = stat_ae_out_cnt_V_2_copyout_fu_514[31:0];
+assign val_V_8_fu_4023_p1 = stat_ae_out_cnt_V_2_copyout_fu_510[31:0];
 
-assign val_V_fu_3995_p1 = stat_ae_out_cnt_V_copyout_fu_522[31:0];
+assign val_V_fu_3935_p1 = stat_ae_out_cnt_V_copyout_fu_518[31:0];
 
-assign wb_gain_V_3_fu_3325_p1 = isp_cfg_q0[11:0];
+assign wb_gain_V_3_fu_3288_p1 = isp_cfg_q0[11:0];
 
-assign wb_gain_V_5_fu_3371_p1 = isp_cfg_q0[11:0];
+assign wb_gain_V_5_fu_3320_p1 = isp_cfg_q0[11:0];
 
-assign ynr_cnr_level_V_fu_3850_p1 = isp_cfg_q0[3:0];
+assign ynr_cnr_level_V_fu_3790_p1 = isp_cfg_q0[3:0];
 
-assign ynr_spatial_weight_kernel_V_49_fu_3389_p1 = isp_cfg_q0[4:0];
+assign ynr_spatial_weight_kernel_V_49_fu_3329_p1 = isp_cfg_q0[4:0];
 
-assign ynr_spatial_weight_kernel_V_53_fu_3413_p1 = isp_cfg_q0[4:0];
+assign ynr_spatial_weight_kernel_V_53_fu_3353_p1 = isp_cfg_q0[4:0];
 
-assign ynr_spatial_weight_kernel_V_57_fu_3437_p1 = isp_cfg_q0[4:0];
+assign ynr_spatial_weight_kernel_V_57_fu_3377_p1 = isp_cfg_q0[4:0];
 
-assign ynr_spatial_weight_kernel_V_61_fu_3461_p1 = isp_cfg_q0[4:0];
+assign ynr_spatial_weight_kernel_V_61_fu_3401_p1 = isp_cfg_q0[4:0];
 
-assign ynr_spatial_weight_kernel_V_65_fu_3485_p1 = isp_cfg_q0[4:0];
+assign ynr_spatial_weight_kernel_V_65_fu_3425_p1 = isp_cfg_q0[4:0];
 
-assign ynr_spatial_weight_kernel_V_69_fu_3509_p1 = isp_cfg_q0[4:0];
+assign ynr_spatial_weight_kernel_V_69_fu_3449_p1 = isp_cfg_q0[4:0];
 
-assign ynr_spatial_weight_kernel_V_73_fu_3533_p1 = isp_cfg_q0[4:0];
+assign ynr_spatial_weight_kernel_V_73_fu_3473_p1 = isp_cfg_q0[4:0];
 
-assign ynr_spatial_weight_kernel_V_77_fu_3557_p1 = isp_cfg_q0[4:0];
+assign ynr_spatial_weight_kernel_V_77_fu_3497_p1 = isp_cfg_q0[4:0];
 
-assign ynr_spatial_weight_kernel_V_81_fu_3581_p1 = isp_cfg_q0[4:0];
+assign ynr_spatial_weight_kernel_V_81_fu_3521_p1 = isp_cfg_q0[4:0];
 
-assign ynr_spatial_weight_kernel_V_85_fu_3605_p1 = isp_cfg_q0[4:0];
+assign ynr_spatial_weight_kernel_V_85_fu_3545_p1 = isp_cfg_q0[4:0];
 
-assign ynr_spatial_weight_kernel_V_89_fu_3629_p1 = isp_cfg_q0[4:0];
+assign ynr_spatial_weight_kernel_V_89_fu_3569_p1 = isp_cfg_q0[4:0];
 
-assign ynr_spatial_weight_kernel_V_93_fu_3653_p1 = isp_cfg_q0[4:0];
+assign ynr_spatial_weight_kernel_V_93_fu_3593_p1 = isp_cfg_q0[4:0];
 
-assign ynr_spatial_weight_kernel_V_97_fu_3677_p1 = isp_cfg_q0[4:0];
+assign ynr_spatial_weight_kernel_V_97_fu_3617_p1 = isp_cfg_q0[4:0];
 
-assign yuv444to422_mode_1_V_fu_3988_p1 = isp_cfg_q0[1:0];
+assign yuv444to422_mode_1_V_fu_3928_p1 = isp_cfg_q0[1:0];
 
-assign yuv444to422_mode_V_fu_3940_p1 = isp_cfg_q0[1:0];
+assign yuv444to422_mode_V_fu_3880_p1 = isp_cfg_q0[1:0];
 
-assign zext_ln404_10_fu_4230_p1 = val_V_21_reg_6186;
+assign zext_ln404_10_fu_4170_p1 = val_V_21_reg_6098;
 
-assign zext_ln404_11_fu_4252_p1 = val_V_23_reg_6191;
+assign zext_ln404_11_fu_4192_p1 = val_V_23_reg_6103;
 
-assign zext_ln404_12_fu_4274_p1 = val_V_25_reg_6196;
+assign zext_ln404_12_fu_4214_p1 = val_V_25_reg_6108;
 
-assign zext_ln404_13_fu_4296_p1 = val_V_27_reg_6201;
+assign zext_ln404_13_fu_4236_p1 = val_V_27_reg_6113;
 
-assign zext_ln404_14_fu_4318_p1 = val_V_29_reg_6206;
+assign zext_ln404_14_fu_4258_p1 = val_V_29_reg_6118;
 
-assign zext_ln404_15_fu_4340_p1 = val_V_31_reg_6211;
+assign zext_ln404_15_fu_4280_p1 = val_V_31_reg_6123;
 
-assign zext_ln404_16_fu_4362_p1 = val_V_33_reg_6216;
+assign zext_ln404_16_fu_4302_p1 = val_V_33_reg_6128;
 
-assign zext_ln404_17_fu_4384_p1 = val_V_35_reg_6221;
+assign zext_ln404_17_fu_4324_p1 = val_V_35_reg_6133;
 
-assign zext_ln404_1_fu_4032_p1 = val_V_3_reg_6141;
+assign zext_ln404_1_fu_3972_p1 = val_V_3_reg_6053;
 
-assign zext_ln404_2_fu_4054_p1 = val_V_5_reg_6146;
+assign zext_ln404_2_fu_3994_p1 = val_V_5_reg_6058;
 
-assign zext_ln404_3_fu_4076_p1 = val_V_7_reg_6151;
+assign zext_ln404_3_fu_4016_p1 = val_V_7_reg_6063;
 
-assign zext_ln404_4_fu_4098_p1 = val_V_9_reg_6156;
+assign zext_ln404_4_fu_4038_p1 = val_V_9_reg_6068;
 
-assign zext_ln404_5_fu_4120_p1 = val_V_11_reg_6161;
+assign zext_ln404_5_fu_4060_p1 = val_V_11_reg_6073;
 
-assign zext_ln404_6_fu_4142_p1 = val_V_13_reg_6166;
+assign zext_ln404_6_fu_4082_p1 = val_V_13_reg_6078;
 
-assign zext_ln404_7_fu_4164_p1 = val_V_15_reg_6171;
+assign zext_ln404_7_fu_4104_p1 = val_V_15_reg_6083;
 
-assign zext_ln404_8_fu_4186_p1 = val_V_17_reg_6176;
+assign zext_ln404_8_fu_4126_p1 = val_V_17_reg_6088;
 
-assign zext_ln404_9_fu_4208_p1 = val_V_19_reg_6181;
+assign zext_ln404_9_fu_4148_p1 = val_V_19_reg_6093;
 
-assign zext_ln404_fu_4010_p1 = val_V_1_reg_6136;
+assign zext_ln404_fu_3950_p1 = val_V_1_reg_6048;
 
 
 reg find_df_deadlock = 0;

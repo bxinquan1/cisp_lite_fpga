@@ -39,12 +39,12 @@ module cisp_lite_CTRL_s_axi
     input  wire [7:0]                    drc_lut_table_address0,
     input  wire                          drc_lut_table_ce0,
     output wire [7:0]                    drc_lut_table_q0,
-    input  wire [7:0]                    ynr_range_weight_table_address0,
-    input  wire                          ynr_range_weight_table_ce0,
-    output wire [4:0]                    ynr_range_weight_table_q0,
     input  wire [7:0]                    tdn_alpha_lut_address0,
     input  wire                          tdn_alpha_lut_ce0,
     output wire [7:0]                    tdn_alpha_lut_q0,
+    input  wire [7:0]                    ynr_range_weight_table_address0,
+    input  wire                          ynr_range_weight_table_ce0,
+    output wire [4:0]                    ynr_range_weight_table_q0,
     input  wire [5:0]                    stat_out_address0,
     input  wire                          stat_out_ce0,
     input  wire                          stat_out_we0,
@@ -98,7 +98,7 @@ module cisp_lite_CTRL_s_axi
 //                   bit [28:24] - bnr_range_weight_table[4n+3]
 //                   others      - reserved
 // 0x0200 ~
-// 0x03ff : Memory 'isp_cfg' (92 * 32b)
+// 0x03ff : Memory 'isp_cfg' (91 * 32b)
 //          Word n : bit [31:0] - isp_cfg[n]
 // 0x0400 ~
 // 0x04ff : Memory 'drc_lut_table' (256 * 8b)
@@ -107,18 +107,18 @@ module cisp_lite_CTRL_s_axi
 //                   bit [23:16] - drc_lut_table[4n+2]
 //                   bit [31:24] - drc_lut_table[4n+3]
 // 0x0500 ~
-// 0x05ff : Memory 'ynr_range_weight_table' (256 * 5b)
+// 0x05ff : Memory 'tdn_alpha_lut' (256 * 8b)
+//          Word n : bit [ 7: 0] - tdn_alpha_lut[4n]
+//                   bit [15: 8] - tdn_alpha_lut[4n+1]
+//                   bit [23:16] - tdn_alpha_lut[4n+2]
+//                   bit [31:24] - tdn_alpha_lut[4n+3]
+// 0x0600 ~
+// 0x06ff : Memory 'ynr_range_weight_table' (256 * 5b)
 //          Word n : bit [ 4: 0] - ynr_range_weight_table[4n]
 //                   bit [12: 8] - ynr_range_weight_table[4n+1]
 //                   bit [20:16] - ynr_range_weight_table[4n+2]
 //                   bit [28:24] - ynr_range_weight_table[4n+3]
 //                   others      - reserved
-// 0x0600 ~
-// 0x06ff : Memory 'tdn_alpha_lut' (256 * 8b)
-//          Word n : bit [ 7: 0] - tdn_alpha_lut[4n]
-//                   bit [15: 8] - tdn_alpha_lut[4n+1]
-//                   bit [23:16] - tdn_alpha_lut[4n+2]
-//                   bit [31:24] - tdn_alpha_lut[4n+3]
 // 0x0700 ~
 // 0x07ff : Memory 'stat_out' (36 * 32b)
 //          Word n : bit [31:0] - stat_out[n]
@@ -164,10 +164,10 @@ localparam
     ADDR_ISP_CFG_HIGH                = 15'h03ff,
     ADDR_DRC_LUT_TABLE_BASE          = 15'h0400,
     ADDR_DRC_LUT_TABLE_HIGH          = 15'h04ff,
-    ADDR_YNR_RANGE_WEIGHT_TABLE_BASE = 15'h0500,
-    ADDR_YNR_RANGE_WEIGHT_TABLE_HIGH = 15'h05ff,
-    ADDR_TDN_ALPHA_LUT_BASE          = 15'h0600,
-    ADDR_TDN_ALPHA_LUT_HIGH          = 15'h06ff,
+    ADDR_TDN_ALPHA_LUT_BASE          = 15'h0500,
+    ADDR_TDN_ALPHA_LUT_HIGH          = 15'h05ff,
+    ADDR_YNR_RANGE_WEIGHT_TABLE_BASE = 15'h0600,
+    ADDR_YNR_RANGE_WEIGHT_TABLE_HIGH = 15'h06ff,
     ADDR_STAT_OUT_BASE               = 15'h0700,
     ADDR_STAT_OUT_HIGH               = 15'h07ff,
     ADDR_LSC_GRID_GAIN_TABLE_BASE    = 15'h0800,
@@ -252,18 +252,6 @@ localparam
     reg                           int_drc_lut_table_read;
     reg                           int_drc_lut_table_write;
     reg  [1:0]                    int_drc_lut_table_shift0;
-    wire [5:0]                    int_ynr_range_weight_table_address0;
-    wire                          int_ynr_range_weight_table_ce0;
-    wire [31:0]                   int_ynr_range_weight_table_q0;
-    wire [5:0]                    int_ynr_range_weight_table_address1;
-    wire                          int_ynr_range_weight_table_ce1;
-    wire                          int_ynr_range_weight_table_we1;
-    wire [3:0]                    int_ynr_range_weight_table_be1;
-    wire [31:0]                   int_ynr_range_weight_table_d1;
-    wire [31:0]                   int_ynr_range_weight_table_q1;
-    reg                           int_ynr_range_weight_table_read;
-    reg                           int_ynr_range_weight_table_write;
-    reg  [1:0]                    int_ynr_range_weight_table_shift0;
     wire [5:0]                    int_tdn_alpha_lut_address0;
     wire                          int_tdn_alpha_lut_ce0;
     wire [31:0]                   int_tdn_alpha_lut_q0;
@@ -276,6 +264,18 @@ localparam
     reg                           int_tdn_alpha_lut_read;
     reg                           int_tdn_alpha_lut_write;
     reg  [1:0]                    int_tdn_alpha_lut_shift0;
+    wire [5:0]                    int_ynr_range_weight_table_address0;
+    wire                          int_ynr_range_weight_table_ce0;
+    wire [31:0]                   int_ynr_range_weight_table_q0;
+    wire [5:0]                    int_ynr_range_weight_table_address1;
+    wire                          int_ynr_range_weight_table_ce1;
+    wire                          int_ynr_range_weight_table_we1;
+    wire [3:0]                    int_ynr_range_weight_table_be1;
+    wire [31:0]                   int_ynr_range_weight_table_d1;
+    wire [31:0]                   int_ynr_range_weight_table_q1;
+    reg                           int_ynr_range_weight_table_read;
+    reg                           int_ynr_range_weight_table_write;
+    reg  [1:0]                    int_ynr_range_weight_table_shift0;
     wire [5:0]                    int_stat_out_address0;
     wire                          int_stat_out_ce0;
     wire [3:0]                    int_stat_out_be0;
@@ -370,7 +370,7 @@ cisp_lite_CTRL_s_axi_ram #(
     .MEM_STYLE ( "auto" ),
     .MEM_TYPE  ( "2P" ),
     .BYTES     ( 4 ),
-    .DEPTH     ( 92 )
+    .DEPTH     ( 91 )
 ) int_isp_cfg (
     .clk0      ( ACLK ),
     .address0  ( int_isp_cfg_address0 ),
@@ -405,26 +405,6 @@ cisp_lite_CTRL_s_axi_ram #(
     .d1        ( int_drc_lut_table_d1 ),
     .q1        ( int_drc_lut_table_q1 )
 );
-// int_ynr_range_weight_table
-cisp_lite_CTRL_s_axi_ram #(
-    .MEM_STYLE ( "auto" ),
-    .MEM_TYPE  ( "2P" ),
-    .BYTES     ( 4 ),
-    .DEPTH     ( 64 )
-) int_ynr_range_weight_table (
-    .clk0      ( ACLK ),
-    .address0  ( int_ynr_range_weight_table_address0 ),
-    .ce0       ( int_ynr_range_weight_table_ce0 ),
-    .we0       ( {4{1'b0}} ),
-    .d0        ( {5{1'b0}} ),
-    .q0        ( int_ynr_range_weight_table_q0 ),
-    .clk1      ( ACLK ),
-    .address1  ( int_ynr_range_weight_table_address1 ),
-    .ce1       ( int_ynr_range_weight_table_ce1 ),
-    .we1       ( int_ynr_range_weight_table_be1 ),
-    .d1        ( int_ynr_range_weight_table_d1 ),
-    .q1        ( int_ynr_range_weight_table_q1 )
-);
 // int_tdn_alpha_lut
 cisp_lite_CTRL_s_axi_ram #(
     .MEM_STYLE ( "auto" ),
@@ -444,6 +424,26 @@ cisp_lite_CTRL_s_axi_ram #(
     .we1       ( int_tdn_alpha_lut_be1 ),
     .d1        ( int_tdn_alpha_lut_d1 ),
     .q1        ( int_tdn_alpha_lut_q1 )
+);
+// int_ynr_range_weight_table
+cisp_lite_CTRL_s_axi_ram #(
+    .MEM_STYLE ( "auto" ),
+    .MEM_TYPE  ( "2P" ),
+    .BYTES     ( 4 ),
+    .DEPTH     ( 64 )
+) int_ynr_range_weight_table (
+    .clk0      ( ACLK ),
+    .address0  ( int_ynr_range_weight_table_address0 ),
+    .ce0       ( int_ynr_range_weight_table_ce0 ),
+    .we0       ( {4{1'b0}} ),
+    .d0        ( {5{1'b0}} ),
+    .q0        ( int_ynr_range_weight_table_q0 ),
+    .clk1      ( ACLK ),
+    .address1  ( int_ynr_range_weight_table_address1 ),
+    .ce1       ( int_ynr_range_weight_table_ce1 ),
+    .we1       ( int_ynr_range_weight_table_be1 ),
+    .d1        ( int_ynr_range_weight_table_d1 ),
+    .q1        ( int_ynr_range_weight_table_q1 )
 );
 // int_stat_out
 cisp_lite_CTRL_s_axi_ram #(
@@ -619,7 +619,7 @@ end
 assign ARREADY = (rstate == RDIDLE);
 assign RDATA   = rdata;
 assign RRESP   = 2'b00;  // OKAY
-assign RVALID  = (rstate == RDDATA) & !int_bnr_range_weight_table_read & !int_isp_cfg_read & !int_drc_lut_table_read & !int_ynr_range_weight_table_read & !int_tdn_alpha_lut_read & !int_stat_out_read & !int_lsc_grid_gain_table_read & !int_gamma_lut_table_read & !int_osd_ram_read & !int_stat_ae_out_hist_read & !int_osd_ram_1_read;
+assign RVALID  = (rstate == RDDATA) & !int_bnr_range_weight_table_read & !int_isp_cfg_read & !int_drc_lut_table_read & !int_tdn_alpha_lut_read & !int_ynr_range_weight_table_read & !int_stat_out_read & !int_lsc_grid_gain_table_read & !int_gamma_lut_table_read & !int_osd_ram_read & !int_stat_ae_out_hist_read & !int_osd_ram_1_read;
 assign ar_hs   = ARVALID & ARREADY;
 assign raddr   = ARADDR[ADDR_BITS-1:0];
 
@@ -683,11 +683,11 @@ always @(posedge ACLK) begin
         else if (int_drc_lut_table_read) begin
             rdata <= int_drc_lut_table_q1;
         end
-        else if (int_ynr_range_weight_table_read) begin
-            rdata <= int_ynr_range_weight_table_q1;
-        end
         else if (int_tdn_alpha_lut_read) begin
             rdata <= int_tdn_alpha_lut_q1;
+        end
+        else if (int_ynr_range_weight_table_read) begin
+            rdata <= int_ynr_range_weight_table_q1;
         end
         else if (int_stat_out_read) begin
             rdata <= int_stat_out_q1;
@@ -888,15 +888,6 @@ assign int_drc_lut_table_ce1               = ar_hs | (int_drc_lut_table_write & 
 assign int_drc_lut_table_we1               = int_drc_lut_table_write & w_hs;
 assign int_drc_lut_table_be1               = int_drc_lut_table_we1 ? WSTRB : 'b0;
 assign int_drc_lut_table_d1                = WDATA;
-// ynr_range_weight_table
-assign int_ynr_range_weight_table_address0 = ynr_range_weight_table_address0 >> 2;
-assign int_ynr_range_weight_table_ce0      = ynr_range_weight_table_ce0;
-assign ynr_range_weight_table_q0           = int_ynr_range_weight_table_q0 >> (int_ynr_range_weight_table_shift0 * 8);
-assign int_ynr_range_weight_table_address1 = ar_hs? raddr[7:2] : waddr[7:2];
-assign int_ynr_range_weight_table_ce1      = ar_hs | (int_ynr_range_weight_table_write & WVALID);
-assign int_ynr_range_weight_table_we1      = int_ynr_range_weight_table_write & w_hs;
-assign int_ynr_range_weight_table_be1      = int_ynr_range_weight_table_we1 ? WSTRB : 'b0;
-assign int_ynr_range_weight_table_d1       = WDATA;
 // tdn_alpha_lut
 assign int_tdn_alpha_lut_address0          = tdn_alpha_lut_address0 >> 2;
 assign int_tdn_alpha_lut_ce0               = tdn_alpha_lut_ce0;
@@ -906,6 +897,15 @@ assign int_tdn_alpha_lut_ce1               = ar_hs | (int_tdn_alpha_lut_write & 
 assign int_tdn_alpha_lut_we1               = int_tdn_alpha_lut_write & w_hs;
 assign int_tdn_alpha_lut_be1               = int_tdn_alpha_lut_we1 ? WSTRB : 'b0;
 assign int_tdn_alpha_lut_d1                = WDATA;
+// ynr_range_weight_table
+assign int_ynr_range_weight_table_address0 = ynr_range_weight_table_address0 >> 2;
+assign int_ynr_range_weight_table_ce0      = ynr_range_weight_table_ce0;
+assign ynr_range_weight_table_q0           = int_ynr_range_weight_table_q0 >> (int_ynr_range_weight_table_shift0 * 8);
+assign int_ynr_range_weight_table_address1 = ar_hs? raddr[7:2] : waddr[7:2];
+assign int_ynr_range_weight_table_ce1      = ar_hs | (int_ynr_range_weight_table_write & WVALID);
+assign int_ynr_range_weight_table_we1      = int_ynr_range_weight_table_write & w_hs;
+assign int_ynr_range_weight_table_be1      = int_ynr_range_weight_table_we1 ? WSTRB : 'b0;
+assign int_ynr_range_weight_table_d1       = WDATA;
 // stat_out
 assign int_stat_out_address0               = stat_out_address0;
 assign int_stat_out_ce0                    = stat_out_ce0;
@@ -1048,40 +1048,6 @@ always @(posedge ACLK) begin
     end
 end
 
-// int_ynr_range_weight_table_read
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_ynr_range_weight_table_read <= 1'b0;
-    else if (ACLK_EN) begin
-        if (ar_hs && raddr >= ADDR_YNR_RANGE_WEIGHT_TABLE_BASE && raddr <= ADDR_YNR_RANGE_WEIGHT_TABLE_HIGH)
-            int_ynr_range_weight_table_read <= 1'b1;
-        else
-            int_ynr_range_weight_table_read <= 1'b0;
-    end
-end
-
-// int_ynr_range_weight_table_write
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_ynr_range_weight_table_write <= 1'b0;
-    else if (ACLK_EN) begin
-        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_YNR_RANGE_WEIGHT_TABLE_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_YNR_RANGE_WEIGHT_TABLE_HIGH)
-            int_ynr_range_weight_table_write <= 1'b1;
-        else if (w_hs)
-            int_ynr_range_weight_table_write <= 1'b0;
-    end
-end
-
-// int_ynr_range_weight_table_shift0
-always @(posedge ACLK) begin
-    if (ARESET)
-        int_ynr_range_weight_table_shift0 <= 1'b0;
-    else if (ACLK_EN) begin
-        if (ynr_range_weight_table_ce0)
-            int_ynr_range_weight_table_shift0 <= ynr_range_weight_table_address0[1:0];
-    end
-end
-
 // int_tdn_alpha_lut_read
 always @(posedge ACLK) begin
     if (ARESET)
@@ -1113,6 +1079,40 @@ always @(posedge ACLK) begin
     else if (ACLK_EN) begin
         if (tdn_alpha_lut_ce0)
             int_tdn_alpha_lut_shift0 <= tdn_alpha_lut_address0[1:0];
+    end
+end
+
+// int_ynr_range_weight_table_read
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_ynr_range_weight_table_read <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ar_hs && raddr >= ADDR_YNR_RANGE_WEIGHT_TABLE_BASE && raddr <= ADDR_YNR_RANGE_WEIGHT_TABLE_HIGH)
+            int_ynr_range_weight_table_read <= 1'b1;
+        else
+            int_ynr_range_weight_table_read <= 1'b0;
+    end
+end
+
+// int_ynr_range_weight_table_write
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_ynr_range_weight_table_write <= 1'b0;
+    else if (ACLK_EN) begin
+        if (aw_hs && AWADDR[ADDR_BITS-1:0] >= ADDR_YNR_RANGE_WEIGHT_TABLE_BASE && AWADDR[ADDR_BITS-1:0] <= ADDR_YNR_RANGE_WEIGHT_TABLE_HIGH)
+            int_ynr_range_weight_table_write <= 1'b1;
+        else if (w_hs)
+            int_ynr_range_weight_table_write <= 1'b0;
+    end
+end
+
+// int_ynr_range_weight_table_shift0
+always @(posedge ACLK) begin
+    if (ARESET)
+        int_ynr_range_weight_table_shift0 <= 1'b0;
+    else if (ACLK_EN) begin
+        if (ynr_range_weight_table_ce0)
+            int_ynr_range_weight_table_shift0 <= ynr_range_weight_table_address0[1:0];
     end
 end
 

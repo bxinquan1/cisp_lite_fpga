@@ -24,7 +24,7 @@ module cisp_lite_top_strm_chn_bits_cut_16_8_1_4096_4096_Pipeline_cols_loop (
         strm_ltm_out_i16_fifo_cap,
         strm_ltm_out_i16_full_n,
         strm_ltm_out_i16_write,
-        lshr_ln277_cast
+        lshr_ln310_cast
 );
 
 parameter    ap_ST_fsm_pp0_stage0 = 1'd1;
@@ -45,7 +45,7 @@ input  [1:0] strm_ltm_out_i16_num_data_valid;
 input  [1:0] strm_ltm_out_i16_fifo_cap;
 input   strm_ltm_out_i16_full_n;
 output   strm_ltm_out_i16_write;
-input  [13:0] lshr_ln277_cast;
+input  [13:0] lshr_ln310_cast;
 
 reg ap_idle;
 reg strm_ccm_out_i15_read;
@@ -59,7 +59,7 @@ reg    ap_idle_pp0;
 wire    ap_block_state1_pp0_stage0_iter0;
 reg    ap_block_state2_pp0_stage0_iter1;
 reg    ap_block_pp0_stage0_subdone;
-wire   [0:0] icmp_ln281_fu_101_p2;
+wire   [0:0] icmp_ln314_fu_101_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
@@ -142,7 +142,7 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if (((icmp_ln281_fu_101_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
+        if (((icmp_ln314_fu_101_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
             j_05_fu_70 <= j_27_fu_107_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_05_fu_70 <= 14'd0;
@@ -151,7 +151,7 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln281_fu_101_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln314_fu_101_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b1;
     end else begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b0;
@@ -269,7 +269,7 @@ assign ap_enable_reg_pp0_iter0 = ap_start_int;
 
 assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
-assign icmp_ln281_fu_101_p2 = ((ap_sig_allocacmp_j == lshr_ln277_cast) ? 1'b1 : 1'b0);
+assign icmp_ln314_fu_101_p2 = ((ap_sig_allocacmp_j == lshr_ln310_cast) ? 1'b1 : 1'b0);
 
 assign j_27_fu_107_p2 = (ap_sig_allocacmp_j + 14'd1);
 

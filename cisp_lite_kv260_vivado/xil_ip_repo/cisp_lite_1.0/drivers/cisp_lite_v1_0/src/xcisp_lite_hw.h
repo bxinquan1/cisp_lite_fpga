@@ -31,7 +31,7 @@
 //                   bit [28:24] - bnr_range_weight_table[4n+3]
 //                   others      - reserved
 // 0x0200 ~
-// 0x03ff : Memory 'isp_cfg' (92 * 32b)
+// 0x03ff : Memory 'isp_cfg' (91 * 32b)
 //          Word n : bit [31:0] - isp_cfg[n]
 // 0x0400 ~
 // 0x04ff : Memory 'drc_lut_table' (256 * 8b)
@@ -40,18 +40,18 @@
 //                   bit [23:16] - drc_lut_table[4n+2]
 //                   bit [31:24] - drc_lut_table[4n+3]
 // 0x0500 ~
-// 0x05ff : Memory 'ynr_range_weight_table' (256 * 5b)
+// 0x05ff : Memory 'tdn_alpha_lut' (256 * 8b)
+//          Word n : bit [ 7: 0] - tdn_alpha_lut[4n]
+//                   bit [15: 8] - tdn_alpha_lut[4n+1]
+//                   bit [23:16] - tdn_alpha_lut[4n+2]
+//                   bit [31:24] - tdn_alpha_lut[4n+3]
+// 0x0600 ~
+// 0x06ff : Memory 'ynr_range_weight_table' (256 * 5b)
 //          Word n : bit [ 4: 0] - ynr_range_weight_table[4n]
 //                   bit [12: 8] - ynr_range_weight_table[4n+1]
 //                   bit [20:16] - ynr_range_weight_table[4n+2]
 //                   bit [28:24] - ynr_range_weight_table[4n+3]
 //                   others      - reserved
-// 0x0600 ~
-// 0x06ff : Memory 'tdn_alpha_lut' (256 * 8b)
-//          Word n : bit [ 7: 0] - tdn_alpha_lut[4n]
-//                   bit [15: 8] - tdn_alpha_lut[4n+1]
-//                   bit [23:16] - tdn_alpha_lut[4n+2]
-//                   bit [31:24] - tdn_alpha_lut[4n+3]
 // 0x0700 ~
 // 0x07ff : Memory 'stat_out' (36 * 32b)
 //          Word n : bit [31:0] - stat_out[n]
@@ -96,19 +96,19 @@
 #define XCISP_LITE_CTRL_ADDR_ISP_CFG_BASE                0x0200
 #define XCISP_LITE_CTRL_ADDR_ISP_CFG_HIGH                0x03ff
 #define XCISP_LITE_CTRL_WIDTH_ISP_CFG                    32
-#define XCISP_LITE_CTRL_DEPTH_ISP_CFG                    92
+#define XCISP_LITE_CTRL_DEPTH_ISP_CFG                    91
 #define XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_BASE          0x0400
 #define XCISP_LITE_CTRL_ADDR_DRC_LUT_TABLE_HIGH          0x04ff
 #define XCISP_LITE_CTRL_WIDTH_DRC_LUT_TABLE              8
 #define XCISP_LITE_CTRL_DEPTH_DRC_LUT_TABLE              256
-#define XCISP_LITE_CTRL_ADDR_YNR_RANGE_WEIGHT_TABLE_BASE 0x0500
-#define XCISP_LITE_CTRL_ADDR_YNR_RANGE_WEIGHT_TABLE_HIGH 0x05ff
-#define XCISP_LITE_CTRL_WIDTH_YNR_RANGE_WEIGHT_TABLE     5
-#define XCISP_LITE_CTRL_DEPTH_YNR_RANGE_WEIGHT_TABLE     256
-#define XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE          0x0600
-#define XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_HIGH          0x06ff
+#define XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_BASE          0x0500
+#define XCISP_LITE_CTRL_ADDR_TDN_ALPHA_LUT_HIGH          0x05ff
 #define XCISP_LITE_CTRL_WIDTH_TDN_ALPHA_LUT              8
 #define XCISP_LITE_CTRL_DEPTH_TDN_ALPHA_LUT              256
+#define XCISP_LITE_CTRL_ADDR_YNR_RANGE_WEIGHT_TABLE_BASE 0x0600
+#define XCISP_LITE_CTRL_ADDR_YNR_RANGE_WEIGHT_TABLE_HIGH 0x06ff
+#define XCISP_LITE_CTRL_WIDTH_YNR_RANGE_WEIGHT_TABLE     5
+#define XCISP_LITE_CTRL_DEPTH_YNR_RANGE_WEIGHT_TABLE     256
 #define XCISP_LITE_CTRL_ADDR_STAT_OUT_BASE               0x0700
 #define XCISP_LITE_CTRL_ADDR_STAT_OUT_HIGH               0x07ff
 #define XCISP_LITE_CTRL_WIDTH_STAT_OUT                   32

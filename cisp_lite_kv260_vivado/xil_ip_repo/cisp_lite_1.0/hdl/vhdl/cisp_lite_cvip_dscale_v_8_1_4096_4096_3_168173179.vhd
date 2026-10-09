@@ -657,7 +657,7 @@ begin
         zext_ln1540_7 => w2_V_1_reg_1299,
         sext_ln494 => w3_V_1_reg_1304);
 
-    udiv_30ns_14ns_30_34_seq_1_U3738 : component cisp_lite_udiv_30ns_14ns_30_34_seq_1
+    udiv_30ns_14ns_30_34_seq_1_U3719 : component cisp_lite_udiv_30ns_14ns_30_34_seq_1
     generic map (
         ID => 1,
         NUM_STAGE => 34,
