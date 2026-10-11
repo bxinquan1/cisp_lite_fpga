@@ -719,9 +719,6 @@ typedef struct {
 
 static IspContext isp_context = {0};
 
-#if SNS_TYPE == SNS_TYPE_AR1335
-static int long_hold_cnt = 0;
-#endif
 static void hdr_update_short_exposure(IspContext *ctx)
 {
 	unsigned ratio = ctx->hdr_ratio ? ctx->hdr_ratio : 4096;
@@ -733,12 +730,6 @@ static void hdr_update_short_exposure(IspContext *ctx)
 /* AE stat is on long BLC: odd MIPI frame idx = long, even = short (see camif ping-pong). */
 static int hdr_frame_is_long(unsigned mipi_frame_idx)
 {
-#if SNS_TYPE == SNS_TYPE_AR1335
-	if (long_hold_cnt > 0) {
-		long_hold_cnt --;
-		return 1;
-	}
-#endif
 	return mipi_frame_idx & 1;
 }
 
@@ -890,11 +881,6 @@ static void isp_ae_commit(IspContext *context,
 	if (context->hdr_en) {
 		hdr_update_short_exposure(context);
 	}
-#if SNS_TYPE == SNS_TYPE_AR1335
-	if (cur_exposure != tar_exposure || cur_gain != tar_gain) {
-		long_hold_cnt = 2;
-	}
-#endif
 }
 
 /* Mean luma on Gr/Gb (AE cnt/sum). Step: expo -> again -> dgain (up), reverse when darkening. */

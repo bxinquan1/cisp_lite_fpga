@@ -253,10 +253,12 @@ static u32 return_sensor_id(void)
 }
 
 
-static void ar1335_mode_1080p30_raw10()
+static void ar1335_mode_1080p60_raw10()
 {
-    write_cmos_sensor_2byte(0x301A, 0x0219); // RESET_REGISTER
+    write_cmos_sensor_2byte(0x301A, 0x4219); // RESET_REGISTER
 	usleep(100*1000);
+    write_cmos_sensor_2byte(0x301A, 0x4210); // clear lock_reg
+    write_cmos_sensor_2byte(0x114A, 0x000E); // min_frame_blanking_lines = 14
     write_cmos_sensor_2byte(0x3042, 0x1004); // DARK_CONTROL2
     write_cmos_sensor_2byte(0x30D2, 0x0120); // CRM_CONTROL
     write_cmos_sensor_2byte(0x30D4, 0x0000); // COLUMN_CORRECTION
@@ -514,21 +516,21 @@ static void ar1335_mode_1080p30_raw10()
     write_cmos_sensor_2byte(0x3EFA, 0x0F0F); // DAC_LD_TXLO
     write_cmos_sensor_2byte(0x3EFC, 0x0F0F); // DAC_LD_TXLO1
     write_cmos_sensor_2byte(0x3EFE, 0x0F0F); // DAC_LD_TXLO2
-    write_cmos_sensor_2byte(0x31B0, 0x004D); // FRAME_PREAMBLE
-    write_cmos_sensor_2byte(0x31B2, 0x0028); // LINE_PREAMBLE
-    write_cmos_sensor_2byte(0x31B4, 0x230E); // MIPI_TIMING_0
-    write_cmos_sensor_2byte(0x31B6, 0x1348); // MIPI_TIMING_1
-    write_cmos_sensor_2byte(0x31B8, 0x1C12); // MIPI_TIMING_2
-    write_cmos_sensor_2byte(0x31BA, 0x185B); // MIPI_TIMING_3
-    write_cmos_sensor_2byte(0x31BC, 0x8509); // MIPI_TIMING_4
-    write_cmos_sensor_2byte(0x0300, 0x0004); // VT_PIX_CLK_DIV
+    write_cmos_sensor_2byte(0x31B0, 0x005C); // FRAME_PREAMBLE
+    write_cmos_sensor_2byte(0x31B2, 0x002D); // LINE_PREAMBLE
+    write_cmos_sensor_2byte(0x31B4, 0x4392); // MIPI_TIMING_0
+    write_cmos_sensor_2byte(0x31B6, 0x43CA); // MIPI_TIMING_1
+    write_cmos_sensor_2byte(0x31B8, 0x2413); // MIPI_TIMING_2
+    write_cmos_sensor_2byte(0x31BA, 0x1C70); // MIPI_TIMING_3
+    write_cmos_sensor_2byte(0x31BC, 0x868B); // MIPI_TIMING_4
+    write_cmos_sensor_2byte(0x0300, 0x0005); // VT_PIX_CLK_DIV
     write_cmos_sensor_2byte(0x0302, 0x0001); // VT_SYS_CLK_DIV
-    write_cmos_sensor_2byte(0x0304, 0x0A0A); // PRE_PLL_CLK_DIV
-    write_cmos_sensor_2byte(0x0306, 0xB7B7); // PLL_MULTIPLIER	MCLK,48M
+    write_cmos_sensor_2byte(0x0304, 0x0303); // PRE_PLL_CLK_DIV
+    write_cmos_sensor_2byte(0x0306, 0x3030); // PLL_MULTIPLIER = 48
     write_cmos_sensor_2byte(0x0308, 0x000A); // OP_PIX_CLK_DIV
     write_cmos_sensor_2byte(0x030A, 0x0001); // OP_SYS_CLK_DIV
     write_cmos_sensor_2byte(0x0112, 0x0A0A); // CCP_DATA_FORMAT
-    write_cmos_sensor_2byte(0x3016, 0x0101); // ROW_SPEED
+    write_cmos_sensor_2byte(0x3016, 0x0111); // ROW_SPEED
     write_cmos_sensor_2byte(0x0344, 0x00C8); // X_ADDR_START
     write_cmos_sensor_2byte(0x0348, 0x0FC7); // X_ADDR_END
     write_cmos_sensor_2byte(0x0346, 0x01F0); // Y_ADDR_START
@@ -541,9 +543,9 @@ static void ar1335_mode_1080p30_raw10()
     write_cmos_sensor_2byte(0x3F3C, 0x0003); // ANALOG_CONTROL9
     write_cmos_sensor_2byte(0x0400, 0x0001); // SCALING_MODE
     write_cmos_sensor_2byte(0x0404, 0x0020); // SCALE_M
-    write_cmos_sensor_2byte(0x0342, 0x1230); // LINE_LENGTH_PCK
-    write_cmos_sensor_2byte(0x0340, 0x0C4E); // FRAME_LENGTH_LINES
-    write_cmos_sensor_2byte(0x0202, 0x0C4E); // COARSE_INTEGRATION_TIME
+    write_cmos_sensor_2byte(0x0342, 0x1230); // LINE_LENGTH_PCK = 4656
+    write_cmos_sensor_2byte(0x0340, 0x044B); // FRAME_LENGTH_LINES = 1099, 60fps
+    write_cmos_sensor_2byte(0x0202, 0x044A); // COARSE_INTEGRATION_TIME
     write_cmos_sensor_2byte(0x30FE, 0x0060); // CTREE_OFF
     write_cmos_sensor_2byte(0x31E0, 0x0781); // PIX_DEF_ID
     write_cmos_sensor_2byte(0x3F00, 0x004F); // BM_T0
@@ -564,15 +566,15 @@ static void ar1335_mode_1080p30_raw10()
     write_cmos_sensor_2byte(0x3F10, 0x0505); // SINGLE_K_FACTOR0
     write_cmos_sensor_2byte(0x3F40, 0x1511); // COUPLE_K_FACTOR0
     write_cmos_sensor_2byte(0x3F3C, 0x0003); // ANALOG_CONTROL9
-    write_cmos_sensor_2byte(0x301A, 0x021C); // RESET_REGISTER
-	printf("Initialize 1080P30 RAW10 \n");
+    write_cmos_sensor_2byte(0x301A, 0x421C); // RESET_REGISTER
+	printf("Initialize 1080P60 RAW10 \n");
 }
 
 
 static int ar1335_init_setting_4k30_48Mxclk()
 {
 	//[static struct vvsensor_ar1335_reg_value_t ar1335_init_setting_4k30_48Mxclk]
-    write_cmos_sensor_2byte(0x301A, 0x0219); // RESET_REGISTER
+    write_cmos_sensor_2byte(0x301A, 0x4219); // RESET_REGISTER
 	usleep(100*1000);
 	write_cmos_sensor_2byte(0x3042, 0x1004);// DARK_CONTROL2
 	write_cmos_sensor_2byte(0x30D2, 0x0120);// CRM_CONTROL
@@ -885,13 +887,13 @@ static int ar1335_init_setting_4k30_48Mxclk()
 	write_cmos_sensor_2byte(0x3F10, 0x0505);// SINGLE_K_FACTOR0
 	write_cmos_sensor_2byte(0x3F40, 0x1511);// COUPLE_K_FACTOR0
 	write_cmos_sensor_2byte(0x3F3C, 0x0003);// ANALOG_CONTROL9
-	write_cmos_sensor_2byte(0x301A, 0x021C);// RESET_REGISTER
+	write_cmos_sensor_2byte(0x301A, 0x421C);// RESET_REGISTER
 	printf("Initialize 3840x2160P30 RAW10 \n");
 }
 
 static void ar1335_mode_2048x1536_30fps_raw10_48Mxclk()
 {
-    write_cmos_sensor_2byte(0x301A, 0x0219); // RESET_REGISTER
+    write_cmos_sensor_2byte(0x301A, 0x4219); // RESET_REGISTER
 	usleep(100*1000);
     write_cmos_sensor_2byte(0x3042, 0x1004); // DARK_CONTROL2
     write_cmos_sensor_2byte(0x30D2, 0x0120); // CRM_CONTROL
@@ -1150,21 +1152,21 @@ static void ar1335_mode_2048x1536_30fps_raw10_48Mxclk()
     write_cmos_sensor_2byte(0x3EFA, 0x0F0F); // DAC_LD_TXLO
     write_cmos_sensor_2byte(0x3EFC, 0x0F0F); // DAC_LD_TXLO1
     write_cmos_sensor_2byte(0x3EFE, 0x0F0F); // DAC_LD_TXLO2
-    write_cmos_sensor_2byte(0x31B0, 0x004D); // FRAME_PREAMBLE
-    write_cmos_sensor_2byte(0x31B2, 0x0028); // LINE_PREAMBLE
-    write_cmos_sensor_2byte(0x31B4, 0x230E); // MIPI_TIMING_0
-    write_cmos_sensor_2byte(0x31B6, 0x1348); // MIPI_TIMING_1
-    write_cmos_sensor_2byte(0x31B8, 0x1C12); // MIPI_TIMING_2
-    write_cmos_sensor_2byte(0x31BA, 0x185B); // MIPI_TIMING_3
-    write_cmos_sensor_2byte(0x31BC, 0x8509); // MIPI_TIMING_4
-    write_cmos_sensor_2byte(0x0300, 0x0004); // VT_PIX_CLK_DIV
+    write_cmos_sensor_2byte(0x31B0, 0x005C); // FRAME_PREAMBLE
+    write_cmos_sensor_2byte(0x31B2, 0x002D); // LINE_PREAMBLE
+    write_cmos_sensor_2byte(0x31B4, 0x4392); // MIPI_TIMING_0
+    write_cmos_sensor_2byte(0x31B6, 0x43CA); // MIPI_TIMING_1
+    write_cmos_sensor_2byte(0x31B8, 0x2413); // MIPI_TIMING_2
+    write_cmos_sensor_2byte(0x31BA, 0x1C70); // MIPI_TIMING_3
+    write_cmos_sensor_2byte(0x31BC, 0x868B); // MIPI_TIMING_4
+    write_cmos_sensor_2byte(0x0300, 0x0005); // VT_PIX_CLK_DIV
     write_cmos_sensor_2byte(0x0302, 0x0001); // VT_SYS_CLK_DIV
-    write_cmos_sensor_2byte(0x0304, 0x0A0A); // PRE_PLL_CLK_DIV
-    write_cmos_sensor_2byte(0x0306, 0xB7B7); // PLL_MULTIPLIER	MCLK,48M
+    write_cmos_sensor_2byte(0x0304, 0x0303); // PRE_PLL_CLK_DIV
+    write_cmos_sensor_2byte(0x0306, 0x3030); // PLL_MULTIPLIER = 48
     write_cmos_sensor_2byte(0x0308, 0x000A); // OP_PIX_CLK_DIV
     write_cmos_sensor_2byte(0x030A, 0x0001); // OP_SYS_CLK_DIV
     write_cmos_sensor_2byte(0x0112, 0x0A0A); // CCP_DATA_FORMAT
-    write_cmos_sensor_2byte(0x3016, 0x0101); // ROW_SPEED
+    write_cmos_sensor_2byte(0x3016, 0x0111); // ROW_SPEED
     write_cmos_sensor_2byte(0x0344, 0x0028); // X_ADDR_START
     write_cmos_sensor_2byte(0x0348, 0x1027); // X_ADDR_END
     write_cmos_sensor_2byte(0x0346, 0x0020); // Y_ADDR_START
@@ -1177,9 +1179,9 @@ static void ar1335_mode_2048x1536_30fps_raw10_48Mxclk()
     write_cmos_sensor_2byte(0x3F3C, 0x0003); // ANALOG_CONTROL9
     write_cmos_sensor_2byte(0x0400, 0x0001); // SCALING_MODE
     write_cmos_sensor_2byte(0x0404, 0x0020); // SCALE_M
-    write_cmos_sensor_2byte(0x0342, 0x1230); // LINE_LENGTH_PCK
-    write_cmos_sensor_2byte(0x0340, 0x0C4E); // FRAME_LENGTH_LINES
-    write_cmos_sensor_2byte(0x0202, 0x0C4E); // COARSE_INTEGRATION_TIME
+    write_cmos_sensor_2byte(0x0342, 0x1230); // LINE_LENGTH_PCK = 4656
+    write_cmos_sensor_2byte(0x0340, 0x0898); // FRAME_LENGTH_LINES = 2200, 30fps
+    write_cmos_sensor_2byte(0x0202, 0x0897); // COARSE_INTEGRATION_TIME
     write_cmos_sensor_2byte(0x30FE, 0x0060); // CTREE_OFF
     write_cmos_sensor_2byte(0x31E0, 0x0781); // PIX_DEF_ID
     write_cmos_sensor_2byte(0x3F00, 0x004F); // BM_T0
@@ -1200,19 +1202,19 @@ static void ar1335_mode_2048x1536_30fps_raw10_48Mxclk()
     write_cmos_sensor_2byte(0x3F10, 0x0505); // SINGLE_K_FACTOR0
     write_cmos_sensor_2byte(0x3F40, 0x1511); // COUPLE_K_FACTOR0
     write_cmos_sensor_2byte(0x3F3C, 0x0003); // ANALOG_CONTROL9
-    write_cmos_sensor_2byte(0x301A, 0x021C); // RESET_REGISTER
+    write_cmos_sensor_2byte(0x301A, 0x421C); // RESET_REGISTER
 	printf("Initialize 2104x1560 30FPS RAW10 \n");
 }
 
-#define MAX_EXPOSURE 2160
-#define MIN_EXPOSURE 8
+static unsigned exposure_max = 2160;
+static unsigned exposure_min = 8;
 int ar1335_set_exposure(unsigned exposure)
 {
-	if (exposure < MIN_EXPOSURE) {
-		exposure = MIN_EXPOSURE;
+	if (exposure < exposure_min) {
+		exposure = exposure_min;
 	}
-	if (exposure > MAX_EXPOSURE) {
-		exposure = MAX_EXPOSURE;
+	if (exposure > exposure_max) {
+		exposure = exposure_max;
 	}
 	write_cmos_sensor_2byte(0x0202, exposure); // COARSE_INTEGRATION_TIME
 	return 0;
@@ -1343,7 +1345,8 @@ int ar1335_init(unsigned width, unsigned height, unsigned *p_max_exposure, unsig
 	//sensor_init();
 	//normal_video_setting();
 	if (width == 1920 && height == 1080) {
-		ar1335_mode_1080p30_raw10();
+		ar1335_mode_1080p60_raw10();
+		exposure_max = 1098;
 	} else if (width == 3840 && height == 2160) {
 		ar1335_init_setting_4k30_48Mxclk();
 	} else if (width == 2048 && height == 1536) {
@@ -1356,11 +1359,11 @@ int ar1335_init(unsigned width, unsigned height, unsigned *p_max_exposure, unsig
     //write_cmos_sensor_2byte(0x305E, 0x833F); // GLOBAL_GAIN
     //write_cmos_sensor_2byte(0x0202, 0x0C4E); // COARSE_INTEGRATION_TIME
 
-    ar1335_set_exposure(2160);
+    ar1335_set_exposure(exposure_max);
     ar1335_set_gain(1<<8);
 
     if (p_max_exposure) {
-        *p_max_exposure = MAX_EXPOSURE;
+        *p_max_exposure = exposure_max;
     }
     if (p_max_gain) {
     	*p_max_gain = 24<<8;
