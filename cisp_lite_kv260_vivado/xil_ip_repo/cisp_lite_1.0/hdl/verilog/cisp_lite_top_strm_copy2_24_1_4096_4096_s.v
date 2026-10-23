@@ -23,11 +23,11 @@ module cisp_lite_top_strm_copy2_24_1_4096_4096_s (
         strm_tdn_out_i21_fifo_cap,
         strm_tdn_out_i21_empty_n,
         strm_tdn_out_i21_read,
-        strm_tdn_nr_i22_din,
-        strm_tdn_nr_i22_num_data_valid,
-        strm_tdn_nr_i22_fifo_cap,
-        strm_tdn_nr_i22_full_n,
-        strm_tdn_nr_i22_write,
+        strm_tdn_out_copy_i22_din,
+        strm_tdn_out_copy_i22_num_data_valid,
+        strm_tdn_out_copy_i22_fifo_cap,
+        strm_tdn_out_copy_i22_full_n,
+        strm_tdn_out_copy_i22_write,
         tdn_ref_out46_din,
         tdn_ref_out46_num_data_valid,
         tdn_ref_out46_fifo_cap,
@@ -56,11 +56,11 @@ input  [1:0] strm_tdn_out_i21_num_data_valid;
 input  [1:0] strm_tdn_out_i21_fifo_cap;
 input   strm_tdn_out_i21_empty_n;
 output   strm_tdn_out_i21_read;
-output  [47:0] strm_tdn_nr_i22_din;
-input  [1:0] strm_tdn_nr_i22_num_data_valid;
-input  [1:0] strm_tdn_nr_i22_fifo_cap;
-input   strm_tdn_nr_i22_full_n;
-output   strm_tdn_nr_i22_write;
+output  [47:0] strm_tdn_out_copy_i22_din;
+input  [1:0] strm_tdn_out_copy_i22_num_data_valid;
+input  [1:0] strm_tdn_out_copy_i22_fifo_cap;
+input   strm_tdn_out_copy_i22_full_n;
+output   strm_tdn_out_copy_i22_write;
 output  [47:0] tdn_ref_out46_din;
 input  [1:0] tdn_ref_out46_num_data_valid;
 input  [1:0] tdn_ref_out46_fifo_cap;
@@ -73,7 +73,7 @@ reg ap_done;
 reg ap_idle;
 reg start_write;
 reg strm_tdn_out_i21_read;
-reg strm_tdn_nr_i22_write;
+reg strm_tdn_out_copy_i22_write;
 reg tdn_ref_out46_write;
 
 reg    real_start;
@@ -87,8 +87,8 @@ wire    grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_ap_done;
 wire    grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_ap_idle;
 wire    grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_ap_ready;
 wire    grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i21_read;
-wire   [47:0] grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_nr_i22_din;
-wire    grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_nr_i22_write;
+wire   [47:0] grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_copy_i22_din;
+wire    grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_copy_i22_write;
 wire   [47:0] grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_tdn_ref_out46_din;
 wire    grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_tdn_ref_out46_write;
 wire   [13:0] grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_lshr_ln126_cast;
@@ -127,11 +127,11 @@ cisp_lite_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop grp_top_strm_copy2_24
     .strm_tdn_out_i21_fifo_cap(2'd0),
     .strm_tdn_out_i21_empty_n(strm_tdn_out_i21_empty_n),
     .strm_tdn_out_i21_read(grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_i21_read),
-    .strm_tdn_nr_i22_din(grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_nr_i22_din),
-    .strm_tdn_nr_i22_num_data_valid(2'd0),
-    .strm_tdn_nr_i22_fifo_cap(2'd0),
-    .strm_tdn_nr_i22_full_n(strm_tdn_nr_i22_full_n),
-    .strm_tdn_nr_i22_write(grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_nr_i22_write),
+    .strm_tdn_out_copy_i22_din(grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_copy_i22_din),
+    .strm_tdn_out_copy_i22_num_data_valid(2'd0),
+    .strm_tdn_out_copy_i22_fifo_cap(2'd0),
+    .strm_tdn_out_copy_i22_full_n(strm_tdn_out_copy_i22_full_n),
+    .strm_tdn_out_copy_i22_write(grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_copy_i22_write),
     .tdn_ref_out46_din(grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_tdn_ref_out46_din),
     .tdn_ref_out46_num_data_valid(2'd0),
     .tdn_ref_out46_fifo_cap(2'd0),
@@ -252,9 +252,9 @@ end
 
 always @ (*) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        strm_tdn_nr_i22_write = grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_nr_i22_write;
+        strm_tdn_out_copy_i22_write = grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_copy_i22_write;
     end else begin
-        strm_tdn_nr_i22_write = 1'b0;
+        strm_tdn_out_copy_i22_write = 1'b0;
     end
 end
 
@@ -327,7 +327,7 @@ assign icmp_ln1073_fu_109_p2 = ((i_05_fu_54 == height) ? 1'b1 : 1'b0);
 
 assign start_out = real_start;
 
-assign strm_tdn_nr_i22_din = grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_nr_i22_din;
+assign strm_tdn_out_copy_i22_din = grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_strm_tdn_out_copy_i22_din;
 
 assign tdn_ref_out46_din = grp_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop_fu_70_tdn_ref_out46_din;
 

@@ -51,7 +51,8 @@ module cisp_lite_CTRL_s_axi
     input  wire [31:0]                   stat_out_d0,
     input  wire [9:0]                    lsc_grid_gain_table_address0,
     input  wire                          lsc_grid_gain_table_ce0,
-    output wire [11:0]                   lsc_grid_gain_table_q0,
+    input  wire                          lsc_grid_gain_table_we0,
+    input  wire [11:0]                   lsc_grid_gain_table_d0,
     input  wire [9:0]                    gamma_lut_table_address0,
     input  wire                          gamma_lut_table_ce0,
     output wire [7:0]                    gamma_lut_table_q0,
@@ -287,6 +288,8 @@ localparam
     reg                           int_stat_out_write;
     wire [8:0]                    int_lsc_grid_gain_table_address0;
     wire                          int_lsc_grid_gain_table_ce0;
+    wire [3:0]                    int_lsc_grid_gain_table_be0;
+    wire [31:0]                   int_lsc_grid_gain_table_d0;
     wire [31:0]                   int_lsc_grid_gain_table_q0;
     wire [8:0]                    int_lsc_grid_gain_table_address1;
     wire                          int_lsc_grid_gain_table_ce1;
@@ -468,15 +471,15 @@ cisp_lite_CTRL_s_axi_ram #(
 // int_lsc_grid_gain_table
 cisp_lite_CTRL_s_axi_ram #(
     .MEM_STYLE ( "auto" ),
-    .MEM_TYPE  ( "2P" ),
+    .MEM_TYPE  ( "T2P" ),
     .BYTES     ( 4 ),
     .DEPTH     ( 384 )
 ) int_lsc_grid_gain_table (
     .clk0      ( ACLK ),
     .address0  ( int_lsc_grid_gain_table_address0 ),
     .ce0       ( int_lsc_grid_gain_table_ce0 ),
-    .we0       ( {4{1'b0}} ),
-    .d0        ( {12{1'b0}} ),
+    .we0       ( int_lsc_grid_gain_table_be0 ),
+    .d0        ( int_lsc_grid_gain_table_d0 ),
     .q0        ( int_lsc_grid_gain_table_q0 ),
     .clk1      ( ACLK ),
     .address1  ( int_lsc_grid_gain_table_address1 ),
@@ -916,7 +919,6 @@ assign int_stat_out_ce1                    = ar_hs | (int_stat_out_write & WVALI
 // lsc_grid_gain_table
 assign int_lsc_grid_gain_table_address0    = lsc_grid_gain_table_address0 >> 1;
 assign int_lsc_grid_gain_table_ce0         = lsc_grid_gain_table_ce0;
-assign lsc_grid_gain_table_q0              = int_lsc_grid_gain_table_q0 >> (int_lsc_grid_gain_table_shift0 * 16);
 assign int_lsc_grid_gain_table_address1    = ar_hs? raddr[10:2] : waddr[10:2];
 assign int_lsc_grid_gain_table_ce1         = ar_hs | (int_lsc_grid_gain_table_write & WVALID);
 assign int_lsc_grid_gain_table_we1         = int_lsc_grid_gain_table_write & w_hs;

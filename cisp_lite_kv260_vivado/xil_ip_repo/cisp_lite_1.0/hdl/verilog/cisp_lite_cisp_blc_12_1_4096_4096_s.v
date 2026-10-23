@@ -121,14 +121,14 @@ reg    grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_188_ap_start_reg;
 wire    ap_CS_fsm_state2;
 reg    grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_216_ap_start_reg;
 wire    ap_CS_fsm_state5;
-reg   [13:0] i_45_fu_86;
-wire   [13:0] i_75_fu_286_p2;
+reg   [13:0] i_44_fu_86;
+wire   [13:0] i_73_fu_286_p2;
 wire   [14:0] zext_ln45_fu_258_p1;
 wire   [14:0] add_ln45_fu_262_p2;
 wire   [0:0] empty_fu_292_p1;
 wire   [1:0] tmp_s_fu_296_p3;
 wire   [1:0] bformat_V_fu_304_p2;
-wire   [1:0] empty_412_fu_331_p2;
+wire   [1:0] empty_411_fu_331_p2;
 wire   [1:0] bformat_V_4_fu_337_p2;
 reg   [4:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
@@ -199,7 +199,7 @@ cisp_lite_cisp_blc_12_1_4096_4096_Pipeline_cols_loop grp_cisp_blc_12_1_4096_4096
     .tmp_black_V(tmp_black_V_reg_507),
     .rhs_V(tmp_mul_V_reg_512),
     .tmp_black_V_1(tmp_black_V_1_reg_517),
-    .rhs_V_67(tmp_mul_V_1_reg_522)
+    .rhs_V_62(tmp_mul_V_1_reg_522)
 );
 
 cisp_lite_mux_42_12_1_1 #(
@@ -308,9 +308,9 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        i_45_fu_86 <= 14'd0;
+        i_44_fu_86 <= 14'd0;
     end else if (((icmp_ln1073_fu_281_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state4))) begin
-        i_45_fu_86 <= i_75_fu_286_p2;
+        i_44_fu_86 <= i_73_fu_286_p2;
     end
 end
 
@@ -440,13 +440,13 @@ assign ap_CS_fsm_state4 = ap_CS_fsm[32'd3];
 
 assign ap_CS_fsm_state5 = ap_CS_fsm[32'd4];
 
-assign bformat_V_4_fu_337_p2 = (empty_412_fu_331_p2 ^ bayer);
+assign bformat_V_4_fu_337_p2 = (empty_411_fu_331_p2 ^ bayer);
 
 assign bformat_V_fu_304_p2 = (tmp_s_fu_296_p3 ^ bayer);
 
-assign empty_412_fu_331_p2 = (tmp_s_fu_296_p3 | 2'd1);
+assign empty_411_fu_331_p2 = (tmp_s_fu_296_p3 | 2'd1);
 
-assign empty_fu_292_p1 = i_45_fu_86[0:0];
+assign empty_fu_292_p1 = i_44_fu_86[0:0];
 
 assign grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_188_ap_start = grp_cisp_blc_12_1_4096_4096_Pipeline_VITIS_LOOP_37_1_fu_188_ap_start_reg;
 
@@ -454,9 +454,9 @@ assign grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_216_ap_start = grp_cisp
 
 assign grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_216_lshr_ln45_cast = {{add_ln45_fu_262_p2[14:1]}};
 
-assign i_75_fu_286_p2 = (i_45_fu_86 + 14'd1);
+assign i_73_fu_286_p2 = (i_44_fu_86 + 14'd1);
 
-assign icmp_ln1073_fu_281_p2 = ((i_45_fu_86 == rows) ? 1'b1 : 1'b0);
+assign icmp_ln1073_fu_281_p2 = ((i_44_fu_86 == rows) ? 1'b1 : 1'b0);
 
 assign strm_blc_s_i5_din = grp_cisp_blc_12_1_4096_4096_Pipeline_cols_loop_fu_216_strm_blc_s_i5_din;
 

@@ -21,11 +21,11 @@ port (
     ap_ready : OUT STD_LOGIC;
     start_out : OUT STD_LOGIC;
     start_write : OUT STD_LOGIC;
-    strm_tdn_nr_i22_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-    strm_tdn_nr_i22_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_tdn_nr_i22_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-    strm_tdn_nr_i22_empty_n : IN STD_LOGIC;
-    strm_tdn_nr_i22_read : OUT STD_LOGIC;
+    strm_tdn_out_copy_i22_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+    strm_tdn_out_copy_i22_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_tdn_out_copy_i22_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+    strm_tdn_out_copy_i22_empty_n : IN STD_LOGIC;
+    strm_tdn_out_copy_i22_read : OUT STD_LOGIC;
     strm_tdn_y_i23_din : OUT STD_LOGIC_VECTOR (15 downto 0);
     strm_tdn_y_i23_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
     strm_tdn_y_i23_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -78,7 +78,7 @@ attribute shreg_extract : string;
     signal grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_ap_done : STD_LOGIC;
     signal grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_ap_idle : STD_LOGIC;
     signal grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_ap_ready : STD_LOGIC;
-    signal grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_strm_tdn_nr_i22_read : STD_LOGIC;
+    signal grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_strm_tdn_out_copy_i22_read : STD_LOGIC;
     signal grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_strm_tdn_y_i23_din : STD_LOGIC_VECTOR (15 downto 0);
     signal grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_strm_tdn_y_i23_write : STD_LOGIC;
     signal grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_strm_tdn_u_i24_din : STD_LOGIC_VECTOR (15 downto 0);
@@ -111,11 +111,11 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        strm_tdn_nr_i22_dout : IN STD_LOGIC_VECTOR (47 downto 0);
-        strm_tdn_nr_i22_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_tdn_nr_i22_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
-        strm_tdn_nr_i22_empty_n : IN STD_LOGIC;
-        strm_tdn_nr_i22_read : OUT STD_LOGIC;
+        strm_tdn_out_copy_i22_dout : IN STD_LOGIC_VECTOR (47 downto 0);
+        strm_tdn_out_copy_i22_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_tdn_out_copy_i22_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
+        strm_tdn_out_copy_i22_empty_n : IN STD_LOGIC;
+        strm_tdn_out_copy_i22_read : OUT STD_LOGIC;
         strm_tdn_y_i23_din : OUT STD_LOGIC_VECTOR (15 downto 0);
         strm_tdn_y_i23_num_data_valid : IN STD_LOGIC_VECTOR (1 downto 0);
         strm_tdn_y_i23_fifo_cap : IN STD_LOGIC_VECTOR (1 downto 0);
@@ -145,11 +145,11 @@ begin
         ap_done => grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_ap_done,
         ap_idle => grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_ap_idle,
         ap_ready => grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_ap_ready,
-        strm_tdn_nr_i22_dout => strm_tdn_nr_i22_dout,
-        strm_tdn_nr_i22_num_data_valid => ap_const_lv2_0,
-        strm_tdn_nr_i22_fifo_cap => ap_const_lv2_0,
-        strm_tdn_nr_i22_empty_n => strm_tdn_nr_i22_empty_n,
-        strm_tdn_nr_i22_read => grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_strm_tdn_nr_i22_read,
+        strm_tdn_out_copy_i22_dout => strm_tdn_out_copy_i22_dout,
+        strm_tdn_out_copy_i22_num_data_valid => ap_const_lv2_0,
+        strm_tdn_out_copy_i22_fifo_cap => ap_const_lv2_0,
+        strm_tdn_out_copy_i22_empty_n => strm_tdn_out_copy_i22_empty_n,
+        strm_tdn_out_copy_i22_read => grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_strm_tdn_out_copy_i22_read,
         strm_tdn_y_i23_din => grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_strm_tdn_y_i23_din,
         strm_tdn_y_i23_num_data_valid => ap_const_lv2_0,
         strm_tdn_y_i23_fifo_cap => ap_const_lv2_0,
@@ -355,12 +355,12 @@ begin
     end process;
 
 
-    strm_tdn_nr_i22_read_assign_proc : process(grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_strm_tdn_nr_i22_read, ap_CS_fsm_state3)
+    strm_tdn_out_copy_i22_read_assign_proc : process(grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_strm_tdn_out_copy_i22_read, ap_CS_fsm_state3)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state3)) then 
-            strm_tdn_nr_i22_read <= grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_strm_tdn_nr_i22_read;
+            strm_tdn_out_copy_i22_read <= grp_top_strm_chn_split3_8_1_4096_4096_Pipeline_cols_loop_fu_72_strm_tdn_out_copy_i22_read;
         else 
-            strm_tdn_nr_i22_read <= ap_const_logic_0;
+            strm_tdn_out_copy_i22_read <= ap_const_logic_0;
         end if; 
     end process;
 

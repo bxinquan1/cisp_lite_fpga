@@ -443,7 +443,7 @@ wire   [1:0] tmp_s_fu_680_p3;
 wire   [0:0] ult_fu_694_p2;
 wire   [0:0] notrhs_fu_705_p2;
 wire   [0:0] rev142_fu_699_p2;
-wire   [1:0] empty_333_fu_717_p2;
+wire   [1:0] empty_332_fu_717_p2;
 wire   [14:0] add_ln76_fu_783_p2;
 wire   [13:0] tmp_fu_788_p4;
 wire   [35:0] select_ln136_fu_988_p3;
@@ -1560,7 +1560,7 @@ assign ap_return_6 = select_ln136_6_fu_1030_p3;
 
 assign ap_return_7 = select_ln136_7_fu_1037_p3;
 
-assign bformat_a_V_1_fu_723_p2 = (empty_333_fu_717_p2 ^ bayer);
+assign bformat_a_V_1_fu_723_p2 = (empty_332_fu_717_p2 ^ bayer);
 
 assign bformat_a_V_fu_688_p2 = (tmp_s_fu_680_p3 ^ bayer);
 
@@ -1570,7 +1570,7 @@ assign col_loop_cnt_V_cast_fu_658_p1 = col_loop_cnt_V_fu_648_p4;
 
 assign col_loop_cnt_V_fu_648_p4 = {{ret_V_fu_642_p2[14:1]}};
 
-assign empty_333_fu_717_p2 = (tmp_s_fu_680_p3 | 2'd1);
+assign empty_332_fu_717_p2 = (tmp_s_fu_680_p3 | 2'd1);
 
 assign empty_fu_676_p1 = i_23_fu_120[0:0];
 
@@ -1598,7 +1598,7 @@ assign icmp_ln886_1_fu_735_p2 = ((bformat_a_V_fu_688_p2 == 2'd1) ? 1'b1 : 1'b0);
 
 assign icmp_ln886_2_fu_742_p2 = ((bformat_a_V_fu_688_p2 == 2'd2) ? 1'b1 : 1'b0);
 
-assign icmp_ln886_3_fu_756_p2 = ((empty_333_fu_717_p2 == bayer) ? 1'b1 : 1'b0);
+assign icmp_ln886_3_fu_756_p2 = ((empty_332_fu_717_p2 == bayer) ? 1'b1 : 1'b0);
 
 assign icmp_ln886_4_fu_762_p2 = ((bformat_a_V_1_fu_723_p2 == 2'd1) ? 1'b1 : 1'b0);
 

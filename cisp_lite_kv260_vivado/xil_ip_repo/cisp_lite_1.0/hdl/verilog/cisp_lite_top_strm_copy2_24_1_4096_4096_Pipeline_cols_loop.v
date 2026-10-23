@@ -19,11 +19,11 @@ module cisp_lite_top_strm_copy2_24_1_4096_4096_Pipeline_cols_loop (
         strm_tdn_out_i21_fifo_cap,
         strm_tdn_out_i21_empty_n,
         strm_tdn_out_i21_read,
-        strm_tdn_nr_i22_din,
-        strm_tdn_nr_i22_num_data_valid,
-        strm_tdn_nr_i22_fifo_cap,
-        strm_tdn_nr_i22_full_n,
-        strm_tdn_nr_i22_write,
+        strm_tdn_out_copy_i22_din,
+        strm_tdn_out_copy_i22_num_data_valid,
+        strm_tdn_out_copy_i22_fifo_cap,
+        strm_tdn_out_copy_i22_full_n,
+        strm_tdn_out_copy_i22_write,
         tdn_ref_out46_din,
         tdn_ref_out46_num_data_valid,
         tdn_ref_out46_fifo_cap,
@@ -45,11 +45,11 @@ input  [1:0] strm_tdn_out_i21_num_data_valid;
 input  [1:0] strm_tdn_out_i21_fifo_cap;
 input   strm_tdn_out_i21_empty_n;
 output   strm_tdn_out_i21_read;
-output  [47:0] strm_tdn_nr_i22_din;
-input  [1:0] strm_tdn_nr_i22_num_data_valid;
-input  [1:0] strm_tdn_nr_i22_fifo_cap;
-input   strm_tdn_nr_i22_full_n;
-output   strm_tdn_nr_i22_write;
+output  [47:0] strm_tdn_out_copy_i22_din;
+input  [1:0] strm_tdn_out_copy_i22_num_data_valid;
+input  [1:0] strm_tdn_out_copy_i22_fifo_cap;
+input   strm_tdn_out_copy_i22_full_n;
+output   strm_tdn_out_copy_i22_write;
 output  [47:0] tdn_ref_out46_din;
 input  [1:0] tdn_ref_out46_num_data_valid;
 input  [1:0] tdn_ref_out46_fifo_cap;
@@ -59,7 +59,7 @@ input  [13:0] lshr_ln126_cast;
 
 reg ap_idle;
 reg strm_tdn_out_i21_read;
-reg strm_tdn_nr_i22_write;
+reg strm_tdn_out_copy_i22_write;
 reg tdn_ref_out46_write;
 
 (* fsm_encoding = "none" *) reg   [0:0] ap_CS_fsm;
@@ -76,7 +76,7 @@ wire    ap_loop_exit_ready;
 reg    ap_ready_int;
 reg    strm_tdn_out_i21_blk_n;
 wire    ap_block_pp0_stage0;
-reg    strm_tdn_nr_i22_blk_n;
+reg    strm_tdn_out_copy_i22_blk_n;
 reg    tdn_ref_out46_blk_n;
 reg   [13:0] j_03_fu_44;
 wire   [13:0] j_19_fu_90_p2;
@@ -206,17 +206,17 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_tdn_nr_i22_blk_n = strm_tdn_nr_i22_full_n;
+        strm_tdn_out_copy_i22_blk_n = strm_tdn_out_copy_i22_full_n;
     end else begin
-        strm_tdn_nr_i22_blk_n = 1'b1;
+        strm_tdn_out_copy_i22_blk_n = 1'b1;
     end
 end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        strm_tdn_nr_i22_write = 1'b1;
+        strm_tdn_out_copy_i22_write = 1'b1;
     end else begin
-        strm_tdn_nr_i22_write = 1'b0;
+        strm_tdn_out_copy_i22_write = 1'b0;
     end
 end
 
@@ -268,21 +268,21 @@ assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 assign ap_block_pp0_stage0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_pp0_stage0_01001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((tdn_ref_out46_full_n == 1'b0) | (strm_tdn_nr_i22_full_n == 1'b0) | (strm_tdn_out_i21_empty_n == 1'b0)));
+    ap_block_pp0_stage0_01001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((tdn_ref_out46_full_n == 1'b0) | (strm_tdn_out_copy_i22_full_n == 1'b0) | (strm_tdn_out_i21_empty_n == 1'b0)));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((tdn_ref_out46_full_n == 1'b0) | (strm_tdn_nr_i22_full_n == 1'b0) | (strm_tdn_out_i21_empty_n == 1'b0)));
+    ap_block_pp0_stage0_11001 = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((tdn_ref_out46_full_n == 1'b0) | (strm_tdn_out_copy_i22_full_n == 1'b0) | (strm_tdn_out_i21_empty_n == 1'b0)));
 end
 
 always @ (*) begin
-    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((tdn_ref_out46_full_n == 1'b0) | (strm_tdn_nr_i22_full_n == 1'b0) | (strm_tdn_out_i21_empty_n == 1'b0)));
+    ap_block_pp0_stage0_subdone = ((ap_enable_reg_pp0_iter1 == 1'b1) & ((tdn_ref_out46_full_n == 1'b0) | (strm_tdn_out_copy_i22_full_n == 1'b0) | (strm_tdn_out_i21_empty_n == 1'b0)));
 end
 
 assign ap_block_state1_pp0_stage0_iter0 = ~(1'b1 == 1'b1);
 
 always @ (*) begin
-    ap_block_state2_pp0_stage0_iter1 = ((tdn_ref_out46_full_n == 1'b0) | (strm_tdn_nr_i22_full_n == 1'b0) | (strm_tdn_out_i21_empty_n == 1'b0));
+    ap_block_state2_pp0_stage0_iter1 = ((tdn_ref_out46_full_n == 1'b0) | (strm_tdn_out_copy_i22_full_n == 1'b0) | (strm_tdn_out_i21_empty_n == 1'b0));
 end
 
 assign ap_enable_pp0 = (ap_idle_pp0 ^ 1'b1);
@@ -295,7 +295,7 @@ assign icmp_ln130_fu_84_p2 = ((ap_sig_allocacmp_j == lshr_ln126_cast) ? 1'b1 : 1
 
 assign j_19_fu_90_p2 = (ap_sig_allocacmp_j + 14'd1);
 
-assign strm_tdn_nr_i22_din = strm_tdn_out_i21_dout;
+assign strm_tdn_out_copy_i22_din = strm_tdn_out_i21_dout;
 
 assign tdn_ref_out46_din = strm_tdn_out_i21_dout;
 

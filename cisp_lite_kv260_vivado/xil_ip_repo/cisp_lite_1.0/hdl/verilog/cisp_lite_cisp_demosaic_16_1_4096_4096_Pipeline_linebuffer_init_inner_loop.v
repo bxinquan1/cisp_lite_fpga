@@ -20,6 +20,10 @@ module cisp_lite_cisp_demosaic_16_1_4096_4096_Pipeline_linebuffer_init_inner_loo
         strm_lsc_out_i10_empty_n,
         strm_lsc_out_i10_read,
         col_loop_cnt,
+        linebuffer_V_19_address0,
+        linebuffer_V_19_ce0,
+        linebuffer_V_19_we0,
+        linebuffer_V_19_d0,
         linebuffer_V_18_address0,
         linebuffer_V_18_ce0,
         linebuffer_V_18_we0,
@@ -36,10 +40,6 @@ module cisp_lite_cisp_demosaic_16_1_4096_4096_Pipeline_linebuffer_init_inner_loo
         linebuffer_V_15_ce0,
         linebuffer_V_15_we0,
         linebuffer_V_15_d0,
-        linebuffer_V_14_address0,
-        linebuffer_V_14_ce0,
-        linebuffer_V_14_we0,
-        linebuffer_V_14_d0,
         linebuffer_V_address0,
         linebuffer_V_ce0,
         linebuffer_V_we0,
@@ -61,6 +61,10 @@ input  [1:0] strm_lsc_out_i10_fifo_cap;
 input   strm_lsc_out_i10_empty_n;
 output   strm_lsc_out_i10_read;
 input  [13:0] col_loop_cnt;
+output  [10:0] linebuffer_V_19_address0;
+output   linebuffer_V_19_ce0;
+output   linebuffer_V_19_we0;
+output  [31:0] linebuffer_V_19_d0;
 output  [10:0] linebuffer_V_18_address0;
 output   linebuffer_V_18_ce0;
 output   linebuffer_V_18_we0;
@@ -77,10 +81,6 @@ output  [10:0] linebuffer_V_15_address0;
 output   linebuffer_V_15_ce0;
 output   linebuffer_V_15_we0;
 output  [31:0] linebuffer_V_15_d0;
-output  [10:0] linebuffer_V_14_address0;
-output   linebuffer_V_14_ce0;
-output   linebuffer_V_14_we0;
-output  [31:0] linebuffer_V_14_d0;
 output  [10:0] linebuffer_V_address0;
 output   linebuffer_V_ce0;
 output   linebuffer_V_we0;
@@ -89,6 +89,8 @@ input  [1:0] i;
 
 reg ap_idle;
 reg strm_lsc_out_i10_read;
+reg linebuffer_V_19_ce0;
+reg linebuffer_V_19_we0;
 reg linebuffer_V_18_ce0;
 reg linebuffer_V_18_we0;
 reg linebuffer_V_17_ce0;
@@ -97,8 +99,6 @@ reg linebuffer_V_16_ce0;
 reg linebuffer_V_16_we0;
 reg linebuffer_V_15_ce0;
 reg linebuffer_V_15_we0;
-reg linebuffer_V_14_ce0;
-reg linebuffer_V_14_we0;
 reg linebuffer_V_ce0;
 reg linebuffer_V_we0;
 
@@ -110,7 +110,7 @@ reg    ap_idle_pp0;
 wire    ap_block_state1_pp0_stage0_iter0;
 reg    ap_block_state2_pp0_stage0_iter1;
 reg    ap_block_pp0_stage0_subdone;
-wire   [0:0] icmp_ln162_fu_179_p2;
+wire   [0:0] icmp_ln185_fu_179_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
@@ -119,14 +119,14 @@ wire    ap_block_pp0_stage0;
 wire   [1:0] i_read_read_fu_72_p2;
 wire   [1:0] i_read_reg_213;
 reg    ap_block_pp0_stage0_11001;
-reg   [10:0] linebuffer_V_16_addr_reg_220;
-reg   [10:0] linebuffer_V_17_addr_reg_225;
-reg   [10:0] linebuffer_V_18_addr_reg_230;
-wire   [63:0] zext_ln162_fu_191_p1;
+reg   [10:0] linebuffer_V_17_addr_reg_220;
+reg   [10:0] linebuffer_V_18_addr_reg_225;
+reg   [10:0] linebuffer_V_19_addr_reg_230;
+wire   [63:0] zext_ln185_fu_191_p1;
 reg   [13:0] j_fu_68;
-wire   [13:0] add_ln162_fu_185_p2;
+wire   [13:0] add_ln185_fu_185_p2;
 wire    ap_loop_init;
-reg   [13:0] ap_sig_allocacmp_j_58;
+reg   [13:0] ap_sig_allocacmp_j_56;
 reg    ap_done_reg;
 wire    ap_continue_int;
 reg    ap_done_int;
@@ -191,8 +191,8 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if (((icmp_ln162_fu_179_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_fu_68 <= add_ln162_fu_185_p2;
+        if (((icmp_ln185_fu_179_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
+            j_fu_68 <= add_ln185_fu_185_p2;
         end else if ((ap_loop_init == 1'b1)) begin
             j_fu_68 <= 14'd0;
         end
@@ -200,15 +200,15 @@ always @ (posedge ap_clk) begin
 end
 
 always @ (posedge ap_clk) begin
-    if (((icmp_ln162_fu_179_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        linebuffer_V_16_addr_reg_220 <= zext_ln162_fu_191_p1;
-        linebuffer_V_17_addr_reg_225 <= zext_ln162_fu_191_p1;
-        linebuffer_V_18_addr_reg_230 <= zext_ln162_fu_191_p1;
+    if (((icmp_ln185_fu_179_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        linebuffer_V_17_addr_reg_220 <= zext_ln185_fu_191_p1;
+        linebuffer_V_18_addr_reg_225 <= zext_ln185_fu_191_p1;
+        linebuffer_V_19_addr_reg_230 <= zext_ln185_fu_191_p1;
     end
 end
 
 always @ (*) begin
-    if (((icmp_ln162_fu_179_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln185_fu_179_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b1;
     end else begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b0;
@@ -249,25 +249,9 @@ end
 
 always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
-        ap_sig_allocacmp_j_58 = 14'd0;
+        ap_sig_allocacmp_j_56 = 14'd0;
     end else begin
-        ap_sig_allocacmp_j_58 = j_fu_68;
-    end
-end
-
-always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        linebuffer_V_14_ce0 = 1'b1;
-    end else begin
-        linebuffer_V_14_ce0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if (((icmp_ln162_fu_179_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (i_read_read_fu_72_p2 == 2'd1))) begin
-        linebuffer_V_14_we0 = 1'b1;
-    end else begin
-        linebuffer_V_14_we0 = 1'b0;
+        ap_sig_allocacmp_j_56 = j_fu_68;
     end
 end
 
@@ -280,7 +264,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~(i_read_read_fu_72_p2 == 2'd0) & ~(i_read_read_fu_72_p2 == 2'd1) & (icmp_ln162_fu_179_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln185_fu_179_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (i_read_read_fu_72_p2 == 2'd1))) begin
         linebuffer_V_15_we0 = 1'b1;
     end else begin
         linebuffer_V_15_we0 = 1'b0;
@@ -288,7 +272,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         linebuffer_V_16_ce0 = 1'b1;
     end else begin
         linebuffer_V_16_ce0 = 1'b0;
@@ -296,7 +280,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (i_read_reg_213 == 2'd0))) begin
+    if ((~(i_read_read_fu_72_p2 == 2'd0) & ~(i_read_read_fu_72_p2 == 2'd1) & (icmp_ln185_fu_179_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         linebuffer_V_16_we0 = 1'b1;
     end else begin
         linebuffer_V_16_we0 = 1'b0;
@@ -312,7 +296,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (i_read_reg_213 == 2'd1))) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (i_read_reg_213 == 2'd0))) begin
         linebuffer_V_17_we0 = 1'b1;
     end else begin
         linebuffer_V_17_we0 = 1'b0;
@@ -328,10 +312,26 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~(i_read_reg_213 == 2'd0) & ~(i_read_reg_213 == 2'd1) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (i_read_reg_213 == 2'd1))) begin
         linebuffer_V_18_we0 = 1'b1;
     end else begin
         linebuffer_V_18_we0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        linebuffer_V_19_ce0 = 1'b1;
+    end else begin
+        linebuffer_V_19_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((~(i_read_reg_213 == 2'd0) & ~(i_read_reg_213 == 2'd1) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter1 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+        linebuffer_V_19_we0 = 1'b1;
+    end else begin
+        linebuffer_V_19_we0 = 1'b0;
     end
 end
 
@@ -344,7 +344,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((icmp_ln162_fu_179_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (i_read_read_fu_72_p2 == 2'd0))) begin
+    if (((icmp_ln185_fu_179_p2 == 1'd0) & (1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0) & (i_read_read_fu_72_p2 == 2'd0))) begin
         linebuffer_V_we0 = 1'b1;
     end else begin
         linebuffer_V_we0 = 1'b0;
@@ -378,7 +378,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln162_fu_185_p2 = (ap_sig_allocacmp_j_58 + 14'd1);
+assign add_ln185_fu_185_p2 = (ap_sig_allocacmp_j_56 + 14'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
@@ -408,32 +408,32 @@ assign i_read_read_fu_72_p2 = i;
 
 assign i_read_reg_213 = i;
 
-assign icmp_ln162_fu_179_p2 = ((ap_sig_allocacmp_j_58 == col_loop_cnt) ? 1'b1 : 1'b0);
+assign icmp_ln185_fu_179_p2 = ((ap_sig_allocacmp_j_56 == col_loop_cnt) ? 1'b1 : 1'b0);
 
-assign linebuffer_V_14_address0 = zext_ln162_fu_191_p1;
-
-assign linebuffer_V_14_d0 = 32'd0;
-
-assign linebuffer_V_15_address0 = zext_ln162_fu_191_p1;
+assign linebuffer_V_15_address0 = zext_ln185_fu_191_p1;
 
 assign linebuffer_V_15_d0 = 32'd0;
 
-assign linebuffer_V_16_address0 = linebuffer_V_16_addr_reg_220;
+assign linebuffer_V_16_address0 = zext_ln185_fu_191_p1;
 
-assign linebuffer_V_16_d0 = strm_lsc_out_i10_dout;
+assign linebuffer_V_16_d0 = 32'd0;
 
-assign linebuffer_V_17_address0 = linebuffer_V_17_addr_reg_225;
+assign linebuffer_V_17_address0 = linebuffer_V_17_addr_reg_220;
 
 assign linebuffer_V_17_d0 = strm_lsc_out_i10_dout;
 
-assign linebuffer_V_18_address0 = linebuffer_V_18_addr_reg_230;
+assign linebuffer_V_18_address0 = linebuffer_V_18_addr_reg_225;
 
 assign linebuffer_V_18_d0 = strm_lsc_out_i10_dout;
 
-assign linebuffer_V_address0 = zext_ln162_fu_191_p1;
+assign linebuffer_V_19_address0 = linebuffer_V_19_addr_reg_230;
+
+assign linebuffer_V_19_d0 = strm_lsc_out_i10_dout;
+
+assign linebuffer_V_address0 = zext_ln185_fu_191_p1;
 
 assign linebuffer_V_d0 = 32'd0;
 
-assign zext_ln162_fu_191_p1 = ap_sig_allocacmp_j_58;
+assign zext_ln185_fu_191_p1 = ap_sig_allocacmp_j_56;
 
 endmodule //cisp_lite_cisp_demosaic_16_1_4096_4096_Pipeline_linebuffer_init_inner_loop

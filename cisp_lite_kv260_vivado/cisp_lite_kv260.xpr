@@ -66,13 +66,13 @@
     <Option Name="WTVcsLaunchSim" Val="0"/>
     <Option Name="WTRivieraLaunchSim" Val="0"/>
     <Option Name="WTActivehdlLaunchSim" Val="0"/>
-    <Option Name="WTXSimExportSim" Val="71"/>
-    <Option Name="WTModelSimExportSim" Val="71"/>
-    <Option Name="WTQuestaExportSim" Val="71"/>
+    <Option Name="WTXSimExportSim" Val="75"/>
+    <Option Name="WTModelSimExportSim" Val="75"/>
+    <Option Name="WTQuestaExportSim" Val="75"/>
     <Option Name="WTIesExportSim" Val="18"/>
-    <Option Name="WTVcsExportSim" Val="71"/>
-    <Option Name="WTRivieraExportSim" Val="71"/>
-    <Option Name="WTActivehdlExportSim" Val="71"/>
+    <Option Name="WTVcsExportSim" Val="75"/>
+    <Option Name="WTRivieraExportSim" Val="75"/>
+    <Option Name="WTActivehdlExportSim" Val="75"/>
     <Option Name="GenerateIPUpgradeLog" Val="TRUE"/>
     <Option Name="XSimRadix" Val="hex"/>
     <Option Name="XSimTimeUnit" Val="ns"/>
@@ -96,14 +96,14 @@
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_cisp_lite_0/cisp_lite_kv260_cisp_lite_0.xci">
-          <Proxy FileSetName="cisp_lite_kv260_cisp_lite_0"/>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_xbar_1/cisp_lite_kv260_xbar_1.xci">
+          <Proxy FileSetName="cisp_lite_kv260_xbar_1"/>
         </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_tdn_rd_0/cisp_lite_kv260_tdn_rd_0.xci">
           <Proxy FileSetName="cisp_lite_kv260_tdn_rd_0"/>
         </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_xbar_1/cisp_lite_kv260_xbar_1.xci">
-          <Proxy FileSetName="cisp_lite_kv260_xbar_1"/>
+        <CompFileExtendedInfo CompFileName="cisp_lite_kv260.bd" FileRelPathName="ip/cisp_lite_kv260_cisp_lite_0/cisp_lite_kv260_cisp_lite_0.xci">
+          <Proxy FileSetName="cisp_lite_kv260_cisp_lite_0"/>
         </CompFileExtendedInfo>
       </File>
       <File Path="$PGENDIR/sources_1/bd/cisp_lite_kv260/hdl/cisp_lite_kv260_wrapper.v">

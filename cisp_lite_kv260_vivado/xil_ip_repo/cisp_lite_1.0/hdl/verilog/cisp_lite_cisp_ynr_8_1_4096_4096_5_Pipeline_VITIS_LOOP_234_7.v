@@ -158,7 +158,7 @@ cisp_lite_mux_632_16_1_1 #(
     .din5_WIDTH( 16 ),
     .din6_WIDTH( 32 ),
     .dout_WIDTH( 16 ))
-mux_632_16_1_1_U2560(
+mux_632_16_1_1_U2487(
     .din0(linebuffer_V_q0),
     .din1(linebuffer_V_3_q0),
     .din2(linebuffer_V_4_q0),

@@ -117,8 +117,8 @@ wire   [63:0] zext_ln80_fu_240_p1;
 wire   [63:0] zext_ln76_1_fu_275_p1;
 wire   [63:0] zext_ln78_1_fu_280_p1;
 wire   [63:0] zext_ln80_1_fu_285_p1;
-reg   [13:0] j_25_fu_80;
-wire   [13:0] j_52_fu_195_p2;
+reg   [13:0] j_24_fu_80;
+wire   [13:0] j_50_fu_195_p2;
 wire    ap_loop_init;
 reg   [13:0] ap_sig_allocacmp_j;
 reg    ap_block_pp0_stage0_01001;
@@ -205,9 +205,9 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if (((icmp_ln56_fu_189_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            j_25_fu_80 <= j_52_fu_195_p2;
+            j_24_fu_80 <= j_50_fu_195_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            j_25_fu_80 <= 14'd0;
+            j_24_fu_80 <= 14'd0;
         end
     end
 end
@@ -262,7 +262,7 @@ always @ (*) begin
     if (((1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
         ap_sig_allocacmp_j = 14'd0;
     end else begin
-        ap_sig_allocacmp_j = j_25_fu_80;
+        ap_sig_allocacmp_j = j_24_fu_80;
     end
 end
 
@@ -391,7 +391,7 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign icmp_ln56_fu_189_p2 = ((ap_sig_allocacmp_j == lshr_ln52_cast) ? 1'b1 : 1'b0);
 
-assign j_52_fu_195_p2 = (ap_sig_allocacmp_j + 14'd1);
+assign j_50_fu_195_p2 = (ap_sig_allocacmp_j + 14'd1);
 
 assign p_Result_10_fu_216_p1 = strm_ltm_out_i16_dout[7:0];
 

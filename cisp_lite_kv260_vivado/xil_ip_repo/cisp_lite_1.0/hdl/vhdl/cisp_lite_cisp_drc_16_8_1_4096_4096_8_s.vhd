@@ -113,7 +113,7 @@ attribute shreg_extract : string;
     signal ap_CS_fsm_state4 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state4 : signal is "none";
     signal i_08_fu_70 : STD_LOGIC_VECTOR (13 downto 0);
-    signal i_58_fu_152_p2 : STD_LOGIC_VECTOR (13 downto 0);
+    signal i_56_fu_152_p2 : STD_LOGIC_VECTOR (13 downto 0);
     signal zext_ln118_fu_124_p1 : STD_LOGIC_VECTOR (14 downto 0);
     signal add_ln118_fu_128_p2 : STD_LOGIC_VECTOR (14 downto 0);
     signal ap_NS_fsm : STD_LOGIC_VECTOR (3 downto 0);
@@ -340,7 +340,7 @@ begin
             if (((ap_start = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state1))) then 
                 i_08_fu_70 <= ap_const_lv14_0;
             elsif (((ap_const_logic_1 = ap_CS_fsm_state3) and (icmp_ln1073_fu_147_p2 = ap_const_lv1_0))) then 
-                i_08_fu_70 <= i_58_fu_152_p2;
+                i_08_fu_70 <= i_56_fu_152_p2;
             end if; 
         end if;
     end process;
@@ -447,7 +447,7 @@ begin
     grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_ap_start <= grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_ap_start_reg;
     grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_lshr_ln118_cast <= add_ln118_fu_128_p2(14 downto 1);
     grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_lut_copy_loop_fu_94_ap_start <= grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_lut_copy_loop_fu_94_ap_start_reg;
-    i_58_fu_152_p2 <= std_logic_vector(unsigned(i_08_fu_70) + unsigned(ap_const_lv14_1));
+    i_56_fu_152_p2 <= std_logic_vector(unsigned(i_08_fu_70) + unsigned(ap_const_lv14_1));
     icmp_ln1073_fu_147_p2 <= "1" when (i_08_fu_70 = rows) else "0";
 
     p_lut_table_V_6_address0_assign_proc : process(ap_CS_fsm_state2, grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_lut_copy_loop_fu_94_p_lut_table_V_6_address0, grp_cisp_drc_16_8_1_4096_4096_8_Pipeline_cols_loop_fu_104_p_lut_table_V_6_address0, ap_CS_fsm_state4)

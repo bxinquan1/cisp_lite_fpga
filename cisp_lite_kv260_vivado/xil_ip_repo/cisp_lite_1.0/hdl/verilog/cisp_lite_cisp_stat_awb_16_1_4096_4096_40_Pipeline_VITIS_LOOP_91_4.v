@@ -164,7 +164,7 @@ cisp_lite_mux_32_40_1_1 #(
     .din2_WIDTH( 40 ),
     .din3_WIDTH( 2 ),
     .dout_WIDTH( 40 ))
-mux_32_40_1_1_U1867(
+mux_32_40_1_1_U1794(
     .din0(tmp_cnt_V_11),
     .din1(tmp_cnt_V_10),
     .din2(tmp_cnt_V_9),
@@ -180,7 +180,7 @@ cisp_lite_mux_32_40_1_1 #(
     .din2_WIDTH( 40 ),
     .din3_WIDTH( 2 ),
     .dout_WIDTH( 40 ))
-mux_32_40_1_1_U1868(
+mux_32_40_1_1_U1795(
     .din0(tmp_sum_V_11),
     .din1(tmp_sum_V_10),
     .din2(tmp_sum_V_9),
@@ -196,7 +196,7 @@ cisp_lite_mux_32_40_1_1 #(
     .din2_WIDTH( 40 ),
     .din3_WIDTH( 2 ),
     .dout_WIDTH( 40 ))
-mux_32_40_1_1_U1869(
+mux_32_40_1_1_U1796(
     .din0(tmp_cnt_V_8),
     .din1(tmp_cnt_V_7),
     .din2(tmp_cnt_V_6),
@@ -212,7 +212,7 @@ cisp_lite_mux_32_40_1_1 #(
     .din2_WIDTH( 40 ),
     .din3_WIDTH( 2 ),
     .dout_WIDTH( 40 ))
-mux_32_40_1_1_U1870(
+mux_32_40_1_1_U1797(
     .din0(tmp_sum_V_8),
     .din1(tmp_sum_V_7),
     .din2(tmp_sum_V_6),

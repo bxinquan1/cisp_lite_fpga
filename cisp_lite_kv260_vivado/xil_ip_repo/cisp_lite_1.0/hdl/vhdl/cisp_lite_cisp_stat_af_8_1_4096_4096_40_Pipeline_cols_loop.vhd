@@ -282,7 +282,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mac_muladd_8ns_8ns_40ns_40_4_1_U2190 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
+    mac_muladd_8ns_8ns_40ns_40_4_1_U2117 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -299,7 +299,7 @@ begin
         ce => grp_fu_688_ce,
         dout => grp_fu_688_p3);
 
-    mac_muladd_8ns_8ns_40ns_40_4_1_U2191 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
+    mac_muladd_8ns_8ns_40ns_40_4_1_U2118 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -316,7 +316,7 @@ begin
         ce => grp_fu_697_ce,
         dout => grp_fu_697_p3);
 
-    mac_muladd_8ns_8ns_40ns_40_4_1_U2192 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
+    mac_muladd_8ns_8ns_40ns_40_4_1_U2119 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
@@ -333,7 +333,7 @@ begin
         ce => grp_fu_706_ce,
         dout => grp_fu_706_p3);
 
-    mac_muladd_8ns_8ns_40ns_40_4_1_U2193 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
+    mac_muladd_8ns_8ns_40ns_40_4_1_U2120 : component cisp_lite_mac_muladd_8ns_8ns_40ns_40_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,

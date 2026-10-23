@@ -54,7 +54,8 @@ port (
     stat_out_d0           :in   STD_LOGIC_VECTOR(31 downto 0);
     lsc_grid_gain_table_address0 :in   STD_LOGIC_VECTOR(9 downto 0);
     lsc_grid_gain_table_ce0 :in   STD_LOGIC;
-    lsc_grid_gain_table_q0 :out  STD_LOGIC_VECTOR(11 downto 0);
+    lsc_grid_gain_table_we0 :in   STD_LOGIC;
+    lsc_grid_gain_table_d0 :in   STD_LOGIC_VECTOR(11 downto 0);
     gamma_lut_table_address0 :in   STD_LOGIC_VECTOR(9 downto 0);
     gamma_lut_table_ce0   :in   STD_LOGIC;
     gamma_lut_table_q0    :out  STD_LOGIC_VECTOR(7 downto 0);
@@ -287,6 +288,8 @@ architecture behave of cisp_lite_CTRL_s_axi is
     signal int_stat_out_write  : STD_LOGIC;
     signal int_lsc_grid_gain_table_address0 : UNSIGNED(8 downto 0);
     signal int_lsc_grid_gain_table_ce0 : STD_LOGIC;
+    signal int_lsc_grid_gain_table_be0 : UNSIGNED(3 downto 0);
+    signal int_lsc_grid_gain_table_d0 : UNSIGNED(31 downto 0);
     signal int_lsc_grid_gain_table_q0 : UNSIGNED(31 downto 0);
     signal int_lsc_grid_gain_table_address1 : UNSIGNED(8 downto 0);
     signal int_lsc_grid_gain_table_ce1 : STD_LOGIC;
@@ -510,7 +513,7 @@ port map (
 int_lsc_grid_gain_table : cisp_lite_CTRL_s_axi_ram
 generic map (
      MEM_STYLE => "auto",
-     MEM_TYPE  => "2P",
+     MEM_TYPE  => "T2P",
      BYTES     => 4,
      DEPTH     => 384,
      AWIDTH    => log2(384))
@@ -518,8 +521,8 @@ port map (
      clk0      => ACLK,
      address0  => int_lsc_grid_gain_table_address0,
      ce0       => int_lsc_grid_gain_table_ce0,
-     we0       => (others=>'0'),
-     d0        => (others=>'0'),
+     we0       => int_lsc_grid_gain_table_be0,
+     d0        => int_lsc_grid_gain_table_d0,
      q0        => int_lsc_grid_gain_table_q0,
      clk1      => ACLK,
      address1  => int_lsc_grid_gain_table_address1,
@@ -999,7 +1002,6 @@ port map (
     -- lsc_grid_gain_table
     int_lsc_grid_gain_table_address0 <= SHIFT_RIGHT(UNSIGNED(lsc_grid_gain_table_address0), 1)(8 downto 0);
     int_lsc_grid_gain_table_ce0 <= lsc_grid_gain_table_ce0;
-    lsc_grid_gain_table_q0 <= STD_LOGIC_VECTOR(SHIFT_RIGHT(int_lsc_grid_gain_table_q0, TO_INTEGER(int_lsc_grid_gain_table_shift0) * 16)(11 downto 0));
     int_lsc_grid_gain_table_address1 <= raddr(10 downto 2) when ar_hs = '1' else waddr(10 downto 2);
     int_lsc_grid_gain_table_ce1 <= '1' when ar_hs = '1' or (int_lsc_grid_gain_table_write = '1' and WVALID  = '1') else '0';
     int_lsc_grid_gain_table_we1 <= '1' when int_lsc_grid_gain_table_write = '1' and w_hs = '1' else '0';
