@@ -2,7 +2,7 @@
 
 基于 **AMD/Xilinx Kria KV260** 的 CISP-Lite ISP 演示硬件工程。
 
-配套 Linux 软件栈：[cisp_lite_linux](https://gitee.com/bxinquan/cisp_lite_linux)
+配套 Linux 软件栈：[cisp_lite_linux](https://github.com/bxinquan1/cisp_lite_linux)
 
 ## 简介
 
